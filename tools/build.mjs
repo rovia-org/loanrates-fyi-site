@@ -27,7 +27,7 @@ const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
 fs.writeFileSync(cssPath, css);
 fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
-fs.writeFileSync(path.join(out, 'js/site.js'), m[1] + '\n;window.__dcMount(Component);\n');
+fs.writeFileSync(path.join(out, 'js/site.js'), m[1].replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
 fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 <html lang="en">

@@ -512,7 +512,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
 <h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
-<span style="width: 44px; height: 44px; border-radius: 999px; background: #26334B; color: #F5EEDC; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex: none">{{author.initials}}</span>
+<img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
 </div>
 <div style="border-left: 3px solid #C8AB64; padding: 4px 0 4px 18px">
@@ -571,7 +571,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <template data-sc="for" list="{{post.src}}" as="x" hint-placeholder-count="2"><a href="{{x.u}}" target="_blank" rel="noopener" style="display: block; font-size: 15px; line-height: 1.5; color: #26334B; text-decoration: underline; text-decoration-color: #D7C397; padding: 3px 0">{{x.t}}</a></template>
 </div>
 <div id="author" style="display: flex; gap: 16px; align-items: flex-start; background: #F8F6F0; border-radius: 14px; padding: 20px">
-<span style="width: 56px; height: 56px; border-radius: 999px; background: #26334B; color: #F5EEDC; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; flex: none">{{author.initials}}</span>
+<img src="{{author.photo}}" alt="{{author.name}}" width="56" height="56" style="width: 56px; height: 56px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">About the author</div><div style="font-size: 17px; font-weight: 600; color: #26334B">{{author.name}} <span style="font-weight: 400; color: #5C6879">· {{author.role}}</span></div><div style="font-size: 15px; line-height: 1.55; color: #5C6879">{{author.bio}}</div></div>
 </div>
 <div style="font-size: 13px; line-height: 1.55; color: #8A847A">{{disclose}}</div>
