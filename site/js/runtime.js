@@ -1,0 +1,86 @@
+/* loanrates.fyi static runtime.
+   Renders the site's template (holes, <sc-if>, <sc-for>, events) with Preact.
+   The build turns <sc-if>/<sc-for> into <template data-sc="if|for"> so the
+   HTML parser keeps them inside <table> and <select>. */
+(function () {
+  var P = window.preact, h = P.h;
+  var PAGES = { home: '/', rates: '/rates', tools: '/calculators', borrow: '/borrow', blog: '/learn', stories: '/stories' };
+  var TITLES = { home: 'loanrates.fyi | Compare US loan rates', rates: 'Loan rates | loanrates.fyi', tools: 'Loan calculators | loanrates.fyi', borrow: 'Rovia Borrow | loanrates.fyi', blog: 'Borrowing 101 | loanrates.fyi', stories: 'Borrower stories | loanrates.fyi' };
+  function pageFromPath(p) {
+    p = (p || '/').replace(/\/+$/, '') || '/';
+    for (var k in PAGES) if (PAGES[k] === p) return k;
+    return null;
+  }
+
+  var BOOL = { controls: 1, playsinline: 1, autoplay: 1, muted: 1, loop: 1, required: 1, readonly: 1, multiple: 1, hidden: 1, novalidate: 1, open: 1, autofocus: 1, disabled: 1, checked: 1, selected: 1, defer: 1, async: 1 };
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function lit(e) {
+    if (e === 'true') return { v: true }; if (e === 'false') return { v: false };
+    if (e === 'null') return { v: null }; if (e === 'undefined') return { v: undefined };
+    if (/^-?\d+(\.\d+)?$/.test(e)) return { v: Number(e) };
+    if (/^(['"]).*\1$/.test(e)) return { v: e.slice(1, -1) };
+    return null;
+  }
+  function look(expr, sc) {
+    var l = lit(expr); if (l) return l.v;
+    var parts = expr.split('.'), cur;
+    for (var s = sc; s; s = s.up) if (s.v && Object.prototype.hasOwnProperty.call(s.v, parts[0])) { cur = s.v[parts[0]]; break; }
+    for (var i = 1; i < parts.length && cur != null; i++) cur = cur[parts[i]];
+    return cur;
+  }
+  function str(v) { return v == null || v === false ? '' : String(v); }
+  function interp(t, sc) { return t.replace(ANY, function (_, e) { return str(look(e, sc)); }); }
+  function attrVal(t, sc) { var m = WHOLE.exec(t); return m ? look(m[1], sc) : (t.indexOf('{{') < 0 ? t : interp(t, sc)); }
+
+  function kids(nodes, sc, out) { for (var i = 0; i < nodes.length; i++) node(nodes[i], sc, out); return out; }
+  function node(n, sc, out) {
+    if (n.nodeType === 3) { var t = n.nodeValue; out.push(t.indexOf('{{') < 0 ? t : interp(t, sc)); return; }
+    if (n.nodeType !== 1) return;
+    var tag = n.localName;
+    if (tag === 'template' && n.getAttribute('data-sc')) {
+      var kind = n.getAttribute('data-sc'), body = n.content.childNodes;
+      if (kind === 'if') { if (attrVal(n.getAttribute('value') || '', sc)) kids(body, sc, out); return; }
+      var list = attrVal(n.getAttribute('list') || '', sc) || [], as = n.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) { var v = { $index: i }; v[as] = list[i]; kids(body, { v: v, up: sc }, out); }
+      return;
+    }
+    var props = {}, a = n.attributes, type = (n.getAttribute('type') || '').toLowerCase();
+    for (var j = 0; j < a.length; j++) {
+      var name = a[j].name; if (name.indexOf('hint-') === 0) continue;
+      var val = attrVal(a[j].value, sc);
+      if (name.slice(0, 2) === 'on' && name.length > 2) {
+        if (typeof val !== 'function') continue;
+        var ev = name.slice(2).toLowerCase();
+        // React's onChange fires on every keystroke for text fields.
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && type !== 'checkbox' && type !== 'radio'))) ev = 'input';
+        props['on' + ev] = val; continue;
+      }
+      if (a[j].value === '' && BOOL[name]) { props[name] = true; continue; }
+      if (name === 'value' || name === 'checked' || name === 'selected' || name === 'disabled') { props[name] = name === 'value' ? str(val) : !!val; continue; }
+      props[name] = val;
+    }
+    out.push(h.apply(null, [tag, props].concat(kids(n.childNodes, sc, []))));
+  }
+
+  var TPL = document.getElementById('dc-tpl').content;
+  function DCLogic(props) { P.Component.call(this, props); }
+  DCLogic.prototype = Object.create(P.Component.prototype);
+  DCLogic.prototype.constructor = DCLogic;
+  DCLogic.prototype.render = function () {
+    if (!this.__routed) {
+      this.__routed = true; var self = this, pg = pageFromPath(location.pathname);
+      if (pg && this.state) this.state.page = pg;
+      window.addEventListener('popstate', function () { var p = pageFromPath(location.pathname) || 'home'; self.setState({ page: p, menu: false, post: null, quiz: null }); });
+    }
+    var page = this.state && this.state.page;
+    if (page && PAGES[page] && page !== this.__lastPage) {
+      var path = PAGES[page];
+      if (this.__lastPage !== undefined && pageFromPath(location.pathname) !== page) history.pushState(null, '', path);
+      document.title = TITLES[page] || document.title;
+      this.__lastPage = page;
+    }
+    return h(P.Fragment, null, kids(TPL.childNodes, { v: this.renderVals() || {} }, []));
+  };
+  window.DCLogic = DCLogic;
+  window.__dcMount = function (C) { P.render(h(C, {}), document.getElementById('root')); };
+})();

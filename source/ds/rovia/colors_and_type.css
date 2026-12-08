@@ -1,0 +1,166 @@
+/* ============================================================
+   ROVIA DESIGN SYSTEM — colors_and_type.css
+   Source: rovia-org/frontend-mobile / context/theme/tokens.ts
+   ============================================================ */
+
+/* ── Webfonts ─────────────────────────────────────────────── */
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Thin-Trial.otf"); font-weight: 100; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-ThinItalic-Trial.otf"); font-weight: 100; font-style: italic; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Light-Trial.otf"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-LightItalic-Trial.otf"); font-weight: 300; font-style: italic; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Regular-Trial.otf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-RegularItalic-Trial.otf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Medium-Trial.otf"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-MediumItalic-Trial.otf"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Bold-Trial.otf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-BoldItalic-Trial.otf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-Black-Trial.otf"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "CanelaDeck"; src: url("fonts/CanelaDeck-BlackItalic-Trial.otf"); font-weight: 900; font-style: italic; }
+
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-50.otf"); font-weight: 50; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-50Italic.otf"); font-weight: 50; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-100.otf"); font-weight: 100; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-100Italic.otf"); font-weight: 100; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-200.otf"); font-weight: 200; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-200Italic.otf"); font-weight: 200; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-300.otf"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-300Italic.otf"); font-weight: 300; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-350.otf"); font-weight: 350; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-350Italic.otf"); font-weight: 350; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-400.otf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-400Italic.otf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-450.otf"); font-weight: 450; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-450Italic.otf"); font-weight: 450; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-500.otf"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-500Italic.otf"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-600.otf"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-600Italic.otf"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-700.otf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-700Italic.otf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-800.otf"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-800Italic.otf"); font-weight: 800; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-900.otf"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-900Italic.otf"); font-weight: 900; font-style: italic; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-1000.otf"); font-weight: 1000; font-style: normal; }
+@font-face { font-family: "TWKLausanne"; src: url("fonts/TWKLausanne-1000Italic.otf"); font-weight: 1000; font-style: italic; }
+
+/* ── Base Palette ─────────────────────────────────────────── */
+:root {
+  /* Brand */
+  --color-brand-navy:       #141B28;
+  --color-brand-blue:       #0A3D91;
+  --color-dark-blue:        #012966;
+  --color-navy-dark:        #020917;
+  --color-navy-light:       #0F2247;
+  --color-navy-mid:         #0A2A66;
+  --color-primary-teal:     #0A7EA4;
+  --color-gold:             #C4A97E;
+  --color-gold-dark:        #B6945F;
+  --color-linkedin-blue:    #0065B3;
+
+  /* Neutral */
+  --color-white:            #FFFFFF;
+  --color-black:            #000000;
+  --color-black-alt:        #222222;
+
+  /* Gray scale */
+  --color-gray-50:          #F7F7F7;
+  --color-gray-100:         #F3F4F6;
+  --color-gray-150:         #E5E7EB;
+  --color-gray-200:         #F6F6F6;
+  --color-gray-300:         #CDCACA;
+  --color-gray-350:         #9CA3AF;
+  --color-gray-400:         #B7B7B7;
+  --color-gray-500:         #717680;
+  --color-gray-600:         #535862;
+  --color-gray-700:         #414651;
+  --color-gray-800:         #1F2937;
+  --color-gray-900:         #181D27;
+
+  /* Surfaces */
+  --color-surface:          #F6F7F9;
+  --color-surface-warm:     #F5F5F0;
+  --color-surface-dark:     #0D1117;
+  --color-max-primary:      #1A1A1A;
+
+  /* UI */
+  --color-border-default:   #D5D7DA;
+  --color-border-brand:     #012966;
+  --color-placeholder:      #39445C;
+  --color-divider:          rgba(210,210,210,0.3);
+  --color-disabled-overlay: rgba(1,41,102,0.13);
+
+  /* Semantic */
+  --color-success:          #10B981;
+  --color-success-dark:     #005A16;
+  --color-error:            #EF4444;
+  --color-error-dark:       #991B1B;
+  --color-positive:         #4BA870;
+  --color-negative:         #A84B4B;
+  --color-info:             #0EA5E9;
+
+  /* ── Semantic Tokens ────────────────────────────────────── */
+  --fg-primary:             var(--color-max-primary);
+  --fg-secondary:           var(--color-gray-600);
+  --fg-muted:               var(--color-gray-500);
+  --fg-faint:               var(--color-gray-400);
+  --fg-inverse:             var(--color-white);
+  --fg-brand:               var(--color-brand-navy);
+  --fg-brand-blue:          var(--color-dark-blue);
+  --fg-gold:                var(--color-gold-dark);
+  --fg-positive:            var(--color-positive);
+  --fg-negative:            var(--color-negative);
+
+  --bg-primary:             var(--color-white);
+  --bg-brand:               var(--color-brand-navy);
+  --bg-dark:                var(--color-navy-dark);
+  --bg-surface:             var(--color-surface);
+  --bg-surface-warm:        var(--color-surface-warm);
+  --bg-wash:                var(--color-gray-200);
+  --bg-chip:                var(--color-gray-50);
+
+  --border-default:         var(--color-border-default);
+  --border-brand:           var(--color-border-brand);
+
+  /* ── Typography Scales ──────────────────────────────────── */
+  --font-display:           "CanelaDeck", Georgia, serif;
+  --font-ui:                "TWKLausanne", sans-serif;
+  --font-body:              "TWKLausanne", sans-serif;
+
+  /* Semantic type roles */
+  --text-display-xl:        font-size:48px; font-family:var(--font-display); font-weight:300;
+  --text-display-lg:        font-size:36px; font-family:var(--font-display); font-weight:300;
+  --text-display-md:        font-size:28px; font-family:var(--font-display); font-weight:400;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --space-xs:   6px;
+  --space-sm:   10px;
+  --space-md:   16px;
+  --space-lg:   20px;
+  --space-xl:   28px;
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:    12px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-12:   48px;
+
+  /* ── Border Radius ──────────────────────────────────────── */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-pill: 28px;
+  --radius-card: 14px;
+  --radius-card-lg: 18px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-sm:  0px 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:  0px 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg:  0px 10px 15px rgba(0,0,0,0.10);
+  --shadow-xl:  0px 20px 25px rgba(0,0,0,0.15);
+  --shadow-card: 0px 4px 10px rgba(0,0,0,0.07);
+}

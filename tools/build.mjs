@@ -1,0 +1,63 @@
+// Usage: node build.mjs <Main.dc.html> <ds/rovia dir> <out dir>
+import fs from 'node:fs';
+import path from 'node:path';
+const [src, dsDir, out] = process.argv.slice(2);
+const here = path.dirname(new URL(import.meta.url).pathname);
+const html = fs.readFileSync(src, 'utf8');
+
+const between = (s, a, b) => { const i = s.indexOf(a); const j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error('missing ' + a); return s.slice(i + a.length, j); };
+let body = between(html, '<x-dc>', '</x-dc>');
+const helmet = between(body, '<helmet>', '</helmet>');
+body = body.replace('<helmet>' + helmet + '</helmet>', '');
+body = body.replace(/<sc-(if|for)\b/g, '<template data-sc="$1"').replace(/<\/sc-(if|for)>/g, '</template>');
+body = body.replace(/(src|href)="\.\/ds\//g, '$1="/ds/');
+const m = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(html);
+if (!m) throw new Error('no logic script');
+const title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'loanrates.fyi';
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(path.join(out, 'js'), { recursive: true });
+fs.cpSync(dsDir, path.join(out, 'ds/rovia'), { recursive: true });
+// Keep only @font-face rules whose font file was shipped.
+const cssPath = path.join(out, 'ds/rovia/colors_and_type.css');
+const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
+  const f = /@font-face[^}]*url\("([^"]+)"\)/.exec(l);
+  return !f || fs.existsSync(path.join(out, 'ds/rovia', f[1])) || fs.existsSync(path.join(out, 'ds/rovia', f[1].replace(/\.otf$/, '.woff2')));
+}).map((l) => l.replace(/url\("(fonts\/[^"]+)\.otf"\)/, (m, b) => fs.existsSync(path.join(out, 'ds/rovia', b + '.woff2')) ? `url("${b}.woff2") format("woff2")` : `url("${b}.otf") format("opentype")`).replace(/font-style: (normal|italic); \}/, 'font-style: $1; font-display: swap; }')).join('\n');
+fs.writeFileSync(cssPath, css);
+fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
+fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
+fs.writeFileSync(path.join(out, 'js/site.js'), m[1] + '\n;window.__dcMount(Component);\n');
+
+fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loanrates.fyi | Compare US loan rates</title>
+<meta name="description" content="Compare published US loan rates for mortgages, HELOCs, auto, personal and student loans, with calculators and a free Borrowing 101 course.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/rovia/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/rovia/colors_and_type.css">
+${helmet.trim()}
+</head>
+<body>
+<div id="root"></div>
+<template id="dc-tpl">${body}</template>
+<noscript>loanrates.fyi needs JavaScript turned on.</noscript>
+<script src="/js/preact.min.js"></script>
+<script src="/js/runtime.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>
+`);
+fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
+fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
+  cleanUrls: true,
+  rewrites: [{ source: '/((?!js/|ds/|favicon).*)', destination: '/index.html' }],
+  headers: [
+    { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+    { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
+  ]
+}, null, 2) + '\n');
+console.log('built', out, 'from', title);

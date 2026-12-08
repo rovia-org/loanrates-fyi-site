@@ -1,0 +1,839 @@
+
+var ST = [
+['AK','Alaska',1,1],['ME','Maine',11,1],
+['WI','Wisconsin',6,2],['VT','Vermont',10,2],['NH','New Hampshire',11,2],
+['WA','Washington',1,3],['ID','Idaho',2,3],['MT','Montana',3,3],['ND','North Dakota',4,3],['MN','Minnesota',5,3],['IL','Illinois',6,3],['MI','Michigan',7,3],['NY','New York',9,3],['MA','Massachusetts',10,3],
+['OR','Oregon',1,4],['NV','Nevada',2,4],['WY','Wyoming',3,4],['SD','South Dakota',4,4],['IA','Iowa',5,4],['IN','Indiana',6,4],['OH','Ohio',7,4],['PA','Pennsylvania',8,4],['NJ','New Jersey',9,4],['CT','Connecticut',10,4],['RI','Rhode Island',11,4],
+['CA','California',1,5],['UT','Utah',2,5],['CO','Colorado',3,5],['NE','Nebraska',4,5],['MO','Missouri',5,5],['KY','Kentucky',6,5],['WV','West Virginia',7,5],['VA','Virginia',8,5],['MD','Maryland',9,5],['DE','Delaware',10,5],
+['AZ','Arizona',2,6],['NM','New Mexico',3,6],['KS','Kansas',4,6],['AR','Arkansas',5,6],['TN','Tennessee',6,6],['NC','North Carolina',7,6],['SC','South Carolina',8,6],['DC','District of Columbia',9,6],
+['OK','Oklahoma',4,7],['LA','Louisiana',5,7],['MS','Mississippi',6,7],['AL','Alabama',7,7],['GA','Georgia',8,7],
+['HI','Hawaii',1,8],['TX','Texas',4,8],['FL','Florida',9,8]
+];
+var NAT = 6.18;
+var PRODUCTS = {
+ m30:{label:'Mortgage, 30-yr fixed',base:7.21,n:360,amt:400000,sd:0.5,mort:true},
+ m15:{label:'Mortgage, 15-yr fixed',base:6.50,n:180,amt:300000,sd:0.5,mort:true},
+ heloc:{label:'HELOC',base:7.48,n:120,amt:100000,sd:0.7,mort:false},
+ auto:{label:'New auto, 60 months',base:7.54,n:60,amt:35000,sd:1.1,mort:false},
+ personal:{label:'Personal loan, 24 months',base:11.90,n:24,amt:15000,sd:2.2,mort:false}
+};
+var BANDS = [['780','780+',-0.22],['740','740–779',-0.1],['700','700–739',0.15],['660','660–699',0.55],['620','620–659',1.0],['580','580–619',1.6],['0','Under 580',2.4]];
+var ASOF = 'Dec 8, 2026';
+var NFCU_M = 'https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html', PENFED_M = 'https://www.penfed.org/mortgage/mortgage-rates', NFCU_R = 'https://www.navyfederal.org/rates/', NFCU_A = 'https://www.navyfederal.org/loans-cards/auto-loans/auto-rates.html', BR_H = 'https://www.bankrate.com/home-equity/heloc-rates', SOFI_S = 'https://sofi.com/refinance-student-loan/';
+var LROWS = [
+ // cat, lender, channel, loan, type, rate, apr, fees, basis, src, url, date
+ ['Mortgage','Navy Federal Credit Union','Credit union','30-yr fixed, conventional','Fixed','6.750%','6.924%','0.750 discount points','780 FICO, 25% down, up to the conforming limit','Navy Federal',NFCU_M,'Dec 8, 2026'],
+ ['Mortgage','PenFed Credit Union','Credit union','30-yr fixed, conventional','Fixed','6.750%','6.952%','1.25 points; 1% origination, max $1,995','$400,000 loan, 760 credit score, 75% LTV, DTI 18% or less','PenFed','https://www.penfed.org/mortgage/mortgage-rates','Dec 2026'],
+ ['Mortgage','Navy Federal Credit Union','Credit union','15-yr fixed, conventional','Fixed','6.125%','6.323%','0.250 discount points','720 FICO, 20% down, up to the conforming limit','Navy Federal',NFCU_M,'Dec 8, 2026'],
+ ['Mortgage','PenFed Credit Union','Credit union','30-yr fixed, VA','Fixed','6.25%','6.573%','1.375 points; $995 origination','$450,000 loan, 760 credit score, 95% LTV','PenFed',PENFED_M,'Dec 2026'],
+ ['Mortgage','Navy Federal Credit Union','Credit union','5/5 ARM, conforming','Adjustable','5.875%','6.532%','0.250 discount points','720 FICO, 30% down','Navy Federal',NFCU_M,'Dec 8, 2026'],
+ ['Mortgage','PenFed Credit Union','Credit union','7/6 ARM, jumbo','Adjustable','5.75%','6.322%','1.25 points; 1% origination, max $1,995','$1,009,000 loan, 760 credit score, 70% LTV','PenFed',PENFED_M,'Dec 2026'],
+ ['HELOC','Third Federal Savings and Loan','Bank','HELOC','Variable','—','6.49%','See lender','Listed by Bankrate as of Dec 1, 2026','Bankrate',BR_H,'Dec 1, 2026'],
+ ['HELOC','PenFed Credit Union','Credit union','HELOC, 10-yr draw','Variable','7.00%','7.00%','$99 annual fee; PenFed pays most closing costs','Prime + margin; up to 85% CLTV; $25,000–$500,000','PenFed',PENFED_M,'Dec 2026'],
+ ['HELOC','Navy Federal Credit Union','Credit union','Home equity line','Variable','—','7.250%','See lender','As low as APR; lines up to $500,000','Navy Federal',NFCU_R,'Dec 8, 2026'],
+ ['HELOC','Fifth Third Bank','Bank','HELOC','Variable','—','7.00%','See lender','Listed by Bankrate as of Dec 1, 2026','Bankrate',BR_H,'Dec 1, 2026'],
+ ['Auto','Navy Federal Credit Union','Credit union','New auto, 37–60 months','Fixed','—','5.19%','None stated','As low as APR, excellent credit; 2025+ model year','Navy Federal',NFCU_A,'Dec 8, 2026'],
+ ['Auto','Navy Federal Credit Union','Credit union','New auto, 61–72 months','Fixed','—','5.49%','None stated','As low as APR, excellent credit','Navy Federal',NFCU_A,'Dec 8, 2026'],
+ ['Auto','Navy Federal Credit Union','Credit union','Used auto, 37–60 months','Fixed','—','6.19%','None stated','As low as APR, excellent credit; 2024 or older','Navy Federal',NFCU_A,'Dec 8, 2026'],
+ ['Personal','Navy Federal Credit Union','Credit union','Personal loan, up to 36 months','Fixed','—','8.74%','None stated','As low as APR; range 8.74%–18.00%','Navy Federal',NFCU_R,'Dec 8, 2026'],
+ ['Personal','Navy Federal Credit Union','Credit union','Personal loan, 37–60 months','Fixed','—','10.69%','None stated','As low as APR','Navy Federal',NFCU_R,'Dec 8, 2026'],
+ ['Student refi','SoFi','Online lender','Student loan refi, 10 years','Fixed','—','5.380%','None stated','SoFi example: $50,000 balance, top-tier credit','SoFi',SOFI_S,'Dec 8, 2026'],
+ ['Student refi','SoFi','Online lender','Student loan refi, 5 years','Fixed','—','4.850%','None stated','SoFi example: $50,000 balance, top-tier credit','SoFi',SOFI_S,'Dec 8, 2026']
+];
+var BENCH = [
+ ['card','Credit card',22.36,'Federal Reserve G.19, accounts assessed interest, Sep 2026','https://www.federalreserve.gov/releases/g19/current/default.htm'],
+ ['personal','Personal loan, 24 months',11.90,'Federal Reserve G.19, commercial banks, Sep 2026','https://www.federalreserve.gov/releases/g19/current/default.htm'],
+ ['auto','New car loan, 60 months',7.54,'Federal Reserve G.19, commercial banks, Aug 2026','https://www.federalreserve.gov/releases/g19/current/default.htm'],
+ ['heloc','HELOC',7.48,'Bankrate national average, Dec 2, 2026','https://www.bankrate.com/home-equity/heloc-rates'],
+ ['m30','30-year fixed mortgage',7.21,'Freddie Mac PMMS, week of Dec 3, 2026','https://www.freddiemac.com/pmms'],
+ ['m15','15-year fixed mortgage',6.50,'Freddie Mac PMMS, week of Dec 3, 2026','https://www.freddiemac.com/pmms']
+];
+var GLOSSARY = [
+ ['Rate','The yearly interest rate the lender publishes, before fees. Some lenders publish only the APR, shown here as a dash.'],
+ ['APR','Annual percentage rate: the rate plus required finance charges such as points and origination fees, spread over the term. For HELOCs the APR is the interest rate alone and leaves out fees, as federal rules require.'],
+ ['As low as','Most published rates are the lowest a lender offers, usually for borrowers with excellent credit, a large down payment and autopay. Your rate may be higher.'],
+ ['Points and fees','Discount points are prepaid interest: one point costs 1% of the loan amount and lowers the rate. Origination fees are lender charges for making the loan.'],
+ ['Fixed, adjustable, variable','A fixed rate never changes. A 5/5 ARM is fixed for 5 years, then adjusts every 5 years; a 7/6 ARM is fixed for 7 years, then adjusts every 6 months. A variable rate, as on a HELOC, moves with its index, usually the prime rate.'],
+ ['Based on','The loan amount, credit score and down payment the lender assumed when publishing the rate.']
+];
+var METHOD = [
+ 'Lender rates are copied from each lender\'s public rate page, or from Bankrate where noted, on the date shown. Follow the source link to see the lender\'s full terms.',
+ 'National averages come from Freddie Mac\'s Primary Mortgage Market Survey, the Federal Reserve\'s G.19 consumer credit release and Bankrate.',
+ 'At launch, rates refresh daily, and borrowers can add the rate they actually closed at to show what people really pay.',
+ 'Rovia Borrow is Rovia\'s own product. It is never included in lender rows, averages or rankings.'
+];
+function cdf(z){ var t=1/(1+0.2316419*Math.abs(z)); var d=0.3989423*Math.exp(-z*z/2); var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
+function pmt(r,n,a){ var i=r/1200; return i===0?a/n:a*i/(1-Math.pow(1+i,-n)); }
+function pc(x){ return x.toFixed(2)+'%'; }
+var RV = 2.9;
+function usd(x){ return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US'); }
+function num(v,d){ var x=parseFloat(v); return isNaN(x)?d:x; }
+var USES = [
+ {v:'home',label:'Buy a home',bench:7.21},
+ {v:'refi',label:'Refinance my mortgage',bench:7.21,cur:true},
+ {v:'heloc',label:'Home renovation or equity',bench:7.48},
+ {v:'auto',label:'Buy a car',bench:7.54},
+ {v:'autorefi',label:'Refinance a car loan',bench:7.54,cur:true},
+ {v:'debt',label:'Pay off credit cards or loans',bench:22.36,cur:true},
+ {v:'student',label:'Refinance student loans',bench:5.38,cur:true},
+ {v:'liquidity',label:'Cash without selling my RSUs or stocks',bench:11.9},
+ {v:'business',label:'Fund a business',bench:11.9},
+ {v:'other',label:'Something else',bench:11.9}
+];
+var ALTS = [['11.9','Personal loan, 11.90%'],['22.36','Credit card, 22.36%'],['7.48','HELOC, 7.48%'],['7.21','30-yr mortgage, 7.21%']];
+var AUTHOR = {name:'Shivang Badaya', role:'Co-founder and CEO, Rovia', initials:'SB',
+ bio:'Shivang Badaya is co-founder and CEO of Rovia, the wealth platform for equity-rich professionals. Before Rovia, Shivang worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology.'};
+var DISCLOSE = 'Disclosure: the author is CEO of Rovia, which publishes loanrates.fyi and offers its own lending product. Rovia products are not included in the lender rates or averages on loanrates.fyi. This lesson is for education only and is not investment, tax or legal advice.';
+var POSTS = [
+ {id:'apr', cat:'Lending 101', title:'APR vs. interest rate: what the headline rate hides', dek:'Two loans with the same rate can cost very different amounts. APR is how you tell them apart.', mins:7, pub:'Nov 18, 2026', upd:'Dec 8, 2026',
+  keys:['APR adds required lender fees to the interest rate, so it is the better number for comparing offers.','A large gap between rate and APR means fees are doing a lot of the work.','APR assumes you keep the loan for the full term.'],
+  cta:'Compare any quote with Rovia Borrow at 2.9%.',
+  src:[['CFPB: What is the difference between a loan interest rate and the APR?','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
+  body:[
+   ['p',"When a lender quotes you a loan, two numbers usually appear side by side: the interest rate and the APR. They look similar, and lenders often lead with whichever is lower. But they measure different things, and mixing them up is one of the most common ways borrowers overpay."],
+   ['h',"Rate vs. APR in one sentence"],
+   ['p',"The interest rate is what you pay to borrow the money. The annual percentage rate, or APR, is the interest rate plus the lender's upfront finance charges, expressed as a single yearly rate over the life of the loan. Federal truth-in-lending rules require lenders to disclose APR so borrowers can compare offers on equal terms."],
+   ['h',"What goes into APR"],
+   ['p',"For most closed-end loans, APR includes origination fees, discount points, and other charges the lender requires as a condition of the loan. For mortgages, some third-party costs such as appraisal, title insurance and credit report fees are generally left out. Taxes and homeowners insurance are never part of APR."],
+   ['p',"HELOCs are the big exception. For a home equity line of credit, the APR is the periodic interest rate alone. Closing costs and annual fees are disclosed separately, so two HELOCs with the same APR can still cost different amounts."],
+   ['h',"A worked example"],
+   ['p',"Take a $15,000 personal loan over 36 months at 12.60% with a 6% origination fee of $900, taken out of the loan. Your payment is about $503 a month, based on the full $15,000. But you only receive $14,100. Solving for the rate that makes $14,100 today equal to 36 payments of $503 gives an APR of about 16.97%. The fee adds more than four percentage points to the real cost."],
+   ['p',"The same math on a $320,000, 30-year mortgage at 6.05% with $2,400 in lender fees gives an APR of about 6.12%. Spread over 30 years, a fee that size barely moves the APR. Spread over 3 years, it moves it a lot. That is why fees matter most on short loans."],
+   ['h',"When APR misleads"],
+   ['p',"APR assumes you keep the loan for its full term. If you sell the house or refinance after five years, the upfront fees were spread over far fewer years than the APR assumed, so your real yearly cost was higher. For adjustable-rate mortgages, APR depends on assumptions about future rates, so treat it as an estimate."],
+   ['h',"How to compare two offers"],
+   ['p',"Ask each lender for the rate, APR, upfront fees and monthly payment on the same amount and term. Compare APR first to see which loan is cheaper over its full life. Then compare upfront cash, because a lower APR that needs $8,000 more at closing may not suit you. Finally, think about how long you will really keep the loan."],
+   ['p',"Every lender rate on loanrates.fyi shows the APR the lender publishes and its points and fees, so you can compare like for like."],
+   ['h',"Frequently asked questions"],
+   ['p',"Is a lower APR always better? Usually, if you keep the loan for its full term and can afford the upfront cost. If you expect to pay it off early, a loan with a slightly higher rate and no fees can cost less."],
+   ['p',"Why does my HELOC APR equal the interest rate? Because federal rules define HELOC APR as the interest rate alone. Check the fee table separately."]
+  ]},
+ {id:'state', cat:'Mortgages', title:'Why mortgage rates differ from state to state', dek:'Same credit score, same loan, different state, different rate. Here is what drives the spread.', mins:7, pub:'Nov 21, 2026', upd:'Dec 8, 2026',
+  keys:['National bond markets set the baseline; state factors move what borrowers actually pay.','Foreclosure rules, lender competition and loan size all shift pricing.','Taxes and recording fees raise APR and cash at closing, not the rate.'],
+  cta:'Buying a home with RSUs? Rovia Borrow lets you borrow at 2.9% instead of selling for the down payment.',
+  src:[['Freddie Mac: Primary Mortgage Market Survey','https://www.freddiemac.com/pmms'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
+  body:[
+   ['p',"Two borrowers with the same credit score, the same down payment and the same loan amount can be quoted different mortgage rates simply because they live in different states. The gap is rarely dramatic, but over 30 years it adds up."],
+   ['h',"The national baseline"],
+   ['p',"Mortgage rates start from the bond market. Freddie Mac's weekly Primary Mortgage Market Survey tracks the national average for 30-year and 15-year fixed loans and is the most widely quoted benchmark. Lenders then adjust from that baseline for risk, cost and competition, and several of those adjustments vary by state."],
+   ['h',"Foreclosure rules"],
+   ['p',"In judicial foreclosure states, a lender must go through the courts to take back a home, which can take much longer and cost more than in states that allow non-judicial foreclosure. Lenders may price that extra risk and cost into rates."],
+   ['h',"Lender competition"],
+   ['p',"Some states have many active banks, credit unions and online lenders competing for the same borrowers. Others have fewer. More competition tends to mean tighter pricing and more room to negotiate."],
+   ['h',"Loan size and conforming limits"],
+   ['p',"Loans at or below the conforming limit set each year by the Federal Housing Finance Agency can be sold to Fannie Mae and Freddie Mac, and are priced accordingly. Larger jumbo loans are priced differently. High-cost areas have higher conforming limits, so the mix of conforming and jumbo loans differs from state to state."],
+   ['h',"Taxes and closing costs"],
+   ['p',"Some states and counties charge mortgage recording taxes or transfer taxes. These do not change your interest rate, but they raise your cash to close and, where they count as finance charges, your APR."],
+   ['h',"What a small gap is worth"],
+   ['p',"On a $400,000, 30-year fixed loan, the payment at 6.18% is about $2,445 a month. At 6.43%, a quarter point higher, it is about $2,510. That is $65 a month and roughly $23,500 over the full term."],
+   ['h',"How to use state data"],
+   ['p',"Start with the national average for your loan type on loanrates.fyi. If your quote is well above it, ask the lender why, and get at least two more quotes. Credit unions and online lenders often price differently from big banks, so check more than one channel."],
+   ['h',"Frequently asked questions"],
+   ['p',"Can I get a better rate by using a lender from another state? Lenders must be licensed in the state where the property is, but many online lenders are licensed nationwide, which widens your options."],
+   ['p',"Do rates change every day? Yes. Rates move with the bond market, often daily. Lender rates on this site show the date they were collected, and averages show their release date."]
+  ]},
+ {id:'refi', cat:'Refinancing', title:'When does refinancing pay off? The break-even math', dek:'A lower rate is not enough. What matters is how fast the savings cover the cost of switching.', mins:7, pub:'Nov 25, 2026', upd:'Dec 8, 2026',
+  keys:['Break-even month = closing costs divided by monthly savings.','Refinance only if you will keep the loan past break-even.','Restarting a 30-year term can hide extra total interest.'],
+  cta:'Refinancing expensive debt? Rovia Borrow is 2.9%.',
+  src:[['CFPB: Buying a house and refinancing tools','https://www.consumerfinance.gov/owning-a-home/'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
+  body:[
+   ['p',"A lower rate sounds like an easy win. But refinancing replaces your loan with a new one, and that new loan comes with closing costs. The real question is not whether the new rate is lower. It is whether you will keep the loan long enough for the savings to pay back what it costs to switch."],
+   ['h',"The break-even formula"],
+   ['p',"Divide your total closing costs by your monthly savings. The answer is the number of months until you break even. After that point, every month is real savings."],
+   ['h',"A worked example"],
+   ['p',"Say you owe $350,000 at 7.25% with 27 years left, so your payment is about $2,465. You are offered 6.18% on a new 27-year loan, with $6,000 in closing costs. The new payment is about $2,223, saving $241 a month. $6,000 divided by $241 is about 25 months. If you expect to stay in the home and keep the loan for more than about two years, the refinance pays off."],
+   ['h',"Watch the term"],
+   ['p',"Many refinances restart the clock at 30 years. That lowers the payment partly by stretching it out. In the example above, a new 30-year loan at 6.18% brings the payment down to about $2,139, but total interest over the life of the loan rises from about $370,000 to about $420,000. Compare total interest over the years you will actually keep the loan, not just the monthly payment."],
+   ['h',"Rate-and-term vs. cash-out"],
+   ['p',"A rate-and-term refinance changes only the rate or length of your loan. A cash-out refinance borrows more than you owe and pays you the difference. Cash-out loans usually carry slightly higher rates, and you are borrowing against your home, so use the extra cash with care."],
+   ['h',"When not to refinance"],
+   ['p',"If you plan to move before you break even, if the rate drop is small and costs are high, or if you are many years into your loan and would restart a long term, refinancing may not help. Ask lenders for a no-closing-cost option too, which trades a slightly higher rate for no upfront fees."],
+   ['h',"Try it with your numbers"],
+   ['p',"The refinance calculator on loanrates.fyi works out your new payment, break-even month and net savings."],
+   ['h',"Frequently asked questions"],
+   ['p',"How much do closing costs usually run? For mortgages they commonly fall in the low single-digit percentages of the loan amount, but they vary widely. Your Loan Estimate lists them line by line."],
+   ['p',"Does refinancing hurt my credit? Applying adds a hard inquiry, which can lower your score slightly for a short time. Rate shopping within a short window is usually treated as a single inquiry."]
+  ]},
+ {id:'auto', cat:'Auto', title:'Dealer financing vs. your credit union: how to shop an auto loan', dek:'Getting pre-approved before you visit the dealer is one of the best ways to lower your rate.', mins:7, pub:'Nov 28, 2026', upd:'Dec 8, 2026',
+  keys:['Dealers can add a markup to the rate the lender approves.','A pre-approval gives you a rate to negotiate against.','Compare offers by rate, term and total cost, not the monthly payment.'],
+  cta:'Paying cash for a car without selling your RSUs? Rovia Borrow is 2.9%.',
+  src:[['CFPB: Can a dealer increase the interest rate on my auto loan?','https://www.consumerfinance.gov/ask-cfpb/can-a-dealer-increase-the-interest-rate-on-my-auto-loan-en-759/'],['CFPB: Auto loan guide (PDF)','https://files.consumerfinance.gov/f/documents/cfpb_auto_loan_guide.pdf']],
+  body:[
+   ['p',"Most car buyers finance at the dealership, and most never check whether they could do better. That is where the money is lost. A little preparation before you walk in can lower your rate and your total cost."],
+   ['h',"How dealer financing works"],
+   ['p',"When you finance through a dealer, the dealer sends your application to several lenders. A lender approves you at a rate, and the dealer may add a markup on top. The CFPB notes that this dealer markup is common and that you can negotiate it."],
+   ['h',"Get pre-approved first"],
+   ['p',"Ask a credit union, bank or online lender to pre-approve you before you shop. You will know the amount and rate you qualify for, and you can ask the dealer to beat it. Credit scoring models generally treat several auto loan inquiries within a short window as one, so shopping around should not hurt much."],
+   ['h',"Look past the monthly payment"],
+   ['p',"Longer terms lower the payment but raise the total cost. On a $35,000 loan at 6.9%, a 60-month term costs about $691 a month and $6,480 in interest. Stretch it to 84 months and the payment falls to about $527, but interest rises to about $9,230. Longer terms often come with higher rates too, which widens the gap further."],
+   ['h',"0% financing vs. a cash rebate"],
+   ['p',"Manufacturers sometimes offer a choice: a very low rate, or a cash rebate. Do the math. On a $35,000 car, 0% for 60 months costs $583 a month and $35,000 in total. Taking a $3,000 rebate instead and borrowing $32,000 at 5.79% costs about $616 a month and about $36,930 in total. Here the 0% offer wins, but with a bigger rebate or a lower outside rate it can go the other way."],
+   ['h',"Add-ons are optional"],
+   ['p',"Extended warranties, GAP coverage and similar products are often added to the loan. They are optional, they can be bought elsewhere, and financing them means paying interest on them for years."],
+   ['h',"A quick checklist"],
+   ['p',"Know your credit score. Get at least one pre-approval. Negotiate the price of the car before discussing financing. Compare offers by rate, term and total cost. Read the contract and make sure the rate matches what you agreed."],
+   ['h',"Frequently asked questions"],
+   ['p',"Is a credit union always cheaper? Not always, but credit unions often price auto loans competitively. The table on loanrates.fyi lets you compare by channel."],
+   ['p',"Can I refinance a car loan later? Yes. If rates fall or your credit improves, refinancing can lower your rate. Watch for fees and avoid extending the term more than you need to."]
+  ]},
+ {id:'personal', cat:'Personal loans', title:'Personal loans: what lenders look at besides your score', dek:'Your credit score opens the door. Income, debt and history decide the rate.', mins:7, pub:'Dec 2, 2026', upd:'Dec 8, 2026',
+  keys:['Debt-to-income ratio is often as important as your score.','Steady, verifiable income lowers your rate.','Origination fees make APR the number to compare.'],
+  cta:'Personal loans at commercial banks average 11.90% (Federal Reserve G.19). Rovia Borrow is 2.9%.',
+  src:[['CFPB: Debt-to-income calculator (PDF)','https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_income_calc_tool_2018-11_ADA.pdf'],['CFPB: Loan interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/']],
+  body:[
+   ['p',"A personal loan is usually unsecured, which means nothing backs it except your promise to repay. That makes lenders careful, and it is why two borrowers with similar credit scores can be offered rates several points apart."],
+   ['h',"Your credit score sets the range"],
+   ['p',"Your score is the first filter. Most lenders publish a minimum score and price in tiers, so moving from one band to the next can change your rate noticeably. Check your credit reports for errors before you apply."],
+   ['h',"Debt-to-income ratio"],
+   ['p',"Lenders add up your monthly debt payments and divide by your gross monthly income. If you pay $2,000 a month across rent or mortgage, car and cards, and earn $6,500 a month before tax, your ratio is about 31%. A lower ratio signals more room to take on a new payment. Paying down a card balance before you apply can improve both your ratio and your score."],
+   ['h',"Income and stability"],
+   ['p',"Steady, verifiable income helps. Salaried borrowers usually need recent pay stubs. Self-employed borrowers are often asked for tax returns, sometimes for two years."],
+   ['h',"Credit history and utilization"],
+   ['p',"A longer history of on-time payments helps, and so does using a small share of your available card limits. Recent missed payments or many new accounts can push your rate up."],
+   ['h',"Fees change the real cost"],
+   ['p',"Many online lenders charge an origination fee of several percent, deducted from the money you receive. A $15,000 loan at 12.60% with a $900 fee has an APR of about 16.97%. Always compare APR, and check for prepayment penalties."],
+   ['h',"Prequalify without a hard pull"],
+   ['p',"Many lenders let you check your likely rate with a soft credit check, which does not affect your score. Prequalify with several lenders, then apply formally with the best one."],
+   ['h',"Alternatives to consider"],
+   ['p',"A credit union loan, a 0% balance transfer card for short-term debt, or borrowing against assets you already own can all cost less than an unsecured personal loan. If you hold RSUs, stocks or ETFs, Rovia Borrow at 2.9% is one option to compare."],
+   ['h',"Frequently asked questions"],
+   ['p',"Will applying hurt my score? A formal application usually adds a hard inquiry, which can lower your score slightly for a short time. Prequalification uses a soft check and does not."],
+   ['p',"Fixed or variable? Most personal loans are fixed-rate, so your payment never changes. That makes budgeting easier."]
+  ]},
+ {id:'box', cat:'Borrowing against investments', title:'Box spreads explained: borrowing against your portfolio at 2.9%', dek:'How investors borrow at close to Treasury rates using options, and what to watch out for.', mins:10, pub:'Dec 5, 2026', upd:'Dec 8, 2026',
+  keys:['A box spread combines four options to lock in a fixed payoff at expiry.','Its implied rate tracks Treasury yields, not consumer credit pricing.','Your portfolio is collateral, so a sharp market fall can require more funds.'],
+  cta:'Rovia Borrow sets up box-spread borrowing for you, at 2.9%.',
+  src:[['Options Industry Council: Box spread strategies for borrowing or lending cash (PDF)','https://www.optionseducation.org/getmedia/2ae6c8bd-9a8e-4d2f-8168-19b6ff9e3589/listed-options-box-spread-strategies-for-borrowing-or-lending-cash.pdf'],['OCC: Characteristics and Risks of Standardized Options','https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document'],['FINRA: Margin accounts','https://www.finra.org/rules-guidance/key-topics/margin-accounts']],
+  body:[
+   ['p',"The very wealthy rarely sell stock to raise cash. Selling can trigger capital gains tax and ends any future growth on the shares sold. Instead, they often borrow against their portfolios at low rates and keep their investments working. Box spreads are one of the ways investors can borrow at rates close to what the US Treasury pays."],
+   ['h',"Why the wealthy borrow instead of selling"],
+   ['p',"Selling appreciated stock realizes the gain and the tax that comes with it. Borrowing does not. The shares stay invested and keep their potential to grow. This approach is sometimes summed up as buy, borrow, die, because under current US law heirs generally receive a stepped-up cost basis on inherited assets. Whatever your plans, the core idea is simple: if borrowing costs less than the growth and tax you give up by selling, borrowing can make sense."],
+   ['h',"What a box spread is"],
+   ['p',"A box spread combines four options on the same index with the same expiry date: a bull call spread and a bear put spread across two strike prices. However the index moves, the combined position pays a fixed amount at expiry equal to the gap between the strikes."],
+   ['h',"How that becomes a loan"],
+   ['p',"If you sell a box whose strikes are 1,000 points apart on an index option with a $100 multiplier, you owe $100,000 at expiry. Buyers pay you less than that today, say about $97,180 for a one-year box. You receive the cash now and repay $100,000 later. The difference is your interest, which works out to about 2.9% a year."],
+   ['h',"Why the rate is so low"],
+   ['p',"Index options such as those on the S&P 500 are cleared through the Options Clearing Corporation, which stands between buyers and sellers. Many index options are European-style and cash-settled, so they cannot be exercised early. With a fixed payoff and central clearing, the implied rate tends to track Treasury yields rather than consumer credit pricing."],
+   ['h',"How it compares with other ways to borrow"],
+   ['p',"Personal loans at commercial banks averaged 11.90% in the Federal Reserve's G.19 release. The Bankrate national HELOC average is 7.48%, and a HELOC puts your home on the line. Brokerage margin loans often charge well above Treasury yields. Banks also offer securities-based lines of credit to wealthier clients, typically priced at a spread over a benchmark rate."],
+   ['h',"What you need"],
+   ['p',"Box spreads are held in a brokerage account with options approval, and your portfolio serves as collateral. Some firms set up and roll the positions for clients, so the borrower sees one rate and one repayment date."],
+   ['h',"Risks to understand"],
+   ['p',"Your portfolio is collateral. If markets fall sharply, you may need to add funds or reduce what you borrow, and in a severe fall positions can be closed for you. Keeping borrowing well below half your portfolio value lowers that risk. When a box expires, rolling it into a new one happens at whatever rates apply then, which could be higher. Tax treatment can differ from ordinary loan interest, so speak to a tax professional. Read the options disclosure document before you trade."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do I have to sell my RSUs? No. Your shares stay invested. They serve as collateral for the borrowing."],
+   ['p',"Can I repay early? Positions can usually be closed before expiry at market prices, which may differ slightly from the original rate."],
+   ['p',"Use the portfolio calculator on loanrates.fyi to see your interest cost and savings against other ways to borrow."]
+  ]}
+];
+var MODULES = [
+ ['basics','Borrowing basics','How interest, APR and repayment actually work.'],
+ ['credit','Credit and qualifying','What lenders check, and how to look better on paper.'],
+ ['mortgage','Mortgages','Buying a home: affordability, points, PMI and rates.'],
+ ['equity','Refinancing and home equity','When to refinance, and how to borrow against your home.'],
+ ['consumer','Auto, personal and student loans','Shopping everyday loans without overpaying.'],
+ ['invest','Borrowing against investments','Margin, credit lines and box spreads, with the risks.']
+];
+// lesson metadata for existing articles
+var LMETA = {
+ apr:{mod:'basics', kind:'What is', ord:2, title:'What is APR? APR vs. interest rate, explained', short:"The interest rate is the yearly cost of borrowing the money. APR adds the lender's required fees, such as points and origination fees, and spreads them over the loan's term. Use APR to compare offers on the same amount and term."},
+ state:{mod:'mortgage', kind:'Why', ord:3, title:'Why do mortgage rates differ by state?', short:"Rates differ by state because of local competition among lenders, typical loan sizes, foreclosure timelines, and state taxes and fees. The gap is usually small next to the effect of your credit score, down payment and loan type."},
+ refi:{mod:'equity', kind:'When to', ord:1, title:'When does refinancing make sense? The break-even math', short:"Refinancing pays off when the monthly savings recover your closing costs before you sell or refinance again. Divide total closing costs by monthly savings to get your break-even month, then compare it with how long you expect to keep the loan."},
+ auto:{mod:'consumer', kind:'How to', ord:1, title:'How to get the best auto loan rate: dealer vs. credit union', short:"Get pre-approved by a bank or credit union before visiting the dealer, so you know your rate. Then let the dealer try to beat it. Compare APR and term, not just the monthly payment, and avoid stretching the term to fit a car."},
+ personal:{mod:'consumer', kind:'What is', ord:2, title:'What do lenders look at for a personal loan?', short:"Lenders look at your credit score, income, debt-to-income ratio, employment and credit history. The score gets you approved; income and existing debt largely decide the rate and amount."},
+ box:{mod:'invest', kind:'What is', ord:3, title:'What is a box spread loan?', short:"A box spread combines four options on a stock index so that the payoff at expiry is fixed. Selling one raises cash today that you repay at a set date, at an implied rate close to Treasury yields. It needs an options-approved account and carries margin risk."}
+};
+var NEWL = [
+ {id:'rate-set', mod:'basics', kind:'How', ord:1, mins:6, pub:'Dec 1, 2026', upd:'Dec 8, 2026',
+  title:'How do lenders decide your interest rate?',
+  short:"Lenders start from market rates and add a margin for risk and cost. Your credit score, down payment or equity, loan size, loan type, term, and whether you pay points all move the price. Two people can get very different rates on the same day.",
+  keys:['Market rates set the starting point; your risk sets the markup.','Credit score and down payment move the price most for mortgages.','Shorter terms and secured loans usually cost less.'],
+  src:[['CFPB: Seven factors that determine your mortgage interest rate','https://www.consumerfinance.gov/archive/blog/7-factors-determine-your-mortgage-interest-rate/'],['myFICO: What is in your credit score?','https://www.myfico.com/credit-education/whats-in-your-credit-score']],
+  body:[
+   ['p',"Every loan rate is built in two layers. The first is the market: what it costs the lender to fund the loan, which moves with Treasury yields and the Federal Reserve's policy rate. The second is you: how likely the lender thinks you are to repay, and how much work and risk the loan carries."],
+   ['h',"The factors that move your rate"],
+   ['p',"Credit score. Higher scores signal lower risk, so they earn lower rates. For mortgages, pricing usually steps down in bands as your score rises."],
+   ['p',"Down payment or equity. The more of your own money is in the deal, the less the lender can lose. On mortgages, a larger down payment can lower both the rate and the cost of mortgage insurance."],
+   ['p',"Loan type and term. Secured loans, backed by a home or car, cost less than unsecured personal loans. Shorter terms usually carry lower rates because the lender's money is at risk for less time."],
+   ['p',"Loan size and property. Very small loans can cost more because fixed costs are spread over less money. Jumbo mortgages, above the conforming limit, are priced separately."],
+   ['p',"Points. You can pay discount points upfront to buy a lower rate, or take lender credits to lower your cash to close in exchange for a higher rate."],
+   ['h',"What you can control"],
+   ['p',"You cannot move the market, but you can raise your score, add to your down payment, choose a shorter term, and get several quotes. Quotes for the same borrower often differ from lender to lender, so shopping is one of the cheapest ways to lower your rate."],
+   ['h',"Frequently asked questions"],
+   ['p',"Why did my rate change after I applied? Rates are only fixed once you lock. Until then, the quote moves with the market and with anything new in your application."],
+   ['p',"Does income affect my rate? Income mainly affects whether you qualify and how much you can borrow. For personal loans, it often affects the rate too."]
+  ]},
+ {id:'fixed-var', mod:'basics', kind:'Which', ord:3, mins:6, pub:'Dec 1, 2026', upd:'Dec 8, 2026',
+  title:'Fixed vs. variable rate: which is better?',
+  short:"A fixed rate stays the same for the life of the loan, so your payment never changes. A variable or adjustable rate moves with a market index, so it can start lower but rise later. Fixed suits long holds and tight budgets; adjustable can suit shorter holds.",
+  keys:['Fixed means a payment you can plan around.','Adjustable rates usually start lower but can rise, within caps.','Ask how high the payment could go, not just where it starts.'],
+  src:[['CFPB: Fixed-rate vs. adjustable-rate mortgage','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/'],['CFPB: Consumer handbook on adjustable-rate mortgages','https://files.consumerfinance.gov/f/documents/cfpb_charm_booklet.pdf']],
+  body:[
+   ['p',"With a fixed rate, the interest rate is set when you close and never changes. With a variable rate, it is tied to an index plus a margin, and it moves when the index moves."],
+   ['h',"How adjustable-rate mortgages work"],
+   ['p',"An adjustable-rate mortgage, or ARM, starts with a fixed period. A 5/6 ARM, for example, is fixed for five years and then adjusts every six months. Caps limit how much the rate can rise at the first adjustment, at each later adjustment, and over the life of the loan."],
+   ['p',"HELOCs and most credit cards are variable from day one, usually tied to the prime rate. When the Federal Reserve raises rates, these costs rise within a billing cycle or two."],
+   ['h',"How to choose"],
+   ['p',"Choose fixed if you plan to keep the loan for many years, your budget has little room for a higher payment, or rates are low compared with history. Consider adjustable if you expect to sell or refinance before the fixed period ends and the starting rate is meaningfully lower."],
+   ['p',"Before taking an adjustable rate, work out the payment at the highest rate the caps allow. If you could not afford that payment, the risk may be too high."],
+   ['h',"Frequently asked questions"],
+   ['p',"Is a variable rate always cheaper? It usually starts lower, but over a long period it can end up costing more if rates rise."],
+   ['p',"Can I switch later? You can refinance from an adjustable to a fixed loan, but that means closing costs and qualifying again at the rates of the day."]
+  ]},
+ {id:'amort', mod:'basics', kind:'How', ord:4, mins:5, pub:'Dec 2, 2026', upd:'Dec 8, 2026',
+  title:'How does loan amortization work?',
+  short:"Amortization is how each payment is split between interest and principal. Early payments are mostly interest because interest is charged on the full balance. As the balance falls, more of each payment goes to principal. Extra principal payments shorten the loan.",
+  keys:['Your payment stays the same; the interest and principal mix changes.','On a 30-year mortgage, early payments are mostly interest.','Extra principal early in the loan saves the most interest.'],
+  src:[['CFPB: How does paying down a mortgage work?','https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/'],['CFPB: What is amortization?','https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/']],
+  body:[
+   ['p',"Most installment loans, including mortgages, auto loans and personal loans, are amortizing. You pay the same amount each month, and that payment covers the interest due plus a slice of the balance."],
+   ['h',"A worked example"],
+   ['p',"Take a $400,000, 30-year fixed mortgage at 7.21%, the latest Freddie Mac average. The payment is about $2,718 a month. In the first month, interest on the full balance is about $2,403, so only about $315 goes to principal."],
+   ['p',"After five years the balance is still about $377,400. After 15 years, halfway through the term, it is about $298,500. Over the full 30 years, you would pay about $578,400 in interest on top of the $400,000 borrowed."],
+   ['h',"Why it matters"],
+   ['p',"Amortization explains why refinancing restarts the clock, why selling early leaves most of the balance unpaid, and why extra payments are powerful. Every extra dollar of principal stops interest from accruing on that dollar for the rest of the loan."],
+   ['p',"Ask your lender or servicer to apply any extra payment to principal, and check that the loan has no prepayment penalty."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do credit cards amortize? No. Cards are revolving credit with a minimum payment, which can leave a balance outstanding for many years."],
+   ['p',"What is negative amortization? It happens when a payment does not even cover the interest, so the balance grows. It is rare in today's mortgage market."]
+  ]},
+ {id:'score-need', mod:'credit', kind:'What', ord:1, mins:6, pub:'Dec 2, 2026', upd:'Dec 8, 2026',
+  title:'What credit score do you need for a loan?',
+  short:"There is no single minimum. Each lender and loan program sets its own standards. Government-backed mortgages such as FHA are designed for lower scores and smaller down payments. A higher score mainly buys you a lower rate, not just approval.",
+  keys:['FICO scores run from 300 to 850.','Minimums vary by lender and program; the price varies by score.','Payment history and amounts owed make up about two-thirds of a FICO score.'],
+  src:[['CFPB: Understand your credit score','https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/understand-your-credit-score/'],['HUD: Loans, including FHA mortgages','https://www.hud.gov/helping-americans/loans'],['myFICO: What is in your credit score?','https://www.myfico.com/credit-education/whats-in-your-credit-score']],
+  body:[
+   ['p',"Searching for the minimum score is the wrong frame. Most borrowers with fair credit can get some loan. The real question is what rate your score earns, because that decides what the loan costs."],
+   ['h',"How a FICO score is built"],
+   ['p',"FICO weights five areas: payment history (35%), amounts owed (30%), length of credit history (15%), new credit (10%) and credit mix (10%). Lenders may use different score versions, so the number you see in an app can differ from the one a lender pulls."],
+   ['h',"How score affects each kind of loan"],
+   ['p',"Mortgages. Conventional loans price in score bands, so moving up a band can lower the rate or the cost of mortgage insurance. FHA loans, insured by the federal government, are designed for borrowers with lower scores or smaller down payments."],
+   ['p',"Auto loans. Lenders often advertise their best rates for excellent credit and charge noticeably more for lower tiers."],
+   ['p',"Personal loans. Score matters most here because there is no collateral. Advertised \"as low as\" rates usually require excellent credit and strong income."],
+   ['h',"What to do before you apply"],
+   ['p',"Check your credit reports for errors, pay every bill on time, and lower your card balances. Then get quotes from several lenders to see where your score places you."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do lenders use FICO or VantageScore? Both are used. Many mortgage lenders have long used FICO, and the score version can vary by lender and loan type."]
+  ]},
+ {id:'shopping-credit', mod:'credit', kind:'Does', ord:2, mins:5, pub:'Dec 3, 2026', upd:'Dec 8, 2026',
+  title:'Does shopping for a loan hurt your credit score?',
+  short:"Only a little, if you shop within a short window. FICO scoring treats multiple mortgage, auto or student loan inquiries within about 45 days as one inquiry, and the CFPB encourages getting several mortgage quotes. Checking your own score never hurts it.",
+  keys:['Rate-shopping inquiries for the same kind of loan are grouped.','Keep your shopping inside a few weeks.','Soft checks, including checking your own score, do not affect it.'],
+  src:[['CFPB: What happens when a mortgage lender checks my credit?','https://www.consumerfinance.gov/ask-cfpb/what-exactly-happens-when-a-mortgage-lender-checks-my-credit-en-2005/'],['CFPB: How will shopping for an auto loan affect my credit?','https://www.consumerfinance.gov/ask-cfpb/how-will-shopping-for-an-auto-loan-affect-my-credit-en-763/'],['myFICO: How to rate shop and minimize score impact','https://www.myfico.com/credit-education/blog/rate-shop']],
+  body:[
+   ['p',"Many borrowers take the first offer because they fear that every quote lowers their score. That fear is costly. Credit scoring models expect people to compare offers on big loans and are designed not to punish it."],
+   ['h',"Hard vs. soft inquiries"],
+   ['p',"A hard inquiry happens when a lender checks your credit for an application. A soft inquiry happens when you check your own credit or a company pre-screens you. Only hard inquiries can affect your score, and usually by a few points."],
+   ['h',"The rate-shopping window"],
+   ['p',"Newer FICO versions count multiple mortgage, auto or student loan inquiries within 45 days as a single inquiry. Older versions use 14 days. To be safe, do your serious shopping within two weeks."],
+   ['p',"This grouping does not apply to credit cards, and each card application counts separately."],
+   ['h',"What shopping is worth"],
+   ['p',"On a $350,000, 30-year mortgage, the gap between a 7.00% and a 6.625% quote is about $87 a month, or about $31,500 over the full term. A few points of score for a few months is a small price for that."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do pre-qualifications count? Many use a soft check. Ask the lender which kind of check it uses before you agree."]
+  ]},
+ {id:'improve-score', mod:'credit', kind:'How to', ord:3, mins:6, pub:'Dec 3, 2026', upd:'Dec 8, 2026',
+  title:'How to improve your credit score before applying for a loan',
+  short:"Pay every bill on time, bring credit card balances down well below their limits, avoid opening new accounts before you apply, and dispute errors on your credit reports. Lower card balances can lift a score within a billing cycle or two.",
+  keys:['On-time payments matter most over time.','Card balances are the fastest lever before an application.','Do not close old cards or open new ones right before you apply.'],
+  src:[['CFPB: How do I get and keep a good credit score?','https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/'],['myFICO: Amounts owed','https://www.myfico.com/credit-education/blog/credit-score-factor-amounts-owed'],['myFICO: Payment history','https://www.myfico.com/credit-education/credit-scores/payment-history']],
+  body:[
+   ['p',"If you plan to borrow in the next few months, a little preparation can put you in a better pricing tier. Start three to six months before you apply if you can."],
+   ['h',"1. Check your reports for errors"],
+   ['p',"You can get free reports from Equifax, Experian and TransUnion. Look for accounts you do not recognize, late payments you made on time, and balances that are out of date. Dispute errors with the credit bureau and the company that reported them."],
+   ['h',"2. Lower your card balances"],
+   ['p',"Amounts owed are about 30% of a FICO score, and card utilization, your balances as a share of your limits, is a large part of that. Paying balances down before the statement date lowers what gets reported."],
+   ['h',"3. Pay on time, every time"],
+   ['p',"Payment history is the largest factor, at about 35%. Set up autopay for at least the minimum on every account. One missed payment can outweigh months of progress."],
+   ['h',"4. Hold off on new credit"],
+   ['p',"New accounts add hard inquiries and lower the average age of your accounts. Closing old cards can raise your utilization. Keep things steady until your loan closes."],
+   ['h',"Frequently asked questions"],
+   ['p',"How fast can my score change? Lower card balances can show up as soon as the next report. Late payments and collections take much longer to fade."]
+  ]},
+ {id:'dti', mod:'credit', kind:'What is', ord:4, mins:5, pub:'Dec 4, 2026', upd:'Dec 8, 2026',
+  title:'What is a debt-to-income ratio, and what is a good one?',
+  short:"Debt-to-income ratio, or DTI, is your total monthly debt payments divided by your gross monthly income. Lenders use it to judge whether you can afford a new payment. Lower is better; many mortgage lenders look for 43% or less, though some programs allow more.",
+  keys:['DTI uses gross income, before taxes.','Mortgage lenders look at the new housing payment plus other debts.','Paying off a small loan can lower DTI faster than a raise.'],
+  src:[['CFPB: What is a debt-to-income ratio?','https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/']],
+  body:[
+   ['p',"Add up your monthly debt payments: housing, auto loans, student loans, minimum card payments and any other loans. Divide by your gross monthly income. If you pay $2,400 a month and earn $8,000 a month before tax, your DTI is 30%."],
+   ['h',"Front-end and back-end ratios"],
+   ['p',"Mortgage lenders often look at two numbers. The front-end ratio is housing costs alone: principal, interest, taxes and insurance. The back-end ratio adds every other debt. A common guideline is about 28% for housing and 36% for all debt, but lenders and programs set their own limits."],
+   ['h',"How to lower your DTI"],
+   ['p',"Pay off a loan with only a few payments left, pay down card balances to lower minimum payments, avoid new debt before applying, or add a co-borrower's income. A larger down payment also lowers the new housing payment."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do utilities and phone bills count? Usually not. DTI is about debt payments, not living costs, though you should still budget for them."],
+   ['p',"Is DTI on my credit report? No. Lenders calculate it from your application, pay stubs and credit report."]
+  ]},
+ {id:'afford', mod:'mortgage', kind:'How much', ord:1, mins:6, pub:'Dec 4, 2026', upd:'Dec 8, 2026',
+  title:'How much house can I afford?',
+  short:"A common guideline is to keep your total housing payment, including taxes and insurance, at or below about 28% of gross monthly income, and all debts at or below about 36%. On $120,000 a year, that is about $2,800 a month for housing. Your own budget matters more than any rule.",
+  keys:['Start from the monthly payment you can carry, not the price.','Include taxes, insurance, HOA dues and maintenance.','Keep savings left over after the down payment and closing costs.'],
+  src:[['CFPB: Monthly payment worksheet','https://files.consumerfinance.gov/f/documents/cfpb_buying-a-house_monthly-payment_worksheet.pdf'],['CFPB: Determine your down payment','https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/']],
+  body:[
+   ['p',"Lenders will tell you the most they will lend. That is not the same as what you can comfortably afford. Work out your number first, then shop for loans that fit it."],
+   ['h',"Start with the monthly payment"],
+   ['p',"Add up what you spend today and what you want to save. The money left over is what you can put toward housing. Remember that a mortgage payment usually includes property taxes and homeowners insurance, and may include mortgage insurance and HOA dues."],
+   ['h',"The 28/36 guideline"],
+   ['p',"On a $120,000 salary, gross monthly income is $10,000. A 28% housing budget is $2,800 a month, and a 36% total debt budget is $3,600. At the latest 30-year average of 7.21%, a $400,000 loan costs about $2,718 a month in principal and interest alone, before taxes and insurance."],
+   ['h',"Do not forget cash"],
+   ['p',"You need a down payment, closing costs, often 2% to 5% of the price, and a reserve for repairs and emergencies. Draining every account to close leaves you exposed."],
+   ['h',"Frequently asked questions"],
+   ['p',"Do I need 20% down? No. Many loans allow less, but under 20% on a conventional loan usually means paying private mortgage insurance."]
+  ]},
+ {id:'points', mod:'mortgage', kind:'Are', ord:2, mins:5, pub:'Dec 5, 2026', upd:'Dec 8, 2026',
+  title:'What are mortgage points, and are they worth it?',
+  short:"A discount point costs 1% of the loan amount and lowers your rate, often by around a quarter of a percentage point, though it varies. Points pay off only if you keep the loan past the break-even month: the cost of the points divided by the monthly savings.",
+  keys:['One point is 1% of the loan amount.','Break-even month = cost of points ÷ monthly savings.','If you might sell or refinance soon, points rarely pay off.'],
+  src:[['CFPB: How should I use lender credits and points?','https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/'],['CFPB: Americans paying upfront fees to lower mortgage rates','https://www.consumerfinance.gov/archive/newsroom/cfpb-finds-americans-are-paying-upfront-fees-seeking-to-lower-interest-rates-on-mortgages/']],
+  body:[
+   ['p',"Points let you trade cash at closing for a lower rate. Lender credits do the opposite: the lender pays some of your closing costs in exchange for a higher rate."],
+   ['h',"A worked example"],
+   ['p',"On a $400,000, 30-year loan, one point costs $4,000. If it lowers the rate from 6.875% to 6.625%, the payment falls from about $2,628 to about $2,561, saving about $66 a month. $4,000 divided by $66 is about 60 months, so you break even after roughly five years."],
+   ['h',"When points make sense"],
+   ['p',"Points make sense when you expect to keep the loan well past break-even, have cash to spare after closing, and rates are not likely to fall soon enough to refinance. They make less sense if you might move, or if a refinance is likely."],
+   ['h',"How to compare"],
+   ['p',"Ask each lender for quotes at zero points and at one point on the same day. Compare the APR and the break-even month. Points show up on page 2 of your Loan Estimate."],
+   ['h',"Frequently asked questions"],
+   ['p',"Are points tax deductible? Points on a loan to buy your main home are often deductible. Ask a tax professional about your situation."]
+  ]},
+ {id:'pmi', mod:'mortgage', kind:'What is', ord:4, mins:5, pub:'Dec 5, 2026', upd:'Dec 8, 2026',
+  title:'What is PMI, and how do you get rid of it?',
+  short:"Private mortgage insurance protects the lender on a conventional loan with less than 20% down. You can ask to cancel it once your balance is scheduled to reach 80% of the home's original value, and it must end automatically at 78% if you are current on payments.",
+  keys:['PMI protects the lender, not you.','Request removal at 80% loan-to-value; it ends automatically at 78%.','FHA mortgage insurance follows different rules.'],
+  src:[['CFPB: When can I remove PMI from my loan?','https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/'],['CFPB: What is mortgage insurance and how does it work?','https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/']],
+  body:[
+   ['p',"PMI lets you buy with less than 20% down on a conventional loan. It is usually added to your monthly payment, and its cost depends on your down payment and credit score."],
+   ['h',"How to remove it"],
+   ['p',"Under the Homeowners Protection Act, you can ask your servicer in writing to cancel PMI when your balance is scheduled to reach 80% of the home's original value. You generally need a good payment history, and the lender may ask for proof the home has not lost value. PMI must end automatically when the balance is scheduled to reach 78%."],
+   ['h',"A worked example"],
+   ['p',"Buy a $400,000 home with 10% down: a $360,000 loan at 7.21% for 30 years. On the regular schedule, the balance reaches $320,000, or 80%, after about 103 payments, roughly eight and a half years. It reaches 78% after about 118 payments. Asking at 80% ends PMI about 15 months sooner."],
+   ['h',"Faster ways out"],
+   ['p',"Extra principal payments bring the 80% date forward. If your home has risen in value, some lenders will remove PMI based on a new appraisal, under their own rules."],
+   ['h',"Frequently asked questions"],
+   ['p',"Does this apply to FHA loans? No. FHA loans carry their own mortgage insurance premium with different rules, and for many loans it lasts for the life of the loan."]
+  ]},
+ {id:'heloc-vs', mod:'equity', kind:'Which', ord:2, mins:7, pub:'Dec 6, 2026', upd:'Dec 8, 2026',
+  title:'HELOC vs. home equity loan vs. cash-out refinance',
+  short:"A home equity loan is a lump sum at a fixed rate. A HELOC is a revolving line with a variable rate. A cash-out refinance replaces your whole mortgage with a bigger one. If your current mortgage rate is low, a HELOC or home equity loan usually keeps it intact.",
+  keys:['All three use your home as collateral.','A cash-out refinance resets the rate on your whole balance.','HELOC rates are usually variable and tied to prime.'],
+  src:[['CFPB: Home equity loan vs. HELOC','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-home-equity-loan-and-a-home-equity-line-of-credit-heloc-en-247/'],['CFPB: What you should know about HELOCs','https://files.consumerfinance.gov/f/documents/cfpb_heloc-brochure_print.pdf'],['CFPB: Loans similar to a HELOC','https://www.consumerfinance.gov/ask-cfpb/what-other-types-of-loans-are-similar-to-a-heloc-en-253/']],
+  body:[
+   ['p',"All three let you turn home equity into cash, and all three put your home at risk if you cannot pay. They differ in how you receive the money, how the rate works and what happens to your existing mortgage."],
+   ['h',"Home equity loan"],
+   ['p',"You get one lump sum and repay it in fixed monthly payments at a fixed rate. It suits a single, known cost such as a renovation with a firm quote."],
+   ['h',"HELOC"],
+   ['p',"A home equity line of credit works like a card secured by your home. You draw what you need during a draw period, often 10 years, then repay over a repayment period. The rate is usually variable. The Bankrate national HELOC average is 7.48%."],
+   ['h',"Cash-out refinance"],
+   ['p',"You replace your mortgage with a larger one and take the difference in cash. It can make sense if today's rates are at or below your current rate. If your current rate is much lower, you would be repricing your whole balance."],
+   ['h',"A worked example"],
+   ['p',"You owe $360,000 at 3.25% with 22 years left, paying about $1,911 a month, and need $60,000. A $420,000 cash-out refinance at 7.21% over 30 years costs about $2,854 a month. Keeping your mortgage and adding a $60,000 HELOC at 7.48%, repaid over 10 years, costs about $1,911 plus $712, or $2,622: about $232 a month less while the HELOC is being repaid."],
+   ['h',"Frequently asked questions"],
+   ['p',"Why is HELOC APR the same as its rate? Federal rules define HELOC APR as the interest rate alone, so check the fees separately."]
+  ]},
+ {id:'equity-amt', mod:'equity', kind:'How much', ord:3, mins:5, pub:'Dec 6, 2026', upd:'Dec 8, 2026',
+  title:'How much can you borrow against your home?',
+  short:"Lenders usually cap your combined loan-to-value, meaning all loans on the home divided by its value, at around 80% to 85%, and some go higher. On a $600,000 home with a $360,000 mortgage, an 85% limit allows about $150,000 of new borrowing, subject to income and credit.",
+  keys:['Combined loan-to-value (CLTV) = all mortgage debt ÷ home value.','Limits commonly sit around 80% to 85%.','Income and credit still decide whether you qualify.'],
+  src:[['CFPB: What you should know about HELOCs','https://files.consumerfinance.gov/f/documents/cfpb_heloc-brochure_print.pdf'],['CFPB: Using home equity to meet financial needs','https://files.consumerfinance.gov/f/documents/cfpb_jith-using-home-equity-guide.pdf']],
+  body:[
+   ['p',"Equity is the home's value minus what you owe. Lenders will not let you borrow all of it, because they need a cushion in case prices fall."],
+   ['h',"The calculation"],
+   ['p',"Multiply the home's appraised value by the lender's maximum combined loan-to-value, then subtract what you owe. On a $600,000 home at 85%: $600,000 × 0.85 = $510,000, minus a $360,000 balance, leaves about $150,000 available. At 80%, it is about $120,000."],
+   ['h',"What else limits the amount"],
+   ['p',"The lender orders an appraisal, which may come in lower than you expect. Your debt-to-income ratio must still work with the new payment, and your credit score affects both the limit and the rate."],
+   ['h',"Think about the downside"],
+   ['p',"Borrowing up to the limit leaves little room if home prices fall, which can make it hard to sell or refinance. Borrow what you need, not what you can."],
+   ['h',"Frequently asked questions"],
+   ['p',"Can I borrow against a home I just bought? Usually yes once you have equity, but some lenders require a waiting period or a minimum amount of equity."]
+  ]},
+ {id:'personal-vs-card', mod:'consumer', kind:'Which', ord:3, mins:5, pub:'Dec 7, 2026', upd:'Dec 8, 2026',
+  title:'Personal loan vs. credit card: which is cheaper?',
+  short:"For balances you will carry for more than a few months, a personal loan is usually cheaper. Card accounts charged interest averaged 22.36% in the Federal Reserve's latest data, against 11.90% for 24-month personal loans at commercial banks. Check origination fees before you switch.",
+  keys:['Cards average about 22% when you carry a balance; personal loans about 12%.','A loan has a fixed end date; a card minimum payment does not.','Consolidation only works if the cards stay paid off.'],
+  src:[['Federal Reserve G.19: Consumer credit','https://www.federalreserve.gov/releases/g19/current/default.htm'],['myFICO: Amounts owed','https://www.myfico.com/credit-education/blog/credit-score-factor-amounts-owed']],
+  body:[
+   ['p',"Credit cards are built for short-term borrowing. If you pay in full each month, they can cost nothing. Carry a balance, and they become one of the most expensive ways to borrow."],
+   ['h',"The numbers"],
+   ['p',"Borrow $10,000 over 36 months. At 22.36%, the card average for accounts charged interest, the payment is about $384 a month and total interest is about $3,816. At 11.90%, the payment is about $332 and total interest is about $1,940."],
+   ['h',"Watch the fees"],
+   ['p',"Many personal loans charge an origination fee, often taken out of the loan amount. Compare APR, which includes that fee, not the headline rate. A 0% balance-transfer card can beat both if you can repay before the promotion ends, but transfer fees apply."],
+   ['h',"The behavior risk"],
+   ['p',"Moving card debt to a loan only saves money if the cards stay paid off. Lower card balances can also lift your credit score, because amounts owed make up about 30% of a FICO score."],
+   ['h',"Frequently asked questions"],
+   ['p',"Will a personal loan hurt my score? The application adds a hard inquiry, but paying down card balances often helps more than the inquiry hurts."]
+  ]},
+ {id:'student-refi', mod:'consumer', kind:'Should', ord:4, mins:6, pub:'Dec 7, 2026', upd:'Dec 8, 2026',
+  title:'Should you refinance your student loans?',
+  short:"Refinancing private student loans to a lower rate is usually a straightforward win. Refinancing federal loans is different: the new private loan ends access to income-driven repayment, Public Service Loan Forgiveness, and federal deferment and discharge options. Only do it if you are sure you will not need them.",
+  keys:['Refinancing federal loans into a private loan cannot be undone.','You lose income-driven repayment and PSLF.','Private-to-private refinancing has no such trade-off.'],
+  src:[['Federal Student Aid: Federal vs. private loans','https://studentaid.gov/understand-aid/types/loans/federal-vs-private'],['Federal Student Aid: Income-driven repayment questions','https://studentaid.gov/manage-loans/repayment/plans/income-driven/questions'],['Federal Student Aid: Before consolidating federal loans','https://studentaid.gov/articles/5-things-before-consolidating-student-loans/']],
+  body:[
+   ['p',"Student loan refinancing means a private lender pays off your loans and gives you a new one, ideally at a lower rate. It is not the same as a federal Direct Consolidation Loan, which keeps your loans federal."],
+   ['h',"What you can save"],
+   ['p',"On $60,000 over 10 years, moving from 6.8% to 5.38% lowers the payment from about $690 to about $648, saving about $43 a month and about $5,150 in total. SoFi advertises 10-year refinance APRs from 5.38% for borrowers with strong credit."],
+   ['h',"What you give up with federal loans"],
+   ['p',"Federal loans come with income-driven repayment, Public Service Loan Forgiveness, generous deferment and forbearance, and discharge in cases such as death or disability. A private loan replaces all of that with the lender's own, usually narrower, terms."],
+   ['h',"Who should consider it"],
+   ['p',"Refinancing can make sense if you have private loans, or federal loans with a high rate, a stable income, an emergency fund, and no plan to use forgiveness. If you work in public service or your income is uncertain, keeping federal loans is usually the safer choice."],
+   ['h',"Frequently asked questions"],
+   ['p',"Can I refinance only some of my loans? Yes. Many borrowers refinance private loans and keep federal loans federal."]
+  ]},
+ {id:'sbloc', mod:'invest', kind:'What is', ord:1, mins:6, pub:'Dec 7, 2026', upd:'Dec 8, 2026',
+  title:'What is a margin loan or securities-based line of credit?',
+  short:"Both let you borrow against stocks, ETFs or bonds without selling them. A margin loan is used inside a brokerage account, often to buy more securities. A securities-based line of credit is for other purposes. If your portfolio falls, the lender can demand more collateral or sell your holdings.",
+  keys:['You keep your investments and borrow against them.','A falling market can trigger a margin call or forced sale.','Securities-based lines cannot be used to buy more securities.'],
+  src:[['FINRA: Securities-backed lines of credit explained','https://www.finra.org/investors/insights/securities-backed-lines-credit'],['FINRA: Know what triggers a margin call','https://www.finra.org/investors/insights/margin-calls'],['FINRA: Margin accounts','https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts/margin-accounts']],
+  body:[
+   ['p',"Wealthy investors often borrow against their portfolios instead of selling. The loans can be fast and flexible, but they carry a risk that a mortgage or car loan does not: the collateral moves every day."],
+   ['h',"Margin loans"],
+   ['p',"A margin account lets you borrow from your broker using the securities in the account as collateral. Federal Reserve rules generally let you borrow up to 50% of the purchase price of eligible stocks, and FINRA requires you to keep at least 25% equity. Many firms set higher requirements."],
+   ['h',"Securities-based lines of credit"],
+   ['p',"A securities-based line of credit, or SBLOC, lets you borrow against a portfolio for purposes other than buying securities, such as a home purchase or a tax bill. Rates are usually variable and tied to a benchmark."],
+   ['h',"The main risk"],
+   ['p',"If the value of your holdings falls, the lender can ask you to add cash or securities, or sell your holdings, sometimes without notice and at a bad time. You may also owe tax on the gains from any forced sale."],
+   ['h',"Frequently asked questions"],
+   ['p',"How much should I borrow? Borrow well below the maximum so that a sharp market drop does not trigger a call."]
+  ]},
+ {id:'sell-vs-borrow', mod:'invest', kind:'Should', ord:2, mins:6, pub:'Dec 8, 2026', upd:'Dec 8, 2026',
+  title:'Should you sell stock or borrow against it?',
+  short:"Selling raises cash with no debt, but may trigger capital gains tax. Borrowing avoids a sale and keeps you invested, but adds interest and the risk of a margin call. Compare the tax you would owe with the interest you would pay, and think about how a market drop would affect you.",
+  keys:['Long-term gains are taxed at 0%, 15% or 20%, plus 3.8% for some high earners.','Borrowing defers tax but adds interest and market risk.','Short-term needs favor borrowing; permanent needs favor selling.'],
+  src:[['IRS Topic 409: Capital gains and losses','https://www.irs.gov/taxtopics/tc409'],['FINRA: Securities-backed lines of credit explained','https://www.finra.org/investors/insights/securities-backed-lines-credit']],
+  body:[
+   ['p',"When you need cash and most of your wealth is in stock, such as vested RSUs, you have two choices: sell some shares, or borrow against them."],
+   ['h',"The cost of selling"],
+   ['p',"If you have held the shares for more than a year, gains are taxed at long-term rates of 0%, 15% or 20%, and high earners may owe a 3.8% net investment income tax. Shares held a year or less are taxed as ordinary income. Selling $100,000 of stock with a $40,000 cost basis creates a $60,000 gain, or $9,000 of tax at 15%."],
+   ['h',"The cost of borrowing"],
+   ['p',"Borrowing costs interest. At 7% on $100,000, that is $7,000 a year. If you repay within about a year from income or a bonus, borrowing can cost less than the tax and keeps your shares invested."],
+   ['h',"What can go wrong"],
+   ['p',"If the market falls, a margin call can force a sale anyway, at lower prices. Borrowing also concentrates risk if the loan is backed by a single company's stock."],
+   ['h',"A simple rule of thumb"],
+   ['p',"Borrow for short, defined needs that you can repay from known income. Sell for permanent needs or to reduce concentration in one stock. A tax professional can model your exact situation."],
+   ['h',"Frequently asked questions"],
+   ['p',"Can I just borrow forever? Loans must be repaid or refinanced, and interest compounds. Plan an exit before you borrow."]
+  ]}
+];
+// Borrower stories (illustrative until real stories are collected at launch)
+var STORIES = [
+ {id:'s-auto', cat:'Auto', title:'Refinanced a dealer car loan and cut $70 a month', who:'Car owner, 52 payments left', before:'11.40%', after:'6.19%', result:'$3,619 saved', resultSub:'about $70 less a month over the 52 payments left',
+  situation:'Took dealer financing at 11.40% on the day of purchase, with $28,000 still owed.', did:['Checked their credit report and score first.','Got three refinance quotes within one week, from two credit unions and one bank.','Confirmed the old loan had no prepayment penalty, then refinanced at 6.19% for the same 52 months.'], lesson:'auto'},
+ {id:'s-card', cat:'Personal', title:'Swapped 22% card debt for an 11.90% personal loan', who:'Carrying $18,000 across three cards', before:'22.36%', after:'11.90%', result:'$5,190 saved', resultSub:'and debt-free about nine months sooner',
+  situation:'Paying about $597 a month on cards at the 22.36% average; at that pace payoff would take about 45 months and $8,681 in interest.', did:['Compared APRs, including origination fees, from three lenders.','Took a 36-month loan at 11.90%: the same $597 a month, $3,492 in total interest.','Kept the cards open but stopped carrying a balance.'], lesson:'personal-vs-card'},
+ {id:'s-heloc', cat:'HELOC', title:'Kept a 3.25% mortgage and used a HELOC instead of a cash-out refinance', who:'Homeowner needing $60,000', before:'$2,854/mo', after:'$2,622/mo', result:'$232 a month less', resultSub:'while the HELOC is repaid, compared with a cash-out refinance',
+  situation:'Owed $360,000 at 3.25% with 22 years left and needed $60,000. A cash-out refinance would reset the whole balance to 7.21%.', did:['Priced a $420,000 cash-out refinance at 7.21%: about $2,854 a month.','Priced a $60,000 HELOC at 7.48%, repaid over 10 years: about $712 a month on top of the existing $1,911.','Chose the HELOC, knowing its rate is variable.'], lesson:'heloc-vs'},
+ {id:'s-shop', cat:'Mortgage', title:'Got four mortgage quotes and found 0.375 points', who:'First-time buyer, $350,000 loan', before:'7.00%', after:'6.625%', result:'$31,489 saved', resultSub:'about $87 a month over 30 years',
+  situation:'The first quote was 7.00% from the bank they already used.', did:['Asked four lenders for Loan Estimates on the same day for the same loan.','Kept all credit checks within two weeks, so they counted as one for scoring.','Compared APR and page 2 fees, then took 6.625% with no points.'], lesson:'shopping-credit'},
+ {id:'s-points', cat:'Mortgage', title:'Bought one point and broke even in five years', who:'Buyer planning to stay 10+ years', before:'6.875%', after:'6.625%', result:'60-month break-even', resultSub:'$4,000 upfront for about $66 less a month',
+  situation:'Expected to keep the home and loan for at least a decade, with cash left over after closing.', did:['Asked for quotes at zero and one point on the same day.','Worked out the break-even: $4,000 ÷ $66 is about 60 months.','Paid the point because they planned to stay well past five years.'], lesson:'points'},
+ {id:'s-student', cat:'Student loans', title:'Decided not to refinance federal student loans', who:'Nonprofit employee with $60,000 in federal loans', before:'6.80%', after:'Kept 6.80%', result:'Kept PSLF', resultSub:'turned down about $5,150 in interest savings',
+  situation:'A private lender offered 5.38% over 10 years, about $43 a month less.', did:['Checked that their job qualifies for Public Service Loan Forgiveness.','Compared $5,150 of savings with the chance of having the remaining balance forgiven.','Kept the loans federal and enrolled in an income-driven plan.'], lesson:'student-refi'},
+ {id:'s-pmi', cat:'Mortgage', title:'Asked to remove PMI at 80% instead of waiting for 78%', who:'Homeowner who put 10% down', before:'Auto-removal, month 118', after:'Removed, month 103', result:'15 months sooner', resultSub:'no PMI payments for the last 15 months it would have run',
+  situation:'Bought a $400,000 home with a $360,000 loan at 7.21% and paid private mortgage insurance every month.', did:['Tracked the amortization schedule to the month the balance hit 80% of the original value.','Sent a written cancellation request to the servicer, with a clean payment history.','Saved every month that PMI would otherwise have run until automatic removal at 78%.'], lesson:'pmi'}
+];
+
+// ---- Borrowing 101: calculators, infographics, quizzes ----
+function balAfter(r,n,a,k){ var i=r/1200; if(i===0) return a-a/n*k; var p=pmt(r,n,a); return a*Math.pow(1+i,k)-p*(Math.pow(1+i,k)-1)/i; }
+function monthsTo(r,n,a,target){ for (var k=1;k<=n;k++){ if (balAfter(r,n,a,k)<=target) return k; } return n; }
+function yrsMo(m){ var y=Math.floor(m/12), mo=m%12; return (y?y+' yr':'')+(y&&mo?' ':'')+(mo?mo+' mo':(y?'':'0 mo')); }
+function aprSolve(pay,n,net){ var lo=0, hi=100; for (var t=0;t<80;t++){ var mid=(lo+hi)/2; var pv=pay*(1-Math.pow(1+mid/1200,-n))/(mid/1200); if (pv>net) lo=mid; else hi=mid; } return (lo+hi)/2; }
+var CALCS = {
+ apr:{t:'Turn a rate and fee into APR', ins:[['amt','Loan amount ($)','15000'],['rate','Interest rate (%)','12.6'],['yrs','Term (years)','3'],['fee','Upfront fee ($)','900']],
+  f:function(v){ var n=v.yrs*12, p=pmt(v.rate,n,v.amt), a=aprSolve(p,n,v.amt-v.fee); return {big:a.toFixed(2)+'% APR', sub:'versus a '+v.rate.toFixed(2)+'% interest rate', lines:[['Monthly payment',usd(p)],['Cash you receive',usd(v.amt-v.fee)],['Fee adds to the rate',(a-v.rate).toFixed(2)+' points']]}; }},
+ amort:{t:'See where your payments go', ins:[['amt','Loan amount ($)','400000'],['rate','Rate (%)','7.21'],['yrs','Term (years)','30'],['after','Balance after (years)','5']],
+  f:function(v){ var n=v.yrs*12, p=pmt(v.rate,n,v.amt), k=Math.min(n,Math.round(v.after*12)), b=balAfter(v.rate,n,v.amt,k), paid=p*k, prin=v.amt-b; return {big:usd(b)+' left', sub:'after '+k+' payments of '+usd(p), lines:[['Paid so far',usd(paid)],['Went to principal',usd(prin)+' ('+Math.round(prin/paid*100)+'%)'],['Went to interest',usd(paid-prin)],['Total interest over the loan',usd(p*n-v.amt)]]}; }},
+ 'fixed-var':{t:'How high could an adjustable payment go?', ins:[['amt','Loan amount ($)','400000'],['start','Starting rate (%)','5.875'],['cap','Lifetime cap (points)','5'],['yrs','Term (years)','30']],
+  f:function(v){ var n=v.yrs*12, p0=pmt(v.start,n,v.amt), mx=v.start+v.cap, p1=pmt(mx,n,v.amt); return {big:usd(p1)+' a month', sub:'worst case at '+mx.toFixed(3)+'%, the lifetime cap', lines:[['Starting payment',usd(p0)],['Increase at the cap',usd(p1-p0)+' a month'],['Rule of thumb','Only take it if you could pay the worst case']]}; }},
+ 'shopping-credit':{t:'What one better quote is worth', ins:[['amt','Loan amount ($)','350000'],['q1','First quote (%)','7.0'],['q2','Best quote (%)','6.625'],['yrs','Term (years)','30']],
+  f:function(v){ var n=v.yrs*12, a=pmt(v.q1,n,v.amt), b=pmt(v.q2,n,v.amt); return {big:usd((a-b)*n), sub:'saved over '+v.yrs+' years by taking the better quote', lines:[['Payment at first quote',usd(a)],['Payment at best quote',usd(b)],['Less every month',usd(a-b)]]}; }},
+ 'improve-score':{t:'Check your credit card utilization', ins:[['bal','Total card balances ($)','7000'],['lim','Total card limits ($)','10000'],['target','Target utilization (%)','20']],
+  f:function(v){ var u=v.lim>0?v.bal/v.lim*100:0, need=Math.max(0,v.bal-v.lim*v.target/100); return {big:Math.round(u)+'% used', sub: need>0?'Pay down '+usd(need)+' to reach '+v.target+'%':'Already at or under your target', lines:[['Balances',usd(v.bal)],['Limits',usd(v.lim)],['Balance at target',usd(v.lim*v.target/100)]]}; }},
+ dti:{t:'Work out your debt-to-income ratio', ins:[['inc','Gross monthly income ($)','8000'],['house','Housing payment ($)','2000'],['other','Other debt payments ($)','400']],
+  f:function(v){ var fe=v.house/v.inc*100, be=(v.house+v.other)/v.inc*100; return {big:be.toFixed(1)+'% DTI', sub: be<=36?'Within the common 36% guideline':(be<=43?'Above 36%; many mortgage lenders still accept up to about 43%':'High: expect fewer options or a higher rate'), lines:[['Front-end (housing only)',fe.toFixed(1)+'%'],['Back-end (all debt)',be.toFixed(1)+'%'],['Room to 36%',usd(Math.max(0,v.inc*0.36-v.house-v.other))+' a month']]}; }},
+ afford:{t:'How much house fits your income', ins:[['inc','Gross yearly income ($)','120000'],['debt','Other monthly debts ($)','400'],['rate','Mortgage rate (%)','7.21'],['tax','Taxes and insurance ($/mo)','600']],
+  f:function(v){ var m=v.inc/12, pi=Math.max(0,Math.min(m*0.28, m*0.36-v.debt)-v.tax), loan=pi/(pmt(v.rate,360,1)); return {big:usd(loan)+' loan', sub:'at '+v.rate.toFixed(2)+'% over 30 years, using the 28/36 guideline', lines:[['Housing budget (28%)',usd(m*0.28)+' a month'],['All-debt budget (36%)',usd(m*0.36)+' a month'],['Left for principal and interest',usd(pi)+' a month']]}; }},
+ points:{t:'Find your break-even on points', ins:[['amt','Loan amount ($)','400000'],['r0','Rate with no points (%)','6.875'],['r1','Rate with points (%)','6.625'],['pts','Points bought','1']],
+  f:function(v){ var a=pmt(v.r0,360,v.amt), b=pmt(v.r1,360,v.amt), cost=v.amt*v.pts/100, mo=a-b>0?Math.ceil(cost/(a-b)):0; return {big: mo?yrsMo(mo):'Never', sub: mo?'to earn back '+usd(cost)+' at '+usd(a-b)+' a month':'the points do not lower the payment', lines:[['Cost of points',usd(cost)],['Payment without points',usd(a)],['Payment with points',usd(b)]]}; }},
+ pmi:{t:'When does your PMI come off?', ins:[['price','Home price ($)','400000'],['down','Down payment (%)','10'],['rate','Rate (%)','7.21']],
+  f:function(v){ var loan=v.price*(1-v.down/100), m80=monthsTo(v.rate,360,loan,v.price*0.8), m78=monthsTo(v.rate,360,loan,v.price*0.78); return {big:yrsMo(m80), sub:'until you can ask to cancel PMI (80% of the original value)', lines:[['Loan amount',usd(loan)],['Automatic removal (78%)',yrsMo(m78)],['Asking at 80% saves',(m78-m80)+' months of PMI']]}; }},
+ refi:{t:'Refinance break-even', ins:[['bal','Balance ($)','350000'],['cur','Current rate (%)','7.75'],['nw','New rate (%)','6.75'],['cost','Closing costs ($)','6000']],
+  f:function(v){ var a=pmt(v.cur,360,v.bal), b=pmt(v.nw,360,v.bal), d=a-b, be=d>0?Math.ceil(v.cost/d):0; return {big: be?yrsMo(be):'No savings', sub: be?'to recover '+usd(v.cost)+' in closing costs':'the new rate does not lower the payment', lines:[['Current payment (30-yr)',usd(a)],['New payment (30-yr)',usd(b)],['Less every month',usd(Math.max(0,d))]]}; }},
+ 'heloc-vs':{t:'HELOC or cash-out refinance?', ins:[['bal','Mortgage balance ($)','360000'],['cur','Current rate (%)','3.25'],['left','Years left','22'],['need','Cash needed ($)','60000']],
+  f:function(v){ var keep=pmt(v.cur,v.left*12,v.bal), h=pmt(7.48,120,v.need), co=pmt(7.21,360,v.bal+v.need), d=co-(keep+h); return {big: d>0?usd(d)+' less a month':usd(-d)+' more a month', sub:'with a HELOC at 7.48% (10-yr repayment) instead of a cash-out refi at 7.21%', lines:[['Keep mortgage + HELOC',usd(keep+h)+' a month'],['Cash-out refinance',usd(co)+' a month'],['Rates used','Latest Bankrate and Freddie Mac averages']]}; }},
+ 'equity-amt':{t:'How much equity can you borrow?', ins:[['val','Home value ($)','600000'],['owe','Mortgage balance ($)','360000'],['cltv','Lender limit (CLTV %)','85']],
+  f:function(v){ var av=Math.max(0,v.val*v.cltv/100-v.owe); return {big:usd(av), sub:'available with a combined loan-to-value limit of '+v.cltv+'%', lines:[['Your equity',usd(v.val-v.owe)],['Current loan-to-value',Math.round(v.owe/v.val*100)+'%'],['At an 80% limit',usd(Math.max(0,v.val*0.8-v.owe))]]}; }},
+ auto:{t:'Longer term, lower payment, more interest', ins:[['amt','Amount financed ($)','35000'],['rate','APR (%)','7.54'],['t1','Short term (months)','48'],['t2','Long term (months)','72']],
+  f:function(v){ var a=pmt(v.rate,v.t1,v.amt), b=pmt(v.rate,v.t2,v.amt), ia=a*v.t1-v.amt, ib=b*v.t2-v.amt; return {big:usd(ib-ia)+' more interest', sub:'for stretching to '+v.t2+' months', lines:[[v.t1+' months',usd(a)+'/mo · '+usd(ia)+' interest'],[v.t2+' months',usd(b)+'/mo · '+usd(ib)+' interest']]}; }},
+ 'personal-vs-card':{t:'Card balance vs. personal loan', ins:[['bal','Balance ($)','10000'],['card','Card APR (%)','22.36'],['loan','Loan APR (%)','11.90'],['mo','Months to repay','36']],
+  f:function(v){ var a=pmt(v.card,v.mo,v.bal), b=pmt(v.loan,v.mo,v.bal); return {big:usd((a-b)*v.mo), sub:'less interest with the loan over '+v.mo+' months', lines:[['Card payment',usd(a)+' a month'],['Loan payment',usd(b)+' a month'],['Card average source','Federal Reserve G.19']]}; }},
+ 'student-refi':{t:'Student loan refinance savings', ins:[['bal','Balance ($)','60000'],['cur','Current rate (%)','6.8'],['nw','New rate (%)','5.38'],['yrs','Term (years)','10']],
+  f:function(v){ var n=v.yrs*12, a=pmt(v.cur,n,v.bal), b=pmt(v.nw,n,v.bal); return {big:usd((a-b)*n), sub:'saved over '+v.yrs+' years, before weighing federal benefits you would give up', lines:[['Current payment',usd(a)],['New payment',usd(b)],['Less every month',usd(a-b)]]}; }},
+ sbloc:{t:'How far can your portfolio fall?', ins:[['val','Portfolio value ($)','500000'],['loan','Amount borrowed ($)','100000'],['maint','Maintenance requirement (%)','25']],
+  f:function(v){ var trig=v.loan/(1-v.maint/100), drop=Math.max(0,(1-trig/v.val)*100); return {big:drop.toFixed(0)+'% drop', sub:'before a margin call at a '+v.maint+'% maintenance requirement', lines:[['Call if value falls below',usd(trig)],['Loan-to-value today',Math.round(v.loan/v.val*100)+'%'],['Many firms','set requirements above 25%']]}; }},
+ 'sell-vs-borrow':{t:'Tax from selling vs. interest from borrowing', ins:[['amt','Cash needed ($)','100000'],['basis','Cost basis of shares sold ($)','40000'],['tax','Capital gains rate (%)','15'],['rate','Borrowing rate (%)','7'],['yrs','Years until repaid','1']],
+  f:function(v){ var t=(v.amt-v.basis)*v.tax/100, i=v.amt*v.rate/100*v.yrs; return {big: i<t?'Borrowing costs less':'Selling costs less', sub:'tax '+usd(t)+' vs. interest '+usd(i), lines:[['Taxable gain',usd(v.amt-v.basis)],['Tax if you sell',usd(t)],['Interest if you borrow',usd(i)],['Not included','market risk and margin calls']]}; }}
+};
+// infographics: bars | stack | steps
+var INFO = {
+ 'rate-set':{type:'steps', t:'How your rate is built', items:[['Market rate','Treasury yields and Fed policy'],['Lender margin','Cost to lend and profit'],['Risk pricing','Score, down payment, loan type'],['Your choices','Term, points, lender shopped']]},
+ apr:{type:'bars', t:'Same 12.60% rate, different APR', items:[['Interest rate',12.6,'12.60%','#C8D3E3'],['APR with a 6% fee, 3-yr loan',16.97,'about 17.0%','#26334B']]},
+ 'fixed-var':{type:'bars', t:'Adjustable payment on $400,000, 30 yr', items:[['Start at 5.875%',2366,'$2,366','#C8D3E3'],['At the 10.875% cap',3772,'$3,772','#26334B']]},
+ amort:{type:'stack', t:'Month 1 of a $400,000 loan at 7.21%', items:[['Interest',2403,'$2,403','#26334B'],['Principal',315,'$315','#C8AB64']]},
+ 'score-need':{type:'stack', t:'What makes up a FICO score', items:[['Payment history',35,'35%','#26334B'],['Amounts owed',30,'30%','#3F5680'],['History length',15,'15%','#8195B5'],['New credit',10,'10%','#C8AB64'],['Credit mix',10,'10%','#E5D5AE']]},
+ 'shopping-credit':{type:'steps', t:'Shop smart in two weeks', items:[['Day 1','Check your own score (no impact)'],['Days 1–14','Get 3–5 quotes on the same loan'],['Scoring','Same-type inquiries count once'],['Decide','Compare APR and fees, then lock']]},
+ 'improve-score':{type:'steps', t:'Before you apply', items:[['3–6 months out','Pull reports, dispute errors'],['1–2 months out','Pay card balances down'],['Every month','Pay on time, autopay on'],['Until closing','No new accounts']]},
+ dti:{type:'stack', t:'$8,000 monthly income, 30% DTI', items:[['Housing',2000,'$2,000','#26334B'],['Other debt',400,'$400','#3F5680'],['Everything else',5600,'$5,600','#ECEAE3']]},
+ afford:{type:'stack', t:'28/36 on $10,000 a month', items:[['Housing (28%)',2800,'$2,800','#26334B'],['Other debt (8%)',800,'$800','#8195B5'],['Rest of budget',6400,'$6,400','#ECEAE3']]},
+ points:{type:'bars', t:'One point on $400,000', items:[['Cost upfront',4000,'$4,000','#C8AB64'],['Saved in 5 years',3988,'$3,988','#26334B'],['Saved in 10 years',7976,'$7,976','#2F6E49']]},
+ state:{type:'steps', t:'What moves a state rate', items:[['Competition','Lenders active in the market'],['Loan sizes','Typical balances and costs'],['Foreclosure','Timelines and process'],['Taxes and fees','Recording and transfer taxes']]},
+ pmi:{type:'steps', t:'PMI on a 10% down, $360,000 loan', items:[['Month 1','PMI starts'],['Month 103','80%: ask to cancel'],['Month 118','78%: ends automatically'],['Faster','Extra principal or a new appraisal']]},
+ refi:{type:'bars', t:'$6,000 costs, $237 a month saved', items:[['Months to break even',26,'26 months','#C8AB64'],['If you keep the loan 10 years',120,'120 months','#26334B']]},
+ 'heloc-vs':{type:'bars', t:'Need $60,000, keep a 3.25% mortgage', items:[['Cash-out refi at 7.21%',2854,'$2,854/mo','#C8D3E3'],['Mortgage + HELOC at 7.48%',2622,'$2,622/mo','#26334B']]},
+ 'equity-amt':{type:'stack', t:'$600,000 home, 85% limit', items:[['Mortgage owed',360000,'$360,000','#26334B'],['You can borrow',150000,'$150,000','#C8AB64'],['Cushion kept',90000,'$90,000','#ECEAE3']]},
+ auto:{type:'bars', t:'$35,000 at 7.54%: interest paid', items:[['48 months',5652,'$5,652','#C8D3E3'],['72 months',8620,'$8,620','#26334B']]},
+ personal:{type:'steps', t:'What lenders weigh', items:[['Credit score','Gets you approved'],['Income','Sets how much'],['Debt-to-income','Shapes the rate'],['History','Stability and track record']]},
+ 'personal-vs-card':{type:'bars', t:'Average rates, Federal Reserve G.19', items:[['Credit card, carrying a balance',22.36,'22.36%','#C8D3E3'],['Personal loan, 24 months',11.90,'11.90%','#26334B']]},
+ 'student-refi':{type:'steps', t:'What refinancing federal loans gives up', items:[['Income-driven','Payments tied to income'],['PSLF','Forgiveness for public service'],['Pauses','Deferment and forbearance'],['Discharge','Death and disability relief']]},
+ sbloc:{type:'stack', t:'$500,000 portfolio, $100,000 borrowed', items:[['Loan',100000,'$100,000','#26334B'],['Your equity',400000,'$400,000','#C8AB64']]},
+ 'sell-vs-borrow':{type:'bars', t:'Raise $100,000 ($40,000 basis)', items:[['Tax if you sell (15%)',9000,'$9,000','#C8D3E3'],['Interest for 1 year at 7%',7000,'$7,000','#26334B']]},
+ box:{type:'steps', t:'A box spread loan', items:[['Today','Sell the box, receive cash'],['Implied rate','Close to Treasury yields'],['Collateral','Your portfolio, on margin'],['Expiry','Repay the fixed amount']]}
+};
+var QUIZ = {
+ basics:[['Which number should you use to compare two loan offers on the same amount and term?',['The interest rate','The APR','The monthly payment'],1,'APR adds required lender fees to the rate, so it shows the full yearly cost.'],
+  ['Early in a 30-year mortgage, most of each payment goes to:',['Principal','Interest','Insurance'],1,'Interest is charged on the full balance, so early payments are mostly interest.'],
+  ['An adjustable-rate mortgage is usually best when you:',['Plan to keep the loan 30 years','Expect to sell or refinance before it adjusts','Have no room in your budget'],1,'You benefit from the lower start and leave before the rate can rise.']],
+ credit:[['Which factor carries the most weight in a FICO score?',['Payment history','Credit mix','New credit'],0,'Payment history is about 35% of a FICO score.'],
+  ['Getting four mortgage quotes in the same two weeks:',['Counts as four separate hits','Counts as one inquiry for scoring','Is not allowed'],1,'FICO groups same-type loan inquiries made within a short window.'],
+  ['Debt-to-income ratio uses income:',['After tax','Before tax','After all bills'],1,'DTI divides monthly debt payments by gross, pre-tax income.']],
+ mortgage:[['One discount point costs:',['1% of the loan amount','$1,000','1% of the home price'],0,'A point is 1% of the loan amount.'],
+  ['You can ask to cancel PMI when your balance is scheduled to reach:',['90% of value','80% of the original value','50% of value'],1,'At 80% you can request it; it ends automatically at 78%.'],
+  ['The 28/36 guideline says housing should be at most:',['28% of gross income','36% of take-home pay','28% of savings'],0,'About 28% of gross monthly income for housing, 36% for all debts.']],
+ equity:[['A cash-out refinance:',['Keeps your current mortgage rate','Replaces your whole mortgage','Is always variable'],1,'It pays off your mortgage with a new, larger one at today\'s rate.'],
+  ['Refinancing pays off when:',['The new rate is lower','Savings recover closing costs before you move','You extend the term'],1,'Divide closing costs by monthly savings to find the break-even month.'],
+  ['Most HELOCs have:',['A fixed rate','A variable rate tied to prime','No collateral'],1,'HELOC rates usually move with the prime rate.']],
+ consumer:[['Before visiting a car dealer, it helps to:',['Get pre-approved by a bank or credit union','Agree on a monthly payment','Stretch the term to 84 months'],0,'A pre-approval gives you a rate to compare against the dealer.'],
+  ['Refinancing federal student loans into a private loan:',['Keeps PSLF eligibility','Ends access to income-driven repayment and PSLF','Can be reversed later'],1,'Private loans do not carry federal protections.'],
+  ['Carrying a credit card balance costs on average about:',['12%','22%','7%'],1,'Accounts charged interest averaged 22.36% in the latest G.19 data.']],
+ invest:[['If your portfolio falls sharply, a margin lender can:',['Do nothing until the loan is due','Demand more collateral or sell your holdings','Lower your rate'],1,'Margin calls can force sales, sometimes without notice.'],
+  ['A securities-based line of credit can be used to:',['Buy more securities','Pay for a home or a tax bill','Avoid all risk'],1,'These are non-purpose loans: not for buying securities.'],
+  ['Long-term capital gains are taxed at:',['0%, 15% or 20%','Your ordinary income rate always','A flat 10%'],0,'Plus a 3.8% net investment income tax for some high earners.']]
+};
+Object.keys(QUIZ).forEach(function(m,mi){ QUIZ[m]=QUIZ[m].map(function(q,qi){ var k=(qi+mi*2)%3, o=q[1].slice(k).concat(q[1].slice(0,k)); return [q[0], o, (q[2]-k+3)%3, q[3]]; }); });
+var VIDEOS = {"rate-set": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/04757f18-6fe0-4d92-b3ab-1c4366cfb3f6.mp4", "apr": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/204a3d27-0644-4ab9-9969-a6dc428bd9a0.mp4", "fixed-var": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/4ca1071a-8237-42c6-87bf-1147e463f3e3.mp4", "amort": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/c9a3ff52-861a-494e-8060-29ad71df5446.mp4", "score-need": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/ae76789f-da14-4a7f-a1b4-5180d130cea1.mp4", "shopping-credit": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/9e0cbd8a-6121-444e-b19f-2516a3567ba5.mp4", "improve-score": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/cb39f041-c5ad-4209-92a2-4be6edd462c2.mp4", "dti": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/f25c5eb1-4c4e-4f82-b3e2-9979aaec2975.mp4", "afford": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/4c8b1523-88de-41cb-b844-fd2b3636d15a.mp4", "points": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/74ad2e6d-f5e3-47f8-a444-b436f33c5663.mp4", "state": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/448e3995-cc78-4a06-8513-d62411ccfe00.mp4", "pmi": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/a0e5fbfb-a3e2-4571-ac9d-ca331a125cb6.mp4", "refi": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/6232d379-fdf3-42a8-b139-ad44f22ec7da.mp4", "heloc-vs": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/0bc4b0b9-0eb6-4366-af03-8a27e1edbbec.mp4", "equity-amt": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/eec7c0f8-62a8-4cba-8e0f-ab18999048ba.mp4", "auto": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/bee92c9b-227c-4d8c-ae06-57a34eaab379.mp4", "personal": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/92d23af2-5afa-4654-905c-4799d78b9f33.mp4", "personal-vs-card": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/2462955d-1f53-4e3d-8847-22ec2b8d821b.mp4", "student-refi": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/c85242a9-33f1-4a32-92e7-9bf8c745a1c6.mp4", "sbloc": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/8e4b6c01-294f-4bee-9e14-5a0cd4988c22.mp4", "sell-vs-borrow": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/eac3fc1f-5a0e-4093-8802-ec9e78f876f9.mp4", "box": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FfOrMf5B50HarXfkagGC7uIctP/f7b8f7bb-3a24-4639-bcf2-dfb7c0a8b9a1.mp4"};
+var SCRIPTS = {"rate-set": "Two friends apply for the same mortgage on the same day. One gets 6.5%, the other 7.25%. Why?\n\nEvery rate has two layers. First, the market: what money costs the lender, driven by Treasury yields and the Fed. Second, you. Your credit score, your down payment, the loan type and the term all change how risky you look, and risk gets priced in.\n\nThe good news: you control more than you think. Raise your score, put more down, pick a shorter term, and get quotes from at least three lenders. The same borrower often gets different prices from different lenders.\n\nNext up: APR, and why the headline rate isn't the whole story.", "apr": "Two loans, both at 12.6%. One costs you far more. How?\n\nThe interest rate is the yearly cost of borrowing the money. APR adds the lender's required fees, like origination fees and points, and spreads them over the loan. A $15,000, three-year loan at 12.6% with a $900 fee has an APR of about 17%.\n\nSo when you compare offers, compare APR on the same amount and term. One exception: for HELOCs, APR is the interest rate alone, so check the fees separately.\n\nTry the calculator below with your own quote.", "fixed-var": "Fixed or variable: which rate should you pick?\n\nA fixed rate never changes, so your payment never changes. A variable or adjustable rate follows a market index. It usually starts lower, but it can rise. A 5/6 ARM, for example, is fixed for five years and then adjusts every six months, within caps.\n\nHere's the test: work out the payment at the highest rate the caps allow. On $400,000, a 5.875% start could become about $3,772 a month at a 10.875% cap. If you couldn't pay that, fixed is the safer choice.\n\nUse the calculator below to find your worst case.", "amort": "You've paid your mortgage for five years. Why do you still owe almost all of it?\n\nThat's amortization. Your payment stays the same, but early on most of it is interest, because interest is charged on the full balance. On $400,000 at 7.21%, the first payment is about $2,718, and only about $315 of it pays down the loan.\n\nAs the balance falls, more of each payment goes to principal. That's why extra payments early in the loan save the most interest: every extra dollar stops earning interest for the rest of the term.\n\nEnter your loan below and see where your money goes.", "score-need": "What credit score do you need to get a loan?\n\nThere isn't one magic number. Each lender and loan program sets its own minimum, and government-backed loans like FHA are built for lower scores and smaller down payments. The better question is: what rate does your score earn?\n\nFICO scores run from 300 to 850. Payment history is 35% of the score and amounts owed are 30%, so paying on time and keeping balances low matter most. Moving up a score band can lower your rate or your mortgage insurance.\n\nNext: does shopping around hurt your score?", "shopping-credit": "Will getting several loan quotes hurt your credit score?\n\nBarely, if you're smart about timing. FICO scoring treats multiple mortgage, auto or student loan inquiries within a short window, up to 45 days in newer versions, as a single inquiry. Checking your own score never counts at all.\n\nAnd shopping pays. On a $350,000 mortgage, finding 6.625% instead of 7% saves about $87 a month, or about $31,500 over 30 years. Keep your shopping inside two weeks and compare the APR and fees on each Loan Estimate.\n\nSee what a better quote is worth for you below.", "improve-score": "Applying for a loan in a few months? Here's how to look better on paper.\n\nOne: pull your free credit reports and dispute any errors. Two: pay down credit card balances. Amounts owed are about 30% of a FICO score, and lower balances can show up within a billing cycle. Three: pay every bill on time; set up autopay. Four: don't open or close accounts before you apply.\n\nStart three to six months before you apply if you can. The difference between pricing tiers can mean real money every month.\n\nCheck your card utilization with the calculator below.", "dti": "Lenders keep asking about your DTI. What is it?\n\nDebt-to-income ratio is your monthly debt payments divided by your gross monthly income. Pay $2,400 a month on debts and earn $8,000 before tax, and your DTI is 30%.\n\nMortgage lenders look at housing alone and at all your debts together. A common guideline is 28% for housing and 36% overall, and many lenders accept up to about 43%. To lower yours, pay off a nearly finished loan, cut card balances, or put more down.\n\nWork out your DTI below.", "afford": "How much house can you actually afford?\n\nStart with the monthly payment, not the price. A common guideline: keep housing at or below 28% of gross income and all debts at or below 36%. On $120,000 a year, that's about $2,800 a month for housing, including taxes and insurance.\n\nThen remember the cash: a down payment, closing costs of often 2 to 5% of the price, and savings left over for repairs. What a lender will approve isn't the same as what's comfortable.\n\nEnter your income below to see what fits.", "points": "Should you pay points to lower your mortgage rate?\n\nA point costs 1% of the loan amount and lowers your rate, often by about a quarter point. On a $400,000 loan, one point is $4,000. If it takes you from 6.875% to 6.625%, you save about $66 a month.\n\nDivide the cost by the monthly savings: about 60 months to break even. Keep the loan longer than five years and points pay off. Sell or refinance sooner, and they don't.\n\nFind your break-even month below.", "state": "Why are mortgage rates different from state to state?\n\nSame score, same loan, different state, different rate. Local competition among lenders, typical loan sizes, foreclosure timelines and state taxes and fees all play a part.\n\nBut the gap between states is usually small compared with the effect of your credit score, down payment and loan type. And many online lenders are licensed nationwide, so you can shop beyond local banks.\n\nCompare your quote with the national average on loanrates.fyi.", "pmi": "Paying PMI? Here's how to get rid of it.\n\nPrivate mortgage insurance protects the lender when you put less than 20% down on a conventional loan. Under federal law, you can ask to cancel it once your balance is scheduled to reach 80% of your home's original value, and it must end automatically at 78%.\n\nOn a $360,000 loan at 7.21% with 10% down, that's about 103 payments to 80%, and 118 to 78%. Asking at 80% saves about 15 months of PMI. Extra principal payments bring the date closer.\n\nFind your PMI date below.", "refi": "Rates dropped. Should you refinance?\n\nA lower rate isn't enough on its own. What matters is how fast your savings cover the cost of switching. Divide closing costs by your monthly savings. With $6,000 in costs and about $237 a month saved, you break even in about 26 months.\n\nIf you'll keep the loan well past that, refinancing makes sense. If you might move soon, it may not. And remember, a new 30-year loan restarts the clock.\n\nRun your break-even below.", "heloc-vs": "Need cash from your home? You have three options.\n\nA home equity loan gives you a lump sum at a fixed rate. A HELOC is a line of credit with a variable rate. A cash-out refinance replaces your whole mortgage with a bigger one.\n\nIf your current mortgage rate is low, a cash-out refinance reprices your entire balance. Owe $360,000 at 3.25% and need $60,000? A HELOC can cost about $232 a month less than a cash-out refi at today's averages. Just remember: HELOC rates can rise, and your home is the collateral.\n\nCompare both below.", "equity-amt": "How much can you borrow against your home?\n\nLenders usually cap your combined loan-to-value, all your mortgage debt divided by the home's value, at around 80 to 85%. On a $600,000 home with $360,000 owed, an 85% limit leaves about $150,000 you could borrow.\n\nYour income, debts and credit still decide whether you qualify, and the appraisal may come in lower than you hope. Borrowing to the limit leaves little cushion if prices fall.\n\nEnter your numbers below.", "auto": "Here's the easiest way to pay less for a car loan.\n\nGet pre-approved by a bank or credit union before you visit the dealer. Then you walk in with a rate in hand, and the dealer has to beat it.\n\nWatch the term, too. Stretching $35,000 at 7.54% from 48 to 72 months lowers the payment but adds almost $3,000 in interest. Compare APR and total cost, not just the monthly payment.\n\nSee what a longer term really costs below.", "personal": "What do lenders look at for a personal loan?\n\nYour credit score gets you in the door. But with no collateral, lenders lean hard on your income, your debt-to-income ratio, your job history and how you've handled credit before.\n\nAdvertised 'as low as' rates usually require excellent credit and strong income. Check your rate with soft-pull prequalification where you can, and compare APR, which includes any origination fee.\n\nNext: personal loan or credit card, which is cheaper?", "personal-vs-card": "Carrying a credit card balance? A personal loan might save you a lot.\n\nIn the Federal Reserve's latest data, card accounts charged interest averaged 22.36%. Personal loans at commercial banks averaged 11.90%. On $10,000 over three years, that's about $1,900 less interest with the loan.\n\nTwo catches. Check the origination fee by comparing APR. And it only works if the cards stay paid off afterward.\n\nCompare your balance below.", "student-refi": "Should you refinance your student loans?\n\nIf they're private loans, refinancing to a lower rate is usually a simple win. Federal loans are different. Refinancing them into a private loan ends access to income-driven repayment, Public Service Loan Forgiveness and federal deferment and discharge, and you can't undo it.\n\nOn $60,000, going from 6.8% to 5.38% saves about $5,150 over ten years. Worth it if your income is stable and you won't use forgiveness. Not worth it if you're on track for PSLF.\n\nRun your numbers below.", "sbloc": "Can you borrow against your stocks instead of selling them?\n\nYes. A margin loan lets you borrow inside your brokerage account. A securities-based line of credit lets you borrow for other things, like a home or a tax bill.\n\nThe risk: your collateral moves every day. If your portfolio falls far enough, the lender can demand more cash or sell your holdings, sometimes without notice. Borrow well below the maximum so a market drop doesn't force a sale.\n\nSee how far your portfolio could fall below.", "sell-vs-borrow": "Need cash and your money is in stock? Sell, or borrow?\n\nSelling can trigger capital gains tax: 0, 15 or 20% on long-term gains, plus 3.8% for some high earners. Borrowing avoids the sale, but you pay interest and take on market risk.\n\nExample: raising $100,000 from shares with a $40,000 basis could mean $9,000 in tax at 15%. Borrowing at 7% for a year costs $7,000. Borrow for short needs you can repay; sell for permanent ones.\n\nCompare the two below. And talk to a tax professional about your situation.", "box": "How do some investors borrow at close to Treasury rates?\n\nWith a box spread: four options on a stock index combined so the payoff at expiry is fixed. Selling the box gives you cash today, and you repay a set amount at a set date. The implied rate tracks Treasury yields, not consumer loan pricing.\n\nIt needs an options-approved margin account, and your portfolio is the collateral, so a sharp market drop can still require more funds.\n\nThis is the end of Borrowing 101. Take the module quiz to finish."};
+function videoScript(l){ var k=l.keys||[]; return 'Hi, this is Borrowing 101 from loanrates.fyi. Today: '+l.title+' '+l.short+' Three things to remember. One: '+(k[0]||'')+' Two: '+(k[1]||'')+' Three: '+(k[2]||'')+' Try the calculator under this video with your own numbers, and see the sources in the lesson. This is education, not advice.'; }
+
+var BLOG_CATS = ['All','Lending 101','Mortgages','Refinancing','Auto','Personal loans','Borrowing against investments'];
+var LOANS = BENCH.map(function(b){ return [b[0], b[1], b[2]]; });
+var STEPS = [['About you','Tell us who you are'],['Credit and income','Your credit and income'],['Your loan','What you want to borrow for']];
+class Component extends DCLogic {
+ constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'save', saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
+ renderVals() {
+  var s = this.state, self = this;
+  var cats = ['All','Mortgage','HELOC','Auto','Personal','Student refi'].map(function(c){ var on = s.cat===c; return { label:c, on:on, bg: on?'#EFE4C8':'#FFFFFF', border: on?'#D7C397':'#DCE4EF', pick:function(){ self.setState({cat:c}); } }; });
+  var full = s.page==='rates';
+  var allRows = LROWS.map(function(x){ return {cat:x[0], lender:x[1], channel:x[2], loan:x[3], type:x[4], rate:x[5], apr:x[6], aprN:parseFloat(x[6]), fees:x[7], basis:x[8], src:x[9], url:x[10], date:x[11]}; });
+  var rows = allRows.filter(function(r){ return s.cat==='All' || r.cat===s.cat; });
+  if (s.cat==='All' && !full){ var seen={}; rows = allRows.filter(function(r){ if (seen[r.cat]) return false; seen[r.cat]=1; return true; }); }
+  var bcat = {Mortgage:'m30', HELOC:'heloc', Auto:'auto', Personal:'personal'}[s.cat];
+  var bm = bcat ? BENCH.find(function(x){ return x[0]===bcat; }) : null;
+  var lowest = rows.length ? rows.reduce(function(a,b){ return b.aprN<a.aprN?b:a; }) : null;
+  var rt = { full: full, asOf: ASOF, title: full?'Real rates from US lenders':'Today\'s rates from real lenders', sub: full?'Published rates with APR, points, fees and the assumptions behind each one, linked to the source.':'Published rates from US lenders, with APR and the assumptions behind each rate.',
+   stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lowest APR',v:lowest?lowest.apr:'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'},(s.page==='rates'?{k:'Rovia Borrow',v:'2.9%',s:'Against your RSUs and stocks'}:null)].filter(Boolean),
+   foot: 'Advertised "as low as" rates for well-qualified borrowers. Your rate depends on credit, loan amount and other factors.',
+   moreLabel: full ? 'Is my rate good? ↓' : 'See all rates and details →',
+   more: full ? function(){ var el=document.getElementById('check'); if (el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth'}); } : function(){ nav('rates'); } };
+  var P = PRODUCTS[s.product]; var bandAdj = (BANDS.find(function(b){ return b[0]===s.band; })||BANDS[1])[2];
+  var stAdj = 0;
+  var typical = P.base;
+  var my = parseFloat(s.myRate); if (isNaN(my)) my = typical;
+  var dd = my - typical; var pct = '';
+  var diffTxt = Math.abs(dd) < 0.005 ? 'Same as the national average' : Math.abs(dd).toFixed(2)+' points '+(dd<0?'below':'above')+' the national average';
+  var bm2 = BENCH.find(function(b){ return b[0]===s.product; }); var avgSrc = bm2 ? bm2[3] : '';
+  var verdict, vfg;
+  if (dd<=-0.25){ verdict='Below average'; vfg='#2F6E49'; } else if (dd<0.25){ verdict='About average'; vfg='#5C6879'; } else { verdict='Above average, worth shopping around'; vfg='#9D4A3A'; }
+  var save = pmt(my,P.n,P.amt) - pmt(typical,P.n,P.amt);
+  var saveLine = save > 1 ? 'At the average rate you would pay about $'+Math.round(save).toLocaleString('en-US')+' less a month on $'+P.amt.toLocaleString('en-US')+'.' : 'Your quote is at or below the average.';
+  // Rovia savings in the rate check
+  var rvMo = pmt(my,P.n,P.amt) - pmt(RV,P.n,P.amt);
+  var rvCheck = rvMo > 1 ? 'With Rovia Borrow at 2.9%, you would pay about '+usd(rvMo)+' less a month on '+usd(P.amt)+', or '+usd(rvMo*P.n)+' over the loan.' : 'Your rate is already below Rovia Borrow\'s 2.9%.';
+  // calculators
+  function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
+  var go = {}; ['home','rates','tools','borrow','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All'}:{})); }; });
+  var navc = {}; ['rates','tools','borrow','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
+  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', borrow:s.page==='borrow', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='home'||s.page==='rates', cta:s.page==='rates'||s.page==='borrow', blogSec:s.page==='home'||s.page==='blog'};
+  var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Student refi rates','Student refi']].map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
+  var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
+  ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
+  on.fConsent = function(e){ var f=Object.assign({}, self.state.f); f.consent=e.target.checked; self.setState({f:f}); };
+  var toolTabs = [['save','Savings vs every loan'],['pay','Monthly payment'],['refi','Refinance savings'],['port','Borrow against RSUs and stocks']].map(function(t){ var o=s.tool===t[0]; return {label:t[1], on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({tool:t[0]}); }}; });
+  function bars(aLab, aVal, bLab, bVal){ var mx=Math.max(aVal,bVal,1); return { a:{label:aLab, val:usd(aVal), w:Math.max(2,aVal/mx*100)+'%'}, b:{label:bLab, val:usd(bVal), w:Math.max(2,bVal/mx*100)+'%'} }; }
+  var sa=Math.max(0,num(s.saveAmt,0)), sn=Math.max(1,Math.round(num(s.saveYrs,5)))*12, rvp=pmt(RV,sn,sa), rvi=rvp*sn-sa;
+  var svRows = LOANS.map(function(L){ var p=pmt(L[2],sn,sa), it=p*sn-sa; return {key:L[0], label:L[1], r:L[2], p:p, it:it, d:it-rvi}; });
+  var maxD = Math.max.apply(null, svRows.map(function(x){ return x.d; }).concat([1]));
+  var sv={ head:'On '+usd(sa)+' over '+(sn/12)+' years', rows: svRows.map(function(x){ var on=x.key===s.saveAlt; return {label:x.label, rate:x.r.toFixed(2)+'%', w:Math.max(0,x.d/maxD*100)+'%', save: x.d>0?usd(x.d):'—', saveMo: x.d>0?usd(x.p-rvp)+' less a month':'', bg: on?'#F5EEDC':'transparent', pick:function(){ self.setState({saveAlt:x.key}); }}; }) };
+  var cmp;
+  if (s.tool==='save'){
+   var X = svRows.find(function(x){ return x.key===s.saveAlt; }) || svRows[1];
+   var bb = bars(X.label+' at '+X.r.toFixed(2)+'%: total interest', X.it, 'Rovia Borrow at 2.9%: total interest', rvi);
+   cmp = {label:'Rovia Borrow saves you', save: usd(Math.max(0,X.d)), saveSub: 'in interest versus a '+X.label.toLowerCase()+', borrowing '+usd(sa)+' over '+(sn/12)+' years. That\'s '+usd(X.p-rvp)+' less every month.', a:bb.a, b:bb.b, barNote: X.it>0 ? 'You pay '+Math.round(Math.max(0,X.d)/X.it*100)+'% less interest.' : '',
+    lines:[{k:'Monthly payment, '+X.label.toLowerCase(),v:usd(X.p),c:'#26334B'},{k:'Monthly payment, Rovia Borrow',v:usd(rvp),c:'#9D7A33'},{k:'Total repaid, '+X.label.toLowerCase(),v:usd(X.p*sn),c:'#26334B'},{k:'Total repaid, Rovia Borrow',v:usd(rvp*sn),c:'#9D7A33'}], note:''};
+  } else if (s.tool==='pay'){
+   var a=Math.max(0,num(s.payAmt,0)), r=Math.max(0,num(s.payRate,0)), n=Math.max(1,Math.round(num(s.payYrs,30)))*12;
+   var mo=pmt(r,n,a), intr=Math.max(0,mo*n-a), rmo=pmt(RV,n,a), rint=Math.max(0,rmo*n-a), d=intr-rint;
+   var bb = bars('Your loan at '+r.toFixed(2)+'%: total interest', intr, 'Rovia Borrow at 2.9%: total interest', rint);
+   cmp = {label: d>0?'Rovia Borrow saves you':'Your rate is already low', save: usd(Math.max(0,d)), saveSub: d>0 ? 'over '+(n/12)+' years on '+usd(a)+'. Your payment drops from '+usd(mo)+' to '+usd(rmo)+' a month.' : 'Your rate is at or below Rovia Borrow\'s 2.9%.', a:bb.a, b:bb.b, barNote:'',
+    lines:[{k:'Your monthly payment',v:usd(mo),c:'#26334B'},{k:'Monthly with Rovia Borrow',v:usd(rmo),c:'#9D7A33'},{k:'Less every month',v:usd(Math.max(0,mo-rmo)),c:'#2F6E49'}], note:''};
+  } else if (s.tool==='refi'){
+   var b=Math.max(0,num(s.refiBal,0)), c1=num(s.refiCur,0), c2=num(s.refiNew,0), n2=Math.max(1,Math.round(num(s.refiYrs,27)))*12, cost=Math.max(0,num(s.refiCost,0));
+   var p1=pmt(c1,n2,b), p2=pmt(c2,n2,b), pr=pmt(RV,n2,b), i1=p1*n2-b, i2=p2*n2-b+cost, ir=pr*n2-b, msv=p1-p2, be=msv>0?Math.ceil(cost/msv):0;
+   var bb = bars('Keep your loan at '+c1.toFixed(2)+'%: interest left', i1, 'Rovia Borrow at 2.9%: interest', ir);
+   cmp = {label: i1>ir?'Rovia Borrow saves you':'Your current rate is already low', save: usd(Math.max(0,i1-ir)), saveSub: 'versus keeping your current loan, over the '+(n2/12)+' years left. A regular refinance at '+c2.toFixed(2)+'% saves '+usd(Math.max(0,i1-i2))+' after closing costs.', a:bb.a, b:bb.b, barNote:'',
+    lines:[{k:'Current payment',v:usd(p1),c:'#26334B'},{k:'Refinance at '+c2.toFixed(2)+'%',v:usd(p2)+(msv>0?' · break even in '+be+' mo':''),c:'#26334B'},{k:'Rovia Borrow at 2.9%',v:usd(pr),c:'#9D7A33'},{k:'Less every month with Rovia Borrow',v:usd(Math.max(0,p1-pr)),c:'#2F6E49'}],
+    note: (msv>0 && be>n2) ? 'With a regular refinance, closing costs take longer to recover than the years left on the loan.' : ''};
+  } else {
+   var v=Math.max(0,num(s.portVal,0)), am=Math.max(0,num(s.portAmt,0)), alt=num(s.portAlt,11.9), y=Math.max(1,Math.round(num(s.portYrs,3)));
+   var ltv=v>0?am/v*100:0, ri=am*RV/100*y, ai=am*alt/100*y;
+   var altLabel=(ALTS.find(function(x){ return x[0]===s.portAlt; })||ALTS[0])[1].split(',')[0];
+   var bb = bars(altLabel+' at '+alt.toFixed(2)+'%: interest over '+y+' yr', ai, 'Rovia Borrow at 2.9%: interest over '+y+' yr', ri);
+   cmp = {label:'Rovia Borrow saves you', save: usd(Math.max(0,ai-ri)), saveSub:'over '+y+' year'+(y>1?'s':'')+' on '+usd(am)+', and your '+usd(v)+' stays invested.', a:bb.a, b:bb.b, barNote:'Simple interest on the full amount, no repayments during the term.',
+    lines:[{k:'Saved each year',v:usd((ai-ri)/y),c:'#2F6E49'},{k:'Share of portfolio borrowed',v:ltv.toFixed(0)+'%',c:'#26334B'}],
+    note: ltv>50 ? 'Borrowing more than half your portfolio raises the risk of a margin call if markets fall.' : ''};
+  }
+  // interest form
+  var f=s.f, tried=s.tried||{}, use=USES.find(function(u){ return u.v===f.use; });
+  var needsCur=!!(use&&use.cur);
+  var digits=(f.phone||'').replace(/\D/g,'');
+  var errs={
+   name: f.name.trim().length<2?'Enter your full name.':'',
+   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())?'':'Enter a valid email.',
+   phone: (digits.length===10||(digits.length===11&&digits[0]==='1'))?'':'Enter a 10-digit US number.',
+   state: f.state?'':'Choose your state.',
+   band: f.band?'':'Choose a range.',
+   income: num(f.income,0)>0?'':'Enter your yearly income.',
+   use: f.use?'':'Choose what the money is for.',
+   amt: num(f.amt,0)>0?'':'Enter an amount.',
+   cur: (!needsCur || (num(f.cur,-1)>0 && num(f.cur,-1)<40))?'':'Enter your current rate, for example 7.25.',
+   consent: f.consent?'':'Please agree so we can contact you.'
+  };
+  var stepKeys={1:['name','email','phone','state'],2:['band','income'],3:['use','amt','cur','consent']};
+  var e={}; Object.keys(errs).forEach(function(k){ var show=tried[k]?errs[k]:''; e[k]=show; e[k+'B']=show?'#C98B7B':'#DCE4EF'; });
+  var step=s.step;
+  function next(){ var ks=stepKeys[step]; var t=Object.assign({}, tried); ks.forEach(function(k){ t[k]=true; }); var bad=ks.some(function(k){ return errs[k]; }); if (bad){ self.setState({tried:t}); return; } if (step<3) self.setState({step:step+1, tried:t}); else self.setState({mode:'done', tried:t}); }
+  var stName=(ST.find(function(x){ return x[0]===f.state; })||[0,'your state'])[1];
+  var amtN=num(f.amt,0), base=needsCur?num(f.cur,use?use.bench:11.9):(use?use.bench:11.9);
+  var yrSave=amtN*(base-RV)/100;
+  var done={ first:(f.name.trim().split(/\s+/)[0]||'there'), email:f.email.trim(), state:stName,
+   save: yrSave>0 ? usd(yrSave)+' a year' : usd(0),
+   saveSub: yrSave>0 ? 'Less interest on '+usd(amtN)+' at 2.9% than at '+base.toFixed(2)+'%'+(needsCur?', your current rate.':', the latest US average for this use.') : 'Your current rate is already below 2.9%.',
+   lines:[{k:'Amount',v:usd(amtN)},{k:'Rovia Borrow rate',v:'2.90%'},{k:needsCur?'Your current rate':'US average for this use',v:base.toFixed(2)+'%'}] };
+  function openPost(id){ return function(){ nav('blog',{post:id, quiz:null, showScript:false}); }; }
+  var LES = POSTS.map(function(p){ var m=LMETA[p.id]||{}; return Object.assign({}, p, m); }).concat(NEWL);
+  var MI = {}; MODULES.forEach(function(m,i){ MI[m[0]]=i; });
+  LES.sort(function(a,b){ return (MI[a.mod]-MI[b.mod]) || (a.ord-b.ord); });
+  LES.forEach(function(l,i){ l.n=i+1; });
+  function saveLP(d,q){ try { window.localStorage.setItem('lr101', JSON.stringify({done:d, qa:q})); } catch(err){} }
+  var done=s.done||{}, qa=s.qa||{};
+  function setDone(id,v){ var d=Object.assign({},done); if(v) d[id]=true; else delete d[id]; saveLP(d,qa); return d; }
+  function quizState(mod){ var Q=QUIZ[mod], a=qa[mod]||[]; var ans=Q.filter(function(q,i){ return a[i]!=null; }).length, ok=Q.filter(function(q,i){ return a[i]===q[2]; }).length; return {ans:ans, ok:ok, n:Q.length, passed: ans===Q.length && ok>=2}; }
+  function openQuiz(mod){ return function(){ nav('blog',{post:null, quiz:mod}); }; }
+  var lrows=[]; var lmods=[]; var doneCount=0, passCount=0;
+  LES.forEach(function(l){ if(done[l.id]) doneCount++; });
+  MODULES.forEach(function(m,mi){ var ls=LES.filter(function(l){ return l.mod===m[0]; }); var md=ls.filter(function(l){ return done[l.id]; }).length; var qs=quizState(m[0]); if(qs.passed) passCount++;
+   lrows.push({isMod:true, isLesson:false, isQuiz:false, num:mi+1, title:m[1], desc:m[2], prog:md+' of '+ls.length+' lessons done'+(qs.passed?' · quiz passed':''), anchor:'mod-'+m[0], open:null, short:'', mins:'', mark:'', markBg:'', markFg:''});
+   lmods.push({num:mi+1, title:m[1], desc:m[2], count:ls.length, first:ls[0].title, prog: md? md+' of '+ls.length+' lessons done' : ls.length+' lessons', open:function(){ nav('blog',{post:null, quiz:null}); }});
+   ls.forEach(function(l,li){ var d=!!done[l.id]; lrows.push({isMod:false, isLesson:true, isQuiz:false, num:(mi+1)+'.'+(li+1), title:l.title, short:l.short, mins:l.mins, anchor:'', desc:'', prog:'', mark:d?'✓':'', markBg:d?'#2F6E49':'#FFFFFF', markFg:'#FFFFFF', open:openPost(l.id)}); });
+   lrows.push({isMod:false, isLesson:false, isQuiz:true, num:'', title:'Module '+(mi+1)+' quiz · '+qs.n+' questions', short: qs.passed?'Passed, '+qs.ok+' of '+qs.n+' correct':(qs.ans?qs.ok+' of '+qs.n+' correct so far':'Check what you learned'), mins:'', anchor:'', desc:'', prog:'', mark: qs.passed?'✓':'?', markBg: qs.passed?'#2F6E49':'#F5EEDC', markFg: qs.passed?'#FFFFFF':'#9D7A33', open:openQuiz(m[0])});
+  });
+  var nextL = LES.find(function(l){ return !done[l.id]; });
+  var learn = {count:LES.length, rows:lrows, mods:lmods, doneCount:doneCount, passCount:passCount, modCount:MODULES.length, pct:Math.round(doneCount/LES.length*100)+'%',
+   started: doneCount>0, badge: passCount===MODULES.length, contLabel: nextL ? (doneCount? 'Continue: ':'Start: ')+nextL.title : 'Review any lesson', cont: nextL ? openPost(nextL.id) : openPost(LES[0].id),
+   reset:function(){ saveLP({},{}); self.setState({done:{}, qa:{}}); }};
+  var cur = s.page==='blog' && !s.quiz ? LES.find(function(p){ return p.id===s.post; }) : null;
+  var post;
+  function calcVals(id){ var C=CALCS[id]; if(!C) return {has:false, t:'', ins:[], big:'', sub:'', lines:[]}; var v={};
+   var ins=C.ins.map(function(x){ var key=id+'.'+x[0]; var raw=(s.calcv&&s.calcv[key]!=null)?s.calcv[key]:x[2]; v[x[0]]=num(raw,num(x[2],0)); return {label:x[1], value:raw, id:'c-'+id+'-'+x[0], set:function(e){ var c=Object.assign({},s.calcv); c[key]=e.target.value; self.setState({calcv:c}); }}; });
+   var o; try { o=C.f(v); } catch(err){ o={big:'—',sub:'',lines:[]}; }
+   return {has:true, t:C.t, ins:ins, big:o.big, sub:o.sub, lines:o.lines.map(function(l){ return {k:l[0], v:l[1]}; })}; }
+  function infoVals(id){ var I=INFO[id]; if(!I) return {has:false, t:'', isBars:false, isStack:false, isSteps:false, items:[]};
+   var mx=Math.max.apply(null,I.items.map(function(x){ return x[1]||0; })), sum=I.items.reduce(function(a,x){ return a+(x[1]||0); },0);
+   return {has:true, t:I.t, isBars:I.type==='bars', isStack:I.type==='stack', isSteps:I.type==='steps', items:I.items.map(function(x,i){ return {label:x[0], disp: I.type==='steps'?x[1]:x[2], w: I.type==='bars'?Math.max(4,Math.round(x[1]/mx*100))+'%':(I.type==='stack'?(x[1]/sum*100).toFixed(1)+'%':''), color:x[3]||'#26334B', n:i+1}; })}; }
+  if (cur){ var ci=LES.indexOf(cur), pv=LES[ci-1], nx=LES[ci+1], mo=MODULES[MI[cur.mod]]; var isDone=!!done[cur.id]; var lastInMod = !nx || nx.mod!==cur.mod;
+   post = {id:cur.id, title:cur.title, short:cur.short, n:cur.n, modNum:MI[cur.mod]+1, modTitle:mo[1], pub:cur.pub, upd:cur.upd, mins:cur.mins+' min read', keys:cur.keys.map(function(k){ return {t:k}; }), src:cur.src.map(function(x){ return {t:x[0], u:x[1]}; }),
+    blocks: cur.body.map(function(b){ return {isH:b[0]==='h', isP:b[0]==='p', t:b[1]}; }),
+    video: ((typeof VIDEOS!=='undefined' && VIDEOS[cur.id]) || '')+'#t=0.5', calc: calcVals(cur.id), info: infoVals(cur.id), script: (typeof SCRIPTS!=='undefined' && SCRIPTS[cur.id]) || videoScript(cur), showScript: !!s.showScript, toggleScript:function(){ self.setState({showScript:!s.showScript}); }, scriptLabel: s.showScript?'Hide the script':'Read the video script',
+    isDone:isDone, doneLabel: isDone?'✓ Lesson complete':'Mark lesson complete', doneBg: isDone?'#2F6E49':'#E5D5AE', doneFg: isDone?'#FFFFFF':'#26334B', toggleDone:function(){ self.setState({done:setDone(cur.id,!isDone)}); },
+    lastInMod:lastInMod, quizLabel:'Take the Module '+(MI[cur.mod]+1)+' quiz →', openQuiz: function(){ var d=setDone(cur.id,true); self.setState({done:d}); openQuiz(cur.mod)(); },
+    hasPrev:!!pv, hasNext:!!nx, prev: pv?{title:pv.title, open:openPost(pv.id)}:{title:'',open:null}, next: nx?{title:nx.title, open:function(){ var d=setDone(cur.id,true); self.setState({done:d}); openPost(nx.id)(); }}:{title:'',open:null}};
+  } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null}};
+  var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
+  if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
+   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
+    retry:function(){ var q=Object.assign({},qa); delete q[qm]; saveLP(done,q); self.setState({qa:q}); },
+    nextLabel: nm ? 'Next: Module '+(qmi+2)+', '+nm[1]+' →' : 'Back to the course →', next: nm ? openPost(LES.find(function(l){ return l.mod===nm[0]; }).id) : function(){ nav('blog',{post:null, quiz:null}); },
+    qs: Q.map(function(q,qi){ var pick=a[qi]; var answered=pick!=null;
+     function opt(oi){ var isPick=pick===oi, isRight=q[2]===oi; return {t:q[1][oi], bg: answered ? (isRight?'#E7F1EA':(isPick?'#F6E4DF':'#FFFFFF')) : '#FFFFFF', border: answered ? (isRight?'#2F6E49':(isPick?'#9D4A3A':'#E6EAF0')) : '#DCE4EF',
+      pick:function(){ if(answered) return; var q2=Object.assign({},qa); var arr=(q2[qm]||[]).slice(); arr[qi]=oi; q2[qm]=arr; saveLP(done,q2); self.setState({qa:q2}); }}; }
+     return {n:qi+1, q:q[0], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
+  }
+  var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans'];
+  var sc = s.storyCat||'All';
+  var storyCats = SCATS.map(function(c){ var o=sc===c; return {label:c, on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({storyCat:c}); }}; });
+  function storyVals(t){ var L=LES.find(function(l){ return l.id===t.lesson; });
+   return {cat:t.cat, title:t.title, who:t.who, before:t.before, after:t.after, result:t.result, resultSub:t.resultSub, situation:t.situation, d1:t.did[0], d2:t.did[1], d3:t.did[2],
+    lessonTitle:L?L.title:'', lessonOpen:openPost(t.lesson), open:function(){ nav('stories',{storyCat:'All'}); }}; }
+  var storyList = STORIES.filter(function(t){ return sc==='All' || t.cat===sc; }).map(storyVals);
+  var storyTeaser = ['s-card','s-heloc','s-shop'].map(function(id){ return storyVals(STORIES.find(function(t){ return t.id===id; })); });
+  return {
+   author: AUTHOR, disclose: DISCLOSE,
+   learn: learn, post: post, blogList: !cur && !quiz.show, blogReader: !!cur, quiz: quiz, closePost: function(){ self.setState({post:null, quiz:null}); },
+   storyCats: storyCats, storyList: storyList, storyTeaser: storyTeaser, storyCount: STORIES.length,
+   on: on, toolTabs: toolTabs, cmp: cmp, saveAlt: s.saveAlt, loanOptions: LOANS.map(function(L){ return {v:L[0], label:L[1]+', '+L[2].toFixed(2)+'%'}; }), isSave: s.tool==='save', notSave: s.tool!=='save', sv: sv, saveAmt:s.saveAmt, saveYrs:s.saveYrs, isPay: s.tool==='pay', isRefi: s.tool==='refi', isPort: s.tool==='port',
+   payAmt:s.payAmt, payRate:s.payRate, payYrs:s.payYrs, refiBal:s.refiBal, refiCur:s.refiCur, refiNew:s.refiNew, refiYrs:s.refiYrs, refiCost:s.refiCost, portVal:s.portVal, portAmt:s.portAmt, portAlt:s.portAlt, portYrs:s.portYrs,
+   altOptions: ALTS.map(function(x){ return {v:x[0], label:x[1]}; }),
+   toolSave:function(){ nav('tools',{tool:'save'}); }, toolPay:function(){ nav('tools',{tool:'pay'}); }, toolRefi:function(){ nav('tools',{tool:'refi'}); }, toolPort:function(){ nav('tools',{tool:'port'}); },
+   rvCheck: rvCheck, pitchSave: usd(50000*(11.9-RV)/100),
+   benchCards: BENCH.map(function(b){ return {label:b[1], rate:b[2].toFixed(2)+'%', save:'Rovia Borrow is '+(b[2]-RV).toFixed(2)+' points lower', src:b[3], url:b[4]}; }),
+   go: go, nav: navc, pg: pg, menuRates: menuRates, rt: rt, glossary: GLOSSARY.map(function(g){ return {k:g[0], v:g[1]}; }), method: METHOD,
+   bwCompare: [['22.36%','Credit card'],['11.90%','Personal loan'],['7.48%','HELOC'],['7.21%','30-yr mortgage']].map(function(x){ return {rate:x[0], label:x[1]}; }),
+   bwSteps: [{n:'1',t:'Tell us what you hold',d:'Share your RSUs, stocks and ETFs and how much you want to borrow. It takes about 2 minutes and does not touch your credit.'},{n:'2',t:'We set up the loan',d:'Rovia structures the borrowing as a box spread against your portfolio, so you get one fixed rate and one repayment date.'},{n:'3',t:'Cash lands, shares stay',d:'You get the cash and keep every share invested. Repay at the end of the term, or earlier if you want.'}],
+   bwRisks: ['Your portfolio is the collateral. If markets fall sharply you may need to add funds or reduce the loan.','Keeping the loan well below half your portfolio value lowers that risk.','Box spreads use exchange-listed options. Read the options disclosure document before you borrow.'],
+   openBox: function(){ nav('blog',{post:'box'}); },
+   showPitch: s.page==='rates', showBorrowCta: s.page==='borrow' && s.mode==='pitch', showSteps: s.page==='borrow' && s.mode==='form', showDone: s.page==='borrow' && s.mode==='done',
+   openForm:function(){ nav('borrow',{mode: self.state.mode==='done'?'done':'form'}); setTimeout(function(){ var el=document.getElementById('portfolio'); if (el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); },
+   closeForm:function(){ self.setState({mode:'pitch'}); },
+   resetForm:function(){ self.setState({mode:'form', step:1}); },
+   step: step, stepName: STEPS[step-1][0], stepTitle: STEPS[step-1][1], isStep1: step===1, isStep2: step===2, isStep3: step===3,
+   stepBars: [1,2,3].map(function(i){ return {bg: i<=step?'#C8AB64':'#ECEAE3'}; }),
+   back:function(){ if (step>1) self.setState({step:step-1}); else self.setState({mode:'pitch'}); }, backFg: '#5C6879',
+   next: next, nextLabel: step<3?'Continue':'Submit',
+   f: f, e: e, needsCur: needsCur, useOptions: USES.map(function(u){ return {v:u.v, label:u.label}; }), done: done,
+   menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
+   productOptions: Object.keys(PRODUCTS).map(function(k){ return { v:k, label:PRODUCTS[k].label }; }),
+   stateOptions: ST.slice().sort(function(a,b){ return a[1]<b[1]?-1:1; }).map(function(x){ return { v:x[0], label:x[1] }; }),
+   bandOptions: BANDS.map(function(b){ return { v:b[0], label:b[1] }; }),
+   product: s.product, cstate: s.cstate, band: s.band, myRate: s.myRate,
+   setProduct: function(e){ self.setState({product:e.target.value}); },
+   setCState: function(e){ self.setState({cstate:e.target.value, st:e.target.value}); },
+   setBand: function(e){ self.setState({band:e.target.value}); },
+   heroGo: function(){ nav('rates',{cat:{m30:'Mortgage',m15:'Mortgage',heloc:'HELOC',auto:'Auto',personal:'Personal'}[s.product]||'All'}); },
+   setMyRate: function(e){ self.setState({myRate:e.target.value}); },
+   stats: [['7.21%','30-yr fixed'],['7.48%','HELOC'],['7.54%','New car, 60 mo'],['11.90%','Personal loan']].map(function(t){ return { rate:t[0], label:t[1] }; }),
+   cats: cats, rows: rows,
+   verdict: verdict, verdictFg: vfg, diffTxt: diffTxt, avgSrc: avgSrc, typical: pc(typical), saveLine: saveLine,
+   showNudge: !!P.nudge && my > 7.5,
+   threads: [
+    {title:'Got 6.1% on a 30-yr from a credit union in Ohio, 760 score. Good?', meta:'First home · Ohio · 24 replies'},
+    {title:'Dealer offered 9.9% on a used car, my credit union said 7.2%', meta:'Car loans · Georgia · 41 replies'},
+    {title:'Is a cash-out refi at 6.8% worth it to clear card debt?', meta:'Refinancing · Texas · 18 replies'}
+   ],
+   articles: [
+    {title:'APR vs. interest rate: what the headline rate hides', meta:'Lending 101 · 6 min read'},
+    {title:'Why mortgage rates differ from state to state', meta:'By place · 7 min read'},
+    {title:'Box spreads explained: borrowing against a portfolio', meta:'Borrowing against investments · 9 min read'}
+   ]
+  };
+ }
+}
+
+;window.__dcMount(Component);
