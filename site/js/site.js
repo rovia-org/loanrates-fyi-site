@@ -719,11 +719,34 @@ class Component extends DCLogic {
   var stepKeys={1:['name','email','phone','state'],2:['band','income'],3:['use','amt','cur','consent']};
   var e={}; Object.keys(errs).forEach(function(k){ var show=tried[k]?errs[k]:''; e[k]=show; e[k+'B']=show?'#C98B7B':'#DCE4EF'; });
   var step=s.step;
-  function next(){ var ks=stepKeys[step]; var t=Object.assign({}, tried); ks.forEach(function(k){ t[k]=true; }); var bad=ks.some(function(k){ return errs[k]; }); if (bad){ self.setState({tried:t}); return; } if (step<3) self.setState({step:step+1, tried:t}); else self.setState({mode:'done', tried:t}); }
+  function next(){ var ks=stepKeys[step]; var t=Object.assign({}, tried); ks.forEach(function(k){ t[k]=true; }); var bad=ks.some(function(k){ return errs[k]; }); if (bad){ self.setState({tried:t}); return; } if (step<3) self.setState({step:step+1, tried:t}); else submit(t); }
+  function submit(t){
+   if (s.sending) return;
+   var lbl=function(list,v){ var x=list.find(function(o){ return o[0]===v; }); return x?x[1]:v; };
+   var payload={ name:f.name.trim(), email:f.email.trim(), phone:f.phone.trim(), state:stName, stateCode:f.state,
+    creditScore: f.band==='na' ? "Doesn't know" : lbl(BANDS,f.band), annualIncome:num(f.income,0),
+    useCase: use?use.label:f.use, amount:num(f.amt,0), currentRate: needsCur?num(f.cur,0):null,
+    consent:!!f.consent, page:(typeof location!=='undefined'?location.href:''), website:'' };
+   var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
+   if (!live){ self.setState({mode:'done', tried:t, sendErr:''}); return; }
+   self.setState({sending:true, sendErr:'', tried:t});
+   var usd0=function(v){ return '$'+Math.round(v).toLocaleString('en-US'); };
+   var msg=['loanrates.fyi sign-up: Rovia Borrow interest','',
+    'Name: '+payload.name,'Email: '+payload.email,'Phone: '+payload.phone,'State: '+payload.state+' ('+payload.stateCode+')',
+    'Credit score: '+payload.creditScore,'Annual household income: '+usd0(payload.annualIncome),'Use: '+payload.useCase,
+    'Amount needed: '+usd0(payload.amount),'Current interest rate: '+(payload.currentRate==null?'n/a':payload.currentRate+'%'),
+    'Agreed Rovia may contact them about Rovia Borrow: Yes','Page: '+payload.page].join('\n');
+   // Same EmailJS service and template as the rovia.one contact forms.
+   fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+     service_id:'service_7zkod5r', template_id:'template_bri60vs', user_id:'IaFmI0mvchoLnhhaG',
+     template_params:{to_name:'Team', from_name:payload.name, from_email:payload.email, phone:payload.phone, country:'United States, '+payload.state, job_title:'', company:'loanrates.fyi', message:msg}})})
+    .then(function(r){ if (r.ok) self.setState({mode:'done', sending:false}); else self.setState({sending:false, sendErr:"We couldn't send your details. Please try again."}); })
+    .catch(function(){ self.setState({sending:false, sendErr:"We couldn't send your details. Check your connection and try again."}); });
+  }
   var stName=(ST.find(function(x){ return x[0]===f.state; })||[0,'your state'])[1];
   var amtN=num(f.amt,0), base=needsCur?num(f.cur,use?use.bench:11.9):(use?use.bench:11.9);
   var yrSave=amtN*(base-RV)/100;
-  var done={ first:(f.name.trim().split(/\s+/)[0]||'there'), email:f.email.trim(), state:stName,
+  var fdone={ first:(f.name.trim().split(/\s+/)[0]||'there'), email:f.email.trim(), state:stName,
    save: yrSave>0 ? usd(yrSave)+' a year' : usd(0),
    saveSub: yrSave>0 ? 'Less interest on '+usd(amtN)+' at 2.9% than at '+base.toFixed(2)+'%'+(needsCur?', your current rate.':', the latest US average for this use.') : 'Your current rate is already below 2.9%.',
    lines:[{k:'Amount',v:usd(amtN)},{k:'Rovia Borrow rate',v:'2.90%'},{k:needsCur?'Your current rate':'US average for this use',v:base.toFixed(2)+'%'}] };
@@ -806,8 +829,8 @@ class Component extends DCLogic {
    step: step, stepName: STEPS[step-1][0], stepTitle: STEPS[step-1][1], isStep1: step===1, isStep2: step===2, isStep3: step===3,
    stepBars: [1,2,3].map(function(i){ return {bg: i<=step?'#C8AB64':'#ECEAE3'}; }),
    back:function(){ if (step>1) self.setState({step:step-1}); else self.setState({mode:'pitch'}); }, backFg: '#5C6879',
-   next: next, nextLabel: step<3?'Continue':'Submit',
-   f: f, e: e, needsCur: needsCur, useOptions: USES.map(function(u){ return {v:u.v, label:u.label}; }), done: done,
+   next: next, nextLabel: step<3?'Continue':(s.sending?'Sending…':'Submit'), sendErr: s.sendErr||'',
+   f: f, e: e, needsCur: needsCur, useOptions: USES.map(function(u){ return {v:u.v, label:u.label}; }), fdone: fdone,
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
    productOptions: Object.keys(PRODUCTS).map(function(k){ return { v:k, label:PRODUCTS[k].label }; }),
    stateOptions: ST.slice().sort(function(a,b){ return a[1]<b[1]?-1:1; }).map(function(x){ return { v:x[0], label:x[1] }; }),
