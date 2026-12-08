@@ -5,7 +5,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!js/|ds/|favicon).*)",
+      "source": "/((?!js/|ds/|og/|favicon).*)",
       "destination": "/"
     }
   ],

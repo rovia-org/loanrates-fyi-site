@@ -1,6 +1,7 @@
 // Usage: node build.mjs <Main.dc.html> <ds/rovia dir> <out dir>
 import fs from 'node:fs';
 import path from 'node:path';
+import { PAGES, SITE } from './pages.mjs';
 const [src, dsDir, out] = process.argv.slice(2);
 const here = path.dirname(new URL(import.meta.url).pathname);
 const html = fs.readFileSync(src, 'utf8');
@@ -33,13 +34,30 @@ fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), p
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
 fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
-fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
+for (const p of PAGES) fs.writeFileSync(path.join(out, p.file), `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>loanrates.fyi | Compare US loan rates</title>
-<meta name="description" content="Compare published US loan rates for mortgages, HELOCs, auto, personal and student loans, with calculators and a free Borrowing 101 course.">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.desc)}">
+<link rel="canonical" href="${SITE}${p.path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.desc)}">
+<meta property="og:url" content="${SITE}${p.path}">
+<meta property="og:image" content="${SITE}/og/${p.key}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(p.head)}: ${esc(p.sub)}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(p.title)}">
+<meta name="twitter:description" content="${esc(p.desc)}">
+<meta name="twitter:image" content="${SITE}/og/${p.key}.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/rovia/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/rovia/colors_and_type.css">
@@ -58,7 +76,7 @@ ${helmet.trim()}
 fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!js/|ds/|favicon).*)', destination: '/' }],
+  rewrites: [{ source: '/((?!js/|ds/|og/|favicon).*)', destination: '/' }],
   headers: [
     { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
