@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/((?!js/|ds/|favicon).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [

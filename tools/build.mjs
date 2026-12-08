@@ -54,7 +54,7 @@ ${helmet.trim()}
 fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!js/|ds/|favicon).*)', destination: '/index.html' }],
+  rewrites: [{ source: '/((?!js/|ds/|favicon).*)', destination: '/' }],
   headers: [
     { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
