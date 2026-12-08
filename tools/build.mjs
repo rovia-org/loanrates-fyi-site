@@ -11,6 +11,10 @@ const helmet = between(body, '<helmet>', '</helmet>');
 body = body.replace('<helmet>' + helmet + '</helmet>', '');
 body = body.replace(/<sc-(if|for)\b/g, '<template data-sc="$1"').replace(/<\/sc-(if|for)>/g, '</template>');
 body = body.replace(/(src|href)="\.\/ds\//g, '$1="/ds/');
+// Canvas uploads (/_blob/<id>) map to files kept in source/ds/rovia/assets.
+const BLOBS = { 'a2d92511ad822fdfde887418c1a75226': '/ds/rovia/assets/shivang-badaya.jpg' };
+const unblob = (t) => t.replace(/\/_blob\/([0-9a-f]+)/g, (x, id) => BLOBS[id] || x);
+body = unblob(body);
 const m = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(html);
 if (!m) throw new Error('no logic script');
 const title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'loanrates.fyi';
@@ -27,7 +31,7 @@ const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
 fs.writeFileSync(cssPath, css);
 fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
-fs.writeFileSync(path.join(out, 'js/site.js'), m[1].replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
+fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
 fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 <html lang="en">
