@@ -758,7 +758,7 @@ var STEPS = [['About you','Tell us who you are'],['Credit and income','Your cred
 // Page addresses: every lesson, quiz, calculator and story has its own URL.
 // The site runtime reads window.__lrRoutes to keep the address bar, title and back button in step.
 function lrSlug(t){ return String(t).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80).replace(/-+$/,''); }
-var CALCS = [
+var CALC_PAGES = [
  ['save','savings-vs-other-loans','Savings vs every loan','How much interest you would save at a lower rate, compared with a personal loan, card, HELOC or other loan.'],
  ['pay','monthly-payment','Monthly payment calculator','Your monthly payment and total interest for any loan amount, rate and term.'],
  ['refi','refinance','Refinance calculator','Whether refinancing saves money after closing costs, and how many months it takes to break even.'],
@@ -774,26 +774,26 @@ var LR_TOP = { home:'/', rates:'/rates', tools:'/calculators', check:'/check', b
 var LR_ROUTES = {
  toPath: function(s){ var b=LR_TOP[s.page]||'/';
   if (s.page==='blog'){ if (s.post && LR_SLUG[s.post]) return b+'/'+LR_SLUG[s.post]; if (s.quiz) return b+'/quiz/'+s.quiz; }
-  if (s.page==='tools' && s.tool){ var c=CALCS.find(function(x){ return x[0]===s.tool; }); if (c) return b+'/'+c[1]; }
+  if (s.page==='tools' && s.tool){ var c=CALC_PAGES.find(function(x){ return x[0]===s.tool; }); if (c) return b+'/'+c[1]; }
   if (s.page==='stories' && s.storyOpen && ST_SLUG[s.storyOpen]) return b+'/'+ST_SLUG[s.storyOpen];
   return b; },
  fromPath: function(path){ var p=(path||'/').replace(/\/+$/,'')||'/', seg=p.split('/').filter(Boolean), o={};
   var top=null; for (var k in LR_TOP) if (LR_TOP[k]==='/'+(seg[0]||'')) top=k; if (!seg.length) top='home';
   if (!top) return null; o.page=top;
   if (top==='blog'){ o.post=null; o.quiz=null; if (seg[1]==='quiz' && seg[2]) o.quiz=seg[2]; else if (seg[1] && LR_BYSLUG[seg[1]]) o.post=LR_BYSLUG[seg[1]]; }
-  if (top==='tools'){ var c=CALCS.find(function(x){ return x[1]===seg[1]; }); o.tool=c?c[0]:''; }
+  if (top==='tools'){ var c=CALC_PAGES.find(function(x){ return x[1]===seg[1]; }); o.tool=c?c[0]:''; }
   if (top==='stories'){ o.storyCat='All'; o.storyOpen = (seg[1] && ST_BYSLUG[seg[1]]) ? ST_BYSLUG[seg[1]] : null; }
   return o; },
  title: function(s){ var t={home:'loanrates.fyi | Compare US loan rates', rates:'Loan rates', tools:'Loan calculators', check:'Check my rate', blog:'Borrowing 101', stories:'Borrower stories'}[s.page]||LR_SITE;
   if (s.page==='blog' && s.post){ var l=LR_LESSONS.find(function(x){ return x.id===s.post; }); if (l) t=l.title; }
   if (s.page==='blog' && s.quiz){ var m=MODULES.find(function(x){ return x[0]===s.quiz; }); if (m) t='Quiz: '+m[1]; }
-  if (s.page==='tools' && s.tool){ var c=CALCS.find(function(x){ return x[0]===s.tool; }); if (c) t=c[2]; }
+  if (s.page==='tools' && s.tool){ var c=CALC_PAGES.find(function(x){ return x[0]===s.tool; }); if (c) t=c[2]; }
   if (s.page==='stories' && s.storyOpen){ var st=STORIES.find(function(x){ return x.id===s.storyOpen; }); if (st) t=st.title; }
   return s.page==='home' ? t : t+' | '+LR_SITE; },
  scrollTarget: function(s){ return (s.page==='stories' && s.storyOpen) ? 'story-'+s.storyOpen : null; },
  // every addressable page, for the static build (one HTML file each, with its own title and description)
  all: function(){ var out=[];
-  CALCS.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', title:c[2]+' | '+LR_SITE, desc:c[3]}); });
+  CALC_PAGES.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', title:c[2]+' | '+LR_SITE, desc:c[3]}); });
   LR_LESSONS.forEach(function(l){ out.push({path:'/learn/'+LR_SLUG[l.id], og:'blog', title:l.title+' | '+LR_SITE, desc:(l.short||l.dek||'').slice(0,300)}); });
   MODULES.forEach(function(m){ out.push({path:'/learn/quiz/'+m[0], og:'blog', title:'Quiz: '+m[1]+' | '+LR_SITE, desc:'Three questions to check what you learned in the Borrowing 101 module '+m[1]+'.'}); });
   STORIES.forEach(function(t){ out.push({path:'/stories/'+ST_SLUG[t.id], og:'stories', title:t.title+' | '+LR_SITE, desc:t.who+' '+t.situation.split('. ')[0]+'.'}); });
@@ -838,8 +838,8 @@ class Component extends DCLogic {
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
   on.fConsent = function(e){ var f=Object.assign({}, self.state.f); f.consent=e.target.checked; self.setState({f:f}); };
-  var calcCur = CALCS.find(function(c){ return c[0]===s.tool; });
-  var calcCards = CALCS.map(function(c){ return {id:c[0], title:c[2], desc:c[3], href:'/calculators/'+c[1], open:function(){ nav('tools',{tool:c[0]}); }}; });
+  var calcCur = CALC_PAGES.find(function(c){ return c[0]===s.tool; });
+  var calcCards = CALC_PAGES.map(function(c){ return {id:c[0], title:c[2], desc:c[3], href:'/calculators/'+c[1], open:function(){ nav('tools',{tool:c[0]}); }}; });
   var toolTabs = [['save','Savings vs every loan'],['pay','Monthly payment'],['refi','Refinance savings'],['port','Borrow against investments']].map(function(t){ var o=s.tool===t[0]; return {label:t[1], on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({tool:t[0]}); }}; });
   function bars(aLab, aVal, bLab, bVal){ var mx=Math.max(aVal,bVal,1); return { a:{label:aLab, val:usd(aVal), w:Math.max(2,aVal/mx*100)+'%'}, b:{label:bLab, val:usd(bVal), w:Math.max(2,bVal/mx*100)+'%'} }; }
   var CR=Math.max(0,num(s.cmpRate,6.5)), CRL=CR.toFixed(2)+'%';
