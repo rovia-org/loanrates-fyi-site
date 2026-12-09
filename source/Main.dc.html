@@ -498,6 +498,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <label for="ck-file" class="btn-gold" style="padding: 10px 22px; font-size: 15px; margin-top: 4px">{{ck.chooseLabel}}</label>
 <input id="ck-file" type="file" accept="{{ck.accept}}" onChange="{{ck.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
 <sc-if value="{{ck.upMsg}}" hint-placeholder-val="{{ '' }}"><div role="status" style="font-size: 14px; line-height: 1.5; color: {{ck.upFg}}; max-width: 560px">{{ck.upMsg}}</div></sc-if>
+<sc-if value="{{ck.savedMsg}}" hint-placeholder-val="{{ '' }}"><div aria-live="polite" style="font-size: 14px; font-weight: 600; line-height: 1.5; color: {{ck.savedFg}}; max-width: 560px">{{ck.savedMsg}}</div></sc-if>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; color: #8A847A; font-size: 14px"><span class="rule"></span>or enter your numbers<span class="rule r"></span></div>
 </sc-if>
@@ -1865,11 +1866,19 @@ class Component extends DCLogic {
   var ckShareOn = !!(CK_DOC_P && ckUp && ckUp.st!=='err');
   function ckSaveDoc(f){
    if (!f || !CK_DOC_URL) return Promise.resolve('');
-   if (f.size > 10*1024*1024) return Promise.resolve('');
-   return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=function(){ res(''); }; r.readAsDataURL(f); })
-    .then(function(b64){ if (!b64) return '';
+   // Phone camera photos can be large or HEIC: when the browser can draw the photo, send it as a
+   // JPEG at most 2400px on its long side. Otherwise send the file as it is (up to 10 MB).
+   var shrink = function(){ if (!/^image\//i.test(f.type||'') && !/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||'')) return Promise.resolve(null);
+    return new Promise(function(res){ var u=URL.createObjectURL(f), im=new Image(); var t=setTimeout(function(){ res(null); }, 15000);
+     im.onload=function(){ clearTimeout(t); try { var k=Math.min(1, 2400/Math.max(im.naturalWidth, im.naturalHeight)); if (k===1 && f.size<3*1024*1024 && /jpe?g|png/i.test(f.type||'')){ URL.revokeObjectURL(u); res(null); return; }
+       var c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); var x=c.getContext('2d'); x.fillStyle='#FFFFFF'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u);
+       res({b64:c.toDataURL('image/jpeg',0.85).split(',')[1], mime:'image/jpeg', name:(f.name||'photo').replace(/\.[^.]+$/,'')+'.jpg'}); } catch(err){ res(null); } };
+     im.onerror=function(){ clearTimeout(t); URL.revokeObjectURL(u); res(null); }; im.src=u; }); };
+   var raw = function(){ if (f.size > 10*1024*1024) return Promise.resolve(null); return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res({b64:String(r.result).split(',')[1]||'', mime:f.type||'', name:f.name||''}); }; r.onerror=function(){ res(null); }; r.readAsDataURL(f); }); };
+   return shrink().then(function(o){ return o || raw(); })
+    .then(function(o){ if (!o || !o.b64) return ''; var b64=o.b64;
      // text/plain keeps this a simple request, which the Apps Script web app accepts from the browser.
-     return fetch(CK_DOC_URL,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({data:b64, mime:f.type||'', name:f.name||'', product:ckDef?ckDef.label:'', email:ckEmail})})
+     return fetch(CK_DOC_URL,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({data:b64, mime:o.mime, name:o.name, product:ckDef?ckDef.label:'', email:ckEmail})})
       .then(function(r){ return r.json(); }).then(function(j){ return (j && j.ok && j.url) ? j.url : ''; }); })
     .catch(function(){ return ''; });
   }
@@ -1912,10 +1921,11 @@ class Component extends DCLogic {
   function ckUpload(file){ if (!file || !ckP) return; var prod=ckP;
    var isPdf=/pdf/i.test(file.type||'') || /\.pdf$/i.test(file.name||''), isImg=/^image\//i.test(file.type||'') || /\.(jpe?g|png|heic|heif|webp)$/i.test(file.name||'');
    // With Drive storage on, every PDF or photo is kept for the team to review, even when its numbers can't be read.
-   var keep=!!CK_DOC_URL, kept=' We\u2019ve saved it for our team to review.';
+   var keep=!!CK_DOC_URL, kept='';
    if (!isPdf && !(keep && isImg)){ self.setState({ckUp:{st:'err', msg: keep?'Please choose a PDF or a photo (JPG, PNG or HEIC).':'Please choose a PDF file.'}}); return; }
-   if (keep && file.size > 10*1024*1024){ self.setState({ckUp:{st:'err', msg:'That file is over 10 MB. Please choose a smaller one.'}}); return; }
+   if (keep && file.size > (isPdf?10:40)*1024*1024){ self.setState({ckUp:{st:'err', msg:'That file is over 10 MB. Please choose a smaller one.'}}); return; }
    CK_FILE=file; CK_DOC_P = keep ? ckSaveDoc(file) : null;
+   if (CK_DOC_P){ var mine=CK_DOC_P; self.setState({ckSaved:'saving'}); mine.then(function(link){ if (CK_DOC_P===mine) self.setState({ckSaved: link?'ok':'fail'}); }); }
    if (!isPdf){ self.setState({ckUp:{st:'kept', msg:'Got your photo.'+kept+' You can continue now. Adding your numbers below is optional and gets you a faster answer.'}}); return; }
    self.setState({ckUp:{st:'reading', msg:'Reading your document\u2026'}});
    var miss=function(m){ self.setState({ckUp: keep?{st:'kept', msg:'We couldn\u2019t read the numbers from this file.'+kept+' You can continue now. Adding your numbers below is optional and gets you a faster answer.'}:{st:'err', msg:m}}); };
@@ -1923,7 +1933,7 @@ class Component extends DCLogic {
      if (!raw){ miss('This doesn\u2019t look like a '+CK_DOC[prod][0]+'. Enter your numbers below instead.'); return; }
      var vals=ckFit(prod, raw), keys=Object.keys(vals); if (!keys.length){ miss('We couldn\u2019t find your loan numbers in this file. Enter them below instead.'); return; }
      var v=Object.assign({}, self.state.ckV||{}, vals); self.__ckV=v;
-     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(keep?'We\u2019ve saved a copy for our team to review.':'Your name, address and account numbers were left out, and the file never left your device.')+(keep?' Check the green fields. The rest are optional, since we have your document.':' Check the green fields, then fill in the rest.')}}); })
+     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(keep?'':'Your name, address and account numbers were left out, and the file never left your device.')+(keep?' Check the green fields. The rest are optional, since we have your document.':' Check the green fields, then fill in the rest.')}}); })
     .catch(function(){ if (self.state.ckProd!==prod) return; miss('We couldn\u2019t read this file. It may be a scan or password-protected. Enter your numbers below instead.'); });
   }
   var ckNote = (s.ckNote||'').trim().slice(0,1000);
@@ -1943,7 +1953,7 @@ class Component extends DCLogic {
    onFile: function(e){ var f=e.target.files&&e.target.files[0]; ckUpload(f); try { e.target.value=''; } catch(err){} },
    onDragOver: function(e){ e.preventDefault(); if (!s.ckHot) self.setState({ckHot:true}); }, onDragLeave: function(){ self.setState({ckHot:false}); },
    onDrop: function(e){ e.preventDefault(); self.setState({ckHot:false}); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; ckUpload(f); },
-   dropBorder: s.ckHot?'2px solid #9D7A33':'2px dashed #D7C397', upMsg: ckUp?ckUp.msg:'', upFg: ckUp&&ckUp.st==='err'?'#9D4A3A':(ckUp&&ckUp.st==='ok'?'#2F6E49':'#5C6879'),
+   dropBorder: s.ckHot?'2px solid #9D7A33':'2px dashed #D7C397', upMsg: ckUp?ckUp.msg:'', savedMsg: (ckUp && ckUp.st!=='err' && CK_DOC_P) ? ({saving:'Saving a copy for our team\u2026', ok:'\u2713 Saved. Our team has your document.', fail:'We couldn\u2019t save your file. Please try again, or continue and we\u2019ll ask you for it.'}[s.ckSaved]||'') : '', savedFg: s.ckSaved==='ok'?'#2F6E49':(s.ckSaved==='fail'?'#9D4A3A':'#5C6879'), upFg: ckUp&&ckUp.st==='err'?'#9D4A3A':(ckUp&&ckUp.st==='ok'?'#2F6E49':'#5C6879'),
    note: s.ckNote||'', onNote: function(e){ self.setState({ckNote:e.target.value.slice(0,1000)}); },
    showSub: s.ckPick==='invest', subs: [['margin','Margin loan'],['credit','Portfolio line of credit']].map(function(x){ return {label:x[1], pick:function(){ self.setState({ckProd:x[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
    prodLabel: ckDef?ckDef.label:'', stepName: ['','Your terms','About you','Review'][ckStep]||'', stepTitle: ['', ckDef?ckDef.title:'', 'A little about you', 'Make sure we got it right'][ckStep]||'',

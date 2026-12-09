@@ -520,6 +520,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <label for="ck-file" class="btn-gold" style="padding: 10px 22px; font-size: 15px; margin-top: 4px">{{ck.chooseLabel}}</label>
 <input id="ck-file" type="file" accept="{{ck.accept}}" onChange="{{ck.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
 <template data-sc="if" value="{{ck.upMsg}}" hint-placeholder-val="{{ '' }}"><div role="status" style="font-size: 14px; line-height: 1.5; color: {{ck.upFg}}; max-width: 560px">{{ck.upMsg}}</div></template>
+<template data-sc="if" value="{{ck.savedMsg}}" hint-placeholder-val="{{ '' }}"><div aria-live="polite" style="font-size: 14px; font-weight: 600; line-height: 1.5; color: {{ck.savedFg}}; max-width: 560px">{{ck.savedMsg}}</div></template>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; color: #8A847A; font-size: 14px"><span class="rule"></span>or enter your numbers<span class="rule r"></span></div>
 </template>
