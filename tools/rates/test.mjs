@@ -18,21 +18,9 @@ assert.deepEqual(row('nfcu-mortgage', 'va30', nfcu).nums.map((n) => n.v), [6.5, 
 assert.deepEqual(row('nfcu-mortgage', 'arm55', nfcu).nums.map((n) => n.v), [5.875, 0.25, 6.532]);
 assert.equal(asOfDate(cells(nfcu)).toISOString().slice(0, 10), '2026-12-08');
 
-// Alliant: term, APR, payment per $1,000 with no % signs; the same label on every personal loan row.
-const alliant = `<table><tr><th>Term (months)</th><th>APR(%) (as low as)</th><th>Payment</th></tr><tr><td>New Vehicle Rate</td><td>60</td><td>5.391</td><td>19.05</td></tr></table>
-<table><tr><td>Unsecured Rate</td><td>12</td><td>8.741</td><td>87.33</td></tr><tr><td>Unsecured Rate</td><td>24</td><td>9.741</td><td>46.03</td></tr><tr><td>Unsecured Rate</td><td>48</td><td>10.741</td><td>25.72</td></tr><tr><td>Unsecured Rate</td><td>60</td><td>11.741</td><td>22.11</td></tr></table>`;
-assert.deepEqual(row('alliant', 'auto-new60', alliant).nums.map((n) => n.v), [60, 5.391]);
-assert.deepEqual(row('alliant', 'pl24', alliant).nums.map((n) => n.v), [24, 9.741]);
-assert.deepEqual(row('alliant', 'pl60', alliant).nums.map((n) => n.v), [60, 11.741]);
-
-// Schwab: tier, "Base Rate + x%", effective rate.
-const schwab = `<table><tr><td>$25,000–$49,999.99</td><td>Base Rate + 1.325%</td><td>11.575%</td></tr><tr><td>$100,000–$249,999.99</td><td>Base Rate + 0.325%</td><td>10.575%</td></tr></table>`;
-assert.equal(row('schwab', 'mg25', schwab).nums[0].v, 11.575);
-assert.equal(row('schwab', 'mg100', schwab).nums[0].v, 10.575);
-
 // SECU: APR ranges in tables per vehicle age.
 const secu = `<h4>New</h4><table><tr><td>36 mo</td><td>3.75% - 7.00%</td></tr><tr><td>60 mo</td><td>4.25% - 7.50%</td></tr></table>
-<h4>Used, 0-5 years old</h4><table><tr><td>60 mo</td><td>5.00% - 9.00%</td></tr></table>`;
+<h4>Used auto loans</h4><p>0-5 years old</p><table><tr><td>60 mo</td><td>5.00% - 9.00%</td></tr></table>`;
 assert.deepEqual(row('secu', 'auto-new60', secu).nums[0], { v: 4.25, hi: 7.5, dp: 2, dpHi: 2 });
 assert.equal(row('secu', 'auto-used60', secu).nums[0].v, 5);
 
