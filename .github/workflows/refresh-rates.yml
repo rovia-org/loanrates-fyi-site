@@ -1,0 +1,46 @@
+# Reads lenders' published rate pages and the official averages every 6 hours,
+# rebuilds the site with the new numbers and pushes to main, which Vercel deploys.
+name: Refresh rates
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'   # 4 times a day (about 8 AM, 2 PM, 8 PM, 2 AM Eastern)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-rates
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the page reader
+        run: node tools/rates/test.mjs
+      - name: Read rates
+        run: node tools/rates/fetch.mjs data
+      - name: Rebuild the site and push
+        run: |
+          (cd tools && npm i --no-save --silent preact@10)
+          cp data/rates.json data/rates-report.json /tmp/
+          git config user.name 'loanrates-bot'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          # Rebuild on top of the latest main each try, so a site change pushed meanwhile is kept.
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/rates.json /tmp/rates-report.json data/
+            node tools/build.mjs source/Main.dc.html source/ds/rovia /tmp/site-new
+            rm -f /tmp/site-new/vercel.json && rm -rf site && cp -r /tmp/site-new site
+            git add data site
+            if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+            git commit -qm "Refresh rates $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*15))
+          done
+          exit 1

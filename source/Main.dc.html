@@ -740,13 +740,19 @@ var GLOSSARY = [
  ['As low as','Most published rates are the lowest a lender offers, usually for borrowers with excellent credit, a large down payment and autopay. Your rate may be higher.'],
  ['Points and fees','Discount points are prepaid interest: one point costs 1% of the loan amount and lowers the rate. Origination fees are lender charges for making the loan.'],
  ['Fixed, adjustable, variable','A fixed rate never changes. A 5/5 ARM is fixed for 5 years, then adjusts every 5 years; a 7/6 ARM is fixed for 7 years, then adjusts every 6 months. A variable rate, as on a HELOC, moves with its index, usually the prime rate.'],
- ['Based on','The loan amount, credit score and down payment the lender assumed when publishing the rate.']
+ ['Based on','The loan amount, credit score and down payment the lender assumed when publishing the rate.'],
+ ['Margin rates','Brokers publish margin loan rates as a yearly rate by balance tier, with no fees, so they appear in the Rate column. They are variable and follow the broker\'s base rate.']
 ];
 var METHOD = [
  'Lender rates are copied from each lender\'s public rate page, or from Bankrate where noted, on the date shown. Follow the source link to see the lender\'s full terms.',
  'National averages come from Freddie Mac\'s Primary Mortgage Market Survey, the Federal Reserve\'s G.19 consumer credit release and Bankrate.',
- 'At launch, rates refresh daily, and borrowers can add the rate they actually closed at to show what people really pay.'
+ 'Rates are read again from each lender\'s page several times a day. If a page can\'t be read, the last rate we confirmed stays up with its date, and rates not confirmed for two weeks come off the table.',
+ 'Margin loan rates are each broker\'s published rate for the balance tier shown.'
 ];
+// Live rates: the website build sets window.__lrRates from data/rates.json, which a scheduled job refreshes from lenders' own rate pages. The snapshot above is the fallback.
+var LR_LIVE = (typeof window!=='undefined' && window.__lrRates) || null;
+if (LR_LIVE && LR_LIVE.rows && LR_LIVE.rows.length){ LROWS = LR_LIVE.rows; ASOF = LR_LIVE.asOf || ASOF; if (LR_LIVE.bench && LR_LIVE.bench.length) BENCH = LR_LIVE.bench; }
+var RATE_CATS = ['Mortgage','HELOC','Auto','Personal','Investments','Student refi'].filter(function(c){ return LROWS.some(function(x){ return x[0]===c; }); });
 function cdf(z){ var t=1/(1+0.2316419*Math.abs(z)); var d=0.3989423*Math.exp(-z*z/2); var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
 function pmt(r,n,a){ var i=r/1200; return i===0?a/n:a*i/(1-Math.pow(1+i,-n)); }
 function pc(x){ return x.toFixed(2)+'%'; }
@@ -1525,16 +1531,16 @@ class Component extends DCLogic {
  constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'', cmpRate:'6.5', portRate:'6.4', ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckEmail:'', ckConsent:false, saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
  renderVals() {
   var s = this.state, self = this;
-  var cats = ['All','Mortgage','HELOC','Auto','Personal','Student refi'].map(function(c){ var on = s.cat===c; return { label:c, on:on, bg: on?'#EFE4C8':'#FFFFFF', border: on?'#D7C397':'#DCE4EF', pick:function(){ self.setState({cat:c}); } }; });
+  var cats = ['All'].concat(RATE_CATS).map(function(c){ var on = s.cat===c; return { label:c, on:on, bg: on?'#EFE4C8':'#FFFFFF', border: on?'#D7C397':'#DCE4EF', pick:function(){ self.setState({cat:c}); } }; });
   var full = s.page==='rates';
-  var allRows = LROWS.map(function(x){ return {cat:x[0], lender:x[1], channel:x[2], loan:x[3], type:x[4], rate:x[5], apr:x[6], aprN:parseFloat(x[6]), fees:x[7], basis:x[8], src:x[9], url:x[10], date:x[11]}; });
+  var allRows = LROWS.map(function(x){ return {cat:x[0], lender:x[1], channel:x[2], loan:x[3], type:x[4], rate:x[5], apr:x[6], aprN:parseFloat(x[6])||parseFloat(x[5]), fees:x[7], basis:x[8], src:x[9], url:x[10], date:x[11]}; });
   var rows = allRows.filter(function(r){ return s.cat==='All' || r.cat===s.cat; });
   if (s.cat==='All' && !full){ var seen={}; rows = allRows.filter(function(r){ if (seen[r.cat]) return false; seen[r.cat]=1; return true; }); }
   var bcat = {Mortgage:'m30', HELOC:'heloc', Auto:'auto', Personal:'personal'}[s.cat];
   var bm = bcat ? BENCH.find(function(x){ return x[0]===bcat; }) : null;
   var lowest = rows.length ? rows.reduce(function(a,b){ return b.aprN<a.aprN?b:a; }) : null;
   var rt = { full: full, asOf: ASOF, title: full?'Real rates from US lenders':'Today\'s rates from real lenders', sub: full?'Published rates with APR, points, fees and the assumptions behind each one, linked to the source.':'Published rates from US lenders, with APR and the assumptions behind each rate.',
-   stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lowest APR',v:lowest?lowest.apr:'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'}].filter(Boolean),
+   stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lenders',v:String(Object.keys(rows.reduce(function(a,r){ a[r.lender]=1; return a; },{})).length),s:'Banks, credit unions and brokers'},{k:s.cat==='Investments'?'Lowest rate':'Lowest APR',v:lowest?(lowest.apr!=='—'?lowest.apr:lowest.rate):'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'}].filter(Boolean),
    foot: 'Advertised "as low as" rates for well-qualified borrowers. Your rate depends on credit, loan amount and other factors.',
    moreLabel: full ? 'Is my rate good? Check it →' : 'See all rates →',
    more: full ? function(){ nav('check'); } : function(){ nav('rates'); } };
@@ -1555,7 +1561,7 @@ class Component extends DCLogic {
   var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:{}))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
   var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
-  var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Student refi rates','Student refi']].map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
+  var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Margin loan rates','Investments'],['Student refi rates','Student refi']].filter(function(x){ return x[1]==='All' || RATE_CATS.indexOf(x[1])>=0; }).map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
   on.fConsent = function(e){ var f=Object.assign({}, self.state.f); f.consent=e.target.checked; self.setState({f:f}); };
