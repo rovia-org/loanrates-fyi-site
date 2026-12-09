@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGES, SITE } from './pages.mjs';
 import vm from 'node:vm';
+import { STALE_DAYS } from './rates/sources.mjs';
 const [src, dsDir, out] = process.argv.slice(2);
 const here = path.dirname(new URL(import.meta.url).pathname);
 const html = fs.readFileSync(src, 'utf8');
@@ -33,7 +34,7 @@ const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
 fs.writeFileSync(cssPath, css.replace(/^\/\*[\s\S]*?\*\/\s*/, ''));
 fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
-fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
+fs.writeFileSync(path.join(out, 'js/site.js'), liveRates() + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/favicon.svg' };
@@ -52,6 +53,20 @@ function ldFor(p) {
   if (p.kind === 'calc') g.push({ '@type': 'WebApplication', name: p.name, description: p.desc, url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
   if (p.crumbs) g.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...p.crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
+}
+// Live rates (data/rates.json, refreshed by tools/rates/fetch.mjs on a schedule) go in ahead of the site logic as window.__lrRates.
+// Rows not confirmed for STALE_DAYS are left out, so the table never shows an old rate as today's.
+function liveRates() {
+  const f = path.join(here, '..', 'data', 'rates.json');
+  if (!fs.existsSync(f)) return '';
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const cutoff = Date.now() - STALE_DAYS * 864e5;
+  const fmt = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+  const rows = d.rows.filter((r) => new Date(r.checked + 'T23:59:59Z').getTime() >= cutoff)
+    .map((r) => [r.cat, r.lender, r.channel, r.loan, r.type, r.rate, r.apr, r.fees, r.basis, r.src, r.url, fmt(r.checked)]);
+  const bench = (d.bench || []).map((b) => [b.key, b.label, b.value, b.src, b.url]);
+  console.log('live rates:', rows.length, 'rows of', d.rows.length, '| as of', d.asOf);
+  return `window.__lrRates = ${JSON.stringify({ asOf: d.asOf, rows, bench })};\n`;
 }
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
