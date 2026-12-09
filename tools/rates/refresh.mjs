@@ -9,7 +9,7 @@ export async function refresh(prev, { timeout = 20000 } = {}) {
 prev = prev || { rows: [], bench: [] };
 const prevRow = new Map(prev.rows.map((r) => [r.key, r]));
 const now = new Date();
-const UA = 'Mozilla/5.0 (compatible; loanrates.fyi rate checker; +https://loanrates-fyi.vercel.app/rates)';
+const UA = 'Mozilla/5.0 (compatible; loanrates.fyi rate checker; +https://loanrates.fyi/rates)';
 const ET = { timeZone: 'America/New_York' };
 const day = (d) => d.toLocaleDateString('en-US', { ...ET, month: 'short', day: 'numeric', year: 'numeric' });
 const isoDay = (d) => d.toLocaleDateString('en-CA', ET);

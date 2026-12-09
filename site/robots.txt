@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://loanrates-fyi.vercel.app/sitemap.xml
+Sitemap: https://loanrates.fyi/sitemap.xml

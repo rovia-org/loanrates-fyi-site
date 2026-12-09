@@ -1,6 +1,6 @@
 // Per-page share (Open Graph / Twitter) metadata. build.mjs writes one HTML file per page with these tags,
 // and og.mjs renders the 1200x630 share images into source/og/.
-export const SITE = 'https://loanrates-fyi.vercel.app';
+export const SITE = 'https://loanrates.fyi';
 export const PAGES = [
   { key: 'home', path: '/', file: 'index.html', title: 'loanrates.fyi | Compare US loan rates',
     desc: 'Published rates from US lenders next to official national averages, for mortgages, HELOCs, auto, personal and student loans.',

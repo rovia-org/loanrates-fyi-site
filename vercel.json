@@ -31,6 +31,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "loanrates-fyi.vercel.app"
+        }
+      ],
+      "destination": "https://loanrates.fyi/:path*",
+      "permanent": true
+    },
+    {
       "source": "/borrow",
       "destination": "/check",
       "permanent": false
