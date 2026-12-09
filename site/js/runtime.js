@@ -157,11 +157,24 @@
       sync();
     });
   }
+  // Hero: until the visitor touches the question form, its loan type follows the rotating word.
+  var HQ_MAP = ['mortgage', 'heloc', 'auto', 'student', 'card'], hqTimer = null;
+  function heroSync() {
+    if (hqTimer || FX_OFF) return;
+    hqTimer = setInterval(function () {
+      var rot = document.querySelector('.rot'), form = document.querySelector('form.hq'), sel = document.getElementById('hq-prod');
+      if (!rot || !form || !sel || form.__touched) return;
+      if (!form.__wired) { form.__wired = true; ['pointerdown', 'focusin', 'keydown'].forEach(function (ev) { form.addEventListener(ev, function () { form.__touched = true; }); }); }
+      var sp = rot.children, i = -1; for (var k = 0; k < sp.length; k++) if (parseFloat(getComputedStyle(sp[k]).opacity) > 0.5) i = k;
+      if (i < 0 || !HQ_MAP[i] || sel.value === HQ_MAP[i]) return;
+      sel.value = HQ_MAP[i]; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }, 400);
+  }
   var scrollOn = false;
   function fx() {
     if (!scrollOn) { scrollOn = true; var tick = function () { document.documentElement.classList.toggle('lr-down', (window.scrollY || 0) > 560); };
       window.addEventListener('scroll', tick, { passive: true }); tick(); }
-    decks();
+    decks(); heroSync();
     if (FX_OFF) return;
     document.documentElement.classList.add('lr-anim');
     if (!fxObs) fxObs = new IntersectionObserver(function (es) {
