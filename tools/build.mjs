@@ -108,7 +108,7 @@ ${helmet.trim()}
 <script src="/js/preact.min.js"></script>
 <script src="/js/runtime.js"></script>
 <script src="/js/site.js"></script>
-</body>
+${intercomTag()}</body>
 </html>
 `;
 for (const p of PAGES) fs.writeFileSync(path.join(out, p.file), pageHtml(p));
@@ -141,4 +141,13 @@ for (const f of ['assets/rovia_on_white.svg', 'assets/rovia_on_blue.svg']) fs.rm
 for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/site.js']) {
   const fp = path.join(out, f);
   fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').split('/ds/rovia/').join('/ds/brand/'));
+}
+
+// Intercom support chat on every page. The app id is the workspace id (public, it ships in every page).
+// Empty keeps the chat off. Set to 'l6sbuvo5' once the messenger shows the loanrates.fyi brand, not Rovia.
+function intercomTag() {
+  const INTERCOM_APP_ID = '';
+  if (!INTERCOM_APP_ID) return '';
+  return `<script>window.intercomSettings={api_base:"https://api-iam.intercom.io",app_id:"${INTERCOM_APP_ID}"};(function(){var w=window,ic=w.Intercom;if(typeof ic==="function"){ic("reattach_activator");ic("update",w.intercomSettings);}else{var d=document,i=function(){i.c(arguments);};i.q=[];i.c=function(a){i.q.push(a);};w.Intercom=i;var l=function(){var s=d.createElement("script");s.type="text/javascript";s.async=true;s.src="https://widget.intercom.io/widget/${INTERCOM_APP_ID}";var x=d.getElementsByTagName("script")[0];x.parentNode.insertBefore(s,x);};if(d.readyState==="complete")l();else w.addEventListener("load",l,false);}})();</script>
+`;
 }
