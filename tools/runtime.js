@@ -111,12 +111,17 @@
   // and the rate figures in "What borrowing costs today" count up once. Skipped for reduced-motion users.
   var FX_OFF = !window.IntersectionObserver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fxObs = null;
+  // Animates the text node Preact owns (nodeValue), never textContent: replacing the node
+  // would leave Preact updating a detached copy, so old rates would linger on other pages.
   function countUp(box) {
     [].forEach.call(box.querySelectorAll('.bench .num.serif'), function (el) {
-      var m = /^(\d+)\.(\d+)%$/.exec((el.textContent || '').trim()); if (!m) return;
-      var end = parseFloat(m[1] + '.' + m[2]), dp = m[2].length, t0 = null, fin = el.textContent;
-      function step(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = k < 1 ? (end * e).toFixed(dp) + '%' : fin; if (k < 1) requestAnimationFrame(step); }
+      var tn = el.firstChild; if (!tn || tn.nodeType !== 3 || el.childNodes.length !== 1) return;
+      var m = /^(\d+)\.(\d+)%$/.exec((tn.nodeValue || '').trim()); if (!m) return;
+      var end = parseFloat(m[1] + '.' + m[2]), dp = m[2].length, t0 = null, fin = tn.nodeValue, last = null;
+      function step(t) { if (t0 === null) t0 = t;
+        if (last !== null && tn.nodeValue !== last) return; // Preact changed it: stop
+        var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+        last = tn.nodeValue = k < 1 ? (end * e).toFixed(dp) + '%' : fin; if (k < 1) requestAnimationFrame(step); }
       requestAnimationFrame(step);
     });
   }
