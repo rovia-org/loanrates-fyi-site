@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PAGES, SITE } from './pages.mjs';
+import vm from 'node:vm';
 const [src, dsDir, out] = process.argv.slice(2);
 const here = path.dirname(new URL(import.meta.url).pathname);
 const html = fs.readFileSync(src, 'utf8');
@@ -36,7 +37,7 @@ fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/d
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
-for (const p of PAGES) fs.writeFileSync(path.join(out, p.file), `<!doctype html>
+const pageHtml = (p) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -49,15 +50,15 @@ for (const p of PAGES) fs.writeFileSync(path.join(out, p.file), `<!doctype html>
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${SITE}${p.path}">
-<meta property="og:image" content="${SITE}/og/${p.key}.png">
+<meta property="og:image" content="${SITE}/og/${p.og || p.key}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(p.head)}: ${esc(p.sub)}">
+<meta property="og:image:alt" content="${esc(p.head ? p.head + ': ' + p.sub : p.title)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.desc)}">
-<meta name="twitter:image" content="${SITE}/og/${p.key}.png">
+<meta name="twitter:image" content="${SITE}/og/${p.og || p.key}.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/rovia/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/rovia/colors_and_type.css">
@@ -72,7 +73,17 @@ ${helmet.trim()}
 <script src="/js/site.js"></script>
 </body>
 </html>
-`);
+`;
+for (const p of PAGES) fs.writeFileSync(path.join(out, p.file), pageHtml(p));
+// Sub-pages (each lesson, quiz, calculator and story): the site logic lists them in LR_ROUTES.all().
+const siteJs = fs.readFileSync(path.join(out, 'js/site.js'), 'utf8');
+const ctx = { console, DCLogic: class {}, document: {}, location: { pathname: '/', hostname: 'build' }, history: {}, localStorage: { getItem: () => null, setItem() {} }, setTimeout };
+ctx.window = ctx; ctx.window.localStorage = ctx.localStorage; ctx.__dcMount = () => {};
+vm.createContext(ctx); vm.runInContext(siteJs, ctx);
+const SUB = ctx.__lrRoutes.all().map((r) => ({ ...r, file: r.path.slice(1) + '.html' }));
+for (const p of SUB) { fs.mkdirSync(path.dirname(path.join(out, p.file)), { recursive: true }); fs.writeFileSync(path.join(out, p.file), pageHtml(p)); }
+console.log('sub-pages', SUB.length);
+
 fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
@@ -87,7 +98,7 @@ console.log('built', out, 'from', title);
 // Serve the design-system files from /ds/brand/ (no company name in public URLs) and drop unused logo files.
 fs.renameSync(path.join(out, 'ds/rovia'), path.join(out, 'ds/brand'));
 for (const f of ['assets/rovia_on_white.svg', 'assets/rovia_on_blue.svg']) fs.rmSync(path.join(out, 'ds/brand', f), { force: true });
-for (const f of [...PAGES.map((p) => p.file), 'js/site.js']) {
+for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/site.js']) {
   const fp = path.join(out, f);
   fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').split('/ds/rovia/').join('/ds/brand/'));
 }

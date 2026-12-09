@@ -53,6 +53,10 @@
         var ev = name.slice(2).toLowerCase();
         // React's onChange fires on every keystroke for text fields.
         if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && type !== 'checkbox' && type !== 'radio'))) ev = 'input';
+        if (tag === 'a' && ev === 'click' && /^\//.test(n.getAttribute('href') || '')) {
+          // Real links keep their address for crawlers and new tabs; a plain click stays in the page.
+          val = (function (fn) { return function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); return fn(e); }; })(val);
+        }
         props['on' + ev] = val; continue;
       }
       if (a[j].value === '' && BOOL[name]) { props[name] = true; continue; }
@@ -67,17 +71,36 @@
   DCLogic.prototype = Object.create(P.Component.prototype);
   DCLogic.prototype.constructor = DCLogic;
   DCLogic.prototype.render = function () {
+    var R = window.__lrRoutes;
     if (!this.__routed) {
-      this.__routed = true; var self = this, pg = pageFromPath(location.pathname);
-      if (pg && this.state) this.state.page = pg;
-      window.addEventListener('popstate', function () { var p = pageFromPath(location.pathname) || 'home'; self.setState({ page: p, menu: false, post: null, quiz: null }); });
+      this.__routed = true; var self = this;
+      var init = R ? R.fromPath(location.pathname) : (pageFromPath(location.pathname) ? { page: pageFromPath(location.pathname) } : null);
+      if (init && this.state) Object.assign(this.state, init);
+      window.addEventListener('popstate', function () {
+        var o = R ? R.fromPath(location.pathname) : { page: pageFromPath(location.pathname) || 'home' };
+        self.__fromPop = true;
+        self.setState(Object.assign({ menu: false, post: null, quiz: null, tool: '', storyOpen: null }, o || { page: 'home' }));
+      });
+      var tgt = R && R.scrollTarget && this.state ? R.scrollTarget(this.state) : null;
+      if (tgt) setTimeout(function () { var el = document.getElementById(tgt); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 60);
     }
-    var page = this.state && this.state.page;
-    if (page && PAGES[page] && page !== this.__lastPage) {
-      var path = PAGES[page];
-      if (this.__lastPage !== undefined && pageFromPath(location.pathname) !== page) history.pushState(null, '', path);
-      document.title = TITLES[page] || document.title;
-      this.__lastPage = page;
+    var st = this.state || {};
+    if (R) {
+      var want = R.toPath(st);
+      if (want !== this.__lastPath) {
+        var cur = (location.pathname.replace(/\/+$/, '') || '/');
+        if (this.__lastPath !== undefined && !this.__fromPop && cur !== want) history.pushState(null, '', want);
+        this.__lastPath = want;
+      }
+      this.__fromPop = false;
+      document.title = R.title(st);
+    } else {
+      var page = st.page;
+      if (page && PAGES[page] && page !== this.__lastPage) {
+        if (this.__lastPage !== undefined && pageFromPath(location.pathname) !== page) history.pushState(null, '', PAGES[page]);
+        document.title = TITLES[page] || document.title;
+        this.__lastPage = page;
+      }
     }
     return h(P.Fragment, null, kids(TPL.childNodes, { v: this.renderVals() || {} }, []));
   };

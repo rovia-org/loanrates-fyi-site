@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings vs every loan | loanrates.fyi</title>
+<meta name="description" content="How much interest you would save at a lower rate, compared with a personal loan, card, HELOC or other loan.">
+<link rel="canonical" href="https://loanrates-fyi.vercel.app/calculators/savings-vs-other-loans">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="Savings vs every loan | loanrates.fyi">
+<meta property="og:description" content="How much interest you would save at a lower rate, compared with a personal loan, card, HELOC or other loan.">
+<meta property="og:url" content="https://loanrates-fyi.vercel.app/calculators/savings-vs-other-loans">
+<meta property="og:image" content="https://loanrates-fyi.vercel.app/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Savings vs every loan | loanrates.fyi">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Savings vs every loan | loanrates.fyi">
+<meta name="twitter:description" content="How much interest you would save at a lower rate, compared with a personal loan, card, HELOC or other loan.">
+<meta name="twitter:image" content="https://loanrates-fyi.vercel.app/og/tools.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),0 2px 4px rgba(96,81,52,0.04);cursor:pointer;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:#DCC99A;color:#26334B;text-decoration:none}
+.rule{flex:1 1 40px;height:1px;background:linear-gradient(90deg,rgba(38,51,75,0),rgba(38,51,75,0.25))}
+.rule.r{background:linear-gradient(90deg,rgba(38,51,75,0.25),rgba(38,51,75,0))}
+.mm a{display:block;padding:7px 0;font-size:15px;color:#26334B}
+.field{border:1px solid #DCE4EF;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:#26334B;background:#FFFFFF;width:100%;box-sizing:border-box}
+.tile:hover{filter:brightness(0.95)}
+.lbl{display:block;font-size:13px;color:#5C6879;margin-bottom:6px}
+.err{font-size:13px;color:#9D4A3A;margin-top:4px;min-height:0}
+.ft a{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#26334B}.ft a:hover{color:#9D7A33}
+.fh{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8A847A;margin-bottom:8px}
+@media (max-width:720px){.ft{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
+
+<header style="position: relative; z-index: 20; background: #FAF9F6; border-bottom: 1px solid #ECEAE3">
+<div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<a href="#top" onClick="{{go.home}}" style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span>
+
+</a>
+<nav aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center">
+<button onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" style="background: none; border: 0; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 500; color: {{nav.rates}}; cursor: pointer; display: flex; align-items: center; gap: 6px">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
+<a href="#top" onClick="{{go.tools}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.tools}}">Calculators</a>
+<a href="#top" onClick="{{go.blog}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.blog}}">Learn</a><a href="#top" onClick="{{go.stories}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.stories}}">Stories</a>
+
+</nav>
+<a href="#top" onClick="{{go.check}}" class="btn-gold" style="padding: 10px 22px; font-size: 16px">Check my rate</a>
+</div>
+<template data-sc="if" value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #E6EAF0; box-shadow: 0 24px 40px -24px rgba(33,50,74,0.25)">
+<div class="mm" style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Rate data</div><template data-sc="for" list="{{menuRates}}" as="x" hint-placeholder-count="6"><a href="#top" onClick="{{x.go}}">{{x.label}}</a></template></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Explore</div><a href="#map" onClick="{{go.home}}">National averages</a><a href="#top" onClick="{{go.rates}}">Is my rate good?</a><a href="#top" onClick="{{go.blog}}">Borrowing 101</a><a href="#top" onClick="{{go.stories}}">Borrower stories</a></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Calculators</div><a href="#top" onClick="{{toolSave}}">Savings vs every loan</a><a href="#top" onClick="{{toolPay}}">Monthly payment</a><a href="#top" onClick="{{toolRefi}}">Refinance savings</a><a href="#top" onClick="{{toolPort}}">Borrow against investments</a></div>
+</div>
+</div>
+</template>
+</header>
+
+<!-- Hero -->
+<template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
+<section id="top" style="padding: 72px 24px 64px; text-align: center">
+<div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Real loan rates, side by side</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 720px">Published rates from US lenders next to official national averages, for mortgages, HELOCs, auto, personal and student loans.</p>
+<div style="width: 100%; max-width: 440px; margin-top: 8px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 6px 6px 6px 4px; box-shadow: 0 10px 25px -15px rgba(33,50,74,0.2); display: flex; gap: 8px; flex-wrap: wrap; text-align: left">
+<div style="flex: 1 1 200px"><label for="h-prod" style="display: block; font-size: 12px; color: #8A847A; padding: 4px 12px 0">Loan type</label><select id="h-prod" value="{{product}}" onChange="{{setProduct}}" style="border: 0; background: none; font: inherit; font-size: 16px; color: #26334B; padding: 2px 8px 6px; width: 100%"><template data-sc="for" list="{{productOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
+
+<a href="#top" onClick="{{heroGo}}" class="btn-gold" style="padding: 11px 20px; font-size: 15px; align-self: center">See rates</a>
+</div>
+</div>
+</section>
+
+</template>
+
+<!-- National averages -->
+<template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
+<section id="map" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">What borrowing costs today</h2><span class="rule r"></span></div>
+<p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Latest US averages from the Federal Reserve, Freddie Mac and Bankrate.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<template data-sc="for" list="{{benchCards}}" as="b" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{b.label}}</div>
+<div class="serif num" style="font-size: 44px; line-height: 1.1; color: #26334B">{{b.rate}}</div>
+<a href="{{b.url}}" target="_blank" rel="noopener" style="font-size: 13px; color: #5C6879; text-decoration: underline; text-decoration-color: #D7C397; margin-top: 4px">{{b.src}}</a>
+</div>
+</template>
+</div>
+</div>
+</section>
+</template>
+
+<!-- Latest / Rates -->
+<template data-sc="if" value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
+<section id="latest" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
+<template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
+<template data-sc="for" list="{{rt.stats}}" as="x" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 18px 20px"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{x.k}}</div><div class="serif num" style="font-size: 32px; color: #26334B; margin-top: 4px">{{x.v}}</div><div style="font-size: 13px; color: #8A847A">{{x.s}}</div></div>
+</template>
+</div>
+</template>
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden">
+<div style="display: flex; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #ECEAE3; flex-wrap: wrap; align-items: center; justify-content: space-between">
+<div role="tablist" aria-label="Loan type" style="display: flex; gap: 8px; flex-wrap: wrap">
+<template data-sc="for" list="{{cats}}" as="c" hint-placeholder-count="6">
+<button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</template>
+</div>
+<span style="font-size: 13px; color: #8A847A">Updated {{rt.asOf}}</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 1080px">
+<thead><tr style="text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">
+<th style="padding: 14px 12px 14px 24px; font-weight: 400">Lender</th><th style="padding: 14px 10px; font-weight: 400">Loan</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">Rate</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">APR</th><th style="padding: 14px 10px; font-weight: 400">Points and fees</th><th style="padding: 14px 10px; font-weight: 400">Based on</th><th style="padding: 14px 24px 14px 10px; font-weight: 400; text-align: right">Source</th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #ECEAE3; vertical-align: top">
+<td style="padding: 20px 12px 20px 24px"><div style="font-weight: 600; color: #26334B">{{r.lender}}</div><div style="font-size: 13px; color: #8A847A; margin-top: 2px">{{r.channel}}</div></td>
+<td style="padding: 20px 10px; color: #23201D"><div>{{r.loan}}</div><div style="font-size: 13px; color: #8A847A; margin-top: 2px">{{r.type}}</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: #23201D">{{r.rate}}</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: #26334B">{{r.apr}}</td>
+<td style="padding: 20px 10px; color: #5C6879; font-size: 14px; max-width: 170px">{{r.fees}}</td>
+<td style="padding: 20px 10px; color: #5C6879; font-size: 14px; max-width: 260px">{{r.basis}}</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap"><a href="{{r.url}}" target="_blank" rel="noopener" style="color: #26334B; text-decoration: underline; text-decoration-color: #D7C397">{{r.src}}</a><div style="color: #8A847A">{{r.date}}</div></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+<div style="padding: 18px 24px; border-top: 1px solid #ECEAE3; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
+<span>{{rt.foot}}</span>
+<a href="#top" onClick="{{rt.more}}" class="btn-gold" style="padding: 10px 20px; font-size: 15px; white-space: nowrap">{{rt.moreLabel}}</a>
+</div>
+</div>
+<template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 24px">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 10px">How to read this table</div>
+<template data-sc="for" list="{{glossary}}" as="g" hint-placeholder-count="6"><div style="padding: 10px 0; border-top: 1px solid #ECEAE3; font-size: 14px; line-height: 1.55; color: #5C6879"><span style="font-weight: 600; color: #26334B">{{g.k}}.</span> {{g.v}}</div></template>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 10px">Methodology</div>
+<template data-sc="for" list="{{method}}" as="g" hint-placeholder-count="4"><div style="padding: 10px 0; border-top: 1px solid #ECEAE3; font-size: 14px; line-height: 1.55; color: #5C6879">{{g}}</div></template>
+</div>
+</div>
+</template>
+</div>
+</section>
+</template>
+
+<!-- Is my rate good -->
+<template data-sc="if" value="{{pg.rates}}" hint-placeholder-val="{{ false }}">
+<section id="check" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Is my rate good?</h2><span class="rule r"></span></div>
+<p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Compare a quote with the latest published national average for that loan.</p>
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 400px; min-width: 0; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start">
+<div style="grid-column: 1 / -1"><label for="c-prod" style="display: block; font-size: 13px; color: #5C6879; margin-bottom: 6px">Loan type</label><select id="c-prod" class="field" value="{{product}}" onChange="{{setProduct}}"><template data-sc="for" list="{{productOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
+
+<div style="grid-column: 1 / -1"><label for="c-rate" style="display: block; font-size: 13px; color: #5C6879; margin-bottom: 6px">Your quoted rate (%)</label><input id="c-rate" class="field num" type="number" step="0.01" min="0" value="{{myRate}}" onChange="{{setMyRate}}"></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding: 32px; background: #F8F6F0; border-radius: 0 20px 20px 0; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{verdictFg}}">{{verdict}}</div>
+<div class="serif" style="font-size: 32px; line-height: 1.25; color: #26334B">{{diffTxt}}</div>
+<div style="font-size: 15px; line-height: 1.55; color: #5C6879">National average: <span class="num" style="color: #26334B; font-weight: 500">{{typical}}</span> ({{avgSrc}}). {{saveLine}} Averages are not split by credit score; strong credit usually gets below-average rates.</div>
+<div style="font-size: 15px; line-height: 1.5; color: #26334B">{{rvCheck}}</div>
+<a href="#top" onClick="{{go.check}}" class="btn-gold" style="align-self: flex-start; padding: 12px 24px; font-size: 16px">Check my rate →</a>
+</div>
+</div>
+</div>
+</section>
+
+</template>
+
+<!-- Calculators -->
+<template data-sc="if" value="{{pg.tools}}" hint-placeholder-val="{{ false }}">
+<section id="tools" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<template data-sc="if" value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4">
+<a href="{{c.href}}" onClick="{{c.open}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; color: #26334B">
+<span class="serif" style="font-size: 26px; line-height: 1.2">{{c.title}}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #5C6879">{{c.desc}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #9D7A33; margin-top: auto; padding-top: 6px">Open calculator →</span>
+</a>
+</template>
+</div>
+</template>
+<template data-sc="if" value="{{calcOne}}" hint-placeholder-val="{{ true }}">
+<a href="/calculators" onClick="{{go.tools}}" style="display: inline-block; font-size: 15px; font-weight: 500; color: #5C6879; margin-bottom: 20px">← All calculators</a>
+<h1 class="serif" style="margin: 0 0 12px; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B; font-weight: 400">{{calcTitle}}</h1>
+<p style="margin: 0 0 32px; font-size: 18px; line-height: 1.55; color: #5C6879; max-width: 760px">{{calcDesc}}</p>
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 380px; min-width: 0; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start">
+<template data-sc="if" value="{{isSave}}" hint-placeholder-val="{{ true }}">
+<div style="grid-column: 1 / -1"><label for="s-alt" class="lbl">What would you borrow with instead?</label><select id="s-alt" class="field" value="{{saveAlt}}" onChange="{{on.saveAlt}}"><template data-sc="for" list="{{loanOptions}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
+<div><label for="s-amt" class="lbl">Amount to borrow ($)</label><input id="s-amt" class="field num" type="number" min="0" step="1000" value="{{saveAmt}}" onChange="{{on.saveAmt}}"></div>
+<div><label for="s-yrs" class="lbl">Repay over (years)</label><input id="s-yrs" class="field num" type="number" min="1" max="30" step="1" value="{{saveYrs}}" onChange="{{on.saveYrs}}"></div>
+<div style="grid-column: 1 / -1"><label for="s-cr" class="lbl">Rate you could get instead (%)</label><input id="s-cr" class="field num" type="number" min="0" step="0.01" value="{{cmpRate}}" onChange="{{on.cmpRate}}"></div>
+</template>
+<template data-sc="if" value="{{isPay}}" hint-placeholder-val="{{ true }}">
+<div style="grid-column: 1 / -1"><label for="p-amt" class="lbl">Loan amount ($)</label><input id="p-amt" class="field num" type="number" min="0" step="1000" value="{{payAmt}}" onChange="{{on.payAmt}}"></div>
+<div><label for="p-rate" class="lbl">Interest rate (%)</label><input id="p-rate" class="field num" type="number" min="0" step="0.01" value="{{payRate}}" onChange="{{on.payRate}}"></div>
+<div><label for="p-yrs" class="lbl">Term (years)</label><input id="p-yrs" class="field num" type="number" min="1" max="40" step="1" value="{{payYrs}}" onChange="{{on.payYrs}}"></div>
+<div style="grid-column: 1 / -1"><label for="p-cr" class="lbl">Compare with a rate of (%)</label><input id="p-cr" class="field num" type="number" min="0" step="0.01" value="{{cmpRate}}" onChange="{{on.cmpRate}}"></div>
+</template>
+<template data-sc="if" value="{{isRefi}}" hint-placeholder-val="{{ false }}">
+<div style="grid-column: 1 / -1"><label for="r-bal" class="lbl">Balance left on your loan ($)</label><input id="r-bal" class="field num" type="number" min="0" step="1000" value="{{refiBal}}" onChange="{{on.refiBal}}"></div>
+<div><label for="r-cur" class="lbl">Current rate (%)</label><input id="r-cur" class="field num" type="number" min="0" step="0.01" value="{{refiCur}}" onChange="{{on.refiCur}}"></div>
+<div><label for="r-new" class="lbl">New rate (%)</label><input id="r-new" class="field num" type="number" min="0" step="0.01" value="{{refiNew}}" onChange="{{on.refiNew}}"></div>
+<div><label for="r-yrs" class="lbl">Years left</label><input id="r-yrs" class="field num" type="number" min="1" max="40" step="1" value="{{refiYrs}}" onChange="{{on.refiYrs}}"></div>
+<div><label for="r-cost" class="lbl">Closing costs ($)</label><input id="r-cost" class="field num" type="number" min="0" step="100" value="{{refiCost}}" onChange="{{on.refiCost}}"></div>
+</template>
+<template data-sc="if" value="{{isPort}}" hint-placeholder-val="{{ false }}">
+<div><label for="b-val" class="lbl">Investments you borrow against ($)</label><input id="b-val" class="field num" type="number" min="0" step="1000" value="{{portVal}}" onChange="{{on.portVal}}"></div>
+<div><label for="b-amt" class="lbl">Amount to borrow ($)</label><input id="b-amt" class="field num" type="number" min="0" step="1000" value="{{portAmt}}" onChange="{{on.portAmt}}"></div>
+<div><label for="b-alt" class="lbl">Compare with</label><select id="b-alt" class="field" value="{{portAlt}}" onChange="{{on.portAlt}}"><template data-sc="for" list="{{altOptions}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
+<div><label for="b-yrs" class="lbl">Years</label><input id="b-yrs" class="field num" type="number" min="1" max="10" step="1" value="{{portYrs}}" onChange="{{on.portYrs}}"></div>
+<div style="grid-column: 1 / -1"><label for="b-cr" class="lbl">Margin or portfolio line rate (%)</label><input id="b-cr" class="field num" type="number" min="0" step="0.01" value="{{portRate}}" onChange="{{on.portRate}}"></div>
+</template>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: 32px; background: #F8F6F0">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #26334B; font-weight: 600">{{cmp.label}}</div>
+<div class="serif num" style="font-size: 64px; line-height: 1.05; color: #2F6E49">{{cmp.save}}</div>
+<div style="font-size: 16px; line-height: 1.5; color: #26334B">{{cmp.saveSub}}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div><div style="display: flex; justify-content: space-between; font-size: 14px; color: #5C6879; margin-bottom: 6px"><span>{{cmp.a.label}}</span><span class="num" style="font-weight: 600; color: #9D4A3A">{{cmp.a.val}}</span></div><div style="height: 18px; background: #ECEAE3; border-radius: 6px; overflow: hidden"><div style="height: 100%; width: {{cmp.a.w}}; background: #C98B7B; border-radius: 6px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px; color: #26334B; margin-bottom: 6px"><span style="font-weight: 600">{{cmp.b.label}}</span><span class="num" style="font-weight: 600; color: #2F6E49">{{cmp.b.val}}</span></div><div style="height: 18px; background: #ECEAE3; border-radius: 6px; overflow: hidden"><div style="height: 100%; width: {{cmp.b.w}}; background: #9D7A33; border-radius: 6px"></div></div></div>
+<div style="font-size: 13px; color: #8A847A">{{cmp.barNote}}</div>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E2DED3">
+<template data-sc="for" list="{{cmp.lines}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #E2DED3; font-size: 15px"><span style="color: #5C6879">{{l.k}}</span><span class="num" style="font-weight: 500; color: {{l.c}}">{{l.v}}</span></div>
+</template>
+</div>
+<template data-sc="if" value="{{cmp.note}}" hint-placeholder-val="{{ '' }}"><div style="font-size: 14px; color: #9D4A3A">{{cmp.note}}</div></template>
+<button onClick="{{go.check}}" class="btn-gold" style="align-self: flex-start; padding: 12px 24px; font: inherit; font-size: 16px; font-weight: 500">Check my rate</button>
+</div>
+</div>
+</div>
+<template data-sc="if" value="{{isSave}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 28px 32px 32px; border-top: 1px solid #ECEAE3">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px"><div style="font-size: 18px; font-weight: 600; color: #26334B">Your savings against every loan type</div><div class="num" style="font-size: 14px; color: #5C6879">{{sv.head}}</div></div>
+<template data-sc="for" list="{{sv.rows}}" as="r" hint-placeholder-count="9">
+<button onClick="{{r.pick}}" style="display: grid; grid-template-columns: 180px 72px minmax(0, 1fr) 150px; gap: 16px; align-items: center; width: 100%; padding: 10px 8px; margin: 0 -8px; border: 0; border-radius: 10px; background: {{r.bg}}; font: inherit; cursor: pointer; text-align: left">
+<span style="font-size: 15px; font-weight: 500; color: #26334B">{{r.label}}</span>
+<span class="num" style="font-size: 14px; color: #5C6879">{{r.rate}}</span>
+<span style="height: 12px; background: #ECEAE3; border-radius: 6px; overflow: hidden"><span style="display: block; height: 100%; width: {{r.w}}; background: #2F6E49; border-radius: 6px"></span></span>
+<span class="num" style="text-align: right"><span style="font-size: 15px; font-weight: 600; color: #2F6E49">{{r.save}}</span><span style="display: block; font-size: 12px; color: #8A847A">{{r.saveMo}}</span></span>
+</button>
+</template>
+<div style="font-size: 13px; color: #8A847A; margin-top: 12px">Same amount and term for every loan, fixed monthly payments. Other rates are the latest US averages: Federal Reserve G.19, Bankrate and Freddie Mac. Click a row to compare it in detail.</div>
+</div>
+</template>
+</div>
+<div style="margin-top: 32px; display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: baseline"><span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Other calculators</span>
+<template data-sc="for" list="{{calcOthers}}" as="c" hint-placeholder-count="3"><a href="{{c.href}}" onClick="{{c.open}}" style="font-size: 16px; font-weight: 500">{{c.title}} →</a></template>
+</div>
+</template>
+</div>
+</section>
+</template>
+
+<!-- Check my rate -->
+<template data-sc="if" value="{{pg.check}}" hint-placeholder-val="{{ false }}">
+<section id="check" style="padding: 72px 24px 112px">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<template data-sc="if" value="{{ck.isPick}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33; font-weight: 600">Anonymous · No signup · About a minute</div>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Are you overpaying on your loan?</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #5C6879">Lenders don't post what they really charge. Tell us your terms and see how they compare.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 16px; font-weight: 600; color: #26334B">Which loan do you have?</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<template data-sc="for" list="{{ck.products}}" as="p" hint-placeholder-count="5">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="text-align: left; background: {{p.bg}}; border: 1px solid {{p.border}}; border-radius: 16px; padding: 20px; font: inherit; color: #26334B; cursor: pointer; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600">{{p.label}}</span><span style="font-size: 14px; color: #5C6879">{{p.sub}}</span></button>
+</template>
+</div>
+<template data-sc="if" value="{{ck.showSub}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 600; color: #26334B">Which kind?</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<template data-sc="for" list="{{ck.subs}}" as="p" hint-placeholder-count="2">
+<button onClick="{{p.pick}}" style="background: #FFFFFF; border: 1px solid #DCE4EF; border-radius: 999px; padding: 12px 22px; font: inherit; font-size: 16px; font-weight: 500; color: #26334B; cursor: pointer">{{p.label}}</button>
+</template>
+</div>
+</div>
+</template>
+</div>
+</template>
+
+<template data-sc="if" value="{{ck.isForm}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
+
+<template data-sc="if" value="{{ck.hasFields}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px">
+<template data-sc="for" list="{{ck.fields}}" as="fd" hint-placeholder-count="6">
+<div style="grid-column: {{fd.span}}">
+<label for="{{fd.id}}" class="lbl">{{fd.label}}</label>
+<template data-sc="if" value="{{fd.isSelect}}" hint-placeholder-val="{{ true }}"><select id="{{fd.id}}" class="field" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}"><option value="">Choose</option><template data-sc="for" list="{{fd.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.label}}</option></template></select></template>
+<template data-sc="if" value="{{fd.isInput}}" hint-placeholder-val="{{ false }}"><input id="{{fd.id}}" class="field num" type="text" inputmode="{{fd.mode}}" placeholder="{{fd.ph}}" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}"></template>
+<template data-sc="if" value="{{fd.why}}" hint-placeholder-val="{{ '' }}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">{{fd.why}}</div></template>
+<div class="err">{{fd.err}}</div>
+</div>
+</template>
+</div>
+</template>
+
+<template data-sc="if" value="{{ck.isReview}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; border-top: 1px solid #ECEAE3">
+<template data-sc="for" list="{{ck.review}}" as="r" hint-placeholder-count="8">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #ECEAE3; font-size: 15px"><span style="color: #5C6879">{{r.k}}</span><span class="num" style="color: #26334B; font-weight: 500; text-align: right">{{r.v}}</span></div>
+</template>
+</div>
+<div><label for="ck-email" class="lbl">Email (optional)</label><input id="ck-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.email}}" onChange="{{ck.onEmail}}" style="border-color: {{ck.emailB}}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">Add it and we'll get in touch with options for a better rate. Leave it blank to stay anonymous.</div><div class="err">{{ck.emailErr}}</div></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #26334B; cursor: pointer"><input type="checkbox" checked="{{ck.consent}}" onChange="{{ck.onConsent}}" style="margin-top: 4px; accent-color: #26334B">Share my rate anonymously</label>
+<div class="err" style="margin-top: -14px">{{ck.consentErr}}</div>
+</template>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid #ECEAE3">
+<button onClick="{{ck.back}}" style="background: none; border: 0; font: inherit; font-size: 16px; font-weight: 500; color: #5C6879; cursor: pointer; padding: 12px 0">← Back</button>
+<button onClick="{{ck.next}}" class="btn-gold" style="padding: 14px 32px; font: inherit; font-size: 17px; font-weight: 500">{{ck.nextLabel}}</button>
+</div>
+<template data-sc="if" value="{{ck.sendErr}}" hint-placeholder-val="{{ false }}"><div class="err" role="alert" style="text-align: right">{{ck.sendErr}}</div></template>
+</div>
+</template>
+
+<template data-sc="if" value="{{ck.isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 class="serif" style="margin: 0; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B">{{ck.doneTitle}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C6879">{{ck.doneSub}}</p>
+<template data-sc="if" value="{{ck.needContact}}" hint-placeholder-val="{{ false }}">
+<div style="background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div class="serif" style="font-size: 28px; line-height: 1.2; color: #26334B">Want us to find you a better rate?</div>
+<div style="font-size: 16px; line-height: 1.5; color: #5C6879">Leave your email and we'll get in touch with options to lower the rate on your {{ck.prodLower}}. No obligation.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<input id="ck-follow" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.follow}}" onChange="{{ck.onFollow}}" style="flex: 1 1 260px; border-color: {{ck.followB}}">
+<button onClick="{{ck.sendFollow}}" class="btn-gold" style="padding: 12px 24px; font: inherit; font-size: 16px; font-weight: 500">{{ck.followLabel}}</button>
+</div>
+<div class="err">{{ck.followErr}}</div>
+</div>
+</template>
+<template data-sc="if" value="{{ck.hasContact}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">What happens next</div>
+<template data-sc="for" list="{{ck.nextSteps}}" as="n" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: flex-start"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #F5EEDC; border: 1px solid #E5D5AE; color: #26334B; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.i}}</span><div style="font-size: 16px; line-height: 1.5; color: #26334B; padding-top: 2px">{{n.t}}</div></div>
+</template>
+</div>
+</template>
+<template data-sc="if" value="{{ck.hasCmp}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{ck.cmpFg}}">{{ck.cmpVerdict}}</div>
+<div class="serif" style="font-size: 30px; line-height: 1.25; color: #26334B">{{ck.cmpTxt}}</div>
+<div style="font-size: 14px; line-height: 1.5; color: #8A847A">{{ck.cmpSrc}}</div>
+</div>
+</template>
+<div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
+<a href="#top" onClick="{{ck.again}}" style="font-size: 16px; font-weight: 500">Check another loan →</a>
+<a href="#top" onClick="{{go.rates}}" style="font-size: 16px; font-weight: 500">See published rates →</a>
+</div>
+</div>
+</template>
+
+</div>
+</section>
+</template>
+
+<!-- Learn: Borrowing 101 -->
+<template data-sc="if" value="{{pg.blogSec}}" hint-placeholder-val="{{ true }}">
+<section id="blog" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<template data-sc="if" value="{{blogList}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
+<template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<template data-sc="for" list="{{learn.mods}}" as="m" hint-placeholder-count="6">
+<button onClick="{{m.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{m.num}}</span>
+<span class="serif" style="font-size: 24px; line-height: 1.2; color: #26334B">{{m.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #5C6879">{{m.desc}}</span>
+<span style="font-size: 13px; color: #8A847A; margin-top: auto; padding-top: 6px">{{m.prog}} · starts with “{{m.first}}”</span>
+</button>
+</template>
+</div>
+<div style="text-align: center; margin-top: 28px"><a href="#top" onClick="{{go.blog}}" style="font-size: 16px; font-weight: 500">Start the course →</a></div>
+</template>
+<template data-sc="if" value="{{pg.blog}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 880px; margin: 0 auto 16px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 600; color: #26334B">Your progress</span><span style="font-size: 14px; color: #5C6879"><span class="num">{{learn.doneCount}}</span> of {{learn.count}} lessons · <span class="num">{{learn.passCount}}</span> of {{learn.modCount}} quizzes passed</span></div>
+<div style="height: 8px; background: #ECEAE3; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{learn.pct}}; background: #2F6E49; border-radius: 999px"></div></div>
+<template data-sc="if" value="{{learn.badge}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 12px; padding: 10px 14px; font-size: 15px; color: #26334B"><span style="width: 28px; height: 28px; border-radius: 999px; background: #9D7A33; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">✓</span><span><span style="font-weight: 600">Borrowing 101 complete.</span> You passed all six module quizzes.</span></div></template>
+</div>
+<button onClick="{{learn.cont}}" class="btn-gold" style="flex: 0 1 auto; max-width: 100%; padding: 12px 22px; font: inherit; font-size: 15px; font-weight: 500; text-align: left">{{learn.contLabel}} →</button>
+</div>
+<div style="max-width: 880px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 8px 32px 24px">
+<template data-sc="for" list="{{learn.rows}}" as="r" hint-placeholder-count="10">
+<template data-sc="if" value="{{r.isMod}}" hint-placeholder-val="{{ false }}">
+<div id="{{r.anchor}}" style="padding: 28px 0 10px; border-bottom: 1px solid #ECEAE3; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{r.num}}</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: #26334B">{{r.title}}</span>
+<span style="font-size: 15px; color: #5C6879">{{r.desc}}</span>
+<span style="font-size: 13px; color: #2F6E49">{{r.prog}}</span>
+</div>
+</template>
+<template data-sc="if" value="{{r.isLesson}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{r.open}}" style="display: grid; grid-template-columns: 28px 40px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; text-align: left; font: inherit; cursor: pointer; background: none; border: 0; border-bottom: 1px solid #F1EFE9; padding: 16px 0">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid #D7DDE6; background: {{r.markBg}}; color: {{r.markFg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center">{{r.mark}}</span>
+<span class="num" style="font-size: 14px; color: #8A847A">{{r.num}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: #26334B">{{r.title}}</span><span style="font-size: 14px; line-height: 1.5; color: #5C6879">{{r.short}}</span></span>
+<span style="font-size: 13px; color: #8A847A; white-space: nowrap">{{r.mins}} min</span>
+</button>
+</template>
+<template data-sc="if" value="{{r.isQuiz}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{r.open}}" style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; cursor: pointer; background: #FBF8F1; border: 0; border-radius: 12px; padding: 14px 12px; margin: 8px 0 4px">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: {{r.markBg}}; color: {{r.markFg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{r.mark}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; color: #26334B">{{r.title}}</span><span style="font-size: 14px; color: #5C6879">{{r.short}}</span></span>
+<span style="font-size: 14px; font-weight: 500; color: #9D7A33; white-space: nowrap">Take quiz →</span>
+</button>
+</template>
+</template>
+</div>
+</template>
+</template>
+<template data-sc="if" value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
+<button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
+<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
+<div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
+<button onClick="{{q.o1.pick}}" style="text-align: left; font: inherit; font-size: 16px; color: #26334B; background: {{q.o1.bg}}; border: 1px solid {{q.o1.border}}; border-radius: 12px; padding: 12px 16px; cursor: pointer">{{q.o1.t}}</button>
+<button onClick="{{q.o2.pick}}" style="text-align: left; font: inherit; font-size: 16px; color: #26334B; background: {{q.o2.bg}}; border: 1px solid {{q.o2.border}}; border-radius: 12px; padding: 12px 16px; cursor: pointer">{{q.o2.t}}</button>
+<button onClick="{{q.o3.pick}}" style="text-align: left; font: inherit; font-size: 16px; color: #26334B; background: {{q.o3.bg}}; border: 1px solid {{q.o3.border}}; border-radius: 12px; padding: 12px 16px; cursor: pointer">{{q.o3.t}}</button>
+<template data-sc="if" value="{{q.answered}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; line-height: 1.5; color: {{q.fbFg}}">{{q.fb}}</div></template>
+</div>
+</template>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #ECEAE3">
+<span style="font-size: 16px; font-weight: 500; color: #26334B">{{quiz.score}}</span>
+<span style="display: flex; gap: 10px; flex-wrap: wrap">
+<template data-sc="if" value="{{quiz.answeredAll}}" hint-placeholder-val="{{ false }}"><button onClick="{{quiz.retry}}" style="font: inherit; font-size: 15px; font-weight: 500; color: #26334B; background: #FFFFFF; border: 1px solid #DCE4EF; border-radius: 999px; padding: 10px 18px; cursor: pointer">Try again</button></template>
+<button onClick="{{quiz.next}}" class="btn-gold" style="font: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px">{{quiz.nextLabel}}</button>
+</span>
+</div>
+</div>
+</template>
+<template data-sc="if" value="{{blogReader}}" hint-placeholder-val="{{ false }}">
+<article style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
+<button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
+<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
+<img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
+<div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
+</div>
+<div style="border-left: 3px solid #C8AB64; padding: 4px 0 4px 18px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 6px">Short answer</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #26334B">{{post.short}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<video controls playsinline preload="metadata" src="{{post.video}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #FAF9F6; border: 1px solid #E6EAF0"></video>
+<button onClick="{{post.toggleScript}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #9D7A33; cursor: pointer">{{post.scriptLabel}}</button>
+<template data-sc="if" value="{{post.showScript}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5C6879; background: #F8F6F0; border-radius: 12px; padding: 16px 18px; white-space: pre-line">{{post.script}}</p></template>
+</div>
+<div style="background: #F8F6F0; border-radius: 14px; padding: 18px 20px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Key takeaways</div>
+<template data-sc="for" list="{{post.keys}}" as="k" hint-placeholder-count="3"><div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.5; color: #26334B; padding: 3px 0"><span style="color: #9D7A33">•</span><span>{{k.t}}</span></div></template>
+</div>
+<template data-sc="if" value="{{post.info.has}}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px solid #E6EAF0; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">At a glance</div>
+<div class="serif" style="font-size: 22px; line-height: 1.25; color: #26334B">{{post.info.t}}</div>
+<template data-sc="if" value="{{post.info.isBars}}" hint-placeholder-val="{{ true }}">
+<template data-sc="for" list="{{post.info.items}}" as="i" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #5C6879"><span>{{i.label}}</span><span class="num" style="font-weight: 600; color: #26334B">{{i.disp}}</span></div><div style="height: 14px; background: #F3F1EC; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{i.w}}; background: {{i.color}}; border-radius: 999px"></div></div></div></template>
+</template>
+<template data-sc="if" value="{{post.info.isStack}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; height: 28px; border-radius: 8px; overflow: hidden"><template data-sc="for" list="{{post.info.items}}" as="i" hint-placeholder-count="3"><div style="width: {{i.w}}; background: {{i.color}}"></div></template></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px"><template data-sc="for" list="{{post.info.items}}" as="i" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5C6879"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{i.color}}; flex: none"></span>{{i.label}} <span class="num" style="font-weight: 600; color: #26334B">{{i.disp}}</span></span></template></div>
+</template>
+<template data-sc="if" value="{{post.info.isSteps}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><template data-sc="for" list="{{post.info.items}}" as="i" hint-placeholder-count="4"><div style="background: #F8F6F0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span class="num" style="width: 24px; height: 24px; border-radius: 999px; background: #26334B; color: #F5EEDC; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{i.n}}</span><span style="font-size: 15px; font-weight: 600; color: #26334B; line-height: 1.3">{{i.label}}</span><span style="font-size: 13px; line-height: 1.45; color: #5C6879">{{i.disp}}</span></div></template></div>
+</template>
+</div>
+</template>
+<template data-sc="for" list="{{post.blocks}}" as="b" hint-placeholder-count="6">
+<template data-sc="if" value="{{b.isH}}" hint-placeholder-val="{{ false }}"><h4 style="margin: 12px 0 0; font-size: 20px; font-weight: 600; color: #26334B">{{b.t}}</h4></template>
+<template data-sc="if" value="{{b.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #23201D">{{b.t}}</p></template>
+</template>
+<template data-sc="if" value="{{post.calc.has}}" hint-placeholder-val="{{ true }}">
+<div style="background: #F8F6F0; border-radius: 16px; display: flex; flex-wrap: wrap; overflow: hidden; margin-top: 8px">
+<div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Try it with your numbers</div>
+<div style="font-size: 18px; font-weight: 600; color: #26334B">{{post.calc.t}}</div>
+<template data-sc="for" list="{{post.calc.ins}}" as="x" hint-placeholder-count="4"><div><label for="{{x.id}}" style="display: block; font-size: 13px; color: #5C6879; margin-bottom: 4px">{{x.label}}</label><input id="{{x.id}}" class="field num" type="number" step="any" value="{{x.value}}" onChange="{{x.set}}"></div></template>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 24px; background: #FFFFFF; border-left: 1px solid #ECEAE3; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+<div class="serif num" style="font-size: 34px; line-height: 1.1; color: #26334B">{{post.calc.big}}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #5C6879">{{post.calc.sub}}</div>
+<div style="border-top: 1px solid #ECEAE3; margin-top: 6px"><template data-sc="for" list="{{post.calc.lines}}" as="l" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #F3F1EC; font-size: 14px"><span style="color: #5C6879">{{l.k}}</span><span class="num" style="color: #26334B; font-weight: 500; text-align: right">{{l.v}}</span></div></template></div>
+</div>
+</div>
+</template>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button onClick="{{post.toggleDone}}" style="font: inherit; font-size: 15px; font-weight: 500; background: {{post.doneBg}}; color: {{post.doneFg}}; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer">{{post.doneLabel}}</button>
+<template data-sc="if" value="{{post.lastInMod}}" hint-placeholder-val="{{ false }}"><button onClick="{{post.openQuiz}}" style="font: inherit; font-size: 15px; font-weight: 500; background: #FFFFFF; color: #26334B; border: 1px solid #D7C397; border-radius: 999px; padding: 12px 22px; cursor: pointer">{{post.quizLabel}}</button></template>
+</div>
+<div style="border-top: 1px solid #ECEAE3; padding-top: 18px; margin-top: 8px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Sources</div>
+<template data-sc="for" list="{{post.src}}" as="x" hint-placeholder-count="2"><a href="{{x.u}}" target="_blank" rel="noopener" style="display: block; font-size: 15px; line-height: 1.5; color: #26334B; text-decoration: underline; text-decoration-color: #D7C397; padding: 3px 0">{{x.t}}</a></template>
+</div>
+<div id="author" style="display: flex; gap: 16px; align-items: flex-start; background: #F8F6F0; border-radius: 14px; padding: 20px">
+<img src="{{author.photo}}" alt="{{author.name}}" width="56" height="56" style="width: 56px; height: 56px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">About the author</div><div style="font-size: 17px; font-weight: 600; color: #26334B">{{author.name}} <span style="font-weight: 400; color: #5C6879">· {{author.role}}</span></div><div style="font-size: 15px; line-height: 1.55; color: #5C6879">{{author.bio}}</div></div>
+</div>
+<div style="font-size: 13px; line-height: 1.55; color: #8A847A">{{disclose}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #ECEAE3; padding-top: 18px">
+<template data-sc="if" value="{{post.hasPrev}}" hint-placeholder-val="{{ true }}"><button onClick="{{post.prev.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #F8F6F0; border: 0; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; grid-column: 1"><span style="font-size: 12px; color: #8A847A">← Previous lesson</span><span style="font-size: 15px; font-weight: 500; color: #26334B">{{post.prev.title}}</span></button></template>
+<template data-sc="if" value="{{post.hasNext}}" hint-placeholder-val="{{ true }}"><button onClick="{{post.next.open}}" style="text-align: right; font: inherit; cursor: pointer; background: #F8F6F0; border: 0; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; grid-column: 2"><span style="font-size: 12px; color: #8A847A">Next lesson →</span><span style="font-size: 15px; font-weight: 500; color: #26334B">{{post.next.title}}</span></button></template>
+</div>
+</article>
+</template>
+</div>
+</section>
+</template>
+
+<!-- Borrower stories -->
+<template data-sc="if" value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
+<section id="stories" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
+<template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<template data-sc="for" list="{{storyTeaser}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}}</span>
+<span class="serif" style="font-size: 22px; line-height: 1.25; color: #26334B">{{t.title}}</span>
+<span style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; color: #5C6879; margin-top: auto; padding-top: 6px"><span class="num">{{t.before}}</span><span>→</span><span class="num" style="color: #26334B; font-weight: 600">{{t.after}}</span></span>
+<span style="font-size: 15px; font-weight: 600; color: #2F6E49">{{t.result}}</span>
+</button>
+</template>
+</div>
+<div style="text-align: center; margin-top: 28px"><a href="#top" onClick="{{go.stories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
+</template>
+<template data-sc="if" value="{{pg.stories}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px">
+<template data-sc="for" list="{{storyCats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</template>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<template data-sc="for" list="{{storyList}}" as="t" hint-placeholder-count="4">
+<div id="{{t.anchor}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden; scroll-margin-top: 24px">
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}}</span>
+<h3 class="serif" style="margin: 0; font-size: 28px; line-height: 1.2; color: #26334B">{{t.title}}</h3>
+<span style="font-size: 15px; color: #8A847A">{{t.who}}</span>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.65; color: #23201D">{{t.situation}}</p>
+<template data-sc="if" value="{{t.notOpen}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.toggle}}" class="btn-gold" style="align-self: flex-start; margin-top: 6px; padding: 10px 20px; font: inherit; font-size: 15px; font-weight: 500">Read the full story ↓</button></template>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 32px; background: #F8F6F0; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Before</div><div class="serif num" style="font-size: 26px; color: #5C6879">{{t.before}}</div></div>
+<div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">After</div><div class="serif num" style="font-size: 26px; color: #26334B">{{t.after}}</div></div>
+</div>
+<div style="border-top: 1px solid #E6E1D6; padding-top: 16px"><div class="serif num" style="font-size: 36px; line-height: 1.1; color: #2F6E49">{{t.result}}</div><div style="font-size: 14px; line-height: 1.5; color: #5C6879; margin-top: 4px">{{t.resultSub}}</div></div>
+</div>
+</div>
+<template data-sc="if" value="{{t.isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #ECEAE3; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 12px">The options they weighed</div>
+<div style="border: 1px solid #ECEAE3; border-radius: 14px; overflow: hidden">
+<template data-sc="for" list="{{t.options}}" as="o" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.8fr); gap: 16px; align-items: baseline; padding: 14px 18px; border-top: 1px solid #ECEAE3; background: {{o.bg}}; font-size: 15px; line-height: 1.45">
+<div style="color: #26334B; font-weight: 500">{{o.label}} <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9D7A33; font-weight: 600; margin-left: 6px">{{o.tag}}</span></div>
+<div class="num" style="color: #26334B; font-weight: 600">{{o.rate}}</div>
+<div class="num" style="color: #23201D">{{o.pay}}</div>
+<div style="color: #5C6879; font-size: 14px">{{o.note}}</div>
+</div>
+</template>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">What they did</div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">1</span><span>{{t.d1}}</span></div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">2</span><span>{{t.d2}}</span></div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">3</span><span>{{t.d3}}</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">How it turned out</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #23201D">{{t.outcome}}</p>
+<div style="background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.55; color: #26334B"><span style="font-weight: 600">The takeaway. </span>{{t.takeaway}}</div>
+</div>
+</div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center">
+<a href="#top" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500">Lesson: {{t.lessonTitle}} →</a>
+<button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button>
+</div>
+</div>
+</template>
+</div>
+</template>
+</div>
+<p style="margin: 24px 0 0; text-align: center; font-size: 13px; color: #8A847A">These stories are composite examples based on common borrowing situations; names and details are changed. Figures use standard loan math and the rates shown, and your numbers will differ. For education, not advice.</p>
+</template>
+</div>
+</section>
+</template>
+
+<!-- Join -->
+<template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
+<section id="join" style="padding: 72px 24px 112px; text-align: center">
+<div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px">
+<h2 class="serif" style="margin: 0; font-size: 52px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B">Add your rate. See everything.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C6879">Free and anonymous. Share the rate you were offered and see what others got.</p>
+<a href="#top" onClick="{{go.check}}" class="btn-gold" style="padding: 14px 32px; font-size: 18px; margin-top: 8px">Check my rate</a>
+</div>
+</section>
+
+</template>
+
+<footer style="border-top: 1px solid #ECEAE3; padding: 40px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span><span>United States only</span></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
+<div><div class="fh">Rates</div><a href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="/check" onClick="{{go.check}}">Check my rate</a><a href="/rates" onClick="{{go.rates}}">Methodology</a></div>
+<div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
+<div><div class="fh">Learn</div><a href="/learn" onClick="{{go.blog}}">Borrowing 101</a><template data-sc="for" list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></template></div>
+<div><div class="fh">Stories</div><a href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
+<div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: #8A847A">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
+</div>
+</footer>
+</div>
+</template>
+<noscript>loanrates.fyi needs JavaScript turned on.</noscript>
+<script src="/js/preact.min.js"></script>
+<script src="/js/runtime.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

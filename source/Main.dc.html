@@ -24,6 +24,9 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 .tile:hover{filter:brightness(0.95)}
 .lbl{display:block;font-size:13px;color:#5C6879;margin-bottom:6px}
 .err{font-size:13px;color:#9D4A3A;margin-top:4px;min-height:0}
+.ft a{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#26334B}.ft a:hover{color:#9D7A33}
+.fh{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8A847A;margin-bottom:8px}
+@media (max-width:720px){.ft{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 </style>
 </helmet>
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -180,14 +183,24 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <sc-if value="{{pg.tools}}" hint-placeholder-val="{{ false }}">
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Run the numbers</h2><span class="rule r"></span></div>
+<sc-if value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
-<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden">
-<div role="tablist" aria-label="Calculator" style="display: flex; gap: 8px; padding: 20px 24px; border-bottom: 1px solid #ECEAE3; flex-wrap: wrap">
-<sc-for list="{{toolTabs}}" as="c" hint-placeholder-count="4">
-<button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{calcCards}}" as="c" hint-placeholder-count="4">
+<a href="{{c.href}}" onClick="{{c.open}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; color: #26334B">
+<span class="serif" style="font-size: 26px; line-height: 1.2">{{c.title}}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #5C6879">{{c.desc}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #9D7A33; margin-top: auto; padding-top: 6px">Open calculator →</span>
+</a>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{calcOne}}" hint-placeholder-val="{{ true }}">
+<a href="/calculators" onClick="{{go.tools}}" style="display: inline-block; font-size: 15px; font-weight: 500; color: #5C6879; margin-bottom: 20px">← All calculators</a>
+<h1 class="serif" style="margin: 0 0 12px; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B; font-weight: 400">{{calcTitle}}</h1>
+<p style="margin: 0 0 32px; font-size: 18px; line-height: 1.55; color: #5C6879; max-width: 760px">{{calcDesc}}</p>
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap">
 <div style="flex: 1 1 380px; min-width: 0; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start">
 <sc-if value="{{isSave}}" hint-placeholder-val="{{ true }}">
@@ -254,6 +267,10 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 </div>
 </sc-if>
 </div>
+<div style="margin-top: 32px; display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: baseline"><span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Other calculators</span>
+<sc-for list="{{calcOthers}}" as="c" hint-placeholder-count="3"><a href="{{c.href}}" onClick="{{c.open}}" style="font-size: 16px; font-weight: 500">{{c.title}} →</a></sc-for>
+</div>
+</sc-if>
 </div>
 </section>
 </sc-if>
@@ -535,7 +552,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
-<p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, what they did, and what it saved. These are illustrative examples; stories from real borrowers open at launch.</p>
+<p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{storyTeaser}}" as="t" hint-placeholder-count="3">
@@ -557,19 +574,16 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <sc-for list="{{storyList}}" as="t" hint-placeholder-count="4">
-<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; display: flex; flex-wrap: wrap">
+<div id="{{t.anchor}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden; scroll-margin-top: 24px">
+<div style="display: flex; flex-wrap: wrap">
 <div style="flex: 1 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}} · Illustrative example</span>
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}}</span>
 <h3 class="serif" style="margin: 0; font-size: 28px; line-height: 1.2; color: #26334B">{{t.title}}</h3>
-<span style="font-size: 14px; color: #8A847A">{{t.who}}</span>
-<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: #23201D"><span style="font-weight: 600; color: #26334B">The situation. </span>{{t.situation}}</p>
-<div style="font-size: 16px; font-weight: 600; color: #26334B">What they did</div>
-<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.55; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">1</span><span>{{t.d1}}</span></div>
-<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.55; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">2</span><span>{{t.d2}}</span></div>
-<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.55; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">3</span><span>{{t.d3}}</span></div>
-<a href="#top" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500; margin-top: 4px">Lesson: {{t.lessonTitle}} →</a>
+<span style="font-size: 15px; color: #8A847A">{{t.who}}</span>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.65; color: #23201D">{{t.situation}}</p>
+<sc-if value="{{t.notOpen}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.toggle}}" class="btn-gold" style="align-self: flex-start; margin-top: 6px; padding: 10px 20px; font: inherit; font-size: 15px; font-weight: 500">Read the full story ↓</button></sc-if>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; padding: 32px; background: #F8F6F0; border-radius: 0 20px 20px 0; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; padding: 32px; background: #F8F6F0; display: flex; flex-direction: column; justify-content: center; gap: 16px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
 <div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Before</div><div class="serif num" style="font-size: 26px; color: #5C6879">{{t.before}}</div></div>
 <div><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">After</div><div class="serif num" style="font-size: 26px; color: #26334B">{{t.after}}</div></div>
@@ -577,9 +591,44 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="border-top: 1px solid #E6E1D6; padding-top: 16px"><div class="serif num" style="font-size: 36px; line-height: 1.1; color: #2F6E49">{{t.result}}</div><div style="font-size: 14px; line-height: 1.5; color: #5C6879; margin-top: 4px">{{t.resultSub}}</div></div>
 </div>
 </div>
+<sc-if value="{{t.isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #ECEAE3; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 12px">The options they weighed</div>
+<div style="border: 1px solid #ECEAE3; border-radius: 14px; overflow: hidden">
+<sc-for list="{{t.options}}" as="o" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.8fr); gap: 16px; align-items: baseline; padding: 14px 18px; border-top: 1px solid #ECEAE3; background: {{o.bg}}; font-size: 15px; line-height: 1.45">
+<div style="color: #26334B; font-weight: 500">{{o.label}} <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9D7A33; font-weight: 600; margin-left: 6px">{{o.tag}}</span></div>
+<div class="num" style="color: #26334B; font-weight: 600">{{o.rate}}</div>
+<div class="num" style="color: #23201D">{{o.pay}}</div>
+<div style="color: #5C6879; font-size: 14px">{{o.note}}</div>
+</div>
 </sc-for>
 </div>
-<p style="margin: 24px 0 0; text-align: center; font-size: 13px; color: #8A847A">Figures use standard loan math and the rates shown. Your numbers will differ. Examples are for education, not advice.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">What they did</div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">1</span><span>{{t.d1}}</span></div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">2</span><span>{{t.d2}}</span></div>
+<div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: #23201D"><span class="num" style="color: #9D7A33; font-weight: 600">3</span><span>{{t.d3}}</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">How it turned out</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #23201D">{{t.outcome}}</p>
+<div style="background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.55; color: #26334B"><span style="font-weight: 600">The takeaway. </span>{{t.takeaway}}</div>
+</div>
+</div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center">
+<a href="#top" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500">Lesson: {{t.lessonTitle}} →</a>
+<button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 24px 0 0; text-align: center; font-size: 13px; color: #8A847A">These stories are composite examples based on common borrowing situations; names and details are changed. Figures use standard loan math and the rates shown, and your numbers will differ. For education, not advice.</p>
 </sc-if>
 </div>
 </section>
@@ -600,7 +649,12 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <footer style="border-top: 1px solid #ECEAE3; padding: 40px 24px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span><span>United States only</span></div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#top" onClick="{{go.rates}}">Rates</a><a href="#top" onClick="{{go.tools}}">Calculators</a><a href="#top" onClick="{{go.blog}}">Borrowing 101</a><a href="#top" onClick="{{go.stories}}">Borrower stories</a><a href="#top" onClick="{{go.rates}}">Methodology</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
+<div><div class="fh">Rates</div><a href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="/check" onClick="{{go.check}}">Check my rate</a><a href="/rates" onClick="{{go.rates}}">Methodology</a></div>
+<div><div class="fh">Calculators</div><sc-for list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></sc-for></div>
+<div><div class="fh">Learn</div><a href="/learn" onClick="{{go.blog}}">Borrowing 101</a><sc-for list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></sc-for></div>
+<div><div class="fh">Stories</div><a href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
 <div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: #8A847A">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
 </div>
 </footer>
@@ -1116,20 +1170,84 @@ var NEWL = [
 ];
 // Borrower stories (illustrative until real stories are collected at launch)
 var STORIES = [
- {id:'s-auto', cat:'Auto', title:'Refinanced a dealer car loan and cut $70 a month', who:'Car owner, 52 payments left', before:'11.40%', after:'6.19%', result:'$3,619 saved', resultSub:'about $70 less a month over the 52 payments left',
-  situation:'Took dealer financing at 11.40% on the day of purchase, with $28,000 still owed.', did:['Checked their credit report and score first.','Got three refinance quotes within one week, from two credit unions and one bank.','Confirmed the old loan had no prepayment penalty, then refinanced at 6.19% for the same 52 months.'], lesson:'auto'},
- {id:'s-card', cat:'Personal', title:'Swapped 22% card debt for an 11.90% personal loan', who:'Carrying $18,000 across three cards', before:'22.36%', after:'11.90%', result:'$5,190 saved', resultSub:'and debt-free about nine months sooner',
-  situation:'Paying about $597 a month on cards at the 22.36% average; at that pace payoff would take about 45 months and $8,681 in interest.', did:['Compared APRs, including origination fees, from three lenders.','Took a 36-month loan at 11.90%: the same $597 a month, $3,492 in total interest.','Kept the cards open but stopped carrying a balance.'], lesson:'personal-vs-card'},
- {id:'s-heloc', cat:'HELOC', title:'Kept a 3.25% mortgage and used a HELOC instead of a cash-out refinance', who:'Homeowner needing $60,000', before:'$2,854/mo', after:'$2,622/mo', result:'$232 a month less', resultSub:'while the HELOC is repaid, compared with a cash-out refinance',
-  situation:'Owed $360,000 at 3.25% with 22 years left and needed $60,000. A cash-out refinance would reset the whole balance to 7.21%.', did:['Priced a $420,000 cash-out refinance at 7.21%: about $2,854 a month.','Priced a $60,000 HELOC at 7.48%, repaid over 10 years: about $712 a month on top of the existing $1,911.','Chose the HELOC, knowing its rate is variable.'], lesson:'heloc-vs'},
- {id:'s-shop', cat:'Mortgage', title:'Got four mortgage quotes and found 0.375 points', who:'First-time buyer, $350,000 loan', before:'7.00%', after:'6.625%', result:'$31,489 saved', resultSub:'about $87 a month over 30 years',
-  situation:'The first quote was 7.00% from the bank they already used.', did:['Asked four lenders for Loan Estimates on the same day for the same loan.','Kept all credit checks within two weeks, so they counted as one for scoring.','Compared APR and page 2 fees, then took 6.625% with no points.'], lesson:'shopping-credit'},
- {id:'s-points', cat:'Mortgage', title:'Bought one point and broke even in five years', who:'Buyer planning to stay 10+ years', before:'6.875%', after:'6.625%', result:'60-month break-even', resultSub:'$4,000 upfront for about $66 less a month',
-  situation:'Expected to keep the home and loan for at least a decade, with cash left over after closing.', did:['Asked for quotes at zero and one point on the same day.','Worked out the break-even: $4,000 ÷ $66 is about 60 months.','Paid the point because they planned to stay well past five years.'], lesson:'points'},
- {id:'s-student', cat:'Student loans', title:'Decided not to refinance federal student loans', who:'Nonprofit employee with $60,000 in federal loans', before:'6.80%', after:'Kept 6.80%', result:'Kept PSLF', resultSub:'turned down about $5,150 in interest savings',
-  situation:'A private lender offered 5.38% over 10 years, about $43 a month less.', did:['Checked that their job qualifies for Public Service Loan Forgiveness.','Compared $5,150 of savings with the chance of having the remaining balance forgiven.','Kept the loans federal and enrolled in an income-driven plan.'], lesson:'student-refi'},
- {id:'s-pmi', cat:'Mortgage', title:'Asked to remove PMI at 80% instead of waiting for 78%', who:'Homeowner who put 10% down', before:'Auto-removal, month 118', after:'Removed, month 103', result:'15 months sooner', resultSub:'no PMI payments for the last 15 months it would have run',
-  situation:'Bought a $400,000 home with a $360,000 loan at 7.21% and paid private mortgage insurance every month.', did:['Tracked the amortization schedule to the month the balance hit 80% of the original value.','Sent a written cancellation request to the servicer, with a clean payment history.','Saved every month that PMI would otherwise have run until automatic removal at 78%.'], lesson:'pmi'}
+ {id:'s-auto', cat:'Auto', title:'Refinanced a dealer car loan and cut $70 a month', who:'Maya, 34, nurse in Ohio. Used SUV, $28,000 still owed.', before:'11.40%', after:'6.19%', result:'$3,619 saved', resultSub:'about $70 less a month over the 52 payments left',
+  situation:'Maya needed a car the week her old one died, so she signed the dealer\'s financing at 11.40% on the spot. Eight months later she still owed $28,000 with 52 payments of $685 left. Her credit score had climbed to the mid-700s since she bought the car, and a coworker mentioned that car loans can be refinanced like mortgages.',
+  options:[['Keep the dealer loan','11.40%','$685/mo','$7,613 interest left',false],['Bank refinance, same 52 months','7.49%','$632/mo','$4,876 interest',false],['Credit union refinance, same 52 months','6.19%','$615/mo','$3,995 interest',true]],
+  did:['Pulled her free credit report and fixed an old address error before applying.','Got three quotes in one week, from two credit unions and her bank. Rate shopping for the same loan inside a short window counts as one inquiry for scoring.','Checked her contract for a prepayment penalty (there was none), then took 6.19% for the same 52 months rather than stretching the term.'],
+  outcome:'The credit union paid off the dealer loan directly about two weeks later. Maya kept paying the old loan until the payoff showed on her statement, so she never missed a payment. Her payment dropped by about $70 a month and she will pay about $3,619 less interest by the end of the loan.',
+  takeaway:'Dealer financing is not final. If your credit has improved or the dealer rate was high, a refinance quote takes minutes. Keep the same term or shorter, or a lower payment can still cost more overall.', lesson:'auto'},
+ {id:'s-card', cat:'Personal', title:'Swapped 22% card debt for an 11.90% personal loan', who:'Jordan, 29, customer support lead in Arizona. $18,000 across three cards.', before:'22.36%', after:'11.90%', result:'$5,008 saved', resultSub:'and debt-free nine months sooner',
+  situation:'A cross-country move and a medical bill left Jordan with $18,000 spread across three credit cards at around the 22.36% national average. Jordan was paying $597 a month, well above the minimums, but at that pace it would still take about 45 months and roughly $8,500 in interest to be debt-free.',
+  options:[['Keep paying the cards','22.36%','$597/mo','45 months, about $8,500 interest',false],['0% balance transfer for 18 months, 3% fee','0%','$1,030/mo','Clears in 18 months only if paid at that pace',false],['36-month personal loan','11.90%','$597/mo','36 months, $3,492 interest',true]],
+  did:['Compared APRs from three lenders, including any origination fee, since a fee raises the real cost.','Ruled out the balance transfer: clearing it before the 0% period ended needed about $1,030 a month, which the budget could not carry.','Took a 36-month loan at 11.90%, paid off all three cards on day one, and kept the cards open with a zero balance.'],
+  outcome:'The monthly payment stayed at $597, but now with a fixed end date. Jordan will be debt-free nine months sooner and pay about $5,008 less interest. Keeping the cards open at zero also lowered credit utilization, which usually helps a credit score.',
+  takeaway:'A fixed payoff date beats an open-ended card balance. A balance transfer can be cheaper still, but only if you can clear it before the promo rate ends.', lesson:'personal-vs-card'},
+ {id:'s-heloc', cat:'HELOC', title:'Kept a 3.25% mortgage and used a HELOC instead of a cash-out refinance', who:'Priya and Dev, early 40s, Colorado. Needed $60,000 for a roof and kitchen.', before:'$2,854/mo', after:'$2,622/mo', result:'$232 a month less', resultSub:'while the HELOC is repaid, compared with a cash-out refinance',
+  situation:'Priya and Dev owed $360,000 on a mortgage at 3.25% with 22 years left, paying $1,911 a month. They needed $60,000 for a new roof and a kitchen. Their lender suggested a cash-out refinance, which would have replaced the whole 3.25% loan with a new $420,000 loan at today\'s 7.21%.',
+  options:[['Cash-out refinance to $420,000, 30 years','7.21%','$2,854/mo total','Gives up 3.25% on the full balance',false],['$60,000 personal loan, 5 years','11.90%','$1,911 + $1,332','$3,243/mo total for 5 years',false],['$60,000 HELOC, repaid over 10 years','7.48%','$1,911 + $712','$2,622/mo total',true]],
+  did:['Priced the cash-out refinance first: about $2,854 a month on the new $420,000 loan.','Priced a $60,000 HELOC at 7.48%, repaid over 10 years: about $712 a month on top of the existing $1,911.','Stress-tested the HELOC: if its variable rate rose a full point, the payment would go to about $743. They were comfortable with that.'],
+  outcome:'They kept the 3.25% mortgage untouched and pay about $232 a month less than the cash-out refinance would have cost. Once the HELOC is repaid in 10 years, they are back to just the $1,911 mortgage payment.',
+  takeaway:'Don\'t give up a low first-mortgage rate to borrow a small slice of your equity. A HELOC rate is variable, so check the payment at a higher rate before you sign.', lesson:'heloc-vs'},
+ {id:'s-shop', cat:'Mortgage', title:'Got four mortgage quotes and found 0.375 points', who:'Alex, 31, first-time buyer in Texas. $350,000 loan.', before:'7.00%', after:'6.625%', result:'$31,489 saved', resultSub:'about $87 a month over 30 years',
+  situation:'Alex was buying a first home and went to the bank that held Alex\'s checking account. The quote was 7.00% on a $350,000, 30-year fixed loan. A friend who had just bought said the first quote is rarely the best one, so Alex asked for more before locking.',
+  options:[['Own bank','7.00%','$2,329/mo','First quote, no points',false],['Online lender','6.875%','$2,299/mo','No points, higher lender fees',false],['Mortgage broker','6.75%','$2,270/mo','Needed 0.5 points to get this rate',false],['Credit union','6.625%','$2,241/mo','No points, similar fees',true]],
+  did:['Asked four lenders for an official Loan Estimate on the same day, for the same loan amount, term and down payment, so the quotes could be compared line by line.','Kept every credit check inside two weeks, so they counted as one inquiry for scoring.','Compared APR and the fees on page 2 of each Loan Estimate, not just the rate, then locked 6.625% with no points.'],
+  outcome:'The credit union\'s rate was 0.375 points below the first quote with similar fees. That is about $87 less every month, or about $31,489 less interest if Alex keeps the loan for the full 30 years.',
+  takeaway:'Get at least three Loan Estimates on the same day and compare APR and fees, not just the rate. Shopping takes an afternoon; the savings last the life of the loan.', lesson:'shopping-credit'},
+ {id:'s-points', cat:'Mortgage', title:'Bought one point and broke even in five years', who:'Sam and Lee, late 30s, Georgia. $400,000 loan, planning to stay 10+ years.', before:'6.875%', after:'6.625%', result:'60-month break-even', resultSub:'$4,000 upfront for about $66 less a month',
+  situation:'Sam and Lee were buying the house they expected to raise their kids in, and had about $4,000 left after the down payment and closing costs. Their lender offered 6.875% with no points, or 6.625% if they paid one discount point: 1% of the loan, or $4,000, at closing.',
+  options:[['No points','6.875%','$2,628/mo','$0 upfront',false],['One point','6.625%','$2,561/mo','$4,000 upfront',true]],
+  did:['Asked for both quotes on the same day so the only difference was the point.','Worked out the break-even: $4,000 divided by about $66 a month saved is about 60 months.','Paid the point because they planned to stay, and keep this loan, well past five years.'],
+  outcome:'After five years the point has paid for itself. If they keep the loan 10 years, they come out about $3,976 ahead. If they keep it the full 30 years, about $19,929 ahead. If rates fall and they refinance early, before month 60, the point would cost more than it saved.',
+  takeaway:'Points are a bet on how long you keep the loan, not on how long you keep the house. Pay them only if you expect to keep the loan past the break-even.', lesson:'points'},
+ {id:'s-student', cat:'Student loans', title:'Decided not to refinance federal student loans', who:'Chris, 31, social worker at a nonprofit. $60,000 in federal loans.', before:'6.80%', after:'Kept 6.80%', result:'Kept PSLF', resultSub:'turned down about $5,150 in interest savings',
+  situation:'Chris had $60,000 in federal student loans at 6.80%. A private lender advertised a 10-year refinance at 5.38%, about $43 a month less and roughly $5,150 less interest over 10 years. It looked like an easy win, until Chris checked what refinancing would give up.',
+  options:[['Keep federal loans, standard 10-year plan','6.80%','$690/mo','About $22,858 interest',false],['Refinance with a private lender, 10 years','5.38%','$648/mo','About $17,711 interest; federal benefits gone',false],['Keep federal, income-driven plan, work toward PSLF','6.80%','Based on income','Remaining balance forgiven after 120 qualifying payments',true]],
+  did:['Confirmed the nonprofit employer qualifies for Public Service Loan Forgiveness.','Compared the $5,150 refinance saving with the chance of having the remaining balance forgiven after 10 years of qualifying payments.','Kept the loans federal, enrolled in an income-driven plan, and started certifying employment each year.'],
+  outcome:'Chris skipped the refinance. On an income-driven plan the monthly payment depends on income and can be lower than $690, and any balance left after 120 qualifying payments would be forgiven. Chris also kept federal protections such as deferment and forbearance if income ever drops.',
+  takeaway:'Refinancing federal loans into a private loan is permanent. If you could qualify for forgiveness or need income-driven payments, a lower rate may not be worth it.', lesson:'student-refi'},
+ {id:'s-pmi', cat:'Mortgage', title:'Asked to remove PMI at 80% instead of waiting for 78%', who:'Tasha, 36, Illinois. Put 10% down on a $400,000 home.', before:'Auto-removal, month 118', after:'Removed, month 103', result:'15 months sooner', resultSub:'about $2,250 kept, at an assumed $150 a month of PMI',
+  situation:'Tasha bought a $400,000 home with 10% down, so she had a $360,000 loan at 7.21% and paid private mortgage insurance on top of the $2,446 monthly payment. For this example we assume PMI of $150 a month. By law PMI ends automatically when the balance reaches 78% of the original value, but she learned she could ask to cancel it earlier, at 80%.',
+  options:[['Wait for automatic removal at 78%','Month 118','$150/mo PMI','About $17,700 in PMI paid',false],['Request cancellation at 80%','Month 103','$150/mo PMI','About $15,450 in PMI paid',true]],
+  did:['Tracked her amortization schedule to find the month the balance would reach $320,000, 80% of the original $400,000 value.','Sent a written cancellation request to her servicer that month. She had no late payments and no second loan on the home, which servicers usually require.','Kept the servicer\'s confirmation that PMI had ended, and checked her next statement.'],
+  outcome:'PMI came off at month 103 instead of month 118. That is 15 fewer PMI payments, about $2,250 kept. Some servicers also ask for proof the home has not lost value, which can mean paying for an appraisal.',
+  takeaway:'PMI does not have to run until automatic removal. Mark the month your balance reaches 80% of the original value and ask in writing.', lesson:'pmi'},
+ {id:'s-refi', cat:'Mortgage', title:'Refinanced from 7.75% to 6.75% and broke even in 26 months', who:'Marcus, 45, Florida. $350,000 left on a 30-year loan.', before:'7.75%', after:'6.75%', result:'$230 a month less', resultSub:'about $68,650 saved over the 27 years left, after closing costs',
+  situation:'Marcus bought in 2023 at 7.75%. Three years later he owed $350,000 with 27 years left, paying about $2,581 a month in principal and interest. Rates had come down, and his lender called offering a refinance. He wanted to know whether the closing costs would eat the savings.',
+  options:[['Keep the current loan','7.75%','$2,581/mo','No closing costs',false],['Refinance to a new 30-year loan','6.75%','$2,270/mo','Lower payment, but adds 3 years of payments',false],['Refinance for the 27 years left','6.75%','$2,351/mo','About $6,000 in closing costs',true]],
+  did:['Got Loan Estimates from his current lender and two others, and compared the closing costs on page 2.','Worked out the break-even: $6,000 in costs divided by about $230 a month saved is about 26 months.','Chose a 27-year term so the loan would still be paid off on the original date, instead of restarting at 30 years.'],
+  outcome:'His payment fell by about $230 a month. After about 26 months the savings had covered the closing costs, and he plans to stay at least 10 more years. Over the 27 years left, he saves about $68,650 in interest after paying the $6,000 in costs.',
+  takeaway:'A refinance pays when you keep the new loan past the break-even month. Matching the term to the years you have left keeps a lower payment from quietly adding years of interest.', lesson:'refi'},
+ {id:'s-15yr', cat:'Mortgage', title:'Chose a 15-year mortgage and cut interest by $241,000', who:'Erin and Matt, early 40s, North Carolina. $300,000 loan.', before:'30-yr, 6.75%', after:'15-yr, 6.125%', result:'$241,148 less interest', resultSub:'for about $606 more a month',
+  situation:'Erin and Matt were buying a smaller home after their kids left for college and wanted the mortgage gone before they retired. On a $300,000 loan, their lender quoted a 30-year fixed at 6.75% and a 15-year fixed at 6.125%, in line with Navy Federal\'s published rates that week.',
+  options:[['30-year fixed','6.75%','$1,946/mo','About $400,486 total interest',false],['15-year fixed','6.125%','$2,552/mo','About $159,337 total interest',true]],
+  did:['Checked that the higher payment kept their total housing cost under a third of take-home pay.','Kept six months of expenses in savings first, so the bigger payment would not leave them short.','Took the 15-year loan, which has both a lower rate and half the years of interest.'],
+  outcome:'They pay about $606 more each month, but the loan will be paid off in 15 years and costs about $241,148 less interest than the 30-year option. They will own the home outright about when they plan to retire.',
+  takeaway:'A shorter term usually comes with a lower rate as well as fewer years of interest. Take it only if the higher payment still leaves room for savings and surprises.', lesson:'amort'},
+ {id:'s-promo', cat:'Auto', title:'Took 0% dealer financing over a $2,500 rebate', who:'Dana, 38, Michigan. $35,000 new car.', before:'Rebate + 5.19%', after:'0% for 60 months', result:'$1,969 less', resultSub:'than taking the rebate and borrowing at 5.19%',
+  situation:'Dana\'s dealer offered a choice on a $35,000 car: 0% financing for 60 months, or a $2,500 cash rebate if she used her own financing. Her credit union had preapproved her at 5.19%, around Navy Federal\'s published new-car rate. The rebate sounded like free money, so she ran both.',
+  options:[['$2,500 rebate, borrow $32,500 at 5.19%','5.19%','$616/mo','About $36,969 paid in total',false],['0% dealer financing on $35,000','0%','$583/mo','$35,000 paid in total',true]],
+  did:['Got the credit union preapproval before visiting the dealer, so she knew her real alternative rate.','Compared the total paid under each offer over the same 60 months, not just the price on the sticker.','Took the 0% offer and checked the contract had no add-ons rolled into the loan.'],
+  outcome:'The 0% deal costs about $1,969 less over five years and has a lower monthly payment. At a higher outside rate the rebate would have lost by more; at a much lower one, or a shorter loan, the rebate could have won.',
+  takeaway:'Rebate or 0%? Compare the total paid both ways over the same term. Getting preapproved first is what makes the comparison possible.', lesson:'auto'},
+ {id:'s-score', cat:'Personal', title:'Paid down a card before applying and got a lower rate', who:'Luis, 33, California. Needed $25,000 for a home repair.', before:'14.99%', after:'11.49%', result:'$2,696 saved', resultSub:'about $45 less a month over 5 years',
+  situation:'Luis needed $25,000 for foundation repairs and planned to repay it over five years. A lender\'s prequalified offer came back at 14.99%. His score was in the high 600s, mainly because one card was close to its limit. The repair could wait about two months.',
+  options:[['Borrow right away','14.99%','$595/mo','About $10,677 interest',false],['Pay the card down first, then apply','11.49%','$550/mo','About $7,981 interest',true]],
+  did:['Pulled his credit reports and saw a card using 60% of its limit was the main drag on his score.','Used a bonus to bring that card down to about 20% of its limit, and waited for the new balance to be reported.','Prequalified again two months later with soft checks, then applied with the best offer at 11.49%.'],
+  outcome:'His score rose by about 40 points once the lower balance was reported. The new rate saves about $45 a month and about $2,696 in interest over the five years.',
+  takeaway:'Card balances move a score quickly. If a loan can wait a month or two, paying a card down before applying can be the cheapest rate cut available.', lesson:'improve-score'},
+ {id:'s-pstud', cat:'Student loans', title:'Refinanced private student loans from 9.50% to 5.38%', who:'Nina, 30, New York. $40,000 in private student loans.', before:'9.50%', after:'5.38%', result:'$10,303 saved', resultSub:'about $86 less a month over 10 years',
+  situation:'Nina had $40,000 in private student loans at 9.50% that she took out with a cosigner in college. Since then her income and credit had grown. Unlike federal loans, her private loans had no forgiveness or income-driven options to lose by refinancing.',
+  options:[['Keep the private loans','9.50%','$518/mo','About $22,111 interest over 10 years',false],['Refinance, 10 years','5.38%','$432/mo','About $11,808 interest',true]],
+  did:['Confirmed every loan was private, so refinancing would not give up federal protections.','Compared prequalified rates from three lenders using soft credit checks.','Refinanced into a 10-year loan at 5.38%, around SoFi\'s published 10-year example, and released her parent as cosigner.'],
+  outcome:'Her payment dropped by about $86 a month and she saves about $10,303 in interest over 10 years. Her parent is no longer on the hook for the debt.',
+  takeaway:'Private student loans are often the easiest win to refinance, because there are no federal benefits to give up. Federal loans are a different decision.', lesson:'student-refi'},
+ {id:'s-sbloc', cat:'Investments', title:'Borrowed against a portfolio instead of selling for a down payment', who:'Ravi, 37, Washington. $600,000 portfolio, $100,000 needed for 12 months.', before:'Sell: ~$9,000 tax', after:'Borrow: ~$6,400 interest', result:'About $2,600 less', resultSub:'and the shares stayed invested, with market risk',
+  situation:'Ravi needed $100,000 toward a down payment and expected a bonus to cover it about a year later. Selling $100,000 of stock would have realized about $60,000 of long-term gains, roughly $9,000 in federal tax at 15%. His broker offered a securities-based line of credit at 6.40%.',
+  options:[['Sell $100,000 of stock','—','—','About $9,000 federal tax on the gains',false],['Securities-based line for 12 months','6.40%','Interest only','About $6,400 interest; risk of a collateral call',true]],
+  did:['Kept the line at about 17% of the portfolio\'s value, well below the lender\'s limit, so a market drop was less likely to force a sale.','Planned the repayment up front: the bonus, with selling some shares as the backup.','Checked whether the interest would be tax-deductible. It would not be, since the money went toward a home.'],
+  outcome:'He repaid the line from his bonus 12 months later, having paid about $6,400 in interest instead of about $9,000 in tax, and kept his shares invested. Had markets fallen sharply, he could have been asked to add cash or sell at a bad time.',
+  takeaway:'Borrowing against investments can beat selling for a short, planned need. Keep the amount well below the limit and know how you will repay it before you borrow.', lesson:'sell-vs-borrow'}
 ];
 
 // ---- Borrowing 101: calculators, infographics, quizzes ----
@@ -1299,8 +1417,53 @@ var CK_FORMS = {
 };
 var LOANS = BENCH.map(function(b){ return [b[0], b[1], b[2]]; });
 var STEPS = [['About you','Tell us who you are'],['Credit and income','Your credit and income'],['Your loan','What you want to borrow for']];
+// Page addresses: every lesson, quiz, calculator and story has its own URL.
+// The site runtime reads window.__lrRoutes to keep the address bar, title and back button in step.
+function lrSlug(t){ return String(t).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80).replace(/-+$/,''); }
+var CALCS = [
+ ['save','savings-vs-other-loans','Savings vs every loan','How much interest you would save at a lower rate, compared with a personal loan, card, HELOC or other loan.'],
+ ['pay','monthly-payment','Monthly payment calculator','Your monthly payment and total interest for any loan amount, rate and term.'],
+ ['refi','refinance','Refinance calculator','Whether refinancing saves money after closing costs, and how many months it takes to break even.'],
+ ['port','borrow-against-investments','Borrow against investments','What borrowing against a portfolio costs next to another loan, and how much of the portfolio you would be borrowing.']
+];
+var LR_LESSONS = POSTS.map(function(p){ return Object.assign({}, p, LMETA[p.id]||{}); }).concat(NEWL);
+var LR_SLUG = {}, LR_BYSLUG = {};
+LR_LESSONS.forEach(function(l){ var sl=lrSlug(l.title); LR_SLUG[l.id]=sl; LR_BYSLUG[sl]=l.id; });
+var ST_SLUG = {}, ST_BYSLUG = {};
+STORIES.forEach(function(t){ var sl=lrSlug(t.title); ST_SLUG[t.id]=sl; ST_BYSLUG[sl]=t.id; });
+var LR_SITE = 'loanrates.fyi';
+var LR_TOP = { home:'/', rates:'/rates', tools:'/calculators', check:'/check', blog:'/learn', stories:'/stories' };
+var LR_ROUTES = {
+ toPath: function(s){ var b=LR_TOP[s.page]||'/';
+  if (s.page==='blog'){ if (s.post && LR_SLUG[s.post]) return b+'/'+LR_SLUG[s.post]; if (s.quiz) return b+'/quiz/'+s.quiz; }
+  if (s.page==='tools' && s.tool){ var c=CALCS.find(function(x){ return x[0]===s.tool; }); if (c) return b+'/'+c[1]; }
+  if (s.page==='stories' && s.storyOpen && ST_SLUG[s.storyOpen]) return b+'/'+ST_SLUG[s.storyOpen];
+  return b; },
+ fromPath: function(path){ var p=(path||'/').replace(/\/+$/,'')||'/', seg=p.split('/').filter(Boolean), o={};
+  var top=null; for (var k in LR_TOP) if (LR_TOP[k]==='/'+(seg[0]||'')) top=k; if (!seg.length) top='home';
+  if (!top) return null; o.page=top;
+  if (top==='blog'){ o.post=null; o.quiz=null; if (seg[1]==='quiz' && seg[2]) o.quiz=seg[2]; else if (seg[1] && LR_BYSLUG[seg[1]]) o.post=LR_BYSLUG[seg[1]]; }
+  if (top==='tools'){ var c=CALCS.find(function(x){ return x[1]===seg[1]; }); o.tool=c?c[0]:''; }
+  if (top==='stories'){ o.storyCat='All'; o.storyOpen = (seg[1] && ST_BYSLUG[seg[1]]) ? ST_BYSLUG[seg[1]] : null; }
+  return o; },
+ title: function(s){ var t={home:'loanrates.fyi | Compare US loan rates', rates:'Loan rates', tools:'Loan calculators', check:'Check my rate', blog:'Borrowing 101', stories:'Borrower stories'}[s.page]||LR_SITE;
+  if (s.page==='blog' && s.post){ var l=LR_LESSONS.find(function(x){ return x.id===s.post; }); if (l) t=l.title; }
+  if (s.page==='blog' && s.quiz){ var m=MODULES.find(function(x){ return x[0]===s.quiz; }); if (m) t='Quiz: '+m[1]; }
+  if (s.page==='tools' && s.tool){ var c=CALCS.find(function(x){ return x[0]===s.tool; }); if (c) t=c[2]; }
+  if (s.page==='stories' && s.storyOpen){ var st=STORIES.find(function(x){ return x.id===s.storyOpen; }); if (st) t=st.title; }
+  return s.page==='home' ? t : t+' | '+LR_SITE; },
+ scrollTarget: function(s){ return (s.page==='stories' && s.storyOpen) ? 'story-'+s.storyOpen : null; },
+ // every addressable page, for the static build (one HTML file each, with its own title and description)
+ all: function(){ var out=[];
+  CALCS.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', title:c[2]+' | '+LR_SITE, desc:c[3]}); });
+  LR_LESSONS.forEach(function(l){ out.push({path:'/learn/'+LR_SLUG[l.id], og:'blog', title:l.title+' | '+LR_SITE, desc:(l.short||l.dek||'').slice(0,300)}); });
+  MODULES.forEach(function(m){ out.push({path:'/learn/quiz/'+m[0], og:'blog', title:'Quiz: '+m[1]+' | '+LR_SITE, desc:'Three questions to check what you learned in the Borrowing 101 module '+m[1]+'.'}); });
+  STORIES.forEach(function(t){ out.push({path:'/stories/'+ST_SLUG[t.id], og:'stories', title:t.title+' | '+LR_SITE, desc:t.who+' '+t.situation.split('. ')[0]+'.'}); });
+  return out; }
+};
+try { window.__lrRoutes = LR_ROUTES; } catch(err){}
 class Component extends DCLogic {
- constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'save', cmpRate:'6.5', portRate:'6.4', ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckEmail:'', ckConsent:false, saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
+ constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'', cmpRate:'6.5', portRate:'6.4', ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckEmail:'', ckConsent:false, saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
  renderVals() {
   var s = this.state, self = this;
   var cats = ['All','Mortgage','HELOC','Auto','Personal','Student refi'].map(function(c){ var on = s.cat===c; return { label:c, on:on, bg: on?'#EFE4C8':'#FFFFFF', border: on?'#D7C397':'#DCE4EF', pick:function(){ self.setState({cat:c}); } }; });
@@ -1330,13 +1493,15 @@ class Component extends DCLogic {
   var rvCheck = 'Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.';
   // calculators
   function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
-  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All'}:{})); }; });
+  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:{}))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
   var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='home'||s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Student refi rates','Student refi']].map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
   on.fConsent = function(e){ var f=Object.assign({}, self.state.f); f.consent=e.target.checked; self.setState({f:f}); };
+  var calcCur = CALCS.find(function(c){ return c[0]===s.tool; });
+  var calcCards = CALCS.map(function(c){ return {id:c[0], title:c[2], desc:c[3], href:'/calculators/'+c[1], open:function(){ nav('tools',{tool:c[0]}); }}; });
   var toolTabs = [['save','Savings vs every loan'],['pay','Monthly payment'],['refi','Refinance savings'],['port','Borrow against investments']].map(function(t){ var o=s.tool===t[0]; return {label:t[1], on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({tool:t[0]}); }}; });
   function bars(aLab, aVal, bLab, bVal){ var mx=Math.max(aVal,bVal,1); return { a:{label:aLab, val:usd(aVal), w:Math.max(2,aVal/mx*100)+'%'}, b:{label:bLab, val:usd(bVal), w:Math.max(2,bVal/mx*100)+'%'} }; }
   var CR=Math.max(0,num(s.cmpRate,6.5)), CRL=CR.toFixed(2)+'%';
@@ -1493,18 +1658,24 @@ class Component extends DCLogic {
       pick:function(){ if(answered) return; var q2=Object.assign({},qa); var arr=(q2[qm]||[]).slice(); arr[qi]=oi; q2[qm]=arr; saveLP(done,q2); self.setState({qa:q2}); }}; }
      return {n:qi+1, q:q[0], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
   }
-  var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans'];
+  var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans','Investments'];
   var sc = s.storyCat||'All';
+  var storyFirst = (STORIES.filter(function(t){ return sc==='All' || t.cat===sc; })[0]||{}).id;
   var storyCats = SCATS.map(function(c){ var o=sc===c; return {label:c, on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({storyCat:c}); }}; });
   function storyVals(t){ var L=LES.find(function(l){ return l.id===t.lesson; });
-   return {cat:t.cat, title:t.title, who:t.who, before:t.before, after:t.after, result:t.result, resultSub:t.resultSub, situation:t.situation, d1:t.did[0], d2:t.did[1], d3:t.did[2],
-    lessonTitle:L?L.title:'', lessonOpen:openPost(t.lesson), open:function(){ nav('stories',{storyCat:'All'}); }}; }
+   var isOpen = (s.storyOpen==null ? (storyFirst===t.id) : s.storyOpen===t.id);
+   return {anchor:'story-'+t.id, cat:t.cat, title:t.title, who:t.who, before:t.before, after:t.after, result:t.result, resultSub:t.resultSub, situation:t.situation, d1:t.did[0], d2:t.did[1], d3:t.did[2],
+    options:t.options.map(function(o){ return {label:o[0], rate:o[1], pay:o[2], note:o[3], chosen:o[4], bg:o[4]?'#F5EEDC':'transparent', tag:o[4]?'Chosen':''}; }), outcome:t.outcome, takeaway:t.takeaway,
+    isOpen:isOpen, notOpen:!isOpen, toggle:function(){ self.setState({storyOpen:isOpen?'':t.id}); },
+    lessonTitle:L?L.title:'', lessonOpen:openPost(t.lesson), open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id}); }}; }
   var storyList = STORIES.filter(function(t){ return sc==='All' || t.cat===sc; }).map(storyVals);
   var storyTeaser = ['s-card','s-heloc','s-shop'].map(function(id){ return storyVals(STORIES.find(function(t){ return t.id===id; })); });
   return {
    author: AUTHOR, disclose: DISCLOSE,
    learn: learn, post: post, blogList: !cur && !quiz.show, blogReader: !!cur, quiz: quiz, closePost: function(){ self.setState({post:null, quiz:null}); },
    storyCats: storyCats, storyList: storyList, storyTeaser: storyTeaser, storyCount: STORIES.length,
+   footLessons: LR_LESSONS.filter(function(l){ return l.ord===1; }).slice(0,4).map(function(l){ return {title:l.title, href:'/learn/'+LR_SLUG[l.id], open:function(){ nav('blog',{post:l.id, quiz:null}); }}; }),
+   calcIndex: !s.tool, calcOne: !!s.tool, calcTitle: calcCur?calcCur[2]:'', calcDesc: calcCur?calcCur[3]:'', calcCards: calcCards, calcOthers: calcCards.filter(function(c){ return c.id!==s.tool; }),
    on: on, toolTabs: toolTabs, cmp: cmp, saveAlt: s.saveAlt, loanOptions: LOANS.map(function(L){ return {v:L[0], label:L[1]+', '+L[2].toFixed(2)+'%'}; }), isSave: s.tool==='save', notSave: s.tool!=='save', sv: sv, saveAmt:s.saveAmt, saveYrs:s.saveYrs, isPay: s.tool==='pay', isRefi: s.tool==='refi', isPort: s.tool==='port',
    payAmt:s.payAmt, payRate:s.payRate, payYrs:s.payYrs, refiBal:s.refiBal, refiCur:s.refiCur, refiNew:s.refiNew, refiYrs:s.refiYrs, refiCost:s.refiCost, portVal:s.portVal, portAmt:s.portAmt, portAlt:s.portAlt, portYrs:s.portYrs,
    altOptions: ALTS.map(function(x){ return {v:x[0], label:x[1]}; }),
