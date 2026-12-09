@@ -112,7 +112,7 @@
   var FX_OFF = !window.IntersectionObserver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fxObs = null;
   function countUp(box) {
-    [].forEach.call(box.querySelectorAll('.num.serif'), function (el) {
+    [].forEach.call(box.querySelectorAll('.bench .num.serif'), function (el) {
       var m = /^(\d+)\.(\d+)%$/.exec((el.textContent || '').trim()); if (!m) return;
       var end = parseFloat(m[1] + '.' + m[2]), dp = m[2].length, t0 = null, fin = el.textContent;
       function step(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
@@ -120,7 +120,10 @@
       requestAnimationFrame(step);
     });
   }
+  var scrollOn = false;
   function fx() {
+    if (!scrollOn) { scrollOn = true; var tick = function () { document.documentElement.classList.toggle('lr-down', (window.scrollY || 0) > 560); };
+      window.addEventListener('scroll', tick, { passive: true }); tick(); }
     if (FX_OFF) return;
     document.documentElement.classList.add('lr-anim');
     if (!fxObs) fxObs = new IntersectionObserver(function (es) {

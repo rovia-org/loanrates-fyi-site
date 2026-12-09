@@ -69,6 +69,9 @@ var LR_LIVE = (typeof window!=='undefined' && window.__lrRates) || null;
 if (LR_LIVE && LR_LIVE.rows && LR_LIVE.rows.length){ LROWS = LR_LIVE.rows; ASOF = LR_LIVE.asOf || ASOF; if (LR_LIVE.bench && LR_LIVE.bench.length) BENCH = LR_LIVE.bench; }
 var RATE_CATS = ['Mortgage','HELOC','Auto','Personal','Investments','Student refi'].filter(function(c){ return LROWS.some(function(x){ return x[0]===c; }); });
 function cdf(z){ var t=1/(1+0.2316419*Math.abs(z)); var d=0.3989423*Math.exp(-z*z/2); var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
+// Line chart helpers for the calculators: values become SVG points in a 300 x 130 box.
+function lrPts(vals, lo, hi){ var n=vals.length-1, sp=(hi-lo)||1; return vals.map(function(v,i){ return (i/n*300).toFixed(1)+','+(124-(v-lo)/sp*116).toFixed(1); }).join(' '); }
+function lrY(v, lo, hi){ var sp=(hi-lo)||1; return (124-(v-lo)/sp*116).toFixed(1); }
 function pmt(r,n,a){ var i=r/1200; return i===0?a/n:a*i/(1-Math.pow(1+i,-n)); }
 function pc(x){ return x.toFixed(2)+'%'; }
 function usd(x){ return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US'); }
@@ -916,7 +919,7 @@ class Component extends DCLogic {
   var saveLine = save > 1 ? 'At the average rate you would pay about $'+Math.round(save).toLocaleString('en-US')+' less a month on $'+P.amt.toLocaleString('en-US')+'.' : 'Your quote is at or below the average.';
   var rvCheck = 'Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.';
   // calculators
-  function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
+  function nav(p, extra){ var o=Object.assign({page:p, menu:false, mnav:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
   var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}:{})))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
   var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
@@ -937,7 +940,7 @@ class Component extends DCLogic {
   if (s.tool==='save'){
    var X = svRows.find(function(x){ return x.key===s.saveAlt; }) || svRows[1];
    var bb = bars(X.label+' at '+X.r.toFixed(2)+'%: total interest', X.it, 'At '+CRL+': total interest', rvi);
-   cmp = {label: X.d>0 ? 'A '+CRL+' rate saves you' : 'That rate is no lower', save: usd(Math.max(0,X.d)), saveSub: 'in interest versus a '+X.label.toLowerCase()+', borrowing '+usd(sa)+' over '+(sn/12)+' years. That\'s '+usd(X.p-rvp)+' less every month.', a:bb.a, b:bb.b, barNote: X.it>0 ? 'You pay '+Math.round(Math.max(0,X.d)/X.it*100)+'% less interest.' : '',
+   cmp = {chart:null, label: X.d>0 ? 'A '+CRL+' rate saves you' : 'That rate is no lower', save: usd(Math.max(0,X.d)), saveSub: 'in interest versus a '+X.label.toLowerCase()+', borrowing '+usd(sa)+' over '+(sn/12)+' years. That\'s '+usd(X.p-rvp)+' less every month.', a:bb.a, b:bb.b, barNote: X.it>0 ? 'You pay '+Math.round(Math.max(0,X.d)/X.it*100)+'% less interest.' : '',
     lines:[{k:'Monthly payment, '+X.label.toLowerCase(),v:usd(X.p),c:'#26334B'},{k:'Monthly payment at '+CRL,v:usd(rvp),c:'#9D7A33'},{k:'Total repaid, '+X.label.toLowerCase(),v:usd(X.p*sn),c:'#26334B'},{k:'Total repaid at '+CRL,v:usd(rvp*sn),c:'#9D7A33'}], note:''};
   } else if (s.tool==='pay'){
    var a=Math.max(0,num(s.payAmt,0)), r=Math.max(0,num(s.payRate,0)), n=Math.max(1,Math.round(num(s.payYrs,30)))*12;
@@ -945,6 +948,9 @@ class Component extends DCLogic {
    var bb = bars('Your loan at '+r.toFixed(2)+'%: total interest', intr, 'At '+CRL+': total interest', rint);
    cmp = {label: d>0?'A '+CRL+' rate saves you':'Your rate is already lower', save: usd(Math.max(0,d)), saveSub: d>0 ? 'over '+(n/12)+' years on '+usd(a)+'. Your payment drops from '+usd(mo)+' to '+usd(rmo)+' a month.' : 'Your rate is at or below '+CRL+'.', a:bb.a, b:bb.b, barNote:'',
     lines:[{k:'Your monthly payment',v:usd(mo),c:'#26334B'},{k:'Monthly at '+CRL,v:usd(rmo),c:'#9D7A33'},{k:'Less every month',v:usd(Math.max(0,mo-rmo)),c:'#2F6E49'}], note:''};
+   var ci=function(rate, pay){ var out=[], i=rate/1200; for (var k=0;k<=40;k++){ var m=Math.round(n*k/40), bal=i===0?a-pay*m:a*Math.pow(1+i,m)-pay*(Math.pow(1+i,m)-1)/i; out.push(Math.max(0,pay*m-(a-bal))); } return out; };
+   var ca=ci(r,mo), cb=ci(CR,rmo), hi=Math.max(ca[40],cb[40],1);
+   cmp.chart={title:'Interest paid over time', a:lrPts(ca,0,hi), b:lrPts(cb,0,hi), aArea:'M0,124 L'+lrPts(ca,0,hi).replace(/ /g,' L')+' L300,124 Z', aFill:'rgba(201,139,123,0.12)', aCol:'#C98B7B', bDash:'5 4', zeroY:124, mx:-10, mCol:'transparent', left:'Year 0', right:'Year '+(n/12), key:'Solid: '+r.toFixed(2)+'% · Dashed: '+CRL};
   } else if (s.tool==='refi'){
    var b=Math.max(0,num(s.refiBal,0)), c1=num(s.refiCur,0), c2=num(s.refiNew,0), n2=Math.max(1,Math.round(num(s.refiYrs,27)))*12, cost=Math.max(0,num(s.refiCost,0));
    var p1=pmt(c1,n2,b), p2=pmt(c2,n2,b), i1=p1*n2-b, i2=p2*n2-b+cost, msv=p1-p2, be=msv>0?Math.ceil(cost/msv):0;
@@ -952,12 +958,14 @@ class Component extends DCLogic {
    cmp = {label: i1>i2?'Refinancing saves you':'Refinancing costs you more', save: usd(Math.abs(i1-i2)), saveSub: 'over the '+(n2/12)+' years left, after '+usd(cost)+' in closing costs.', a:bb.a, b:bb.b, barNote:'',
     lines:[{k:'Current payment',v:usd(p1),c:'#26334B'},{k:'Payment after refinancing',v:usd(p2),c:'#26334B'},{k:'Less every month',v:usd(Math.max(0,msv)),c:'#2F6E49'},{k:'Break-even',v:msv>0?be+' months':'—',c:'#26334B'}],
     note: (msv>0 && be>n2) ? 'With a regular refinance, closing costs take longer to recover than the years left on the loan.' : ''};
+   var sv2=[]; for (var k=0;k<=40;k++){ var m=Math.round(n2*k/40); sv2.push(m*msv-cost); } var lo2=Math.min(0,sv2[0],sv2[40]), hi2=Math.max(0,sv2[0],sv2[40]);
+   cmp.chart={title:'Money saved after closing costs', a:lrPts(sv2,lo2,hi2), b:'', aArea:'M0,'+lrY(0,lo2,hi2)+' L'+lrPts(sv2,lo2,hi2).replace(/ /g,' L')+' L300,'+lrY(0,lo2,hi2)+' Z', aFill:'rgba(47,110,73,0.10)', aCol:'#2F6E49', bDash:'', zeroY:lrY(0,lo2,hi2), mx:(msv>0&&be<=n2)?(be/n2*300).toFixed(1):-10, mCol:'#9D7A33', left:'Now: '+usd(-cost), right:'Year '+(n2/12)+': '+usd(sv2[40]), key:(msv>0&&be<=n2)?'Break-even at '+be+' months':'No break-even'};
   } else {
    var v=Math.max(0,num(s.portVal,0)), am=Math.max(0,num(s.portAmt,0)), alt=num(s.portAlt,11.9), y=Math.max(1,Math.round(num(s.portYrs,3)));
    var ltv=v>0?am/v*100:0, PR=Math.max(0,num(s.portRate,6.4)), ri=am*PR/100*y, ai=am*alt/100*y;
    var altLabel=(ALTS.find(function(x){ return x[0]===s.portAlt; })||ALTS[0])[1].split(',')[0];
    var bb = bars(altLabel+' at '+alt.toFixed(2)+'%: interest over '+y+' yr', ai, 'Borrowing against investments at '+PR.toFixed(2)+'%: interest over '+y+' yr', ri);
-   cmp = {label: ai>ri?'Borrowing against investments saves you':'That costs more than the alternative', save: usd(Math.max(0,ai-ri)), saveSub:'over '+y+' year'+(y>1?'s':'')+' on '+usd(am)+', and your '+usd(v)+' stays invested.', a:bb.a, b:bb.b, barNote:'Simple interest on the full amount, no repayments during the term.',
+   cmp = {chart:null, label: ai>ri?'Borrowing against investments saves you':'That costs more than the alternative', save: usd(Math.max(0,ai-ri)), saveSub:'over '+y+' year'+(y>1?'s':'')+' on '+usd(am)+', and your '+usd(v)+' stays invested.', a:bb.a, b:bb.b, barNote:'Simple interest on the full amount, no repayments during the term.',
     lines:[{k:'Saved each year',v:usd((ai-ri)/y),c:'#2F6E49'},{k:'Share of portfolio borrowed',v:ltv.toFixed(0)+'%',c:'#26334B'}],
     note: ltv>50 ? 'Borrowing more than half your portfolio raises the risk of a margin call if markets fall.' : ''};
   }
@@ -983,7 +991,7 @@ class Component extends DCLogic {
    return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=function(){ res(''); }; r.readAsDataURL(f); })
     .then(function(b64){ if (!b64) return '';
      // text/plain keeps this a simple request, which the Apps Script web app accepts from the browser.
-     return fetch(CK_DOC_URL,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({data:b64, product:ckDef?ckDef.label:'', email:ckEmail})})
+     return fetch(CK_DOC_URL,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({data:b64, mime:f.type||'', name:f.name||'', product:ckDef?ckDef.label:'', email:ckEmail})})
       .then(function(r){ return r.json(); }).then(function(j){ return (j && j.ok && j.url) ? j.url : ''; }); })
     .catch(function(){ return ''; });
   }
@@ -993,7 +1001,7 @@ class Component extends DCLogic {
    if (ckEmailBad || !s.ckConsent){ self.setState({ckTried:t}); return; }
    var rows=ckRows(), st=ckV.ab_st ? ((ST.find(function(x){ return x[0]===ckV.ab_st; })||[0,ckV.ab_st])[1]) : '';
    var page=(typeof location!=='undefined'?location.href:'');
-   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':'No'),'','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
+   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':(ckUp&&ckUp.st==='kept'?'No, numbers typed in (document attached for review)':'No')),'','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
    var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
    if (!live){ self.setState({ckStep:4, ckTried:t, sendErr:''}); return; }
    self.setState({sending:true, sendErr:'', ckTried:t});
@@ -1024,14 +1032,21 @@ class Component extends DCLogic {
     .catch(function(){ self.setState({sending:false, ckFollowErr:"We couldn't send that. Check your connection and try again."}); });
   }
   function ckUpload(file){ if (!file || !ckP) return; var prod=ckP;
-   if (!/pdf/i.test(file.type||'') && !/\.pdf$/i.test(file.name||'')){ self.setState({ckUp:{st:'err', msg:'Please choose a PDF file.'}}); return; }
-   CK_FILE=file; self.setState({ckUp:{st:'reading', msg:'Reading your document…'}});
+   var isPdf=/pdf/i.test(file.type||'') || /\.pdf$/i.test(file.name||''), isImg=/^image\//i.test(file.type||'') || /\.(jpe?g|png|heic|heif|webp)$/i.test(file.name||'');
+   // With Drive storage on, every PDF or photo is kept for the team to review, even when its numbers can't be read.
+   var keep=!!CK_DOC_URL, kept=' We\u2019ll keep the file with your details so our team can review it.';
+   if (!isPdf && !(keep && isImg)){ self.setState({ckUp:{st:'err', msg: keep?'Please choose a PDF or a photo (JPG, PNG or HEIC).':'Please choose a PDF file.'}}); return; }
+   if (keep && file.size > 10*1024*1024){ self.setState({ckUp:{st:'err', msg:'That file is over 10 MB. Please choose a smaller one.'}}); return; }
+   CK_FILE=file;
+   if (!isPdf){ self.setState({ckUp:{st:'kept', msg:'Got your photo.'+kept+' Fill in your numbers below.'}}); return; }
+   self.setState({ckUp:{st:'reading', msg:'Reading your document\u2026'}});
+   var miss=function(m){ self.setState({ckUp: keep?{st:'kept', msg:'We couldn\u2019t read the numbers from this file.'+kept+' Fill in your numbers below.'}:{st:'err', msg:m}}); };
    ckReadPdf(file).then(function(t){ if (self.state.ckProd!==prod) return; var raw=CK_READ[prod](t);
-     if (!raw){ self.setState({ckUp:{st:'err', msg:'This doesn’t look like a '+CK_DOC[prod][0]+'. Enter your numbers below instead.'}}); return; }
-     var vals=ckFit(prod, raw), keys=Object.keys(vals); if (!keys.length){ self.setState({ckUp:{st:'err', msg:'We couldn’t find your loan numbers in this file. Enter them below instead.'}}); return; }
+     if (!raw){ miss('This doesn\u2019t look like a '+CK_DOC[prod][0]+'. Enter your numbers below instead.'); return; }
+     var vals=ckFit(prod, raw), keys=Object.keys(vals); if (!keys.length){ miss('We couldn\u2019t find your loan numbers in this file. Enter them below instead.'); return; }
      var v=Object.assign({}, self.state.ckV||{}, vals); self.__ckV=v;
-     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(CK_DOC_URL?'You choose at the end whether to send us a copy.':'Your name, address and account numbers were left out, and the file never left your device.')+' Check the green fields, then fill in the rest.'}}); })
-    .catch(function(){ if (self.state.ckProd!==prod) return; self.setState({ckUp:{st:'err', msg:'We couldn’t read this file. It may be a scan or password-protected. Enter your numbers below instead.'}}); });
+     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(keep?'You choose at the end whether to send us a copy.':'Your name, address and account numbers were left out, and the file never left your device.')+' Check the green fields, then fill in the rest.'}}); })
+    .catch(function(){ if (self.state.ckProd!==prod) return; miss('We couldn\u2019t read this file. It may be a scan or password-protected. Enter your numbers below instead.'); });
   }
   var ckNote = (s.ckNote||'').trim().slice(0,1000);
   function ckNext(){
@@ -1040,12 +1055,12 @@ class Component extends DCLogic {
   }
   var ckCmp = null;
   if (ckDef && ckDef.bench){ var bk=ckDef.bench(ckV), bm2=BENCH.find(function(x){ return x[0]===bk; }), yr=ckNum(ckV[ckDef.rateKey]);
-   if (bm2 && !isNaN(yr)){ var dd2=yr-bm2[2]; ckCmp={verdict: dd2<=-0.25?'Below the national average':(dd2<0.25?'About the national average':'Above the national average'), fg: dd2<=-0.25?'#2F6E49':(dd2<0.25?'#5C6879':'#9D4A3A'), txt:'Your '+yr+'% vs the national average of '+bm2[2].toFixed(2)+'% for a '+bm2[1].toLowerCase()+'.', src:'Source: '+bm2[3]+'. Averages are not split by credit score, fees or term.'}; } }
+   if (bm2 && !isNaN(yr)){ var dd2=yr-bm2[2]; ckCmp={verdict: dd2<=-0.25?'Below the national average':(dd2<0.25?'About the national average':'Above the national average'), fg: dd2<=-0.25?'#2F6E49':(dd2<0.25?'#5C6879':'#9D4A3A'), needle:Math.max(-80,Math.min(80,dd2/2*80)), txt:'Your '+yr+'% vs the national average of '+bm2[2].toFixed(2)+'% for a '+bm2[1].toLowerCase()+'.', src:'Source: '+bm2[3]+'. Averages are not split by credit score, fees or term.'}; } }
   var ck = {
    isPick: ckStep===0, isForm: ckStep>=1 && ckStep<=3, isDone: ckStep===4, step: ckStep,
    products: CK_PICK.map(function(p){ var on=(p[0]==='invest' && s.ckPick==='invest'); return {label:p[1], sub:p[2], on:on, bg:on?'#F5EEDC':'#FFFFFF', border:on?'#D7C397':'#DCE4EF', pick:function(){ if (p[0]==='invest') self.setState({ckPick:'invest'}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
    switchList: CK_PICK.map(function(p){ var on = p[0]===ckP || (p[0]==='invest' && (ckP==='margin'||ckP==='credit')); return {label:p[1], on:on, bg:on?'#26334B':'#FFFFFF', fg:on?'#FFFFFF':'#26334B', border:on?'#26334B':'#DCE4EF', pick:function(){ if (on) return; if (p[0]==='invest') self.setState({ckStep:0, ckPick:'invest', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
-   showUpload: ckStep===1 && !!ckP, docPrivacy: CK_DOC_URL?'We read it in your browser to fill in the form. At the end you choose whether to send us a copy.':'We read it right here in your browser. It never leaves your device.',
+   showUpload: ckStep===1 && !!ckP, accept: CK_DOC_URL?'application/pdf,.pdf,image/*,.heic,.heif':'application/pdf,.pdf', chooseLabel: CK_DOC_URL?'Choose a PDF or photo':'Choose a PDF', docPrivacy: CK_DOC_URL?'We read it in your browser to fill in the form. At the end you choose whether to send us a copy.':'We read it right here in your browser. It never leaves your device.',
    showShare: !!(CK_DOC_URL && CK_FILE && ckUp), share: s.ckShare!==false, onShare: function(e){ self.setState({ckShare:e.target.checked}); }, fileName: CK_FILE?CK_FILE.name:'', docName: ckP?CK_DOC[ckP][0]:'', docSub: ckP?CK_DOC[ckP][1]:'',
    onFile: function(e){ var f=e.target.files&&e.target.files[0]; ckUpload(f); try { e.target.value=''; } catch(err){} },
    onDragOver: function(e){ e.preventDefault(); if (!s.ckHot) self.setState({ckHot:true}); }, onDragLeave: function(){ self.setState({ckHot:false}); },
@@ -1066,7 +1081,7 @@ class Component extends DCLogic {
    nextSteps: [ 'We compare your terms with published lender rates and national averages.', 'We email you the options that could lower your rate, and what each would save.', 'You decide. There\'s no obligation, and we never share your details without asking.' ].map(function(t,i){ return {i:i+1, t:t}; }),
    follow: s.ckFollow||'', onFollow: function(e){ self.setState({ckFollow:e.target.value}); }, sendFollow: ckSendFollow, followLabel: s.sending?'Sending…':'Get in touch',
    followErr: s.ckFollowTried && ckFollowBad ? 'Enter a valid email.' : (s.ckFollowErr||''), followB: (s.ckFollowTried && ckFollowBad)?'#C98B7B':'#DCE4EF',
-   hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'',
+   hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'', needle: ckCmp?ckCmp.needle:0,
    again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:'', ckUp:null, ckShare:true, ckNote:'', ckFollow:'', ckFollowSent:'', ckFollowTried:false, ckFollowErr:''}); }
   };
   function openPost(id){ return function(){ nav('blog',{post:id, quiz:null, showScript:false}); }; }
@@ -1088,7 +1103,7 @@ class Component extends DCLogic {
    lrows.push({isMod:false, isLesson:false, isQuiz:true, num:'', title:'Module '+(mi+1)+' quiz · '+qs.n+' questions', short: qs.passed?'Passed, '+qs.ok+' of '+qs.n+' correct':(qs.ans?qs.ok+' of '+qs.n+' correct so far':'Check what you learned'), mins:'', anchor:'', desc:'', prog:'', mark: qs.passed?'✓':'?', markBg: qs.passed?'#2F6E49':'#F5EEDC', markFg: qs.passed?'#FFFFFF':'#9D7A33', href:'/learn/quiz/'+m[0], open:openQuiz(m[0])});
   });
   var nextL = LES.find(function(l){ return !done[l.id]; });
-  var learn = {count:LES.length, rows:lrows, mods:lmods, doneCount:doneCount, passCount:passCount, modCount:MODULES.length, pct:Math.round(doneCount/LES.length*100)+'%',
+  var learn = {count:LES.length, rows:lrows, mods:lmods, doneCount:doneCount, passCount:passCount, modCount:MODULES.length, pct:Math.round(doneCount/LES.length*100)+'%', pctNum:Math.round(doneCount/LES.length*100), started:(doneCount+passCount)>0,
    started: doneCount>0, badge: passCount===MODULES.length, contLabel: nextL ? (doneCount? 'Continue: ':'Start: ')+nextL.title : 'Review any lesson', cont: nextL ? openPost(nextL.id) : openPost(LES[0].id),
    reset:function(){ saveLP({},{}); self.setState({done:{}, qa:{}}); }};
   function lkLesson(id){ var l=LR_LESSONS.find(function(x){ return x.id===id; }); return l?{kind:'Lesson', title:l.title, href:'/learn/'+LR_SLUG[id], open:openPost(id)}:null; }
@@ -1149,11 +1164,19 @@ class Component extends DCLogic {
    payAmt:s.payAmt, payRate:s.payRate, payYrs:s.payYrs, refiBal:s.refiBal, refiCur:s.refiCur, refiNew:s.refiNew, refiYrs:s.refiYrs, refiCost:s.refiCost, portVal:s.portVal, portAmt:s.portAmt, portAlt:s.portAlt, portYrs:s.portYrs,
    altOptions: ALTS.map(function(x){ return {v:x[0], label:x[1]}; }),
    toolSave:function(){ nav('tools',{tool:'save'}); }, toolPay:function(){ nav('tools',{tool:'pay'}); }, toolRefi:function(){ nav('tools',{tool:'refi'}); }, toolPort:function(){ nav('tools',{tool:'port'}); },
-   benchCards: BENCH.map(function(b){ return {label:b[1], rate:b[2].toFixed(2)+'%', src:b[3], url:b[4]}; }),
+   benchCards: BENCH.map(function(b){ return {label:b[1], rate:b[2].toFixed(2)+'%', src:b[3], srcShort:/G\.19/.test(b[3])?'Fed G.19':(/Freddie/.test(b[3])?'Freddie Mac':String(b[3]).split(/[ ,]/)[0]), url:b[4]}; }),
    rvCheck: rvCheck, cmpRate: s.cmpRate, portRate: s.portRate, ck: ck,
    go: go, nav: navc, pg: pg, menuRates: menuRates, rt: rt, glossary: GLOSSARY.map(function(g){ return {k:g[0], v:g[1]}; }), method: METHOD,
    openBox: function(){ nav('blog',{post:'box'}); },
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
+   hdCls: 'hd'+(s.mnav?' open':''), navOpen: !!s.mnav, toggleNav: function(){ self.setState({mnav: !s.mnav, menu:false}); }, navIcon: s.mnav?'M3 1 L15 13 M15 1 L3 13':'M1 2 H17 M1 7 H17 M1 12 H17',
+   showSticky: s.page!=='check',
+   hq: (function(){ var opts=[['mortgage','mortgage'],['auto','auto loan'],['personal','personal loan'],['heloc','HELOC']]; var prod=s.hqProd||'mortgage';
+     return {rate:s.hqRate||'', prod:prod, opts:opts.map(function(o){ return {v:o[0], l:o[1]}; }), onRate:function(e){ self.setState({hqRate:e.target.value.replace(/[^\d.]/g,'').slice(0,6)}); }, onProd:function(e){ self.setState({hqProd:e.target.value}); },
+      go:function(e){ if (e && e.preventDefault) e.preventDefault(); var v={}, r=parseFloat(s.hqRate); if (!isNaN(r) && r>0 && r<40) v[CK_FORMS[prod].rateKey]=String(r); nav('check',{ckPick:prod, ckProd:prod, ckStep:1, ckV:v, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; })(),
+   hr: (function(){ var avg=(BENCH.find(function(x){ return x[0]==='m30'; })||[0,0,7.21])[2], rt=parseFloat(s.hrRate||'7.75'), a=400000, n=360, p1=pmt(rt,n,a), p0=pmt(avg,n,a), d=p1-p0;
+     return {rate:String(rt), rateTxt:rt.toFixed(2)+'%', on:function(e){ self.setState({hrRate:e.target.value}); }, line:'On a $400,000, 30-year mortgage you pay '+usd(p1)+' a month.', diff: Math.abs(d)<1?'About the same':usd(Math.abs(d))+(d>0?' more':' less'), fg: d>1?'#9D4A3A':(d<-1?'#2F6E49':'#26334B'), tail: Math.abs(d)<1?'as the '+avg.toFixed(2)+'% national average.':'than at the '+avg.toFixed(2)+'% national average'+(Math.abs(d)>=1?', or '+usd(Math.abs(d)*n)+' over the loan.':'.'),
+      check:function(){ nav('check',{ckPick:'mortgage', ckProd:'mortgage', ckStep:1, ckV:{m_rate:String(rt)}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; })(),
    productOptions: Object.keys(PRODUCTS).map(function(k){ return { v:k, label:PRODUCTS[k].label }; }),
    stateOptions: ST.slice().sort(function(a,b){ return a[1]<b[1]?-1:1; }).map(function(x){ return { v:x[0], label:x[1] }; }),
    product: s.product, cstate: s.cstate, band: s.band, myRate: s.myRate,
