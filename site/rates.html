@@ -334,7 +334,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #ECEAE3; font-size: 15px"><span style="color: #5C6879">{{r.k}}</span><span class="num" style="color: #26334B; font-weight: 500; text-align: right">{{r.v}}</span></div>
 </template>
 </div>
-<div><label for="ck-email" class="lbl">Email (optional)</label><input id="ck-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.email}}" onChange="{{ck.onEmail}}" style="border-color: {{ck.emailB}}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">Only if you'd like us to send you how your rate compares. Leave it blank to stay anonymous.</div><div class="err">{{ck.emailErr}}</div></div>
+<div><label for="ck-email" class="lbl">Email (optional)</label><input id="ck-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.email}}" onChange="{{ck.onEmail}}" style="border-color: {{ck.emailB}}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">Add it and we'll get in touch with options for a better rate. Leave it blank to stay anonymous.</div><div class="err">{{ck.emailErr}}</div></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #26334B; cursor: pointer"><input type="checkbox" checked="{{ck.consent}}" onChange="{{ck.onConsent}}" style="margin-top: 4px; accent-color: #26334B">Share my rate anonymously</label>
 <div class="err" style="margin-top: -14px">{{ck.consentErr}}</div>
 </template>
@@ -348,9 +348,28 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 </template>
 
 <template data-sc="if" value="{{ck.isDone}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<h2 class="serif" style="margin: 0; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B">Thanks. Your rate is in.</h2>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 class="serif" style="margin: 0; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: #26334B">{{ck.doneTitle}}</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C6879">{{ck.doneSub}}</p>
+<template data-sc="if" value="{{ck.needContact}}" hint-placeholder-val="{{ false }}">
+<div style="background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div class="serif" style="font-size: 28px; line-height: 1.2; color: #26334B">Want us to find you a better rate?</div>
+<div style="font-size: 16px; line-height: 1.5; color: #5C6879">Leave your email and we'll get in touch with options to lower the rate on your {{ck.prodLower}}. No obligation.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<input id="ck-follow" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.follow}}" onChange="{{ck.onFollow}}" style="flex: 1 1 260px; border-color: {{ck.followB}}">
+<button onClick="{{ck.sendFollow}}" class="btn-gold" style="padding: 12px 24px; font: inherit; font-size: 16px; font-weight: 500">{{ck.followLabel}}</button>
+</div>
+<div class="err">{{ck.followErr}}</div>
+</div>
+</template>
+<template data-sc="if" value="{{ck.hasContact}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">What happens next</div>
+<template data-sc="for" list="{{ck.nextSteps}}" as="n" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: flex-start"><span class="num" style="flex: 0 0 28px; height: 28px; border-radius: 50%; background: #F5EEDC; border: 1px solid #E5D5AE; color: #26334B; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.i}}</span><div style="font-size: 16px; line-height: 1.5; color: #26334B; padding-top: 2px">{{n.t}}</div></div>
+</template>
+</div>
+</template>
 <template data-sc="if" value="{{ck.hasCmp}}" hint-placeholder-val="{{ true }}">
 <div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{ck.cmpFg}}">{{ck.cmpVerdict}}</div>
@@ -358,8 +377,8 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="font-size: 14px; line-height: 1.5; color: #8A847A">{{ck.cmpSrc}}</div>
 </div>
 </template>
-<div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-<button onClick="{{ck.again}}" class="btn-gold" style="padding: 14px 28px; font: inherit; font-size: 17px; font-weight: 500">Check another loan</button>
+<div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
+<a href="#top" onClick="{{ck.again}}" style="font-size: 16px; font-weight: 500">Check another loan →</a>
 <a href="#top" onClick="{{go.rates}}" style="font-size: 16px; font-weight: 500">See published rates →</a>
 </div>
 </div>

@@ -794,6 +794,21 @@ class Component extends DCLogic {
     .then(function(r){ if (r.ok) self.setState({ckStep:4, sending:false}); else self.setState({sending:false, sendErr:"We couldn't send your details. Please try again."}); })
     .catch(function(){ self.setState({sending:false, sendErr:"We couldn't send your details. Check your connection and try again."}); });
   }
+  var ckContact = ckEmail || s.ckFollowSent || '', ckLower = ckDef ? ckDef.label.toLowerCase() : 'loan';
+  var ckFollowV = (s.ckFollow||'').trim(), ckFollowBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckFollowV);
+  function ckSendFollow(){
+   if (s.sending) return;
+   if (ckFollowBad){ self.setState({ckFollowTried:true}); return; }
+   var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
+   if (!live){ self.setState({ckFollowSent:ckFollowV}); return; }
+   var rows=ckRows(), msg=['loanrates.fyi rate check: wants a better rate','','This person shared a rate anonymously, then left an email so we can get in touch.','Email: '+ckFollowV,'',ckDef?('Loan: '+ckDef.label):''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).join('\n');
+   self.setState({sending:true, ckFollowErr:''});
+   fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+     service_id:'service_7zkod5r', template_id:'template_bri60vs', user_id:'IaFmI0mvchoLnhhaG',
+     template_params:{to_name:'Team', from_name:'Rate check follow-up: '+(ckDef?ckDef.label:''), from_email:ckFollowV, phone:'', country:'United States', job_title:'', company:'loanrates.fyi', message:msg}})})
+    .then(function(r){ if (r.ok) self.setState({sending:false, ckFollowSent:ckFollowV}); else self.setState({sending:false, ckFollowErr:"We couldn't send that. Please try again."}); })
+    .catch(function(){ self.setState({sending:false, ckFollowErr:"We couldn't send that. Check your connection and try again."}); });
+  }
   function ckNext(){
    if (ckStep===1 || ckStep===2){ var fl=ckFieldList(ckStep), t=Object.assign({}, ckTried); fl.forEach(function(f){ t[f.k]=true; }); if (fl.some(function(f){ return ckErr(f); })){ self.setState({ckTried:t}); return; } self.setState({ckStep:ckStep+1, ckTried:t}); try { document.getElementById('check').scrollIntoView({block:'start'}); } catch(err){} return; }
    if (ckStep===3) ckSubmit();
@@ -812,9 +827,14 @@ class Component extends DCLogic {
    consent: !!s.ckConsent, onConsent: function(e){ self.setState({ckConsent:e.target.checked}); }, consentErr: (ckTried.consent && !s.ckConsent)?'Tick this to share your rate.':'',
    back: function(){ if (ckStep>1) self.setState({ckStep:ckStep-1}); else self.setState({ckStep:0}); },
    next: ckNext, nextLabel: ckStep<3?'Continue':(s.sending?'Sending…':'Share my rate'), sendErr: s.sendErr||'',
-   doneSub: ckEmail ? 'Thanks for sharing. We\'ll email '+ckEmail+' with how your rate compares as more people add theirs.' : 'Thanks for sharing anonymously. Every rate added makes the comparisons better for everyone.',
+   doneTitle: ckContact ? 'Thanks. We\'ll be in touch with a better rate.' : 'Thanks. Your rate is in.',
+   doneSub: ckContact ? 'We\'ll look at your '+ckLower+' terms and email '+ckContact+' with options that could lower your rate.' : 'Your rate is shared anonymously. Leave your email below if you\'d like us to look for a better rate.',
+   hasContact: !!ckContact, needContact: !ckContact, prodLower: ckLower,
+   nextSteps: [ 'We compare your terms with published lender rates and national averages.', 'We email you the options that could lower your rate, and what each would save.', 'You decide. There\'s no obligation, and we never share your details without asking.' ].map(function(t,i){ return {i:i+1, t:t}; }),
+   follow: s.ckFollow||'', onFollow: function(e){ self.setState({ckFollow:e.target.value}); }, sendFollow: ckSendFollow, followLabel: s.sending?'Sending…':'Get in touch',
+   followErr: s.ckFollowTried && ckFollowBad ? 'Enter a valid email.' : (s.ckFollowErr||''), followB: (s.ckFollowTried && ckFollowBad)?'#C98B7B':'#DCE4EF',
    hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'',
-   again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:''}); }
+   again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:'', ckFollow:'', ckFollowSent:'', ckFollowTried:false, ckFollowErr:''}); }
   };
   function openPost(id){ return function(){ nav('blog',{post:id, quiz:null, showScript:false}); }; }
   var LES = POSTS.map(function(p){ var m=LMETA[p.id]||{}; return Object.assign({}, p, m); }).concat(NEWL);
