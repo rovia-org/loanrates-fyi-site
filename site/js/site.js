@@ -1217,3 +1217,10 @@ class Component extends DCLogic {
 }
 
 ;window.__dcMount(Component);
+
+;(function(){ try { fetch('/api/rates').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  if (!d || !d.rows || !d.rows.length) return;
+  LROWS = d.rows; if (d.asOf) ASOF = d.asOf; if (d.bench && d.bench.length === BENCH.length) BENCH = d.bench;
+  RATE_CATS = ['Mortgage','HELOC','Auto','Personal','Investments','Student refi'].filter(function(c){ return LROWS.some(function(x){ return x[0]===c; }); });
+  window.__dcMount(Component);
+}).catch(function(){}); } catch(e){} })();
