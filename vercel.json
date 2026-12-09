@@ -28,5 +28,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/borrow",
+      "destination": "/check",
+      "permanent": false
+    }
   ]
 }

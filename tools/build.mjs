@@ -13,7 +13,7 @@ body = body.replace('<helmet>' + helmet + '</helmet>', '');
 body = body.replace(/<sc-(if|for)\b/g, '<template data-sc="$1"').replace(/<\/sc-(if|for)>/g, '</template>');
 body = body.replace(/(src|href)="\.\/ds\//g, '$1="/ds/');
 // Canvas uploads (/_blob/<id>) map to files kept in source/ds/rovia/assets.
-const BLOBS = { 'a2d92511ad822fdfde887418c1a75226': '/ds/rovia/assets/shivang-badaya.jpg' };
+const BLOBS = { 'a2d92511ad822fdfde887418c1a75226': '/ds/brand/assets/shivang-badaya.jpg' };
 const unblob = (t) => t.replace(/\/_blob\/([0-9a-f]+)/g, (x, id) => BLOBS[id] || x);
 body = unblob(body);
 const m = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(html);
@@ -29,7 +29,7 @@ const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
   const f = /@font-face[^}]*url\("([^"]+)"\)/.exec(l);
   return !f || fs.existsSync(path.join(out, 'ds/rovia', f[1])) || fs.existsSync(path.join(out, 'ds/rovia', f[1].replace(/\.otf$/, '.woff2')));
 }).map((l) => l.replace(/url\("(fonts\/[^"]+)\.otf"\)/, (m, b) => fs.existsSync(path.join(out, 'ds/rovia', b + '.woff2')) ? `url("${b}.woff2") format("woff2")` : `url("${b}.otf") format("opentype")`).replace(/font-style: (normal|italic); \}/, 'font-style: $1; font-display: swap; }')).join('\n');
-fs.writeFileSync(cssPath, css);
+fs.writeFileSync(cssPath, css.replace(/^\/\*[\s\S]*?\*\/\s*/, ''));
 fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
 fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
@@ -83,3 +83,11 @@ fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   ]
 }, null, 2) + '\n');
 console.log('built', out, 'from', title);
+
+// Serve the design-system files from /ds/brand/ (no company name in public URLs) and drop unused logo files.
+fs.renameSync(path.join(out, 'ds/rovia'), path.join(out, 'ds/brand'));
+for (const f of ['assets/rovia_on_white.svg', 'assets/rovia_on_blue.svg']) fs.rmSync(path.join(out, 'ds/brand', f), { force: true });
+for (const f of [...PAGES.map((p) => p.file), 'js/site.js']) {
+  const fp = path.join(out, f);
+  fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').split('/ds/rovia/').join('/ds/brand/'));
+}

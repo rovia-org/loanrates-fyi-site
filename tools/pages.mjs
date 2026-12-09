@@ -22,8 +22,8 @@ export const PAGES = [
     desc: 'Borrower stories: how people chose a loan, what it cost them, and what they would do differently.',
     kicker: 'Borrower stories', head: 'How other borrowers did it', sub: 'What they chose, what it cost, what they learned.',
     chips: ['Homes', 'Cars', 'Debt', 'Big expenses'] },
-  { key: 'borrow', path: '/borrow', file: 'borrow.html', title: 'Rovia Borrow | loanrates.fyi',
-    desc: 'Rovia Borrow: borrow against your stocks and ETFs without selling them. See what you could save.',
-    kicker: 'Rovia Borrow', head: 'Borrow like a billionaire', sub: 'Borrow against your portfolio without selling it.',
-    chips: ['Stocks', 'ETFs', 'RSUs'] },
+  { key: 'check', path: '/check', file: 'check.html', title: 'Check my rate | loanrates.fyi',
+    desc: 'Are you overpaying on your loan? Add your mortgage, auto, personal, HELOC or margin loan terms and see how they compare. Anonymous, no signup.',
+    kicker: 'Check my rate', head: 'Are you overpaying on your loan?', sub: 'Anonymous, no signup, about a minute.',
+    chips: ['Mortgage', 'Auto', 'Personal', 'HELOC', 'Against investments'] },
 ];

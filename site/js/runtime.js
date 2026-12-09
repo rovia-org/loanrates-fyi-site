@@ -4,8 +4,8 @@
    HTML parser keeps them inside <table> and <select>. */
 (function () {
   var P = window.preact, h = P.h;
-  var PAGES = { home: '/', rates: '/rates', tools: '/calculators', borrow: '/borrow', blog: '/learn', stories: '/stories' };
-  var TITLES = { home: 'loanrates.fyi | Compare US loan rates', rates: 'Loan rates | loanrates.fyi', tools: 'Loan calculators | loanrates.fyi', borrow: 'Rovia Borrow | loanrates.fyi', blog: 'Borrowing 101 | loanrates.fyi', stories: 'Borrower stories | loanrates.fyi' };
+  var PAGES = { home: '/', rates: '/rates', tools: '/calculators', check: '/check', blog: '/learn', stories: '/stories' };
+  var TITLES = { home: 'loanrates.fyi | Compare US loan rates', rates: 'Loan rates | loanrates.fyi', tools: 'Loan calculators | loanrates.fyi', check: 'Check my rate | loanrates.fyi', blog: 'Borrowing 101 | loanrates.fyi', stories: 'Borrower stories | loanrates.fyi' };
   function pageFromPath(p) {
     p = (p || '/').replace(/\/+$/, '') || '/';
     for (var k in PAGES) if (PAGES[k] === p) return k;

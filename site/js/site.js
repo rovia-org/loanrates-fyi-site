@@ -59,13 +59,11 @@ var GLOSSARY = [
 var METHOD = [
  'Lender rates are copied from each lender\'s public rate page, or from Bankrate where noted, on the date shown. Follow the source link to see the lender\'s full terms.',
  'National averages come from Freddie Mac\'s Primary Mortgage Market Survey, the Federal Reserve\'s G.19 consumer credit release and Bankrate.',
- 'At launch, rates refresh daily, and borrowers can add the rate they actually closed at to show what people really pay.',
- 'Rovia Borrow is Rovia\'s own product. It is never included in lender rows, averages or rankings.'
+ 'At launch, rates refresh daily, and borrowers can add the rate they actually closed at to show what people really pay.'
 ];
 function cdf(z){ var t=1/(1+0.2316419*Math.abs(z)); var d=0.3989423*Math.exp(-z*z/2); var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0?1-p:p; }
 function pmt(r,n,a){ var i=r/1200; return i===0?a/n:a*i/(1-Math.pow(1+i,-n)); }
 function pc(x){ return x.toFixed(2)+'%'; }
-var RV = 2.9;
 function usd(x){ return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US'); }
 function num(v,d){ var x=parseFloat(v); return isNaN(x)?d:x; }
 var USES = [
@@ -81,13 +79,12 @@ var USES = [
  {v:'other',label:'Something else',bench:11.9}
 ];
 var ALTS = [['11.9','Personal loan, 11.90%'],['22.36','Credit card, 22.36%'],['7.48','HELOC, 7.48%'],['7.21','30-yr mortgage, 7.21%']];
-var AUTHOR = {name:'Shivang Badaya', role:'Co-founder and CEO, Rovia', initials:'SB', photo:'/ds/rovia/assets/shivang-badaya.jpg',
- bio:'Shivang Badaya is co-founder and CEO of Rovia, the wealth platform for equity-rich professionals. Before Rovia, Shivang worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology.'};
-var DISCLOSE = 'Disclosure: the author is CEO of Rovia, which publishes loanrates.fyi and offers its own lending product. Rovia products are not included in the lender rates or averages on loanrates.fyi. This lesson is for education only and is not investment, tax or legal advice.';
+var AUTHOR = {name:'Shivang Badaya', role:'Author, Borrowing 101', initials:'SB', photo:'/ds/brand/assets/shivang-badaya.jpg',
+ bio:'Shivang Badaya writes Borrowing 101. Shivang has worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology.'};
+var DISCLOSE = 'loanrates.fyi is for information only and is not a lender. Rates and averages are from the sources linked in each lesson.';
 var POSTS = [
  {id:'apr', cat:'Lending 101', title:'APR vs. interest rate: what the headline rate hides', dek:'Two loans with the same rate can cost very different amounts. APR is how you tell them apart.', mins:7, pub:'Nov 18, 2026', upd:'Dec 8, 2026',
   keys:['APR adds required lender fees to the interest rate, so it is the better number for comparing offers.','A large gap between rate and APR means fees are doing a lot of the work.','APR assumes you keep the loan for the full term.'],
-  cta:'Compare any quote with Rovia Borrow at 2.9%.',
   src:[['CFPB: What is the difference between a loan interest rate and the APR?','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
   body:[
    ['p',"When a lender quotes you a loan, two numbers usually appear side by side: the interest rate and the APR. They look similar, and lenders often lead with whichever is lower. But they measure different things, and mixing them up is one of the most common ways borrowers overpay."],
@@ -110,7 +107,6 @@ var POSTS = [
   ]},
  {id:'state', cat:'Mortgages', title:'Why mortgage rates differ from state to state', dek:'Same credit score, same loan, different state, different rate. Here is what drives the spread.', mins:7, pub:'Nov 21, 2026', upd:'Dec 8, 2026',
   keys:['National bond markets set the baseline; state factors move what borrowers actually pay.','Foreclosure rules, lender competition and loan size all shift pricing.','Taxes and recording fees raise APR and cash at closing, not the rate.'],
-  cta:'Buying a home with RSUs? Rovia Borrow lets you borrow at 2.9% instead of selling for the down payment.',
   src:[['Freddie Mac: Primary Mortgage Market Survey','https://www.freddiemac.com/pmms'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
   body:[
    ['p',"Two borrowers with the same credit score, the same down payment and the same loan amount can be quoted different mortgage rates simply because they live in different states. The gap is rarely dramatic, but over 30 years it adds up."],
@@ -134,7 +130,6 @@ var POSTS = [
   ]},
  {id:'refi', cat:'Refinancing', title:'When does refinancing pay off? The break-even math', dek:'A lower rate is not enough. What matters is how fast the savings cover the cost of switching.', mins:7, pub:'Nov 25, 2026', upd:'Dec 8, 2026',
   keys:['Break-even month = closing costs divided by monthly savings.','Refinance only if you will keep the loan past break-even.','Restarting a 30-year term can hide extra total interest.'],
-  cta:'Refinancing expensive debt? Rovia Borrow is 2.9%.',
   src:[['CFPB: Buying a house and refinancing tools','https://www.consumerfinance.gov/owning-a-home/'],['CFPB: Mortgage interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/']],
   body:[
    ['p',"A lower rate sounds like an easy win. But refinancing replaces your loan with a new one, and that new loan comes with closing costs. The real question is not whether the new rate is lower. It is whether you will keep the loan long enough for the savings to pay back what it costs to switch."],
@@ -156,7 +151,6 @@ var POSTS = [
   ]},
  {id:'auto', cat:'Auto', title:'Dealer financing vs. your credit union: how to shop an auto loan', dek:'Getting pre-approved before you visit the dealer is one of the best ways to lower your rate.', mins:7, pub:'Nov 28, 2026', upd:'Dec 8, 2026',
   keys:['Dealers can add a markup to the rate the lender approves.','A pre-approval gives you a rate to negotiate against.','Compare offers by rate, term and total cost, not the monthly payment.'],
-  cta:'Paying cash for a car without selling your RSUs? Rovia Borrow is 2.9%.',
   src:[['CFPB: Can a dealer increase the interest rate on my auto loan?','https://www.consumerfinance.gov/ask-cfpb/can-a-dealer-increase-the-interest-rate-on-my-auto-loan-en-759/'],['CFPB: Auto loan guide (PDF)','https://files.consumerfinance.gov/f/documents/cfpb_auto_loan_guide.pdf']],
   body:[
    ['p',"Most car buyers finance at the dealership, and most never check whether they could do better. That is where the money is lost. A little preparation before you walk in can lower your rate and your total cost."],
@@ -178,7 +172,6 @@ var POSTS = [
   ]},
  {id:'personal', cat:'Personal loans', title:'Personal loans: what lenders look at besides your score', dek:'Your credit score opens the door. Income, debt and history decide the rate.', mins:7, pub:'Dec 2, 2026', upd:'Dec 8, 2026',
   keys:['Debt-to-income ratio is often as important as your score.','Steady, verifiable income lowers your rate.','Origination fees make APR the number to compare.'],
-  cta:'Personal loans at commercial banks average 11.90% (Federal Reserve G.19). Rovia Borrow is 2.9%.',
   src:[['CFPB: Debt-to-income calculator (PDF)','https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_income_calc_tool_2018-11_ADA.pdf'],['CFPB: Loan interest rate vs. APR','https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/']],
   body:[
    ['p',"A personal loan is usually unsecured, which means nothing backs it except your promise to repay. That makes lenders careful, and it is why two borrowers with similar credit scores can be offered rates several points apart."],
@@ -195,14 +188,13 @@ var POSTS = [
    ['h',"Prequalify without a hard pull"],
    ['p',"Many lenders let you check your likely rate with a soft credit check, which does not affect your score. Prequalify with several lenders, then apply formally with the best one."],
    ['h',"Alternatives to consider"],
-   ['p',"A credit union loan, a 0% balance transfer card for short-term debt, or borrowing against assets you already own can all cost less than an unsecured personal loan. If you hold RSUs, stocks or ETFs, Rovia Borrow at 2.9% is one option to compare."],
+   ['p',"A credit union loan, a 0% balance transfer card for short-term debt, or borrowing against assets you already own can all cost less than an unsecured personal loan."],
    ['h',"Frequently asked questions"],
    ['p',"Will applying hurt my score? A formal application usually adds a hard inquiry, which can lower your score slightly for a short time. Prequalification uses a soft check and does not."],
    ['p',"Fixed or variable? Most personal loans are fixed-rate, so your payment never changes. That makes budgeting easier."]
   ]},
- {id:'box', cat:'Borrowing against investments', title:'Box spreads explained: borrowing against your portfolio at 2.9%', dek:'How investors borrow at close to Treasury rates using options, and what to watch out for.', mins:10, pub:'Dec 5, 2026', upd:'Dec 8, 2026',
+ {id:'box', cat:'Borrowing against investments', title:'Box spreads explained: borrowing against your portfolio', dek:'How investors borrow at close to Treasury rates using options, and what to watch out for.', mins:10, pub:'Dec 5, 2026', upd:'Dec 8, 2026',
   keys:['A box spread combines four options to lock in a fixed payoff at expiry.','Its implied rate tracks Treasury yields, not consumer credit pricing.','Your portfolio is collateral, so a sharp market fall can require more funds.'],
-  cta:'Rovia Borrow sets up box-spread borrowing for you, at 2.9%.',
   src:[['Options Industry Council: Box spread strategies for borrowing or lending cash (PDF)','https://www.optionseducation.org/getmedia/2ae6c8bd-9a8e-4d2f-8168-19b6ff9e3589/listed-options-box-spread-strategies-for-borrowing-or-lending-cash.pdf'],['OCC: Characteristics and Risks of Standardized Options','https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document'],['FINRA: Margin accounts','https://www.finra.org/rules-guidance/key-topics/margin-accounts']],
   body:[
    ['p',"The very wealthy rarely sell stock to raise cash. Selling can trigger capital gains tax and ends any future growth on the shares sold. Instead, they often borrow against their portfolios at low rates and keep their investments working. Box spreads are one of the ways investors can borrow at rates close to what the US Treasury pays."],
@@ -624,10 +616,83 @@ var SCRIPTS = {"rate-set": "Two friends apply for the same mortgage on the same 
 function videoScript(l){ var k=l.keys||[]; return 'Hi, this is Borrowing 101 from loanrates.fyi. Today: '+l.title+' '+l.short+' Three things to remember. One: '+(k[0]||'')+' Two: '+(k[1]||'')+' Three: '+(k[2]||'')+' Try the calculator under this video with your own numbers, and see the sources in the lesson. This is education, not advice.'; }
 
 var BLOG_CATS = ['All','Lending 101','Mortgages','Refinancing','Auto','Personal loans','Borrowing against investments'];
+var CK_FICO_M = ['740+','720-739','700-719','680-699','below 680'], CK_FICO_C = ['780+','720–779','660–719','620–659','Under 620'];
+var CK_NEG = ['Didn’t ask','Asked, got a lower rate','Asked, no change'];
+var CK_ABOUT = { st:{l:'State', t:'s', o:function(){ return ST.slice().sort(function(a,b){ return a[1]<b[1]?-1:1; }).map(function(x){ return [x[0], x[1]]; }); }},
+ inc:{l:'Household income', t:'s', o:['Under $100k','$100k–$200k','$200k–$400k','$400k+']},
+ visa:{l:'Citizenship or visa status', t:'s', o:['US citizen','Green card holder','Work visa (H-1B, L-1, O-1)','Other visa or non-resident']},
+ nw:{l:'Net worth', t:'s', o:['Under $500k','$500k–$1M','$1M–$5M','$5M+']},
+ age:{l:'Age', t:'s', o:['Under 30','30–39','40–49','50–59','60+']} };
+var CK_WHY = {st:'Rates and fees vary by state.', inc:'Decides which loans and programs you qualify for.', visa:'Without a green card, some lenders charge more or say no.', nwBank:'Banks often cut rates for bigger relationships.', nwBroker:'Brokers often cut rates for wealthier households.', age:'Only used to compare you with people your age.'};
+var CK_PICK = [['mortgage','Mortgage','From your Loan Estimate'],['auto','Auto loan','New, used or refinance'],['personal','Personal loan','Debt payoff, big purchases'],['invest','Against investments','Margin loan or portfolio line'],['heloc','HELOC','Home equity line of credit']];
+var CK_FORMS = {
+ mortgage:{label:'Mortgage', title:'Your mortgage terms', rateKey:'m_rate', bench:function(v){ return v.m_term==='15 years'?'m15':'m30'; }, fields:[
+  {k:'m_rate', l:'Interest rate (%)', t:'d', ph:'e.g. 7.375'},
+  {k:'m_pts', l:'Discount points (% of loan, 0 if none)', t:'d', ph:'e.g. 0.5'},
+  {k:'m_fees', l:'Lender fees, not counting points ($)', t:'n', ph:'From Section A of your Loan Estimate'},
+  {k:'m_cr', l:'Lender credits ($, 0 if none)', t:'n', ph:'e.g. 0'},
+  {k:'m_amt', l:'Loan amount ($)', t:'n', ph:'e.g. 640000'},
+  {k:'m_price', l:'Home price or appraised value ($)', t:'n', ph:'e.g. 800000'},
+  {k:'m_term', l:'Loan term', t:'s', o:['30 years','20 years','15 years','10 years']},
+  {k:'m_fico', l:'Credit score range', t:'s', o:CK_FICO_M}],
+  about:[['st',CK_WHY.st],['inc',CK_WHY.inc],['visa',CK_WHY.visa],['nw',CK_WHY.nwBank],['age',CK_WHY.age]]},
+ auto:{label:'Auto loan', title:'Your auto loan terms', rateKey:'a_apr', bench:function(){ return 'auto'; }, fields:[
+  {k:'a_nu', l:'New, used or refinance?', t:'s', o:['New car','Used car','Refinancing my current loan']},
+  {k:'a_ch', l:'How did you get the loan?', t:'s', o:['Through the dealer','Directly from a credit union','Directly from a bank','Directly from an online lender'], why:'Dealers can add a markup to the rate the lender approves.'},
+  {k:'a_lender', l:'Lender', t:'s', o:['Ally','Bank of America','Capital One','CarMax','Carvana','Chase','Ford Credit','GM Financial','Honda Financial Services','Navy Federal','PenFed','Santander Consumer','Toyota Financial Services','Other']},
+  {k:'a_fico', l:'Credit score range', t:'s', o:CK_FICO_C},
+  {k:'a_make', l:'Car brand', t:'s', o:['Acura','Audi','BMW','Buick','Cadillac','Chevrolet','Chrysler','Dodge','Ford','GMC','Honda','Hyundai','Jeep','Kia','Lexus','Mazda','Mercedes-Benz','Nissan','Ram','Subaru','Tesla','Toyota','Volkswagen','Volvo','Other']},
+  {k:'a_year', l:'Model year', t:'s', o:['2027','2026','2025','2024','2023','2022','2021','2020','2019','2018','2017','2016','2015','2014','2013','2012','2011 or older'], why:'Older used cars cost more to finance.'},
+  {k:'a_price', l:'Car’s price ($)', t:'n', ph:'e.g. 33000', why:'The cash price on your contract. Borrowing less than the car is worth gets a better rate.'},
+  {k:'a_apr', l:'APR (%)', t:'d', ph:'e.g. 11.9', why:'On your contract, in the box labeled “Annual percentage rate”.'},
+  {k:'a_term', l:'Term (months)', t:'s', o:['36','48','60','72','84','96']},
+  {k:'a_amt', l:'Amount financed ($)', t:'n', ph:'e.g. 32000', why:'On your contract, in the box labeled “Amount financed”.'},
+  {k:'a_add', l:'Add-ons rolled into the loan ($, 0 if none)', t:'n', ph:'e.g. 0', why:'Gap insurance, extended warranty, service or maintenance plans.'},
+  {k:'a_promo', l:'Is it a carmaker promo rate?', t:'s', o:['No','Yes, like 0% or 1.9%']},
+  {k:'a_reb', l:'Cash rebate you gave up for it ($, 0 if none)', t:'n', ph:'e.g. 3000', opt:true, why:'Many promo rates replace a cash discount. We count it as a cost.', show:function(v){ return /^Yes/.test(v.a_promo||''); }}],
+  about:[['st',CK_WHY.st],['inc','Lenders check how much of your income the payment takes.'],['age',CK_WHY.age]]},
+ personal:{label:'Personal loan', title:'Your personal loan terms', rateKey:'p_rate', bench:function(){ return 'personal'; }, fields:[
+  {k:'p_lender', l:'Lender', t:'s', o:['SoFi','Upstart','Best Egg','Avant','LendingClub','Discover','Navy Federal','PenFed','Other']},
+  {k:'p_lt', l:'Lender type', t:'s', o:['Online lender','Bank','Credit union']},
+  {k:'p_amt', l:'Loan amount ($)', t:'n', ph:'e.g. 20000'},
+  {k:'p_term', l:'Term (months)', t:'s', o:['24','36','48','60','72','84']},
+  {k:'p_rate', l:'Interest rate (%)', t:'d', ph:'e.g. 14.5', why:'The rate before fees. Your APR includes the fee.'},
+  {k:'p_fee', l:'Origination fee (% of loan, 0 if none)', t:'d', ph:'e.g. 5', why:'Usually taken out before the money reaches you.'},
+  {k:'p_pu', l:'What’s it for?', t:'s', o:['Paying off other debt','Home improvement','A big purchase','Something else']},
+  {k:'p_fico', l:'Credit score range', t:'s', o:CK_FICO_C}],
+  about:[['st','State laws cap rates and fees differently.'],['inc','Lenders price on your income and your other debts.'],['visa','Many online lenders only lend to citizens and green card holders.'],['nw',CK_WHY.nwBank],['age',CK_WHY.age]]},
+ margin:{label:'Margin loan', title:'Your margin loan', rateKey:'g_rate', fields:[
+  {k:'g_broker', l:'Broker', t:'s', o:['Schwab','Fidelity','E*TRADE','Vanguard','Morgan Stanley','Merrill']},
+  {k:'g_bal', l:'Amount borrowed on margin ($)', t:'n', ph:'e.g. 300000', why:'Your margin loan right now.'},
+  {k:'g_acct', l:'Total balance at this broker ($)', t:'n', ph:'e.g. 1200000', why:'All your accounts there, before subtracting the loan.'},
+  {k:'g_rate', l:'Interest rate you pay (%)', t:'d', ph:'e.g. 10.325', why:'In your broker’s app, under Margin or Balances.'},
+  {k:'g_neg', l:'Have you asked for a lower rate?', t:'s', o:CK_NEG, why:'Shows others whether asking works.', wide:true}],
+  about:[['nw',CK_WHY.nwBroker],['age',CK_WHY.age]]},
+ credit:{label:'Portfolio line of credit', title:'Your portfolio line of credit', rateKey:'c_rate', fields:[
+  {k:'c_lender', l:'Lender', t:'s', o:['Schwab','Fidelity','Morgan Stanley','Merrill','UBS','Wells Fargo','J.P. Morgan','Goldman Sachs','Citi','Other']},
+  {k:'c_port', l:'Portfolio you pledged ($)', t:'n', ph:'e.g. 3000000', why:'The investments securing the line.'},
+  {k:'c_line', l:'Credit line size ($)', t:'n', ph:'e.g. 1000000'},
+  {k:'c_drawn', l:'Amount drawn now ($, 0 if none)', t:'n', ph:'e.g. 400000'},
+  {k:'c_rate', l:'Interest rate you pay (%)', t:'d', ph:'e.g. 6.40', why:'If you only know the spread, add today’s SOFR.'},
+  {k:'c_neg', l:'Have you asked for a lower rate?', t:'s', o:CK_NEG, why:'Shows others whether asking works.'}],
+  about:[['nw',CK_WHY.nwBroker],['age',CK_WHY.age]]},
+ heloc:{label:'HELOC', title:'Your HELOC terms', rateKey:'h_rate', bench:function(){ return 'heloc'; }, fields:[
+  {k:'h_lt', l:'Lender type', t:'s', o:['Credit union','Bank','Online lender']},
+  {k:'h_line', l:'Credit line size ($)', t:'n', ph:'e.g. 150000'},
+  {k:'h_rate', l:'Interest rate now (%)', t:'d', ph:'e.g. 8.25', why:'On your latest statement or offer.'},
+  {k:'h_intro', l:'Is that an introductory rate?', t:'s', o:['No','Yes'], why:'Intro rates end, often after 6 to 12 months.'},
+  {k:'h_after', l:'Rate after the intro period (%)', t:'d', ph:'e.g. 8.50', why:'We grade the rate you’ll pay for most of the loan.', show:function(v){ return v.h_intro==='Yes'; }},
+  {k:'h_home', l:'Home value ($)', t:'n', ph:'e.g. 900000'},
+  {k:'h_mort', l:'Mortgage balance ($, 0 if none)', t:'n', ph:'e.g. 450000'},
+  {k:'h_upf', l:'Upfront fees ($, 0 if none)', t:'n', ph:'e.g. 0', why:'Origination, appraisal and closing costs.'},
+  {k:'h_anf', l:'Annual fee ($, 0 if none)', t:'n', ph:'e.g. 0'},
+  {k:'h_fico', l:'Credit score range', t:'s', o:CK_FICO_M}],
+  about:[['st',CK_WHY.st],['inc',CK_WHY.inc],['visa',CK_WHY.visa],['nw',CK_WHY.nwBank],['age',CK_WHY.age]]}
+};
 var LOANS = BENCH.map(function(b){ return [b[0], b[1], b[2]]; });
 var STEPS = [['About you','Tell us who you are'],['Credit and income','Your credit and income'],['Your loan','What you want to borrow for']];
 class Component extends DCLogic {
- constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'save', saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
+ constructor(props){ super(props); this.state = {menu:false, cat:'All', st:'TX', product:'m30', cstate:'TX', band:'740', myRate:'7.75', page:'home', rtBand:'all', rtChan:'all', tool:'save', cmpRate:'6.5', portRate:'6.4', ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckEmail:'', ckConsent:false, saveAlt:'personal', saveAmt:'50000', saveYrs:'5', payAmt:'400000', payRate:'7.21', payYrs:'30', refiBal:'350000', refiCur:'7.75', refiNew:'6.75', refiYrs:'27', refiCost:'6000', portVal:'500000', portAmt:'100000', portAlt:'11.9', portYrs:'3', mode:'pitch', step:1, blogCat:'All', post:null, tried:{}, f:{name:'',email:'',phone:'',state:'',band:'',income:'',use:'',amt:'',cur:'',consent:false}, done:{}, qa:{}, calcv:{}, quiz:null, showScript:false}; try { var sv=JSON.parse(window.localStorage.getItem('lr101')||'{}'); this.state.done=sv.done||{}; this.state.qa=sv.qa||{}; } catch(err){} }
  renderVals() {
   var s = this.state, self = this;
   var cats = ['All','Mortgage','HELOC','Auto','Personal','Student refi'].map(function(c){ var on = s.cat===c; return { label:c, on:on, bg: on?'#EFE4C8':'#FFFFFF', border: on?'#D7C397':'#DCE4EF', pick:function(){ self.setState({cat:c}); } }; });
@@ -639,7 +704,7 @@ class Component extends DCLogic {
   var bm = bcat ? BENCH.find(function(x){ return x[0]===bcat; }) : null;
   var lowest = rows.length ? rows.reduce(function(a,b){ return b.aprN<a.aprN?b:a; }) : null;
   var rt = { full: full, asOf: ASOF, title: full?'Real rates from US lenders':'Today\'s rates from real lenders', sub: full?'Published rates with APR, points, fees and the assumptions behind each one, linked to the source.':'Published rates from US lenders, with APR and the assumptions behind each rate.',
-   stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lowest APR',v:lowest?lowest.apr:'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'},(s.page==='rates'?{k:'Rovia Borrow',v:'2.9%',s:'Against your RSUs and stocks'}:null)].filter(Boolean),
+   stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lowest APR',v:lowest?lowest.apr:'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'}].filter(Boolean),
    foot: 'Advertised "as low as" rates for well-qualified borrowers. Your rate depends on credit, loan amount and other factors.',
    moreLabel: full ? 'Is my rate good? ↓' : 'See all rates and details →',
    more: full ? function(){ var el=document.getElementById('check'); if (el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth'}); } : function(){ nav('rates'); } };
@@ -654,102 +719,103 @@ class Component extends DCLogic {
   if (dd<=-0.25){ verdict='Below average'; vfg='#2F6E49'; } else if (dd<0.25){ verdict='About average'; vfg='#5C6879'; } else { verdict='Above average, worth shopping around'; vfg='#9D4A3A'; }
   var save = pmt(my,P.n,P.amt) - pmt(typical,P.n,P.amt);
   var saveLine = save > 1 ? 'At the average rate you would pay about $'+Math.round(save).toLocaleString('en-US')+' less a month on $'+P.amt.toLocaleString('en-US')+'.' : 'Your quote is at or below the average.';
-  // Rovia savings in the rate check
-  var rvMo = pmt(my,P.n,P.amt) - pmt(RV,P.n,P.amt);
-  var rvCheck = rvMo > 1 ? 'With Rovia Borrow at 2.9%, you would pay about '+usd(rvMo)+' less a month on '+usd(P.amt)+', or '+usd(rvMo*P.n)+' over the loan.' : 'Your rate is already below Rovia Borrow\'s 2.9%.';
+  var rvCheck = 'Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.';
   // calculators
   function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
-  var go = {}; ['home','rates','tools','borrow','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All'}:{})); }; });
-  var navc = {}; ['rates','tools','borrow','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
-  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', borrow:s.page==='borrow', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='home'||s.page==='rates', cta:s.page==='rates'||s.page==='borrow', blogSec:s.page==='home'||s.page==='blog'};
+  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All'}:{})); }; });
+  var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
+  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='home'||s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Student refi rates','Student refi']].map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
-  var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
+  var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
   on.fConsent = function(e){ var f=Object.assign({}, self.state.f); f.consent=e.target.checked; self.setState({f:f}); };
-  var toolTabs = [['save','Savings vs every loan'],['pay','Monthly payment'],['refi','Refinance savings'],['port','Borrow against RSUs and stocks']].map(function(t){ var o=s.tool===t[0]; return {label:t[1], on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({tool:t[0]}); }}; });
+  var toolTabs = [['save','Savings vs every loan'],['pay','Monthly payment'],['refi','Refinance savings'],['port','Borrow against investments']].map(function(t){ var o=s.tool===t[0]; return {label:t[1], on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({tool:t[0]}); }}; });
   function bars(aLab, aVal, bLab, bVal){ var mx=Math.max(aVal,bVal,1); return { a:{label:aLab, val:usd(aVal), w:Math.max(2,aVal/mx*100)+'%'}, b:{label:bLab, val:usd(bVal), w:Math.max(2,bVal/mx*100)+'%'} }; }
-  var sa=Math.max(0,num(s.saveAmt,0)), sn=Math.max(1,Math.round(num(s.saveYrs,5)))*12, rvp=pmt(RV,sn,sa), rvi=rvp*sn-sa;
+  var CR=Math.max(0,num(s.cmpRate,6.5)), CRL=CR.toFixed(2)+'%';
+  var sa=Math.max(0,num(s.saveAmt,0)), sn=Math.max(1,Math.round(num(s.saveYrs,5)))*12, rvp=pmt(CR,sn,sa), rvi=rvp*sn-sa;
   var svRows = LOANS.map(function(L){ var p=pmt(L[2],sn,sa), it=p*sn-sa; return {key:L[0], label:L[1], r:L[2], p:p, it:it, d:it-rvi}; });
   var maxD = Math.max.apply(null, svRows.map(function(x){ return x.d; }).concat([1]));
   var sv={ head:'On '+usd(sa)+' over '+(sn/12)+' years', rows: svRows.map(function(x){ var on=x.key===s.saveAlt; return {label:x.label, rate:x.r.toFixed(2)+'%', w:Math.max(0,x.d/maxD*100)+'%', save: x.d>0?usd(x.d):'—', saveMo: x.d>0?usd(x.p-rvp)+' less a month':'', bg: on?'#F5EEDC':'transparent', pick:function(){ self.setState({saveAlt:x.key}); }}; }) };
   var cmp;
   if (s.tool==='save'){
    var X = svRows.find(function(x){ return x.key===s.saveAlt; }) || svRows[1];
-   var bb = bars(X.label+' at '+X.r.toFixed(2)+'%: total interest', X.it, 'Rovia Borrow at 2.9%: total interest', rvi);
-   cmp = {label:'Rovia Borrow saves you', save: usd(Math.max(0,X.d)), saveSub: 'in interest versus a '+X.label.toLowerCase()+', borrowing '+usd(sa)+' over '+(sn/12)+' years. That\'s '+usd(X.p-rvp)+' less every month.', a:bb.a, b:bb.b, barNote: X.it>0 ? 'You pay '+Math.round(Math.max(0,X.d)/X.it*100)+'% less interest.' : '',
-    lines:[{k:'Monthly payment, '+X.label.toLowerCase(),v:usd(X.p),c:'#26334B'},{k:'Monthly payment, Rovia Borrow',v:usd(rvp),c:'#9D7A33'},{k:'Total repaid, '+X.label.toLowerCase(),v:usd(X.p*sn),c:'#26334B'},{k:'Total repaid, Rovia Borrow',v:usd(rvp*sn),c:'#9D7A33'}], note:''};
+   var bb = bars(X.label+' at '+X.r.toFixed(2)+'%: total interest', X.it, 'At '+CRL+': total interest', rvi);
+   cmp = {label: X.d>0 ? 'A '+CRL+' rate saves you' : 'That rate is no lower', save: usd(Math.max(0,X.d)), saveSub: 'in interest versus a '+X.label.toLowerCase()+', borrowing '+usd(sa)+' over '+(sn/12)+' years. That\'s '+usd(X.p-rvp)+' less every month.', a:bb.a, b:bb.b, barNote: X.it>0 ? 'You pay '+Math.round(Math.max(0,X.d)/X.it*100)+'% less interest.' : '',
+    lines:[{k:'Monthly payment, '+X.label.toLowerCase(),v:usd(X.p),c:'#26334B'},{k:'Monthly payment at '+CRL,v:usd(rvp),c:'#9D7A33'},{k:'Total repaid, '+X.label.toLowerCase(),v:usd(X.p*sn),c:'#26334B'},{k:'Total repaid at '+CRL,v:usd(rvp*sn),c:'#9D7A33'}], note:''};
   } else if (s.tool==='pay'){
    var a=Math.max(0,num(s.payAmt,0)), r=Math.max(0,num(s.payRate,0)), n=Math.max(1,Math.round(num(s.payYrs,30)))*12;
-   var mo=pmt(r,n,a), intr=Math.max(0,mo*n-a), rmo=pmt(RV,n,a), rint=Math.max(0,rmo*n-a), d=intr-rint;
-   var bb = bars('Your loan at '+r.toFixed(2)+'%: total interest', intr, 'Rovia Borrow at 2.9%: total interest', rint);
-   cmp = {label: d>0?'Rovia Borrow saves you':'Your rate is already low', save: usd(Math.max(0,d)), saveSub: d>0 ? 'over '+(n/12)+' years on '+usd(a)+'. Your payment drops from '+usd(mo)+' to '+usd(rmo)+' a month.' : 'Your rate is at or below Rovia Borrow\'s 2.9%.', a:bb.a, b:bb.b, barNote:'',
-    lines:[{k:'Your monthly payment',v:usd(mo),c:'#26334B'},{k:'Monthly with Rovia Borrow',v:usd(rmo),c:'#9D7A33'},{k:'Less every month',v:usd(Math.max(0,mo-rmo)),c:'#2F6E49'}], note:''};
+   var mo=pmt(r,n,a), intr=Math.max(0,mo*n-a), rmo=pmt(CR,n,a), rint=Math.max(0,rmo*n-a), d=intr-rint;
+   var bb = bars('Your loan at '+r.toFixed(2)+'%: total interest', intr, 'At '+CRL+': total interest', rint);
+   cmp = {label: d>0?'A '+CRL+' rate saves you':'Your rate is already lower', save: usd(Math.max(0,d)), saveSub: d>0 ? 'over '+(n/12)+' years on '+usd(a)+'. Your payment drops from '+usd(mo)+' to '+usd(rmo)+' a month.' : 'Your rate is at or below '+CRL+'.', a:bb.a, b:bb.b, barNote:'',
+    lines:[{k:'Your monthly payment',v:usd(mo),c:'#26334B'},{k:'Monthly at '+CRL,v:usd(rmo),c:'#9D7A33'},{k:'Less every month',v:usd(Math.max(0,mo-rmo)),c:'#2F6E49'}], note:''};
   } else if (s.tool==='refi'){
    var b=Math.max(0,num(s.refiBal,0)), c1=num(s.refiCur,0), c2=num(s.refiNew,0), n2=Math.max(1,Math.round(num(s.refiYrs,27)))*12, cost=Math.max(0,num(s.refiCost,0));
-   var p1=pmt(c1,n2,b), p2=pmt(c2,n2,b), pr=pmt(RV,n2,b), i1=p1*n2-b, i2=p2*n2-b+cost, ir=pr*n2-b, msv=p1-p2, be=msv>0?Math.ceil(cost/msv):0;
-   var bb = bars('Keep your loan at '+c1.toFixed(2)+'%: interest left', i1, 'Rovia Borrow at 2.9%: interest', ir);
-   cmp = {label: i1>ir?'Rovia Borrow saves you':'Your current rate is already low', save: usd(Math.max(0,i1-ir)), saveSub: 'versus keeping your current loan, over the '+(n2/12)+' years left. A regular refinance at '+c2.toFixed(2)+'% saves '+usd(Math.max(0,i1-i2))+' after closing costs.', a:bb.a, b:bb.b, barNote:'',
-    lines:[{k:'Current payment',v:usd(p1),c:'#26334B'},{k:'Refinance at '+c2.toFixed(2)+'%',v:usd(p2)+(msv>0?' · break even in '+be+' mo':''),c:'#26334B'},{k:'Rovia Borrow at 2.9%',v:usd(pr),c:'#9D7A33'},{k:'Less every month with Rovia Borrow',v:usd(Math.max(0,p1-pr)),c:'#2F6E49'}],
+   var p1=pmt(c1,n2,b), p2=pmt(c2,n2,b), i1=p1*n2-b, i2=p2*n2-b+cost, msv=p1-p2, be=msv>0?Math.ceil(cost/msv):0;
+   var bb = bars('Keep your loan at '+c1.toFixed(2)+'%: interest left', i1, 'Refinance at '+c2.toFixed(2)+'%: interest plus closing costs', i2);
+   cmp = {label: i1>i2?'Refinancing saves you':'Refinancing costs you more', save: usd(Math.abs(i1-i2)), saveSub: 'over the '+(n2/12)+' years left, after '+usd(cost)+' in closing costs.', a:bb.a, b:bb.b, barNote:'',
+    lines:[{k:'Current payment',v:usd(p1),c:'#26334B'},{k:'Payment after refinancing',v:usd(p2),c:'#26334B'},{k:'Less every month',v:usd(Math.max(0,msv)),c:'#2F6E49'},{k:'Break-even',v:msv>0?be+' months':'—',c:'#26334B'}],
     note: (msv>0 && be>n2) ? 'With a regular refinance, closing costs take longer to recover than the years left on the loan.' : ''};
   } else {
    var v=Math.max(0,num(s.portVal,0)), am=Math.max(0,num(s.portAmt,0)), alt=num(s.portAlt,11.9), y=Math.max(1,Math.round(num(s.portYrs,3)));
-   var ltv=v>0?am/v*100:0, ri=am*RV/100*y, ai=am*alt/100*y;
+   var ltv=v>0?am/v*100:0, PR=Math.max(0,num(s.portRate,6.4)), ri=am*PR/100*y, ai=am*alt/100*y;
    var altLabel=(ALTS.find(function(x){ return x[0]===s.portAlt; })||ALTS[0])[1].split(',')[0];
-   var bb = bars(altLabel+' at '+alt.toFixed(2)+'%: interest over '+y+' yr', ai, 'Rovia Borrow at 2.9%: interest over '+y+' yr', ri);
-   cmp = {label:'Rovia Borrow saves you', save: usd(Math.max(0,ai-ri)), saveSub:'over '+y+' year'+(y>1?'s':'')+' on '+usd(am)+', and your '+usd(v)+' stays invested.', a:bb.a, b:bb.b, barNote:'Simple interest on the full amount, no repayments during the term.',
+   var bb = bars(altLabel+' at '+alt.toFixed(2)+'%: interest over '+y+' yr', ai, 'Borrowing against investments at '+PR.toFixed(2)+'%: interest over '+y+' yr', ri);
+   cmp = {label: ai>ri?'Borrowing against investments saves you':'That costs more than the alternative', save: usd(Math.max(0,ai-ri)), saveSub:'over '+y+' year'+(y>1?'s':'')+' on '+usd(am)+', and your '+usd(v)+' stays invested.', a:bb.a, b:bb.b, barNote:'Simple interest on the full amount, no repayments during the term.',
     lines:[{k:'Saved each year',v:usd((ai-ri)/y),c:'#2F6E49'},{k:'Share of portfolio borrowed',v:ltv.toFixed(0)+'%',c:'#26334B'}],
     note: ltv>50 ? 'Borrowing more than half your portfolio raises the risk of a margin call if markets fall.' : ''};
   }
-  // interest form
-  var f=s.f, tried=s.tried||{}, use=USES.find(function(u){ return u.v===f.use; });
-  var needsCur=!!(use&&use.cur);
-  var digits=(f.phone||'').replace(/\D/g,'');
-  var errs={
-   name: f.name.trim().length<2?'Enter your full name.':'',
-   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())?'':'Enter a valid email.',
-   phone: (digits.length===10||(digits.length===11&&digits[0]==='1'))?'':'Enter a 10-digit US number.',
-   state: f.state?'':'Choose your state.',
-   band: f.band?'':'Choose a range.',
-   income: num(f.income,0)>0?'':'Enter your yearly income.',
-   use: f.use?'':'Choose what the money is for.',
-   amt: num(f.amt,0)>0?'':'Enter an amount.',
-   cur: (!needsCur || (num(f.cur,-1)>0 && num(f.cur,-1)<40))?'':'Enter your current rate, for example 7.25.',
-   consent: f.consent?'':'Please agree so we can contact you.'
-  };
-  var stepKeys={1:['name','email','phone','state'],2:['band','income'],3:['use','amt','cur','consent']};
-  var e={}; Object.keys(errs).forEach(function(k){ var show=tried[k]?errs[k]:''; e[k]=show; e[k+'B']=show?'#C98B7B':'#DCE4EF'; });
-  var step=s.step;
-  function next(){ var ks=stepKeys[step]; var t=Object.assign({}, tried); ks.forEach(function(k){ t[k]=true; }); var bad=ks.some(function(k){ return errs[k]; }); if (bad){ self.setState({tried:t}); return; } if (step<3) self.setState({step:step+1, tried:t}); else submit(t); }
-  function submit(t){
+  // check my rate
+  var ckP = s.ckProd, ckDef = ckP ? CK_FORMS[ckP] : null, ckStep = s.ckStep||0, ckV = s.ckV||{}, ckTried = s.ckTried||{};
+  self.__ckV = null;
+  function ckSet(k){ return function(e){ var v=Object.assign({}, self.__ckV||self.state.ckV||{}); v[k]=e.target.value; self.__ckV=v; self.setState({ckV:v}); }; }
+  function ckNum(v){ var x=parseFloat(String(v==null?'':v).replace(/[$,\s%]/g,'')); return isFinite(x)?x:NaN; }
+  function ckShown(f){ return !f.show || f.show(ckV); }
+  function ckErr(f){ var v=ckV[f.k]; if (v==null || String(v).trim()===''){ return f.opt ? '' : (f.t==='s' ? 'Choose one.' : 'Enter a number.'); } if (f.t!=='s'){ var x=ckNum(v); if (isNaN(x) || x<0) return 'Enter a number.'; if (f.t==='d' && x>=40 && !f.big) return 'Enter a rate below 40%.'; } return ''; }
+  function ckFieldList(step){ if (!ckDef) return []; if (step===1) return ckDef.fields.filter(ckShown); if (step===2) return ckDef.about.map(function(a){ return Object.assign({k:'ab_'+a[0]}, CK_ABOUT[a[0]], {why:a[1]}); }); return []; }
+  var ckFields = ckFieldList(ckStep).map(function(f){ var err=ckTried[f.k]?ckErr(f):''; var o=(f.t==='s')?(typeof f.o==='function'?f.o():f.o).map(function(x){ return Array.isArray(x)?{v:x[0], label:x[1]}:{v:x, label:x}; }):[];
+   return {id:'ck-'+f.k, label:f.l, isSelect:f.t==='s', isInput:f.t!=='s', mode:f.t==='d'?'decimal':'numeric', ph:f.ph||'', val:ckV[f.k]==null?'':ckV[f.k], on:ckSet(f.k), opts:o, why:f.why||'', err:err, b:err?'#C98B7B':'#DCE4EF', span: f.wide?'1 / -1':'auto'}; });
+  function ckFmt(f, v){ if (v==null || String(v).trim()==='') return '—'; if (f.t==='s'){ var opts=(typeof f.o==='function'?f.o():f.o); var hit=opts.find(function(x){ return (Array.isArray(x)?String(x[0]):x)===String(v); }); return hit?(Array.isArray(hit)?hit[1]:hit):v; } var x=ckNum(v); if (/\(\$/.test(f.l)) return usd(x); if (/\(%/.test(f.l)) return x+'%'; return String(x); }
+  function ckRows(){ if (!ckDef) return []; var rows=[{k:'Loan', v:ckDef.label}]; ckFieldList(1).forEach(function(f){ rows.push({k:f.l.replace(/ \(.*\)$/,''), v:ckFmt(f, ckV[f.k])}); }); ckFieldList(2).forEach(function(f){ rows.push({k:f.l, v:ckFmt(f, ckV[f.k])}); }); return rows; }
+  var ckEmail = (s.ckEmail||'').trim(), ckEmailBad = ckEmail!=='' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckEmail);
+  function ckSubmit(){
    if (s.sending) return;
-   var lbl=function(list,v){ var x=list.find(function(o){ return o[0]===v; }); return x?x[1]:v; };
-   var payload={ name:f.name.trim(), email:f.email.trim(), phone:f.phone.trim(), state:stName, stateCode:f.state,
-    creditScore: f.band==='na' ? "Doesn't know" : lbl(BANDS,f.band), annualIncome:num(f.income,0),
-    useCase: use?use.label:f.use, amount:num(f.amt,0), currentRate: needsCur?num(f.cur,0):null,
-    consent:!!f.consent, page:(typeof location!=='undefined'?location.href:''), website:'' };
+   var t=Object.assign({}, ckTried, {email:true, consent:true});
+   if (ckEmailBad || !s.ckConsent){ self.setState({ckTried:t}); return; }
+   var rows=ckRows(), st=ckV.ab_st ? ((ST.find(function(x){ return x[0]===ckV.ab_st; })||[0,ckV.ab_st])[1]) : '';
+   var page=(typeof location!=='undefined'?location.href:'');
+   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
    var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
-   if (!live){ self.setState({mode:'done', tried:t, sendErr:''}); return; }
-   self.setState({sending:true, sendErr:'', tried:t});
-   var usd0=function(v){ return '$'+Math.round(v).toLocaleString('en-US'); };
-   var msg=['loanrates.fyi sign-up: Rovia Borrow interest','',
-    'Name: '+payload.name,'Email: '+payload.email,'Phone: '+payload.phone,'State: '+payload.state+' ('+payload.stateCode+')',
-    'Credit score: '+payload.creditScore,'Annual household income: '+usd0(payload.annualIncome),'Use: '+payload.useCase,
-    'Amount needed: '+usd0(payload.amount),'Current interest rate: '+(payload.currentRate==null?'n/a':payload.currentRate+'%'),
-    'Agreed Rovia may contact them about Rovia Borrow: Yes','Page: '+payload.page].join('\n');
-   // Same EmailJS service and template as the rovia.one contact forms.
+   if (!live){ self.setState({ckStep:4, ckTried:t, sendErr:''}); return; }
+   self.setState({sending:true, sendErr:'', ckTried:t});
+   // Same EmailJS service and template as the company's other contact forms.
    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
      service_id:'service_7zkod5r', template_id:'template_bri60vs', user_id:'IaFmI0mvchoLnhhaG',
-     template_params:{to_name:'Team', from_name:payload.name, from_email:payload.email, phone:payload.phone, country:'United States, '+payload.state, job_title:'', company:'loanrates.fyi', message:msg}})})
-    .then(function(r){ if (r.ok) self.setState({mode:'done', sending:false}); else self.setState({sending:false, sendErr:"We couldn't send your details. Please try again."}); })
+     template_params:{to_name:'Team', from_name:'Rate check: '+ckDef.label, from_email:ckEmail, phone:'', country:st?'United States, '+st:'United States', job_title:'', company:'loanrates.fyi', message:msg}})})
+    .then(function(r){ if (r.ok) self.setState({ckStep:4, sending:false}); else self.setState({sending:false, sendErr:"We couldn't send your details. Please try again."}); })
     .catch(function(){ self.setState({sending:false, sendErr:"We couldn't send your details. Check your connection and try again."}); });
   }
-  var stName=(ST.find(function(x){ return x[0]===f.state; })||[0,'your state'])[1];
-  var amtN=num(f.amt,0), base=needsCur?num(f.cur,use?use.bench:11.9):(use?use.bench:11.9);
-  var yrSave=amtN*(base-RV)/100;
-  var fdone={ first:(f.name.trim().split(/\s+/)[0]||'there'), email:f.email.trim(), state:stName,
-   save: yrSave>0 ? usd(yrSave)+' a year' : usd(0),
-   saveSub: yrSave>0 ? 'Less interest on '+usd(amtN)+' at 2.9% than at '+base.toFixed(2)+'%'+(needsCur?', your current rate.':', the latest US average for this use.') : 'Your current rate is already below 2.9%.',
-   lines:[{k:'Amount',v:usd(amtN)},{k:'Rovia Borrow rate',v:'2.90%'},{k:needsCur?'Your current rate':'US average for this use',v:base.toFixed(2)+'%'}] };
+  function ckNext(){
+   if (ckStep===1 || ckStep===2){ var fl=ckFieldList(ckStep), t=Object.assign({}, ckTried); fl.forEach(function(f){ t[f.k]=true; }); if (fl.some(function(f){ return ckErr(f); })){ self.setState({ckTried:t}); return; } self.setState({ckStep:ckStep+1, ckTried:t}); try { document.getElementById('check').scrollIntoView({block:'start'}); } catch(err){} return; }
+   if (ckStep===3) ckSubmit();
+  }
+  var ckCmp = null;
+  if (ckDef && ckDef.bench){ var bk=ckDef.bench(ckV), bm2=BENCH.find(function(x){ return x[0]===bk; }), yr=ckNum(ckV[ckDef.rateKey]);
+   if (bm2 && !isNaN(yr)){ var dd2=yr-bm2[2]; ckCmp={verdict: dd2<=-0.25?'Below the national average':(dd2<0.25?'About the national average':'Above the national average'), fg: dd2<=-0.25?'#2F6E49':(dd2<0.25?'#5C6879':'#9D4A3A'), txt:'Your '+yr+'% vs the national average of '+bm2[2].toFixed(2)+'% for a '+bm2[1].toLowerCase()+'.', src:'Source: '+bm2[3]+'. Averages are not split by credit score, fees or term.'}; } }
+  var ck = {
+   isPick: ckStep===0, isForm: ckStep>=1 && ckStep<=3, isDone: ckStep===4, step: ckStep,
+   products: CK_PICK.map(function(p){ var on=(p[0]==='invest' && s.ckPick==='invest'); return {label:p[1], sub:p[2], on:on, bg:on?'#F5EEDC':'#FFFFFF', border:on?'#D7C397':'#DCE4EF', pick:function(){ if (p[0]==='invest') self.setState({ckPick:'invest'}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, sendErr:''}); }}; }),
+   showSub: s.ckPick==='invest', subs: [['margin','Margin loan'],['credit','Portfolio line of credit']].map(function(x){ return {label:x[1], pick:function(){ self.setState({ckProd:x[0], ckStep:1, ckV:{}, ckTried:{}, sendErr:''}); }}; }),
+   prodLabel: ckDef?ckDef.label:'', stepName: ['','Your terms','About you','Review'][ckStep]||'', stepTitle: ['', ckDef?ckDef.title:'', 'A little about you', 'Make sure we got it right'][ckStep]||'',
+   bars: [1,2,3].map(function(i){ return {bg: i<=ckStep?'#C8AB64':'#ECEAE3'}; }),
+   hasFields: ckStep===1 || ckStep===2, fields: ckFields, isReview: ckStep===3, review: ckRows(),
+   email: s.ckEmail||'', onEmail: function(e){ self.setState({ckEmail:e.target.value}); }, emailErr: (ckTried.email && ckEmailBad)?'Enter a valid email, or leave it blank.':'', emailB: (ckTried.email && ckEmailBad)?'#C98B7B':'#DCE4EF',
+   consent: !!s.ckConsent, onConsent: function(e){ self.setState({ckConsent:e.target.checked}); }, consentErr: (ckTried.consent && !s.ckConsent)?'Tick this to share your rate.':'',
+   back: function(){ if (ckStep>1) self.setState({ckStep:ckStep-1}); else self.setState({ckStep:0}); },
+   next: ckNext, nextLabel: ckStep<3?'Continue':(s.sending?'Sending…':'Share my rate'), sendErr: s.sendErr||'',
+   doneSub: ckEmail ? 'Thanks for sharing. We\'ll email '+ckEmail+' with how your rate compares as more people add theirs.' : 'Thanks for sharing anonymously. Every rate added makes the comparisons better for everyone.',
+   hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'',
+   again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:''}); }
+  };
   function openPost(id){ return function(){ nav('blog',{post:id, quiz:null, showScript:false}); }; }
   var LES = POSTS.map(function(p){ var m=LMETA[p.id]||{}; return Object.assign({}, p, m); }).concat(NEWL);
   var MI = {}; MODULES.forEach(function(m,i){ MI[m[0]]=i; });
@@ -815,26 +881,13 @@ class Component extends DCLogic {
    payAmt:s.payAmt, payRate:s.payRate, payYrs:s.payYrs, refiBal:s.refiBal, refiCur:s.refiCur, refiNew:s.refiNew, refiYrs:s.refiYrs, refiCost:s.refiCost, portVal:s.portVal, portAmt:s.portAmt, portAlt:s.portAlt, portYrs:s.portYrs,
    altOptions: ALTS.map(function(x){ return {v:x[0], label:x[1]}; }),
    toolSave:function(){ nav('tools',{tool:'save'}); }, toolPay:function(){ nav('tools',{tool:'pay'}); }, toolRefi:function(){ nav('tools',{tool:'refi'}); }, toolPort:function(){ nav('tools',{tool:'port'}); },
-   rvCheck: rvCheck, pitchSave: usd(50000*(11.9-RV)/100),
-   benchCards: BENCH.map(function(b){ return {label:b[1], rate:b[2].toFixed(2)+'%', save:'Rovia Borrow is '+(b[2]-RV).toFixed(2)+' points lower', src:b[3], url:b[4]}; }),
+   benchCards: BENCH.map(function(b){ return {label:b[1], rate:b[2].toFixed(2)+'%', src:b[3], url:b[4]}; }),
+   rvCheck: rvCheck, cmpRate: s.cmpRate, portRate: s.portRate, ck: ck,
    go: go, nav: navc, pg: pg, menuRates: menuRates, rt: rt, glossary: GLOSSARY.map(function(g){ return {k:g[0], v:g[1]}; }), method: METHOD,
-   bwCompare: [['22.36%','Credit card'],['11.90%','Personal loan'],['7.48%','HELOC'],['7.21%','30-yr mortgage']].map(function(x){ return {rate:x[0], label:x[1]}; }),
-   bwSteps: [{n:'1',t:'Tell us what you hold',d:'Share your RSUs, stocks and ETFs and how much you want to borrow. It takes about 2 minutes and does not touch your credit.'},{n:'2',t:'We set up the loan',d:'Rovia structures the borrowing as a box spread against your portfolio, so you get one fixed rate and one repayment date.'},{n:'3',t:'Cash lands, shares stay',d:'You get the cash and keep every share invested. Repay at the end of the term, or earlier if you want.'}],
-   bwRisks: ['Your portfolio is the collateral. If markets fall sharply you may need to add funds or reduce the loan.','Keeping the loan well below half your portfolio value lowers that risk.','Box spreads use exchange-listed options. Read the options disclosure document before you borrow.'],
    openBox: function(){ nav('blog',{post:'box'}); },
-   showPitch: s.page==='rates', showBorrowCta: s.page==='borrow' && s.mode==='pitch', showSteps: s.page==='borrow' && s.mode==='form', showDone: s.page==='borrow' && s.mode==='done',
-   openForm:function(){ nav('borrow',{mode: self.state.mode==='done'?'done':'form'}); setTimeout(function(){ var el=document.getElementById('portfolio'); if (el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); },
-   closeForm:function(){ self.setState({mode:'pitch'}); },
-   resetForm:function(){ self.setState({mode:'form', step:1}); },
-   step: step, stepName: STEPS[step-1][0], stepTitle: STEPS[step-1][1], isStep1: step===1, isStep2: step===2, isStep3: step===3,
-   stepBars: [1,2,3].map(function(i){ return {bg: i<=step?'#C8AB64':'#ECEAE3'}; }),
-   back:function(){ if (step>1) self.setState({step:step-1}); else self.setState({mode:'pitch'}); }, backFg: '#5C6879',
-   next: next, nextLabel: step<3?'Continue':(s.sending?'Sending…':'Submit'), sendErr: s.sendErr||'',
-   f: f, e: e, needsCur: needsCur, useOptions: USES.map(function(u){ return {v:u.v, label:u.label}; }), fdone: fdone,
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
    productOptions: Object.keys(PRODUCTS).map(function(k){ return { v:k, label:PRODUCTS[k].label }; }),
    stateOptions: ST.slice().sort(function(a,b){ return a[1]<b[1]?-1:1; }).map(function(x){ return { v:x[0], label:x[1] }; }),
-   bandOptions: BANDS.map(function(b){ return { v:b[0], label:b[1] }; }),
    product: s.product, cstate: s.cstate, band: s.band, myRate: s.myRate,
    setProduct: function(e){ self.setState({product:e.target.value}); },
    setCState: function(e){ self.setState({cstate:e.target.value, st:e.target.value}); },
