@@ -23,7 +23,7 @@ export const PAGES = [
     kicker: 'Borrower stories', head: 'How other borrowers did it', sub: 'What they chose, what it cost, what they learned.',
     chips: ['Homes', 'Cars', 'Debt', 'Big expenses'] },
   { key: 'check', path: '/check', file: 'check.html', title: 'Check my rate | loanrates.fyi',
-    desc: 'Are you overpaying on your loan? Add your mortgage, auto, personal, HELOC or margin loan terms and see how they compare. Anonymous, no signup.',
-    kicker: 'Check my rate', head: 'Are you overpaying on your loan?', sub: 'Anonymous, no signup, about a minute.',
+    desc: 'Are you overpaying on your loan? Add your mortgage, auto, personal, HELOC or margin loan terms and see how they compare.',
+    kicker: 'Check my rate', head: 'Are you overpaying on your loan?', sub: 'Free, and takes about a minute.',
     chips: ['Mortgage', 'Auto', 'Personal', 'HELOC', 'Against investments'] },
 ];

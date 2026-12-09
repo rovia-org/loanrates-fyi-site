@@ -910,7 +910,7 @@ var LR_ROUTES = {
   CALC_PAGES.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', kind:'calc', name:c[2], title:ttl(c[2]), desc:clip(c[3],158), crumbs:[['Calculators','/calculators'],[c[2],'/calculators/'+c[1]]]}); });
   LR_LESSONS.forEach(function(l){ var m=MODULES.find(function(x){ return x[0]===l.mod; }); out.push({path:'/learn/'+LR_SLUG[l.id], og:'blog', kind:'lesson', name:l.title, title:ttl(l.title), desc:clip(l.short||l.dek,158), pub:l.pub, upd:l.upd, faq:faqOf(l), module:m?m[1]:'', crumbs:[['Borrowing 101','/learn'],[l.title,'/learn/'+LR_SLUG[l.id]]]}); });
   MODULES.forEach(function(m){ out.push({path:'/learn/quiz/'+m[0], og:'blog', kind:'quiz', name:'Quiz: '+m[1], title:ttl('Quiz: '+m[1]), desc:clip('Three questions to check what you learned in the Borrowing 101 module '+m[1]+': '+m[2],158), crumbs:[['Borrowing 101','/learn'],['Quiz: '+m[1],'/learn/quiz/'+m[0]]]}); });
-  Object.keys(CK_SLUG).forEach(function(k){ var L=CK_FORMS[k].label; out.push({path:'/check/'+CK_SLUG[k], og:'check', kind:'checkform', name:'Check my '+L.toLowerCase()+' rate', title:ttl('Check my '+L.toLowerCase()+' rate'), desc:clip('Are you overpaying on your '+L.toLowerCase()+'? Add your terms, or drag in your '+CK_DOC[k][0]+', and see how your rate compares. Anonymous, about a minute.',158), crumbs:[['Check my rate','/check'],[L,'/check/'+CK_SLUG[k]]]}); });
+  Object.keys(CK_SLUG).forEach(function(k){ var L=CK_FORMS[k].label; out.push({path:'/check/'+CK_SLUG[k], og:'check', kind:'checkform', name:'Check my '+L.toLowerCase()+' rate', title:ttl('Check my '+L.toLowerCase()+' rate'), desc:clip('Are you overpaying on your '+L.toLowerCase()+'? Add your terms, or drag in your '+CK_DOC[k][0]+', and see how your rate compares. Free, about a minute.',158), crumbs:[['Check my rate','/check'],[L,'/check/'+CK_SLUG[k]]]}); });
   STORIES.forEach(function(t){ out.push({path:'/stories/'+ST_SLUG[t.id], og:'stories', kind:'story', name:t.title, title:ttl(t.title), desc:clip(t.situation,158), crumbs:[['Borrower stories','/stories'],[t.title,'/stories/'+ST_SLUG[t.id]]]}); });
   return out; }
 };
@@ -1015,7 +1015,7 @@ class Component extends DCLogic {
    return {id:'ck-'+f.k, label:f.l, isSelect:f.t==='s', isInput:f.t!=='s', mode:f.t==='d'?'decimal':'numeric', ph:f.ph||'', val:ckV[f.k]==null?'':ckV[f.k], on:ckSet(f.k), opts:o, why:f.why||'', err:err, b:err?'#C98B7B':(filled?'#5E9A72':'#DCE4EF'), bg:filled?'#F3F8F4':'#FFFFFF', span: f.wide?'1 / -1':'auto'}; });
   function ckFmt(f, v){ if (v==null || String(v).trim()==='') return '—'; if (f.t==='s'){ var opts=(typeof f.o==='function'?f.o():f.o); var hit=opts.find(function(x){ return (Array.isArray(x)?String(x[0]):x)===String(v); }); return hit?(Array.isArray(hit)?hit[1]:hit):v; } var x=ckNum(v); if (/\(\$/.test(f.l)) return usd(x); if (/\(%/.test(f.l)) return x+'%'; return String(x); }
   function ckRows(){ if (!ckDef) return []; var rows=[{k:'Loan', v:ckDef.label}]; ckFieldList(1).forEach(function(f){ var e=ckV[f.k]==null || String(ckV[f.k]).trim()===''; rows.push({k:f.l.replace(/ \(.*\)$/,''), v:(e && ckHasDoc)?'In your document':ckFmt(f, ckV[f.k])}); }); ckFieldList(2).forEach(function(f){ rows.push({k:f.l, v:ckFmt(f, ckV[f.k])}); }); return rows; }
-  var ckEmail = (s.ckEmail||'').trim(), ckEmailBad = ckEmail!=='' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckEmail);
+  var ckEmail = (s.ckEmail||'').trim(), ckEmailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckEmail);
   var ckDocNeeded = ckHasDoc && ckFieldList(1).some(function(f){ return !f.opt && (ckV[f.k]==null || String(ckV[f.k]).trim()===''); });
   var ckShareOn = !!(CK_DOC_P && ckUp && ckUp.st!=='err');
   function ckSaveDoc(f){
@@ -1042,7 +1042,7 @@ class Component extends DCLogic {
    if (ckEmailBad || !s.ckConsent){ self.setState({ckTried:t}); return; }
    var rows=ckRows(), st=ckV.ab_st ? ((ST.find(function(x){ return x[0]===ckV.ab_st; })||[0,ckV.ab_st])[1]) : '';
    var page=(typeof location!=='undefined'?location.href:'');
-   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':(ckUp&&ckUp.st==='kept'?(ckDocNeeded?'No, numbers skipped: read them from the attached document':'No, numbers typed in (document attached for review)'):'No')),'','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
+   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':(ckUp&&ckUp.st==='kept'?(ckDocNeeded?'No, numbers skipped: read them from the attached document':'No, numbers typed in (document attached for review)'):'No')),'','Email: '+ckEmail,'Page: '+page]).join('\n');
    var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
    if (!live){ self.setState({ckStep:4, ckTried:t, sendErr:''}); return; }
    self.setState({sending:true, sendErr:'', ckTried:t});
@@ -1113,8 +1113,8 @@ class Component extends DCLogic {
    prodLabel: ckDef?ckDef.label:'', stepName: ['','Your terms','About you','Review'][ckStep]||'', stepTitle: ['', ckDef?ckDef.title:'', 'A little about you', 'Make sure we got it right'][ckStep]||'',
    bars: [1,2,3].map(function(i){ return {bg: i<=ckStep?'#C8AB64':'#ECEAE3'}; }),
    hasFields: ckStep===1 || ckStep===2, fields: ckFields, isReview: ckStep===3, review: ckRows(),
-   email: s.ckEmail||'', onEmail: function(e){ self.setState({ckEmail:e.target.value}); }, emailErr: (ckTried.email && ckEmailBad)?'Enter a valid email, or leave it blank.':'', emailB: (ckTried.email && ckEmailBad)?'#C98B7B':'#DCE4EF',
-   consent: !!s.ckConsent, onConsent: function(e){ self.setState({ckConsent:e.target.checked}); }, consentErr: (ckTried.consent && !s.ckConsent)?'Tick this to share your rate.':'',
+   email: s.ckEmail||'', onEmail: function(e){ self.setState({ckEmail:e.target.value}); }, emailErr: (ckTried.email && ckEmailBad)?(ckEmail?'Enter a valid email, like you@example.com.':'Enter your email so we can send you what we find.'):'', emailB: (ckTried.email && ckEmailBad)?'#C98B7B':'#DCE4EF',
+   consent: !!s.ckConsent, onConsent: function(e){ self.setState({ckConsent:e.target.checked}); }, consentErr: (ckTried.consent && !s.ckConsent)?'Tick this so we can email you.':'',
    back: function(){ if (ckStep>1) self.setState({ckStep:ckStep-1}); else self.setState({ckStep:0}); },
    next: ckNext, nextLabel: ckStep<3?'Continue':(s.sending?'Sending…':'Share my rate'), sendErr: s.sendErr||'',
    doneTitle: ckContact ? 'Thanks. We\'ll be in touch with a better rate.' : (ckDocNeeded ? 'Thanks. We have your document.' : 'Thanks. Your rate is in.'),
