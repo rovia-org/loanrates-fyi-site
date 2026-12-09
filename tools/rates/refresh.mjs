@@ -84,7 +84,7 @@ for (const [si, s] of SOURCES.entries()) {
           next = {
             key, cat: o.cat, lender: s.lender, channel: s.channel, loan: o.loan, type: o.type,
             rate: v.rate ? pct(v.rate) : '—', apr: v.apr ? pct(v.apr) : '—', fees, basis: o.basis + range,
-            src: shortName(s.lender), url: s.url, checked: isoDay(now), value: main.v,
+            src: s.short || shortName(s.lender), url: s.url, checked: isoDay(now), value: main.v,
             pageDate: pageDate ? pageDate.toISOString().slice(0, 10) : undefined
           };
         }

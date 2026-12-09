@@ -44,7 +44,7 @@ export const SOURCES = [
   },
 
   {
-    id: 'dcu', lender: 'Digital Federal Credit Union (DCU)', channel: 'Credit union',
+    id: 'dcu', short: 'DCU', lender: 'Digital Federal Credit Union (DCU)', channel: 'Credit union',
     url: 'https://www.dcu.org/about/rates.html',
     rows: [
       { id: 'm30', cat: 'Mortgage', loan: '30-yr fixed, conforming', type: 'Fixed', sec: /^Purchase Fixed-Rate Mortgage Rates$/i, label: /^30 Years Fixed$/i, take: ['rate', 'apr'], within: 20, fees: 'Points shown on DCU\'s page', basis: 'Purchase, conforming loan amount' },
@@ -56,7 +56,7 @@ export const SOURCES = [
     ]
   },
   {
-    id: 'secu', lender: 'State Employees\' Credit Union (NC)', channel: 'Credit union',
+    id: 'secu', short: 'SECU', lender: 'State Employees\' Credit Union (NC)', channel: 'Credit union',
     url: 'https://ncsecu.org/rates-fees/lending-rates',
     rows: [
       { id: 'auto-new60', cat: 'Auto', loan: 'New auto, 60 months', type: 'Fixed', sec: /^New/i, secEnd: /^Used/i, label: /^60( mo| months)?$/i, take: ['apr'], within: 30, basis: 'APR range by credit; lowest shown' },
@@ -115,7 +115,7 @@ export const SOURCES = [
     ]
   },
   {
-    id: 'ibkr', lender: 'Interactive Brokers (IBKR Pro)', channel: 'Broker',
+    id: 'ibkr', short: 'Interactive Brokers', lender: 'Interactive Brokers (IBKR Pro)', channel: 'Broker',
     url: 'https://www.interactivebrokers.com/en/trading/margin-rates.php',
     rows: [
       { id: 'mg0', cat: 'Investments', loan: 'Margin loan, up to $100,000', type: 'Variable', label: /^\$?0\s*(?:≤|<|-|–|to)\s*\$?100,000$/i, take: ['rate'], basis: 'IBKR Pro, USD; benchmark + 1.5%. Blended across balance tiers.' },
