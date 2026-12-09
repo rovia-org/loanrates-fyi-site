@@ -125,10 +125,43 @@
       requestAnimationFrame(step);
     });
   }
+  // Borrowing 101 lesson cards on phones: the deck scrolls sideways (CSS scroll-snap); this
+  // keeps the counter, progress bar, arrows and the deck's height in step with the card shown.
+  var PHONE = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
+  function decks() {
+    [].forEach.call(document.querySelectorAll('.ldeck'), function (dk) {
+      var ctl = dk.nextElementSibling; if (!ctl || !ctl.classList.contains('ldk-ctl')) return;
+      var cards = function () { return [].filter.call(dk.children, function (c) { return c.classList.contains('lcard'); }); };
+      var idx = function () { var cs = cards(); if (!cs.length) return 0; var x = dk.scrollLeft, best = 0, bd = 1e9;
+        cs.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - dk.offsetLeft - 16 - x); if (d < bd) { bd = d; best = i; } }); return best; };
+      var sync = function () {
+        if (!PHONE.matches) { dk.style.height = ''; return; }
+        var cs = cards(), i = idx(), n = cs.length; if (!n) return;
+        var bar = ctl.querySelector('.ldk-bar i'), lab = ctl.querySelector('.ldk-n');
+        if (bar) bar.style.width = Math.round((i + 1) / n * 100) + '%';
+        if (lab && lab.firstChild == null) lab.appendChild(document.createTextNode(''));
+        if (lab) lab.firstChild.nodeValue = (i + 1) + ' / ' + n;
+        ctl.querySelector('.ldk-prev').disabled = i === 0; ctl.querySelector('.ldk-next').disabled = i === n - 1;
+        dk.style.height = (cs[i].offsetHeight + 18) + 'px';
+      };
+      var go = function (d) { var cs = cards(), i = Math.max(0, Math.min(cs.length - 1, idx() + d));
+        dk.scrollTo({ left: cs[i].offsetLeft - dk.offsetLeft - 16, behavior: FX_OFF ? 'auto' : 'smooth' });
+        var top = dk.getBoundingClientRect().top; if (top < 60) window.scrollBy({ top: top - 80, behavior: FX_OFF ? 'auto' : 'smooth' }); };
+      if (!dk.__wired) { dk.__wired = true; var t = null;
+        dk.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { var was = dk.__i; sync(); dk.__i = idx(); if (was === dk.__i) return; var top = dk.getBoundingClientRect().top; if (top < 0) window.scrollBy({ top: top - 80, behavior: FX_OFF ? 'auto' : 'smooth' }); }, 90); }, { passive: true });
+        if (PHONE.addEventListener) PHONE.addEventListener('change', sync); window.addEventListener('resize', sync); }
+      if (!ctl.__wired) { ctl.__wired = true;
+        ctl.querySelector('.ldk-prev').addEventListener('click', function () { go(-1); });
+        ctl.querySelector('.ldk-next').addEventListener('click', function () { go(1); }); }
+      var id = dk.getAttribute('data-lesson'); if (dk.__lesson !== id) { dk.__lesson = id; dk.scrollLeft = 0; }
+      sync();
+    });
+  }
   var scrollOn = false;
   function fx() {
     if (!scrollOn) { scrollOn = true; var tick = function () { document.documentElement.classList.toggle('lr-down', (window.scrollY || 0) > 560); };
       window.addEventListener('scroll', tick, { passive: true }); tick(); }
+    decks();
     if (FX_OFF) return;
     document.documentElement.classList.add('lr-anim');
     if (!fxObs) fxObs = new IntersectionObserver(function (es) {

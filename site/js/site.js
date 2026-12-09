@@ -1123,12 +1123,13 @@ class Component extends DCLogic {
   if (cur){ var ci=LES.indexOf(cur), pv=LES[ci-1], nx=LES[ci+1], mo=MODULES[MI[cur.mod]]; var isDone=!!done[cur.id]; var lastInMod = !nx || nx.mod!==cur.mod;
    post = {id:cur.id, title:cur.title, short:cur.short, n:cur.n, modNum:MI[cur.mod]+1, modTitle:mo[1], pub:cur.pub, upd:cur.upd, mins:cur.mins+' min read', keys:cur.keys.map(function(k){ return {t:k}; }), src:cur.src.map(function(x){ return {t:x[0], u:x[1]}; }),
     blocks: cur.body.map(function(b){ return {isH:b[0]==='h', isP:b[0]==='p', t:b[1]}; }),
+    secs: cur.body.reduce(function(a,b){ if(b[0]==='h'||!a.length) a.push({h:b[0]==='h'?b[1]:'', ps:[]}); if(b[0]==='p') a[a.length-1].ps.push({t:b[1]}); return a; }, []),
     video: ((typeof VIDEOS!=='undefined' && VIDEOS[cur.id]) || '')+'#t=0.5', calc: calcVals(cur.id), info: infoVals(cur.id), script: (typeof SCRIPTS!=='undefined' && SCRIPTS[cur.id]) || videoScript(cur), showScript: !!s.showScript, toggleScript:function(){ self.setState({showScript:!s.showScript}); }, scriptLabel: s.showScript?'Hide the script':'Read the video script',
     isDone:isDone, doneLabel: isDone?'✓ Lesson complete':'Mark lesson complete', doneBg: isDone?'#2F6E49':'#E5D5AE', doneFg: isDone?'#FFFFFF':'#26334B', toggleDone:function(){ self.setState({done:setDone(cur.id,!isDone)}); },
     lastInMod:lastInMod, quizLabel:'Take the Module '+(MI[cur.mod]+1)+' quiz →', openQuiz: function(){ var d=setDone(cur.id,true); self.setState({done:d}); openQuiz(cur.mod)(); },
     related: [lkCalc(LESSON_CALC[cur.id])].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,6),
     hasPrev:!!pv, hasNext:!!nx, prev: pv?{title:pv.title, open:openPost(pv.id)}:{title:'',open:null}, next: nx?{title:nx.title, open:function(){ var d=setDone(cur.id,true); self.setState({done:d}); openPost(nx.id)(); }}:{title:'',open:null}};
-  } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
+  } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
   if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
    quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
@@ -1170,7 +1171,7 @@ class Component extends DCLogic {
    openBox: function(){ nav('blog',{post:'box'}); },
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
    hdCls: 'hd'+(s.mnav?' open':''), navOpen: !!s.mnav, toggleNav: function(){ self.setState({mnav: !s.mnav, menu:false}); }, navIcon: s.mnav?'M3 1 L15 13 M15 1 L3 13':'M1 2 H17 M1 7 H17 M1 12 H17',
-   showSticky: s.page!=='check',
+   showSticky: s.page!=='check' && !(s.page==='blog' && s.post),
    hq: (function(){ var opts=[['mortgage','mortgage'],['auto','auto loan'],['personal','personal loan'],['heloc','HELOC']]; var prod=s.hqProd||'mortgage';
      return {rate:s.hqRate||'', prod:prod, opts:opts.map(function(o){ return {v:o[0], l:o[1]}; }), onRate:function(e){ self.setState({hqRate:e.target.value.replace(/[^\d.]/g,'').slice(0,6)}); }, onProd:function(e){ self.setState({hqProd:e.target.value}); },
       go:function(e){ if (e && e.preventDefault) e.preventDefault(); var v={}, r=parseFloat(s.hqRate); if (!isNaN(r) && r>0 && r<40) v[CK_FORMS[prod].rateKey]=String(r); nav('check',{ckPick:prod, ckProd:prod, ckStep:1, ckV:v, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; })(),

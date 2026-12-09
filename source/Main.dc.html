@@ -78,6 +78,42 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .brow>*:nth-child(3){grid-column:1/-1;order:3}
 .btn-gold{max-width:100%;box-sizing:border-box;text-align:center}
 .bench .srcl{display:none}.bench .srcs{display:inline !important;font-size:12px}
+.lread{background:none !important;border:0 !important;padding:0 !important;gap:14px !important}
+
+.ldeck{flex-direction:row !important;align-items:flex-start;gap:12px !important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 14px;scroll-padding:0 16px;counter-reset:lc;transition:height .3s ease;overscroll-behavior-x:contain}
+.ldeck::-webkit-scrollbar{display:none}
+.lcard{flex:0 0 88%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;position:relative;counter-increment:lc;background:#FFFFFF !important;border:1px solid #E6EAF0 !important;border-radius:22px !important;padding:44px 20px 22px !important;margin:0 !important;min-height:min(360px,50vh);box-shadow:0 8px 24px rgba(38,51,75,.07);display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:14px !important;overflow:hidden}
+.lcard::before{content:counter(lc,decimal-leading-zero);position:absolute;top:16px;left:20px;font-family:"Canela Deck",Georgia,serif;font-size:15px;color:#C8AB64;letter-spacing:.04em}
+.lcard::after{content:"";position:absolute;top:24px;left:52px;right:20px;height:1px;background:#ECEAE3}
+.lcard p{font-size:17px !important;line-height:1.6 !important}
+.lcard h4{margin:0 !important;font-family:"Canela Deck",Georgia,serif;font-weight:400 !important;font-size:26px !important;line-height:1.2 !important}
+.lc-short{background:#26334B !important;border-color:#26334B !important;justify-content:space-between}
+.lc-short::after{background:rgba(229,213,174,.25)}
+.lc-short>div:first-child{border-left-color:#E5D5AE !important}
+.lc-short>div:first-child>div{color:#E5D5AE !important}
+.lc-short p{color:#FFFFFF !important;font-family:"Canela Deck",Georgia,serif;font-size:21px !important;line-height:1.4 !important}
+.ldk-hint{display:block !important;font-size:14px;color:#E5D5AE;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.lc-eye{display:block !important;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+.lc-keys{background:#F5EEDC !important;border-color:#E5D5AE !important}
+.lc-keys>div:not(:first-child){font-size:17px !important;padding:10px 0 !important;border-bottom:1px solid rgba(157,122,51,.18)}
+.lc-calc>div{padding:0 !important;border:0 !important;flex:none !important}
+.lc-calc>div+div{border-top:1px solid #ECEAE3 !important;padding-top:14px !important}
+.lc-info div[style*="repeat(4, minmax(0"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.lc-end{justify-content:center;text-align:center;background:linear-gradient(180deg,#FFFFFF 0%,#F8F6F0 100%) !important}
+.lc-end>button{width:100%}
+.lc-endhead{display:flex !important;flex-direction:column;align-items:center;gap:8px;width:100%;margin-bottom:8px;font-size:15px;color:#5C6879}
+.lc-endhead .serif{font-size:28px;color:#26334B}
+.lc-tick{width:56px;height:56px;border-radius:999px;background:#2F6E49;color:#FFFFFF;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lc-next{display:flex !important;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;font:inherit;cursor:pointer;background:#26334B;color:#FFFFFF;border:0;border-radius:16px;padding:16px 18px;margin-top:6px}
+.lc-next span:first-child{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#E5D5AE}
+.lc-next span:last-child{font-size:16px;font-weight:500;line-height:1.35}
+.ldk-ctl{display:flex !important;align-items:center;gap:12px;position:sticky;bottom:12px;z-index:5;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #E6EAF0;border-radius:999px;padding:6px;box-shadow:0 6px 18px rgba(38,51,75,.08)}
+.ldk-ctl button{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid #D7C397;background:#E5D5AE;color:#26334B;font:inherit;font-size:18px;cursor:pointer}
+.ldk-ctl button:disabled{opacity:.35;cursor:default}
+.ldk-bar{flex:1;height:6px;background:#ECEAE3;border-radius:999px;overflow:hidden}
+.ldk-bar i{display:block;height:100%;width:0;background:#9D7A33;border-radius:999px;transition:width .3s ease}
+.ldk-n{font-size:13px;font-variant-numeric:tabular-nums;color:#5C6879;min-width:40px;text-align:center}
 .lprog{padding:18px !important}.lprog>button{width:100%;text-align:center !important}
 .bench{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
 .bench>*{padding:16px !important}
@@ -122,7 +158,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 .swipe::-webkit-scrollbar{display:none}
 .swipe>*{flex:0 0 84%;scroll-snap-align:center}
 }
-@media (prefers-reduced-motion:reduce){.needle{transition:none}}
+@media (prefers-reduced-motion:reduce){.needle{transition:none}.ldk-hint{animation:none !important}.ldeck{transition:none !important;scroll-behavior:auto !important}}
 </style>
 </helmet>
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -626,7 +662,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </div>
 </sc-if>
 <sc-if value="{{blogReader}}" hint-placeholder-val="{{ false }}">
-<article style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
+<article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
 <h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
@@ -634,21 +670,26 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
 </div>
+<div class="ldeck" data-lesson="{{post.id}}" style="display: flex; flex-direction: column; gap: 18px">
+<div class="lcard lc-short" style="display: flex; flex-direction: column; gap: 18px">
 <div style="border-left: 3px solid #C8AB64; padding: 4px 0 4px 18px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 6px">Short answer</div>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #26334B">{{post.short}}</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="mo ldk-hint" style="display: none">Swipe for the video, the numbers and a quick check <span aria-hidden="true">→</span></div>
+</div>
+<div class="lcard" style="display: flex; flex-direction: column; gap: 10px">
+<div class="mo lc-eye" style="display: none">Watch the short version</div>
 <video controls playsinline preload="metadata" src="{{post.video}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #FAF9F6; border: 1px solid #E6EAF0"></video>
 <button onClick="{{post.toggleScript}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #9D7A33; cursor: pointer">{{post.scriptLabel}}</button>
 <sc-if value="{{post.showScript}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5C6879; background: #F8F6F0; border-radius: 12px; padding: 16px 18px; white-space: pre-line">{{post.script}}</p></sc-if>
 </div>
-<div style="background: #F8F6F0; border-radius: 14px; padding: 18px 20px">
+<div class="lcard lc-keys" style="background: #F8F6F0; border-radius: 14px; padding: 18px 20px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 8px">Key takeaways</div>
 <sc-for list="{{post.keys}}" as="k" hint-placeholder-count="3"><div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.5; color: #26334B; padding: 3px 0"><span style="color: #9D7A33">•</span><span>{{k.t}}</span></div></sc-for>
 </div>
 <sc-if value="{{post.info.has}}" hint-placeholder-val="{{ true }}">
-<div style="border: 1px solid #E6EAF0; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<div class="lcard lc-info" style="border: 1px solid #E6EAF0; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">At a glance</div>
 <div class="serif" style="font-size: 22px; line-height: 1.25; color: #26334B">{{post.info.t}}</div>
 <sc-if value="{{post.info.isBars}}" hint-placeholder-val="{{ true }}">
@@ -663,12 +704,14 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </sc-if>
 </div>
 </sc-if>
-<sc-for list="{{post.blocks}}" as="b" hint-placeholder-count="6">
-<sc-if value="{{b.isH}}" hint-placeholder-val="{{ false }}"><h4 style="margin: 12px 0 0; font-size: 20px; font-weight: 600; color: #26334B">{{b.t}}</h4></sc-if>
-<sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #23201D">{{b.t}}</p></sc-if>
+<sc-for list="{{post.secs}}" as="sec" hint-placeholder-count="3">
+<div class="lcard lc-sec" style="display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{sec.h}}" hint-placeholder-val="{{ true }}"><h4 style="margin: 12px 0 0; font-size: 20px; font-weight: 600; color: #26334B">{{sec.h}}</h4></sc-if>
+<sc-for list="{{sec.ps}}" as="b" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #23201D">{{b.t}}</p></sc-for>
+</div>
 </sc-for>
 <sc-if value="{{post.calc.has}}" hint-placeholder-val="{{ true }}">
-<div style="background: #F8F6F0; border-radius: 16px; display: flex; flex-wrap: wrap; overflow: hidden; margin-top: 8px">
+<div class="lcard lc-calc" style="background: #F8F6F0; border-radius: 16px; display: flex; flex-wrap: wrap; overflow: hidden; margin-top: 8px">
 <div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">Try it with your numbers</div>
 <div style="font-size: 18px; font-weight: 600; color: #26334B">{{post.calc.t}}</div>
@@ -681,10 +724,14 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </div>
 </div>
 </sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div class="lcard lc-end" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div class="mo lc-endhead" style="display: none"><span class="lc-tick" aria-hidden="true">✓</span><span class="serif">That's the lesson.</span><span>Mark it done to track your progress.</span></div>
 <button onClick="{{post.toggleDone}}" style="font: inherit; font-size: 15px; font-weight: 500; background: {{post.doneBg}}; color: {{post.doneFg}}; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer">{{post.doneLabel}}</button>
 <sc-if value="{{post.lastInMod}}" hint-placeholder-val="{{ false }}"><button onClick="{{post.openQuiz}}" style="font: inherit; font-size: 15px; font-weight: 500; background: #FFFFFF; color: #26334B; border: 1px solid #D7C397; border-radius: 999px; padding: 12px 22px; cursor: pointer">{{post.quizLabel}}</button></sc-if>
+<sc-if value="{{post.hasNext}}" hint-placeholder-val="{{ true }}"><button class="mo lc-next" onClick="{{post.next.open}}" style="display: none"><span>Next lesson →</span><span>{{post.next.title}}</span></button></sc-if>
 </div>
+</div>
+<div class="ldk-ctl" style="display: none"><button type="button" class="ldk-prev" aria-label="Previous card">←</button><div class="ldk-bar"><i></i></div><span class="ldk-n" aria-live="polite"></span><button type="button" class="ldk-next" aria-label="Next card">→</button></div>
 <sc-if value="{{post.related.length}}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 8px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 12px">Keep going</div>
@@ -1950,12 +1997,13 @@ class Component extends DCLogic {
   if (cur){ var ci=LES.indexOf(cur), pv=LES[ci-1], nx=LES[ci+1], mo=MODULES[MI[cur.mod]]; var isDone=!!done[cur.id]; var lastInMod = !nx || nx.mod!==cur.mod;
    post = {id:cur.id, title:cur.title, short:cur.short, n:cur.n, modNum:MI[cur.mod]+1, modTitle:mo[1], pub:cur.pub, upd:cur.upd, mins:cur.mins+' min read', keys:cur.keys.map(function(k){ return {t:k}; }), src:cur.src.map(function(x){ return {t:x[0], u:x[1]}; }),
     blocks: cur.body.map(function(b){ return {isH:b[0]==='h', isP:b[0]==='p', t:b[1]}; }),
+    secs: cur.body.reduce(function(a,b){ if(b[0]==='h'||!a.length) a.push({h:b[0]==='h'?b[1]:'', ps:[]}); if(b[0]==='p') a[a.length-1].ps.push({t:b[1]}); return a; }, []),
     video: ((typeof VIDEOS!=='undefined' && VIDEOS[cur.id]) || '')+'#t=0.5', calc: calcVals(cur.id), info: infoVals(cur.id), script: (typeof SCRIPTS!=='undefined' && SCRIPTS[cur.id]) || videoScript(cur), showScript: !!s.showScript, toggleScript:function(){ self.setState({showScript:!s.showScript}); }, scriptLabel: s.showScript?'Hide the script':'Read the video script',
     isDone:isDone, doneLabel: isDone?'✓ Lesson complete':'Mark lesson complete', doneBg: isDone?'#2F6E49':'#E5D5AE', doneFg: isDone?'#FFFFFF':'#26334B', toggleDone:function(){ self.setState({done:setDone(cur.id,!isDone)}); },
     lastInMod:lastInMod, quizLabel:'Take the Module '+(MI[cur.mod]+1)+' quiz →', openQuiz: function(){ var d=setDone(cur.id,true); self.setState({done:d}); openQuiz(cur.mod)(); },
     related: [lkCalc(LESSON_CALC[cur.id])].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,6),
     hasPrev:!!pv, hasNext:!!nx, prev: pv?{title:pv.title, open:openPost(pv.id)}:{title:'',open:null}, next: nx?{title:nx.title, open:function(){ var d=setDone(cur.id,true); self.setState({done:d}); openPost(nx.id)(); }}:{title:'',open:null}};
-  } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
+  } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
   if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
    quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
@@ -1997,7 +2045,7 @@ class Component extends DCLogic {
    openBox: function(){ nav('blog',{post:'box'}); },
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
    hdCls: 'hd'+(s.mnav?' open':''), navOpen: !!s.mnav, toggleNav: function(){ self.setState({mnav: !s.mnav, menu:false}); }, navIcon: s.mnav?'M3 1 L15 13 M15 1 L3 13':'M1 2 H17 M1 7 H17 M1 12 H17',
-   showSticky: s.page!=='check',
+   showSticky: s.page!=='check' && !(s.page==='blog' && s.post),
    hq: (function(){ var opts=[['mortgage','mortgage'],['auto','auto loan'],['personal','personal loan'],['heloc','HELOC']]; var prod=s.hqProd||'mortgage';
      return {rate:s.hqRate||'', prod:prod, opts:opts.map(function(o){ return {v:o[0], l:o[1]}; }), onRate:function(e){ self.setState({hqRate:e.target.value.replace(/[^\d.]/g,'').slice(0,6)}); }, onProd:function(e){ self.setState({hqProd:e.target.value}); },
       go:function(e){ if (e && e.preventDefault) e.preventDefault(); var v={}, r=parseFloat(s.hqRate); if (!isNaN(r) && r>0 && r<40) v[CK_FORMS[prod].rateKey]=String(r); nav('check',{ckPick:prod, ckProd:prod, ckStep:1, ckV:v, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; })(),
