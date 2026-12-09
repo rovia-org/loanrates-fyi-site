@@ -76,10 +76,10 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
 <h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Real loan rates, side by side</h1>
 <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 720px">Published rates from US lenders next to official national averages, for mortgages, HELOCs, auto, personal and student loans.</p>
-<div style="width: 100%; max-width: 560px; margin-top: 8px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 10px; box-shadow: 0 10px 25px -15px rgba(33,50,74,0.2); display: flex; gap: 8px; flex-wrap: wrap; text-align: left">
-<div style="flex: 1 1 200px"><label for="h-prod" style="display: block; font-size: 12px; color: #8A847A; padding: 6px 14px 0">Loan type</label><select id="h-prod" value="{{product}}" onChange="{{setProduct}}" style="border: 0; background: none; font: inherit; font-size: 16px; color: #26334B; padding: 4px 10px 10px; width: 100%"><template data-sc="for" list="{{productOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
+<div style="width: 100%; max-width: 440px; margin-top: 8px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 6px 6px 6px 4px; box-shadow: 0 10px 25px -15px rgba(33,50,74,0.2); display: flex; gap: 8px; flex-wrap: wrap; text-align: left">
+<div style="flex: 1 1 200px"><label for="h-prod" style="display: block; font-size: 12px; color: #8A847A; padding: 4px 12px 0">Loan type</label><select id="h-prod" value="{{product}}" onChange="{{setProduct}}" style="border: 0; background: none; font: inherit; font-size: 16px; color: #26334B; padding: 2px 8px 6px; width: 100%"><template data-sc="for" list="{{productOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></template></select></div>
 
-<a href="#top" onClick="{{heroGo}}" class="btn-gold" style="padding: 16px 28px; font-size: 17px; align-self: center">See rates</a>
+<a href="#top" onClick="{{heroGo}}" class="btn-gold" style="padding: 11px 20px; font-size: 15px; align-self: center">See rates</a>
 </div>
 </div>
 </section>
@@ -128,20 +128,20 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <span style="font-size: 13px; color: #8A847A">Updated {{rt.asOf}}</span>
 </div>
 <div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 1040px">
-<thead><tr style="text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">
+<table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 1080px">
+<thead><tr style="text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">
 <th style="padding: 14px 12px 14px 24px; font-weight: 400">Lender</th><th style="padding: 14px 10px; font-weight: 400">Loan</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">Rate</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">APR</th><th style="padding: 14px 10px; font-weight: 400">Points and fees</th><th style="padding: 14px 10px; font-weight: 400">Based on</th><th style="padding: 14px 24px 14px 10px; font-weight: 400; text-align: right">Source</th>
 </tr></thead>
 <tbody>
 <template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="6">
 <tr style="border-top: 1px solid #ECEAE3; vertical-align: top">
-<td style="padding: 14px 12px 14px 24px"><div style="font-weight: 600; color: #26334B">{{r.lender}}</div><div style="font-size: 12px; color: #8A847A">{{r.channel}}</div></td>
-<td style="padding: 14px 10px; color: #23201D"><div>{{r.loan}}</div><div style="font-size: 12px; color: #8A847A">{{r.type}}</div></td>
-<td class="num" style="padding: 14px 10px; text-align: right; color: #23201D">{{r.rate}}</td>
-<td class="num" style="padding: 14px 10px; text-align: right; font-weight: 600; color: #26334B">{{r.apr}}</td>
-<td style="padding: 14px 10px; color: #5C6879; font-size: 13px; max-width: 160px">{{r.fees}}</td>
-<td style="padding: 14px 10px; color: #5C6879; font-size: 13px; max-width: 260px">{{r.basis}}</td>
-<td style="padding: 14px 24px 14px 10px; text-align: right; font-size: 13px; white-space: nowrap"><a href="{{r.url}}" target="_blank" rel="noopener" style="color: #26334B; text-decoration: underline; text-decoration-color: #D7C397">{{r.src}}</a><div style="color: #8A847A">{{r.date}}</div></td>
+<td style="padding: 20px 12px 20px 24px"><div style="font-weight: 600; color: #26334B">{{r.lender}}</div><div style="font-size: 13px; color: #8A847A; margin-top: 2px">{{r.channel}}</div></td>
+<td style="padding: 20px 10px; color: #23201D"><div>{{r.loan}}</div><div style="font-size: 13px; color: #8A847A; margin-top: 2px">{{r.type}}</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: #23201D">{{r.rate}}</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: #26334B">{{r.apr}}</td>
+<td style="padding: 20px 10px; color: #5C6879; font-size: 14px; max-width: 170px">{{r.fees}}</td>
+<td style="padding: 20px 10px; color: #5C6879; font-size: 14px; max-width: 260px">{{r.basis}}</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap"><a href="{{r.url}}" target="_blank" rel="noopener" style="color: #26334B; text-decoration: underline; text-decoration-color: #D7C397">{{r.src}}</a><div style="color: #8A847A">{{r.date}}</div></td>
 </tr>
 </template>
 </tbody>
@@ -149,7 +149,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 </div>
 <div style="padding: 18px 24px; border-top: 1px solid #ECEAE3; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <span>{{rt.foot}}</span>
-<a href="#top" onClick="{{rt.more}}" style="font-weight: 500">{{rt.moreLabel}}</a>
+<a href="#top" onClick="{{rt.more}}" class="btn-gold" style="padding: 10px 20px; font-size: 15px; white-space: nowrap">{{rt.moreLabel}}</a>
 </div>
 </div>
 <template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
@@ -184,7 +184,8 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{verdictFg}}">{{verdict}}</div>
 <div class="serif" style="font-size: 32px; line-height: 1.25; color: #26334B">{{diffTxt}}</div>
 <div style="font-size: 15px; line-height: 1.55; color: #5C6879">National average: <span class="num" style="color: #26334B; font-weight: 500">{{typical}}</span> ({{avgSrc}}). {{saveLine}} Averages are not split by credit score; strong credit usually gets below-average rates.</div>
-<a href="#top" onClick="{{go.check}}" style="display: block; background: #F5EEDC; border: 1px solid #E5D5AE; border-radius: 14px; padding: 14px 16px; font-size: 15px; line-height: 1.45; color: #26334B">{{rvCheck}} <span style="font-weight: 600; color: #9D7A33; white-space: nowrap">Check my rate →</span></a>
+<div style="font-size: 15px; line-height: 1.5; color: #26334B">{{rvCheck}}</div>
+<a href="#top" onClick="{{go.check}}" class="btn-gold" style="align-self: flex-start; padding: 12px 24px; font-size: 16px">Check my rate →</a>
 </div>
 </div>
 </div>

@@ -706,8 +706,8 @@ class Component extends DCLogic {
   var rt = { full: full, asOf: ASOF, title: full?'Real rates from US lenders':'Today\'s rates from real lenders', sub: full?'Published rates with APR, points, fees and the assumptions behind each one, linked to the source.':'Published rates from US lenders, with APR and the assumptions behind each rate.',
    stats: [{k:'Rates listed',v:String(rows.length),s:'From lenders\' own rate pages'},{k:'Lowest APR',v:lowest?lowest.apr:'—',s:lowest?lowest.lender:''},{k:'US average',v:bm?bm[2].toFixed(2)+'%':'—',s:bm?bm[3].split(',')[0]:'Pick a loan type'}].filter(Boolean),
    foot: 'Advertised "as low as" rates for well-qualified borrowers. Your rate depends on credit, loan amount and other factors.',
-   moreLabel: full ? 'Is my rate good? ↓' : 'See all rates and details →',
-   more: full ? function(){ var el=document.getElementById('check'); if (el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth'}); } : function(){ nav('rates'); } };
+   moreLabel: full ? 'Is my rate good? Check it →' : 'See all rates →',
+   more: full ? function(){ nav('check'); } : function(){ nav('rates'); } };
   var P = PRODUCTS[s.product]; var bandAdj = (BANDS.find(function(b){ return b[0]===s.band; })||BANDS[1])[2];
   var stAdj = 0;
   var typical = P.base;
