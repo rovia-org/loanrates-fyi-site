@@ -60,12 +60,11 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <section id="top" style="padding: 72px 24px 64px; text-align: center">
 <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Real loan rates, side by side</h1>
-<p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 720px">Published rates from US lenders next to official national averages, for mortgages, HELOCs, auto, personal and student loans.</p>
-<div style="width: 100%; max-width: 440px; margin-top: 8px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 6px 6px 6px 4px; box-shadow: 0 10px 25px -15px rgba(33,50,74,0.2); display: flex; gap: 8px; flex-wrap: wrap; text-align: left">
-<div style="flex: 1 1 200px"><label for="h-prod" style="display: block; font-size: 12px; color: #8A847A; padding: 4px 12px 0">Loan type</label><select id="h-prod" value="{{product}}" onChange="{{setProduct}}" style="border: 0; background: none; font: inherit; font-size: 16px; color: #26334B; padding: 2px 8px 6px; width: 100%"><sc-for list="{{productOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></div>
-
-<a href="#top" onClick="{{heroGo}}" class="btn-gold" style="padding: 11px 20px; font-size: 15px; align-self: center">See rates</a>
+<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Are you overpaying on your loan?</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 680px">Tell us your loan's terms and see how they compare. Mortgage, auto, personal, HELOC or borrowing against investments.</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 8px">
+<a href="#top" data-href="/check" onClick="{{go.check}}" class="btn-gold" style="padding: 16px 34px; font-size: 18px">Check my rate</a>
+<span style="font-size: 14px; color: #8A847A">Anonymous · No signup · About a minute</span>
 </div>
 </div>
 </section>
@@ -1555,7 +1554,7 @@ class Component extends DCLogic {
   function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
   var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:{}))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
-  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='home'||s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
+  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Student refi rates','Student refi']].map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
