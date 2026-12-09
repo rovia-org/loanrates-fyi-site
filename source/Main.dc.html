@@ -27,6 +27,17 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 .ft a{display:block;padding:5px 0;font-size:14px;line-height:1.4;color:#26334B}.ft a:hover{color:#9D7A33}
 .fh{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8A847A;margin-bottom:8px}
 @media (max-width:720px){.ft{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(38,51,75,0.08);border-color:#D7C397 !important}
+.rot{display:block;position:relative;height:1.12em}
+.rot>span{position:absolute;left:0;right:0;top:0;opacity:0;animation:rotw 12.5s cubic-bezier(.4,0,.2,1) infinite both;background:linear-gradient(160deg,#22304A 0%,#26334B 45%,#3F5680 105%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.rot>span:nth-child(2){animation-delay:2.5s}.rot>span:nth-child(3){animation-delay:5s}.rot>span:nth-child(4){animation-delay:7.5s}.rot>span:nth-child(5){animation-delay:10s}
+@keyframes rotw{0%{opacity:0;transform:translateY(35%)}4%{opacity:1;transform:translateY(0)}18%{opacity:1;transform:translateY(0)}22%{opacity:0;transform:translateY(-35%)}100%{opacity:0;transform:translateY(-35%)}}
+.grad{background:linear-gradient(160deg,#22304A 0%,#26334B 45%,#3F5680 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.lr-anim section.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+html.lr-anim section.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rot>span{animation:none}.rot>span:first-child{opacity:1}.lift,.lift:hover{transition:none;transform:none}}
 </style>
 </helmet>
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -60,7 +71,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <section id="top" style="padding: 72px 24px 64px; text-align: center">
 <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; background: linear-gradient(160deg, #22304A 0%, #26334B 45%, #3F5680 105%); -webkit-background-clip: text; background-clip: text; color: transparent">Are you overpaying on your loan?</h1>
+<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; color: #26334B"><span class="grad">Are you overpaying on your</span><span class="sr"> loan?</span><span class="rot" aria-hidden="true"><span>mortgage?</span><span>HELOC?</span><span>auto loan?</span><span>student loan?</span><span>credit cards?</span></span></h1>
 <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 680px">Tell us your loan's terms and see how they compare. Mortgage, auto, personal, HELOC or borrowing against investments.</p>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 8px">
 <a href="#top" data-href="/check" onClick="{{go.check}}" class="btn-gold" style="padding: 16px 34px; font-size: 18px">Check my rate</a>
@@ -79,7 +90,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Latest US averages from the Federal Reserve, Freddie Mac and Bankrate.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{benchCards}}" as="b" hint-placeholder-count="6">
-<div style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{b.label}}</div>
 <div class="serif num" style="font-size: 44px; line-height: 1.1; color: #26334B">{{b.rate}}</div>
 <a href="{{b.url}}" target="_blank" rel="noopener" style="font-size: 13px; color: #5C6879; text-decoration: underline; text-decoration-color: #D7C397; margin-top: 4px">{{b.src}}</a>
@@ -426,7 +437,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{learn.mods}}" as="m" hint-placeholder-count="6">
-<button onClick="{{m.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px">
+<button class="lift" onClick="{{m.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{m.num}}</span>
 <span class="serif" style="font-size: 24px; line-height: 1.2; color: #26334B">{{m.title}}</span>
 <span style="font-size: 15px; line-height: 1.5; color: #5C6879">{{m.desc}}</span>
@@ -592,7 +603,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{storyTeaser}}" as="t" hint-placeholder-count="3">
-<button onClick="{{t.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<button class="lift" onClick="{{t.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}}</span>
 <span class="serif" style="font-size: 22px; line-height: 1.25; color: #26334B">{{t.title}}</span>
 <span style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; color: #5C6879; margin-top: auto; padding-top: 6px"><span class="num">{{t.before}}</span><span>→</span><span class="num" style="color: #26334B; font-weight: 600">{{t.after}}</span></span>

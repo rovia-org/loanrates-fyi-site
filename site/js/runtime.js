@@ -107,6 +107,31 @@
     }
     return h(P.Fragment, null, kids(TPL.childNodes, { v: this.renderVals() || {} }, []));
   };
+  // Light motion on the built site only (the canvas has no runtime): sections fade up as they scroll in,
+  // and the rate figures in "What borrowing costs today" count up once. Skipped for reduced-motion users.
+  var FX_OFF = !window.IntersectionObserver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var fxObs = null;
+  function countUp(box) {
+    [].forEach.call(box.querySelectorAll('.num.serif'), function (el) {
+      var m = /^(\d+)\.(\d+)%$/.exec((el.textContent || '').trim()); if (!m) return;
+      var end = parseFloat(m[1] + '.' + m[2]), dp = m[2].length, t0 = null, fin = el.textContent;
+      function step(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = k < 1 ? (end * e).toFixed(dp) + '%' : fin; if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  function fx() {
+    if (FX_OFF) return;
+    document.documentElement.classList.add('lr-anim');
+    if (!fxObs) fxObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); fxObs.unobserve(e.target); if (e.target.id === 'map') countUp(e.target); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    [].forEach.call(document.querySelectorAll('#root section'), function (sec) {
+      if (sec.id === 'top' || sec.__fx) return; sec.__fx = true; sec.classList.add('rv'); fxObs.observe(sec);
+    });
+  }
+  DCLogic.prototype.componentDidMount = function () { var self = this; setTimeout(fx, 0); };
+  DCLogic.prototype.componentDidUpdate = function () { setTimeout(fx, 0); };
   window.DCLogic = DCLogic;
   window.__dcMount = function (C) { P.render(h(C, {}), document.getElementById('root')); };
 })();
