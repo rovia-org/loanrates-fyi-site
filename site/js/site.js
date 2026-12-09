@@ -796,7 +796,7 @@ POSTS.concat(NEWL).forEach(function(l){ var add=MORE_FAQ[l.id]; if (!add || !l.b
 // Check my rate: document upload. The PDF is read in the visitor's browser with pdf.js; only the numbers fill the form.
 var CK_SLUG = {mortgage:'mortgage', auto:'auto-loan', personal:'personal-loan', margin:'margin-loan', credit:'portfolio-line-of-credit', heloc:'heloc'};
 // Where an uploaded loan document is saved when the visitor agrees: the company's Google Drive, through its Apps Script web app (tools/drive-upload.gs). Empty keeps every file on the visitor's device.
-var CK_DOC_URL = '';
+var CK_DOC_URL = 'https://script.google.com/macros/s/AKfycbyC9pUC-XgGqDDFzrJ0qWjrCKfu-hevlhnaK2LJTl5IbwANXqrm-0o-GV9izp2vUCN7/exec';
 var CK_FILE = null;
 var CK_DOC = {mortgage:['Loan Estimate or Closing Disclosure','The PDF from your lender.'], auto:['car loan contract','The retail installment contract from the dealer, or your loan agreement.'], personal:['loan disclosure','The Truth in Lending disclosure or loan agreement.'], heloc:['HELOC agreement or statement','Your account agreement or a recent statement.'], margin:['brokerage statement','A recent monthly statement from your broker.'], credit:['line of credit statement','A recent statement for your portfolio line.']};
 function ckMoney(x){ if (x==null) return null; var v=parseFloat(String(x).replace(/[$,\s]/g,'')); return isFinite(v)?v:null; }
