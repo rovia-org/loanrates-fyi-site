@@ -35,17 +35,35 @@ fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), p
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
 fs.writeFileSync(path.join(out, 'js/site.js'), unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
+const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/favicon.svg' };
+const AUTHOR = { '@type': 'Person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/learn' };
+function ldFor(p) {
+  const g = [];
+  const url = SITE + p.path;
+  if (p.key === 'home') g.push({ '@type': 'WebSite', '@id': SITE + '/#site', name: 'loanrates.fyi', url: SITE + '/', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-US' }, ORG);
+  else g.push({ '@type': 'WebPage', '@id': url, url, name: p.title, description: p.desc, isPartOf: { '@id': SITE + '/#site' }, inLanguage: 'en-US' });
+  if (p.key === 'blog') g.push({ '@type': 'Course', name: 'Borrowing 101', description: p.desc, provider: ORG, url, isAccessibleForFree: true, inLanguage: 'en-US' });
+  if (p.kind === 'lesson') {
+    g.push({ '@type': 'Article', headline: p.name, description: p.desc, url, mainEntityOfPage: url, author: AUTHOR, publisher: ORG, datePublished: iso(p.pub), dateModified: iso(p.upd || p.pub), image: SITE + '/og/' + p.og + '.png', articleSection: p.module, inLanguage: 'en-US', isPartOf: { '@type': 'Course', name: 'Borrowing 101', url: SITE + '/learn' } });
+    if (p.faq && p.faq.length) g.push({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
+  if (p.kind === 'story') g.push({ '@type': 'Article', headline: p.name, description: p.desc, url, mainEntityOfPage: url, publisher: ORG, image: SITE + '/og/stories.png', inLanguage: 'en-US' });
+  if (p.kind === 'calc') g.push({ '@type': 'WebApplication', name: p.name, description: p.desc, url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+  if (p.crumbs) g.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...p.crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
+}
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
 const pageHtml = (p) => `<!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${SITE}${p.path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${p.kind === 'lesson' || p.kind === 'story' ? 'article' : 'website'}">${p.kind === 'lesson' && iso(p.pub) ? `\n<meta property="article:published_time" content="${iso(p.pub)}">\n<meta property="article:modified_time" content="${iso(p.upd || p.pub)}">\n<meta property="article:author" content="Shivang Badaya">` : ''}
 <meta property="og:site_name" content="loanrates.fyi">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
@@ -59,7 +77,9 @@ const pageHtml = (p) => `<!doctype html>
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.desc)}">
 <meta name="twitter:image" content="${SITE}/og/${p.og || p.key}.png">
+<meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${ldFor(p)}</script>
 <link rel="preload" href="/ds/rovia/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/rovia/colors_and_type.css">
 ${helmet.trim()}
@@ -67,7 +87,7 @@ ${helmet.trim()}
 <body>
 <div id="root"></div>
 <template id="dc-tpl">${body}</template>
-<noscript>loanrates.fyi needs JavaScript turned on.</noscript>
+<noscript><h1>${esc(p.name || p.head || p.title)}</h1><p>${esc(p.desc)}</p><p>loanrates.fyi needs JavaScript turned on.</p></noscript>
 <script src="/js/preact.min.js"></script>
 <script src="/js/runtime.js"></script>
 <script src="/js/site.js"></script>
@@ -83,11 +103,14 @@ vm.createContext(ctx); vm.runInContext(siteJs, ctx);
 const SUB = ctx.__lrRoutes.all().map((r) => ({ ...r, file: r.path.slice(1) + '.html' }));
 for (const p of SUB) { fs.mkdirSync(path.dirname(path.join(out, p.file)), { recursive: true }); fs.writeFileSync(path.join(out, p.file), pageHtml(p)); }
 console.log('sub-pages', SUB.length);
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...PAGES, ...SUB].map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${iso(p.upd) || today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!js/|ds/|og/|favicon).*)', destination: '/' }],
+  rewrites: [{ source: '/((?!js/|ds/|og/|favicon|sitemap|robots).*)', destination: '/' }],
   headers: [
     { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }

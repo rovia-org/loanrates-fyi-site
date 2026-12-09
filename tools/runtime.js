@@ -53,12 +53,15 @@
         var ev = name.slice(2).toLowerCase();
         // React's onChange fires on every keystroke for text fields.
         if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && type !== 'checkbox' && type !== 'radio'))) ev = 'input';
-        if (tag === 'a' && ev === 'click' && /^\//.test(n.getAttribute('href') || '')) {
+        var hv = tag === 'a' ? str(attrVal(n.getAttribute('data-href') || n.getAttribute('href') || '', sc)) : '';
+        if (tag === 'a' && ev === 'click' && /^\//.test(hv)) {
           // Real links keep their address for crawlers and new tabs; a plain click stays in the page.
           val = (function (fn) { return function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); return fn(e); }; })(val);
         }
         props['on' + ev] = val; continue;
       }
+      if (name === 'data-href') { if (val) props.href = val; continue; }
+      if (name === 'href' && n.getAttribute('data-href')) continue;
       if (a[j].value === '' && BOOL[name]) { props[name] = true; continue; }
       if (name === 'value' || name === 'checked' || name === 'selected' || name === 'disabled') { props[name] = name === 'value' ? str(val) : !!val; continue; }
       props[name] = val;
