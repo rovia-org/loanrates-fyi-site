@@ -3,7 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGES, SITE } from './pages.mjs';
 import vm from 'node:vm';
-import { STALE_DAYS } from './rates/sources.mjs';
+import { toSite } from './rates/refresh.mjs';
+const LIVE_LOADER = `
+;(function(){ try { fetch('/api/rates').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  if (!d || !d.rows || !d.rows.length) return;
+  LROWS = d.rows; if (d.asOf) ASOF = d.asOf; if (d.bench && d.bench.length === BENCH.length) BENCH = d.bench;
+  RATE_CATS = ['Mortgage','HELOC','Auto','Personal','Investments','Student refi'].filter(function(c){ return LROWS.some(function(x){ return x[0]===c; }); });
+  window.__dcMount(Component);
+}).catch(function(){}); } catch(e){} })();
+`;
 const [src, dsDir, out] = process.argv.slice(2);
 const here = path.dirname(new URL(import.meta.url).pathname);
 const html = fs.readFileSync(src, 'utf8');
@@ -36,7 +44,8 @@ fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), p
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
 // pdf.js reads uploaded loan documents in the visitor's browser (files are never sent anywhere).
 fs.cpSync(path.join(path.dirname(src), 'vendor/pdfjs'), path.join(out, 'js/pdfjs'), { recursive: true });
-fs.writeFileSync(path.join(out, 'js/site.js'), liveRates() + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
+const LIVE = liveRates();
+fs.writeFileSync(path.join(out, 'js/site.js'), LIVE + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n' + (LIVE ? LIVE_LOADER : ''));
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/favicon.svg' };
@@ -56,19 +65,14 @@ function ldFor(p) {
   if (p.crumbs) g.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...p.crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
 }
-// Live rates (data/rates.json, refreshed by tools/rates/fetch.mjs on a schedule) go in ahead of the site logic as window.__lrRates.
-// Rows not confirmed for STALE_DAYS are left out, so the table never shows an old rate as today's.
+// Live rates: data/rates.json (last confirmed rates) goes in ahead of the site logic as window.__lrRates.
+// After the page loads, /api/rates (api/rates.mjs, re-reads lender pages, cached 3 hours) replaces it and the page re-renders.
 function liveRates() {
   const f = path.join(here, '..', 'data', 'rates.json');
   if (!fs.existsSync(f)) return '';
-  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const cutoff = Date.now() - STALE_DAYS * 864e5;
-  const fmt = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
-  const rows = d.rows.filter((r) => new Date(r.checked + 'T23:59:59Z').getTime() >= cutoff)
-    .map((r) => [r.cat, r.lender, r.channel, r.loan, r.type, r.rate, r.apr, r.fees, r.basis, r.src, r.url, fmt(r.checked)]);
-  const bench = (d.bench || []).map((b) => [b.key, b.label, b.value, b.src, b.url]);
-  console.log('live rates:', rows.length, 'rows of', d.rows.length, '| as of', d.asOf);
-  return `window.__lrRates = ${JSON.stringify({ asOf: d.asOf, rows, bench })};\n`;
+  const d = toSite(JSON.parse(fs.readFileSync(f, 'utf8')));
+  console.log('live rates:', d.rows.length, 'rows | as of', d.asOf);
+  return `window.__lrRates = ${JSON.stringify(d)};\n`;
 }
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
@@ -127,7 +131,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!js/|ds/|og/|favicon|sitemap|robots).*)', destination: '/' }],
+  rewrites: [{ source: '/((?!api/|js/|ds/|og/|favicon|sitemap|robots).*)', destination: '/' }],
   headers: [
     { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }

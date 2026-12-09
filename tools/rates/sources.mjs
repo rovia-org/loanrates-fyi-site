@@ -6,6 +6,7 @@ const AUTO = 'As low as APR for well-qualified borrowers';
 const MARGIN = 'Rate for this debit balance; base rate plus the broker\'s spread. Variable.';
 
 export const SOURCES = [
+  // Left out: Alliant (blocks automated readers), America First (bot check), Schwab and Wells Fargo (rates load by script).
   {
     id: 'nfcu-mortgage', lender: 'Navy Federal Credit Union', channel: 'Credit union',
     url: 'https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html',
@@ -24,10 +25,10 @@ export const SOURCES = [
       { id: 'auto-new60', cat: 'Auto', loan: 'New auto, 37–60 months', type: 'Fixed', label: /^New( Vehicles?)?$/i, take: ['x', 'apr', 'x', 'x'], mono: true, basis: AUTO },
       { id: 'auto-new72', cat: 'Auto', loan: 'New auto, 61–72 months', type: 'Fixed', label: /^New( Vehicles?)?$/i, take: ['x', 'x', 'apr', 'x'], mono: true, basis: AUTO },
       { id: 'auto-used60', cat: 'Auto', loan: 'Used auto, 37–60 months', type: 'Fixed', label: /^Used( Vehicles?)?$/i, take: ['x', 'apr', 'x', 'x'], mono: true, basis: AUTO },
-      { id: 'pl36', cat: 'Personal', loan: 'Personal loan, up to 36 months', type: 'Fixed', sec: /^Personal Loans?$/i, secEnd: /^(Auto|Home Equity|Mortgage)/i, label: /^Up to 36 (mo|months)/i, take: ['apr'], basis: 'As low as APR; range up to 18.00%' },
-      { id: 'pl60', cat: 'Personal', loan: 'Personal loan, 37–60 months', type: 'Fixed', sec: /^Personal Loans?$/i, secEnd: /^(Auto|Home Equity|Mortgage)/i, label: /^37\s*[-–]\s*60 (mo|months)/i, take: ['apr'], basis: 'As low as APR' },
+      { id: 'pl36', cat: 'Personal', loan: 'Personal loan, up to 36 months', type: 'Fixed', sec: /^Personal Loan Rates$/i, secEnd: /Savings Secured|Auto|Home Equity|Mortgage/i, label: /^Up to 36 (mo|months)/i, take: ['apr'], basis: 'As low as APR; range up to 18.00%' },
+      { id: 'pl60', cat: 'Personal', loan: 'Personal loan, 37–60 months', type: 'Fixed', sec: /^Personal Loan Rates$/i, secEnd: /Savings Secured|Auto|Home Equity|Mortgage/i, label: /^37\s*[-–]\s*60 (mo|months)/i, take: ['apr'], basis: 'As low as APR' },
       { id: 'heloc', cat: 'HELOC', loan: 'Home equity line', type: 'Variable', label: /^Home Equity Line$/i, take: ['apr'], basis: 'As low as APR; lines up to $500,000' },
-      { id: 'he10', cat: 'HELOC', loan: 'Home equity loan, 10 years', type: 'Fixed', sec: /Home Equity Fixed/i, label: /^10 Years?$/i, take: ['apr'], basis: 'As low as APR; up to $500,000' }
+      { id: 'he10', cat: 'HELOC', loan: 'Home equity loan, 10 years', type: 'Fixed', label: /^Fixed Equity 10 Years?$/i, take: ['apr'], basis: 'As low as APR; up to $500,000' }
     ]
   },
   {
@@ -41,30 +42,25 @@ export const SOURCES = [
       { id: 'heloc', cat: 'HELOC', loan: 'HELOC, 10-yr draw', type: 'Variable', label: /^HELOC$/i, take: ['rate', 'apr'], fees: '$99 annual fee', basis: 'Prime + margin; up to 85% CLTV; $25,000–$500,000' }
     ]
   },
+
   {
-    id: 'alliant', lender: 'Alliant Credit Union', channel: 'Credit union',
-    url: 'https://www.alliantcreditunion.org/rates',
-    rows: [
-      { id: 'auto-new60', cat: 'Auto', loan: 'New auto, 60 months', type: 'Fixed', label: /^New Vehicle Rate$/i, take: ['term', 'apr'], term: 60, basis: AUTO },
-      { id: 'auto-used60', cat: 'Auto', loan: 'Used auto, 60 months', type: 'Fixed', label: /^Used Vehicle Rate$/i, take: ['term', 'apr'], term: 60, basis: AUTO },
-      { id: 'pl24', cat: 'Personal', loan: 'Personal loan, 24 months', type: 'Fixed', label: /^Unsecured Rate$/i, nth: 1, take: ['term', 'apr'], term: 24, basis: 'As low as APR' },
-      { id: 'pl60', cat: 'Personal', loan: 'Personal loan, 60 months', type: 'Fixed', label: /^Unsecured Rate$/i, nth: 3, take: ['term', 'apr'], term: 60, basis: 'As low as APR' }
-    ]
-  },
-  {
-    id: 'dcu', lender: 'Digital Federal Credit Union (DCU)', channel: 'Credit union',
+    id: 'dcu', short: 'DCU', lender: 'Digital Federal Credit Union (DCU)', channel: 'Credit union',
     url: 'https://www.dcu.org/about/rates.html',
     rows: [
-      { id: 'heloc', cat: 'HELOC', loan: 'HELOC', type: 'Variable', sec: /Home Equity Line/i, label: /Variable/i, take: ['apr'], within: 40, basis: 'Prime minus 0.00%; floor 3.00%, cap 18%' },
-      { id: 'pl60', cat: 'Personal', loan: 'Personal loan, up to 60 months', type: 'Fixed', label: /^Traditional Signature/i, take: ['apr'], span: 6, basis: 'As low as APR' }
+      { id: 'm30', cat: 'Mortgage', loan: '30-yr fixed, conforming', type: 'Fixed', sec: /^Purchase Fixed-Rate Mortgage Rates$/i, label: /^30 Years Fixed$/i, take: ['rate', 'apr'], within: 20, fees: 'Points shown on DCU\'s page', basis: 'Purchase, conforming loan amount' },
+      { id: 'm15', cat: 'Mortgage', loan: '15-yr fixed, conforming', type: 'Fixed', sec: /^Purchase Fixed-Rate Mortgage Rates$/i, label: /^15 Years Fixed$/i, take: ['rate', 'apr'], within: 30, fees: 'Points shown on DCU\'s page', basis: 'Purchase, conforming loan amount' },
+      { id: 'heloc', cat: 'HELOC', loan: 'HELOC', type: 'Variable', label: /^As Low As Prime/i, take: ['apr'], span: 3, basis: 'Prime minus 0.00%; floor 3.00%, cap 18%' },
+      { id: 'auto65', cat: 'Auto', loan: 'New or used auto, up to 65 months', type: 'Fixed', sec: /^Auto Loans Rates$/i, label: /^Up to 65 Months$/i, take: ['apr'], within: 20, basis: AUTO },
+      { id: 'auto72', cat: 'Auto', loan: 'New or used auto, up to 72 months', type: 'Fixed', sec: /^Auto Loans Rates$/i, label: /^Up to 72 Months$/i, take: ['apr'], within: 25, basis: AUTO },
+      { id: 'pl60', cat: 'Personal', loan: 'Personal loan, up to 60 months', type: 'Fixed', sec: /^Traditional Signature Loans$/i, label: /^Up to 60 Months$/i, take: ['apr'], within: 12, basis: 'As low as APR' }
     ]
   },
   {
-    id: 'secu', lender: 'State Employees\' Credit Union (NC)', channel: 'Credit union',
+    id: 'secu', short: 'SECU', lender: 'State Employees\' Credit Union (NC)', channel: 'Credit union',
     url: 'https://ncsecu.org/rates-fees/lending-rates',
     rows: [
       { id: 'auto-new60', cat: 'Auto', loan: 'New auto, 60 months', type: 'Fixed', sec: /^New/i, secEnd: /^Used/i, label: /^60( mo| months)?$/i, take: ['apr'], within: 30, basis: 'APR range by credit; lowest shown' },
-      { id: 'auto-used60', cat: 'Auto', loan: 'Used auto (0–5 yrs old), 60 months', type: 'Fixed', sec: /^Used.*0\s*[-–]\s*5/i, secEnd: /^(New|Used.*6\s*[-–]\s*10)/i, label: /^60( mo| months)?$/i, take: ['apr'], within: 30, basis: 'APR range by credit; lowest shown' },
+      { id: 'auto-used60', cat: 'Auto', loan: 'Used auto (0–5 yrs old), 60 months', type: 'Fixed', sec: /^0\s*[-–]\s*5 years old$/i, secEnd: /^(New|\d+\s*[-–]\s*\d+ years old)/i, label: /^60( mo| months)?$/i, take: ['apr'], within: 30, basis: 'APR range by credit; lowest shown' },
       { id: 'pl48', cat: 'Personal', loan: 'Personal loan, 48 months', type: 'Fixed', sec: /Closed[- ]End Fixed/i, label: /^48( mo| months)?$/i, take: ['apr'], within: 30, basis: 'APR range by credit; lowest shown' }
     ]
   },
@@ -85,15 +81,7 @@ export const SOURCES = [
       { id: 'pl', cat: 'Personal', loan: 'Personal loan', type: 'Fixed', label: /^Personal Loan$/i, take: ['apr'], basis: 'As low as APR for existing members; higher for new members' }
     ]
   },
-  {
-    id: 'americafirst', lender: 'America First Credit Union', channel: 'Credit union',
-    url: 'https://www.americafirst.com/rates/loan-rates.html',
-    rows: [
-      { id: 'm30', cat: 'Mortgage', loan: '30-yr fixed, conventional', type: 'Fixed', label: /^30[- ](yr|year)\.? Fixed/i, take: ['rate', 'apr'], basis: 'Utah pricing; rates vary by state' },
-      { id: 'm15', cat: 'Mortgage', loan: '15-yr fixed, conventional', type: 'Fixed', label: /^15[- ](yr|year)\.? Fixed/i, take: ['rate', 'apr'], basis: 'Utah pricing; rates vary by state' },
-      { id: 'auto6', cat: 'Auto', loan: 'Auto loan, 6 years', type: 'Fixed', label: /^6[- ](yr|year)/i, take: ['apr'], basis: AUTO }
-    ]
-  },
+
   {
     id: 'connexus', lender: 'Connexus Credit Union', channel: 'Credit union',
     url: 'https://www.connexuscu.org/loans/personal',
@@ -102,14 +90,7 @@ export const SOURCES = [
     ]
   },
   // Loans against investments: brokers' published margin rates.
-  {
-    id: 'schwab', lender: 'Charles Schwab', channel: 'Broker',
-    url: 'https://www.schwab.com/margin/rates',
-    rows: [
-      { id: 'mg25', cat: 'Investments', loan: 'Margin loan, $25,000–$49,999', type: 'Variable', label: /^\$25,000(\.00)?\s*[-–]\s*\$49,999/i, take: ['rate'], basis: MARGIN },
-      { id: 'mg100', cat: 'Investments', loan: 'Margin loan, $100,000–$249,999', type: 'Variable', label: /^\$100,000(\.00)?\s*[-–]\s*\$249,999/i, take: ['rate'], basis: MARGIN }
-    ]
-  },
+
   {
     id: 'fidelity', lender: 'Fidelity Investments', channel: 'Broker',
     url: 'https://www.fidelity.com/trading/margin-loans/margin-rates',
@@ -134,7 +115,7 @@ export const SOURCES = [
     ]
   },
   {
-    id: 'ibkr', lender: 'Interactive Brokers (IBKR Pro)', channel: 'Broker',
+    id: 'ibkr', short: 'Interactive Brokers', lender: 'Interactive Brokers (IBKR Pro)', channel: 'Broker',
     url: 'https://www.interactivebrokers.com/en/trading/margin-rates.php',
     rows: [
       { id: 'mg0', cat: 'Investments', loan: 'Margin loan, up to $100,000', type: 'Variable', label: /^\$?0\s*(?:≤|<|-|–|to)\s*\$?100,000$/i, take: ['rate'], basis: 'IBKR Pro, USD; benchmark + 1.5%. Blended across balance tiers.' },
