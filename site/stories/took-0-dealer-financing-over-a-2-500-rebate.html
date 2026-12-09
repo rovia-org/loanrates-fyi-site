@@ -159,6 +159,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !importa
 .hq input::placeholder{color:#B8B1A3;font-weight:500}
 .swipehint{display:none}
 @media (max-width:760px){
+.schips{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.schips::-webkit-scrollbar{display:none}
 .mbtn{display:flex !important}
 .hd .mainnav{display:none !important}
 .hd.open .mainnav{display:flex !important;flex-direction:column;align-items:stretch;margin:0;overflow:visible;border-top:1px solid #ECEAE3;padding-top:6px}
@@ -800,9 +801,9 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="text-align: center; margin-top: 28px"><a href="#top" data-href="/stories" onClick="{{go.stories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
 </template>
 <template data-sc="if" value="{{pg.stories}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px">
+<div class="schips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px">
 <template data-sc="for" list="{{storyCats}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: 0 0 auto">{{c.label}} <span style="color: #8A847A; font-weight: 400">{{c.n}}</span></button>
 </template>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -855,6 +856,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center">
 <a href="#top" data-href="{{t.lessonHref}}" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500">Lesson: {{t.lessonTitle}} →</a>
 <template data-sc="if" value="{{t.calcTitle}}" hint-placeholder-val="{{ true }}"><a href="#top" data-href="{{t.calcHref}}" onClick="{{t.calcOpen}}" style="font-size: 15px; font-weight: 500">Calculator: {{t.calcTitle}} →</a></template>
+<a href="#top" data-href="{{t.ckHref}}" onClick="{{t.ckOpen}}" style="font-size: 15px; font-weight: 500">Check my rate →</a>
 <button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button>
 </div>
 </div>
