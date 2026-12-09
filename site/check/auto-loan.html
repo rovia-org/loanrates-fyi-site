@@ -352,7 +352,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <template data-sc="if" value="{{ck.showUpload}}" hint-placeholder-val="{{ true }}">
 <div onDragOver="{{ck.onDragOver}}" onDragLeave="{{ck.onDragLeave}}" onDrop="{{ck.onDrop}}" style="border: {{ck.dropBorder}}; background: #FBF8F1; border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
 <div class="serif" style="font-size: 24px; line-height: 1.25; color: #26334B">Drag in your {{ck.docName}}</div>
-<div style="font-size: 15px; line-height: 1.5; color: #5C6879; max-width: 520px">{{ck.docSub}} We read it right here in your browser. It never leaves your device.</div>
+<div style="font-size: 15px; line-height: 1.5; color: #5C6879; max-width: 520px">{{ck.docSub}} {{ck.docPrivacy}}</div>
 <label for="ck-file" class="btn-gold" style="padding: 10px 22px; font-size: 15px; margin-top: 4px">Choose a PDF</label>
 <input id="ck-file" type="file" accept="application/pdf,.pdf" onChange="{{ck.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
 <template data-sc="if" value="{{ck.upMsg}}" hint-placeholder-val="{{ '' }}"><div role="status" style="font-size: 14px; line-height: 1.5; color: {{ck.upFg}}; max-width: 560px">{{ck.upMsg}}</div></template>
@@ -380,6 +380,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 </template>
 </div>
 <div><label for="ck-note" class="lbl">Anything else you'd like us to know? (optional)</label><textarea id="ck-note" class="field" rows="3" maxlength="1000" placeholder="For example: I'm refinancing soon, my lender quoted two options, or I'm a first-time buyer." value="{{ck.note}}" onChange="{{ck.onNote}}" style="resize: vertical; font: inherit; font-size: 15px"></textarea></div>
+<template data-sc="if" value="{{ck.showShare}}" hint-placeholder-val="{{ false }}"><div><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #26334B; cursor: pointer"><input id="ck-share" type="checkbox" checked="{{ck.share}}" onChange="{{ck.onShare}}" style="margin-top: 4px; accent-color: #26334B">Send a copy of my document ({{ck.fileName}}) so your team can review my loan</label><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px; padding-left: 26px">It's saved in a private folder only our team can open, and used only to review your rate. Untick to keep it on your device.</div></div></template>
 <div><label for="ck-email" class="lbl">Email (optional)</label><input id="ck-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.email}}" onChange="{{ck.onEmail}}" style="border-color: {{ck.emailB}}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">Add it and we'll get in touch with options for a better rate. Leave it blank to stay anonymous.</div><div class="err">{{ck.emailErr}}</div></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #26334B; cursor: pointer"><input type="checkbox" checked="{{ck.consent}}" onChange="{{ck.onConsent}}" style="margin-top: 4px; accent-color: #26334B">Share my rate anonymously</label>
 <div class="err" style="margin-top: -14px">{{ck.consentErr}}</div>

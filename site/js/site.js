@@ -792,6 +792,9 @@ POSTS.concat(NEWL).forEach(function(l){ var add=MORE_FAQ[l.id]; if (!add || !l.b
  if (at<0) return; l.body.splice.apply(l.body, [at+1,0].concat(add.map(function(x){ return ['p', x[0]+' '+x[1]]; }))); });
 // Check my rate: document upload. The PDF is read in the visitor's browser with pdf.js; only the numbers fill the form.
 var CK_SLUG = {mortgage:'mortgage', auto:'auto-loan', personal:'personal-loan', margin:'margin-loan', credit:'portfolio-line-of-credit', heloc:'heloc'};
+// Where an uploaded loan document is saved when the visitor agrees: the company's Google Drive, through its Apps Script web app (tools/drive-upload.gs). Empty keeps every file on the visitor's device.
+var CK_DOC_URL = '';
+var CK_FILE = null;
 var CK_DOC = {mortgage:['Loan Estimate or Closing Disclosure','The PDF from your lender.'], auto:['car loan contract','The retail installment contract from the dealer, or your loan agreement.'], personal:['loan disclosure','The Truth in Lending disclosure or loan agreement.'], heloc:['HELOC agreement or statement','Your account agreement or a recent statement.'], margin:['brokerage statement','A recent monthly statement from your broker.'], credit:['line of credit statement','A recent statement for your portfolio line.']};
 function ckMoney(x){ if (x==null) return null; var v=parseFloat(String(x).replace(/[$,\s]/g,'')); return isFinite(v)?v:null; }
 function ckG(t,re){ var m=t.match(re); return m?m[1]:null; }
@@ -914,7 +917,7 @@ class Component extends DCLogic {
   var rvCheck = 'Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.';
   // calculators
   function nav(p, extra){ var o=Object.assign({page:p, menu:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
-  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, sendErr:''}:{})))); }; });
+  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}:{})))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
   var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Margin loan rates','Investments'],['Student refi rates','Student refi']].filter(function(x){ return x[1]==='All' || RATE_CATS.indexOf(x[1])>=0; }).map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
@@ -973,6 +976,17 @@ class Component extends DCLogic {
   function ckFmt(f, v){ if (v==null || String(v).trim()==='') return '—'; if (f.t==='s'){ var opts=(typeof f.o==='function'?f.o():f.o); var hit=opts.find(function(x){ return (Array.isArray(x)?String(x[0]):x)===String(v); }); return hit?(Array.isArray(hit)?hit[1]:hit):v; } var x=ckNum(v); if (/\(\$/.test(f.l)) return usd(x); if (/\(%/.test(f.l)) return x+'%'; return String(x); }
   function ckRows(){ if (!ckDef) return []; var rows=[{k:'Loan', v:ckDef.label}]; ckFieldList(1).forEach(function(f){ rows.push({k:f.l.replace(/ \(.*\)$/,''), v:ckFmt(f, ckV[f.k])}); }); ckFieldList(2).forEach(function(f){ rows.push({k:f.l, v:ckFmt(f, ckV[f.k])}); }); return rows; }
   var ckEmail = (s.ckEmail||'').trim(), ckEmailBad = ckEmail!=='' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckEmail);
+  var ckShareOn = !!(CK_DOC_URL && CK_FILE && ckUp && s.ckShare!==false);
+  function ckSaveDoc(f){
+   if (!f || !CK_DOC_URL) return Promise.resolve('');
+   if (f.size > 10*1024*1024) return Promise.resolve('');
+   return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=function(){ res(''); }; r.readAsDataURL(f); })
+    .then(function(b64){ if (!b64) return '';
+     // text/plain keeps this a simple request, which the Apps Script web app accepts from the browser.
+     return fetch(CK_DOC_URL,{method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({data:b64, product:ckDef?ckDef.label:'', email:ckEmail})})
+      .then(function(r){ return r.json(); }).then(function(j){ return (j && j.ok && j.url) ? j.url : ''; }); })
+    .catch(function(){ return ''; });
+  }
   function ckSubmit(){
    if (s.sending) return;
    var t=Object.assign({}, ckTried, {email:true, consent:true});
@@ -983,12 +997,16 @@ class Component extends DCLogic {
    var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
    if (!live){ self.setState({ckStep:4, ckTried:t, sendErr:''}); return; }
    self.setState({sending:true, sendErr:'', ckTried:t});
+   var docF = (ckShareOn && CK_FILE) ? CK_FILE : null;
+   ckSaveDoc(docF).then(function(link){
+   if (docF) msg=msg.replace('\n\nEmail: ', '\nUploaded document: '+(link||'upload failed, ask the borrower for it')+'\n\nEmail: ');
    // Same EmailJS service and template as the company's other contact forms.
    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
      service_id:'service_7zkod5r', template_id:'template_bri60vs', user_id:'IaFmI0mvchoLnhhaG',
      template_params:{to_name:'Team', from_name:'Rate check: '+ckDef.label, from_email:ckEmail, phone:'', country:st?'United States, '+st:'United States', job_title:'', company:'loanrates.fyi', message:msg}})})
     .then(function(r){ if (r.ok) self.setState({ckStep:4, sending:false}); else self.setState({sending:false, sendErr:"We couldn't send your details. Please try again."}); })
     .catch(function(){ self.setState({sending:false, sendErr:"We couldn't send your details. Check your connection and try again."}); });
+   });
   }
   var ckContact = ckEmail || s.ckFollowSent || '', ckLower = ckDef ? ckDef.label.toLowerCase() : 'loan';
   var ckFollowV = (s.ckFollow||'').trim(), ckFollowBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckFollowV);
@@ -1007,12 +1025,12 @@ class Component extends DCLogic {
   }
   function ckUpload(file){ if (!file || !ckP) return; var prod=ckP;
    if (!/pdf/i.test(file.type||'') && !/\.pdf$/i.test(file.name||'')){ self.setState({ckUp:{st:'err', msg:'Please choose a PDF file.'}}); return; }
-   self.setState({ckUp:{st:'reading', msg:'Reading your document…'}});
+   CK_FILE=file; self.setState({ckUp:{st:'reading', msg:'Reading your document…'}});
    ckReadPdf(file).then(function(t){ if (self.state.ckProd!==prod) return; var raw=CK_READ[prod](t);
      if (!raw){ self.setState({ckUp:{st:'err', msg:'This doesn’t look like a '+CK_DOC[prod][0]+'. Enter your numbers below instead.'}}); return; }
      var vals=ckFit(prod, raw), keys=Object.keys(vals); if (!keys.length){ self.setState({ckUp:{st:'err', msg:'We couldn’t find your loan numbers in this file. Enter them below instead.'}}); return; }
      var v=Object.assign({}, self.state.ckV||{}, vals); self.__ckV=v;
-     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. Your name, address and account numbers were left out, and the file never left your device. Check the green fields, then fill in the rest.'}}); })
+     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(CK_DOC_URL?'You choose at the end whether to send us a copy.':'Your name, address and account numbers were left out, and the file never left your device.')+' Check the green fields, then fill in the rest.'}}); })
     .catch(function(){ if (self.state.ckProd!==prod) return; self.setState({ckUp:{st:'err', msg:'We couldn’t read this file. It may be a scan or password-protected. Enter your numbers below instead.'}}); });
   }
   var ckNote = (s.ckNote||'').trim().slice(0,1000);
@@ -1025,15 +1043,16 @@ class Component extends DCLogic {
    if (bm2 && !isNaN(yr)){ var dd2=yr-bm2[2]; ckCmp={verdict: dd2<=-0.25?'Below the national average':(dd2<0.25?'About the national average':'Above the national average'), fg: dd2<=-0.25?'#2F6E49':(dd2<0.25?'#5C6879':'#9D4A3A'), txt:'Your '+yr+'% vs the national average of '+bm2[2].toFixed(2)+'% for a '+bm2[1].toLowerCase()+'.', src:'Source: '+bm2[3]+'. Averages are not split by credit score, fees or term.'}; } }
   var ck = {
    isPick: ckStep===0, isForm: ckStep>=1 && ckStep<=3, isDone: ckStep===4, step: ckStep,
-   products: CK_PICK.map(function(p){ var on=(p[0]==='invest' && s.ckPick==='invest'); return {label:p[1], sub:p[2], on:on, bg:on?'#F5EEDC':'#FFFFFF', border:on?'#D7C397':'#DCE4EF', pick:function(){ if (p[0]==='invest') self.setState({ckPick:'invest'}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); }}; }),
-   switchList: CK_PICK.map(function(p){ var on = p[0]===ckP || (p[0]==='invest' && (ckP==='margin'||ckP==='credit')); return {label:p[1], on:on, bg:on?'#26334B':'#FFFFFF', fg:on?'#FFFFFF':'#26334B', border:on?'#26334B':'#DCE4EF', pick:function(){ if (on) return; if (p[0]==='invest') self.setState({ckStep:0, ckPick:'invest', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); }}; }),
-   showUpload: ckStep===1 && !!ckP, docName: ckP?CK_DOC[ckP][0]:'', docSub: ckP?CK_DOC[ckP][1]:'',
+   products: CK_PICK.map(function(p){ var on=(p[0]==='invest' && s.ckPick==='invest'); return {label:p[1], sub:p[2], on:on, bg:on?'#F5EEDC':'#FFFFFF', border:on?'#D7C397':'#DCE4EF', pick:function(){ if (p[0]==='invest') self.setState({ckPick:'invest'}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
+   switchList: CK_PICK.map(function(p){ var on = p[0]===ckP || (p[0]==='invest' && (ckP==='margin'||ckP==='credit')); return {label:p[1], on:on, bg:on?'#26334B':'#FFFFFF', fg:on?'#FFFFFF':'#26334B', border:on?'#26334B':'#DCE4EF', pick:function(){ if (on) return; if (p[0]==='invest') self.setState({ckStep:0, ckPick:'invest', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
+   showUpload: ckStep===1 && !!ckP, docPrivacy: CK_DOC_URL?'We read it in your browser to fill in the form. At the end you choose whether to send us a copy.':'We read it right here in your browser. It never leaves your device.',
+   showShare: !!(CK_DOC_URL && CK_FILE && ckUp), share: s.ckShare!==false, onShare: function(e){ self.setState({ckShare:e.target.checked}); }, fileName: CK_FILE?CK_FILE.name:'', docName: ckP?CK_DOC[ckP][0]:'', docSub: ckP?CK_DOC[ckP][1]:'',
    onFile: function(e){ var f=e.target.files&&e.target.files[0]; ckUpload(f); try { e.target.value=''; } catch(err){} },
    onDragOver: function(e){ e.preventDefault(); if (!s.ckHot) self.setState({ckHot:true}); }, onDragLeave: function(){ self.setState({ckHot:false}); },
    onDrop: function(e){ e.preventDefault(); self.setState({ckHot:false}); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; ckUpload(f); },
    dropBorder: s.ckHot?'2px solid #9D7A33':'2px dashed #D7C397', upMsg: ckUp?ckUp.msg:'', upFg: ckUp&&ckUp.st==='err'?'#9D4A3A':(ckUp&&ckUp.st==='ok'?'#2F6E49':'#5C6879'),
    note: s.ckNote||'', onNote: function(e){ self.setState({ckNote:e.target.value.slice(0,1000)}); },
-   showSub: s.ckPick==='invest', subs: [['margin','Margin loan'],['credit','Portfolio line of credit']].map(function(x){ return {label:x[1], pick:function(){ self.setState({ckProd:x[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); }}; }),
+   showSub: s.ckPick==='invest', subs: [['margin','Margin loan'],['credit','Portfolio line of credit']].map(function(x){ return {label:x[1], pick:function(){ self.setState({ckProd:x[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
    prodLabel: ckDef?ckDef.label:'', stepName: ['','Your terms','About you','Review'][ckStep]||'', stepTitle: ['', ckDef?ckDef.title:'', 'A little about you', 'Make sure we got it right'][ckStep]||'',
    bars: [1,2,3].map(function(i){ return {bg: i<=ckStep?'#C8AB64':'#ECEAE3'}; }),
    hasFields: ckStep===1 || ckStep===2, fields: ckFields, isReview: ckStep===3, review: ckRows(),
@@ -1048,7 +1067,7 @@ class Component extends DCLogic {
    follow: s.ckFollow||'', onFollow: function(e){ self.setState({ckFollow:e.target.value}); }, sendFollow: ckSendFollow, followLabel: s.sending?'Sending…':'Get in touch',
    followErr: s.ckFollowTried && ckFollowBad ? 'Enter a valid email.' : (s.ckFollowErr||''), followB: (s.ckFollowTried && ckFollowBad)?'#C98B7B':'#DCE4EF',
    hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'',
-   again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:'', ckUp:null, ckNote:'', ckFollow:'', ckFollowSent:'', ckFollowTried:false, ckFollowErr:''}); }
+   again: function(){ self.setState({ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckConsent:false, sendErr:'', ckUp:null, ckShare:true, ckNote:'', ckFollow:'', ckFollowSent:'', ckFollowTried:false, ckFollowErr:''}); }
   };
   function openPost(id){ return function(){ nav('blog',{post:id, quiz:null, showScript:false}); }; }
   var LES = POSTS.map(function(p){ var m=LMETA[p.id]||{}; return Object.assign({}, p, m); }).concat(NEWL);
