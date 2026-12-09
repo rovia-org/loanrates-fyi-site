@@ -53,6 +53,66 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 html.lr-anim section.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 html.lr-anim section.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rot>span{animation:none}.rot>span:first-child{opacity:1}.lift,.lift:hover{transition:none;transform:none}}
+/* Responsive: the design is laid out in inline styles for desktop; these rules adapt it for tablets and phones. */
+html{-webkit-text-size-adjust:100%}
+h1,h2{text-wrap:balance}
+@media (max-width:760px){html,body{overflow-x:hidden}}
+img,video,iframe{max-width:100%}
+@media (max-width:1000px){
+[style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+[style*="font-size: 72px"]{font-size:56px !important}
+[style*="font-size: 64px"]{font-size:52px !important}
+}
+@media (max-width:760px){
+section{padding-left:16px !important;padding-right:16px !important;padding-top:48px !important;padding-bottom:48px !important}
+section#top{padding-top:40px !important}
+[style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
+[style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+[style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
+[style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
+[style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
+[style*="font-size: 34px"],[style*="font-size: 32px"]{font-size:26px !important}
+[style*="font-size: 30px"],[style*="font-size: 28px"]{font-size:23px !important}
+[style*="font-size: 26px"],[style*="font-size: 24px"]{font-size:21px !important}
+[style*="font-size: 22px"]{font-size:18px !important}
+[style*="font-size: 20px"],[style*="font-size: 19px"]{font-size:17px !important}
+[style*="padding: 48px 56px"]{padding:24px 20px !important}
+[style*="padding: 24px 32px"],[style*="padding: 32px"]{padding:20px !important}
+[style*="padding: 24px 26px"]{padding:20px !important}
+[style*="margin: 0 0 40px"]{margin-bottom:24px !important}
+.rule{flex-basis:16px !important;min-width:16px}
+/* header: logo and button on one row, links in a row below */
+.hd>div{gap:10px 12px !important;padding:12px 16px !important;justify-content:space-between}
+.hd .mainnav{order:3;flex-basis:100% !important;flex-wrap:nowrap !important;overflow-x:auto;margin:0 -8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hd .mainnav>*{padding:8px 10px !important;font-size:15px !important;white-space:nowrap}
+.hd .btn-gold{padding:9px 16px !important;font-size:15px !important}
+.opt{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:4px 12px !important}
+.opt>div:first-child,.opt>div:last-child{grid-column:1/-1}
+.brow{grid-template-columns:minmax(0,1fr) auto !important;gap:4px 12px !important}
+.brow>*:nth-child(3){grid-column:1/-1;order:3}
+.btn-gold{max-width:100%;box-sizing:border-box;text-align:center}
+.bench{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+.bench>*{padding:16px !important}
+.lrow4{grid-template-columns:24px minmax(0,1fr) !important;gap:6px 12px !important}
+.lrow4>*:nth-child(2){display:none}
+.lrow4>*:last-child{grid-column:2}
+}
+@media (max-width:1000px){
+/* rates table becomes one card per lender */
+.rtab{min-width:0 !important;display:block}
+.rtab thead{display:none}
+.rtab tbody{display:block}
+.rtab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;padding:16px 18px}
+.rtab td{display:block;padding:0 !important;max-width:none !important;text-align:left !important;white-space:normal !important}
+.rtab td:nth-child(1),.rtab td:nth-child(2),.rtab td:nth-child(5),.rtab td:nth-child(6),.rtab td:nth-child(7){grid-column:1/-1}
+.rtab td:nth-child(3)::before{content:"Rate ";font-size:12px;color:#8A847A;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.rtab td:nth-child(4)::before{content:"APR ";font-size:12px;color:#8A847A;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
+}
+@media (max-width:400px){
+h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+}
 </style>
 </head>
 <body>
@@ -61,13 +121,13 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
 
-<header style="position: relative; z-index: 20; background: #FAF9F6; border-bottom: 1px solid #ECEAE3">
+<header class="hd" style="position: relative; z-index: 20; background: #FAF9F6; border-bottom: 1px solid #ECEAE3">
 <div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
 <a href="#top" data-href="/" onClick="{{go.home}}" style="display: flex; align-items: center; gap: 12px">
 <span style="font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span>
 
 </a>
-<nav aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center">
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center">
 <button onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" style="background: none; border: 0; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 500; color: {{nav.rates}}; cursor: pointer; display: flex; align-items: center; gap: 6px">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
 <a href="#top" data-href="/calculators" onClick="{{go.tools}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.tools}}">Calculators</a>
 <a href="#top" data-href="/learn" onClick="{{go.blog}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.blog}}">Learn</a><a href="#top" data-href="/stories" onClick="{{go.stories}}" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: {{nav.stories}}">Stories</a>
@@ -107,7 +167,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 <div style="max-width: 1120px; margin: 0 auto">
 <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">What borrowing costs today</h2><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Latest US averages from the Federal Reserve, Freddie Mac and Bankrate.</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="bench" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <template data-sc="for" list="{{benchCards}}" as="b" hint-placeholder-count="6">
 <div class="lift" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{b.label}}</div>
@@ -143,7 +203,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 <span style="font-size: 13px; color: #8A847A">Updated {{rt.asOf}}</span>
 </div>
 <div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 1080px">
+<table class="rtab" style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 1080px">
 <thead><tr style="text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">
 <th style="padding: 14px 12px 14px 24px; font-weight: 400">Lender</th><th style="padding: 14px 10px; font-weight: 400">Loan</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">Rate</th><th style="padding: 14px 10px; font-weight: 400; text-align: right">APR</th><th style="padding: 14px 10px; font-weight: 400">Points and fees</th><th style="padding: 14px 10px; font-weight: 400">Based on</th><th style="padding: 14px 24px 14px 10px; font-weight: 400; text-align: right">Source</th>
 </tr></thead>
@@ -293,7 +353,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 <div style="padding: 28px 32px 32px; border-top: 1px solid #ECEAE3">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px"><div style="font-size: 18px; font-weight: 600; color: #26334B">Your savings against every loan type</div><div class="num" style="font-size: 14px; color: #5C6879">{{sv.head}}</div></div>
 <template data-sc="for" list="{{sv.rows}}" as="r" hint-placeholder-count="9">
-<button onClick="{{r.pick}}" style="display: grid; grid-template-columns: 180px 72px minmax(0, 1fr) 150px; gap: 16px; align-items: center; width: 100%; padding: 10px 8px; margin: 0 -8px; border: 0; border-radius: 10px; background: {{r.bg}}; font: inherit; cursor: pointer; text-align: left">
+<button class="brow" onClick="{{r.pick}}" style="display: grid; grid-template-columns: 180px 72px minmax(0, 1fr) 150px; gap: 16px; align-items: center; width: 100%; padding: 10px 8px; margin: 0 -8px; border: 0; border-radius: 10px; background: {{r.bg}}; font: inherit; cursor: pointer; text-align: left">
 <span style="font-size: 15px; font-weight: 500; color: #26334B">{{r.label}}</span>
 <span class="num" style="font-size: 14px; color: #5C6879">{{r.rate}}</span>
 <span style="height: 12px; background: #ECEAE3; border-radius: 6px; overflow: hidden"><span style="display: block; height: 100%; width: {{r.w}}; background: #2F6E49; border-radius: 6px"></span></span>
@@ -486,7 +546,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 </div>
 </template>
 <template data-sc="if" value="{{r.isLesson}}" hint-placeholder-val="{{ true }}">
-<a href="#top" data-href="{{r.href}}" onClick="{{r.open}}" style="display: grid; grid-template-columns: 28px 40px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border: 0; border-bottom: 1px solid #F1EFE9; padding: 16px 0">
+<a class="lrow4" href="#top" data-href="{{r.href}}" onClick="{{r.open}}" style="display: grid; grid-template-columns: 28px 40px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border: 0; border-bottom: 1px solid #F1EFE9; padding: 16px 0">
 <span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid #D7DDE6; background: {{r.markBg}}; color: {{r.markFg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center">{{r.mark}}</span>
 <span class="num" style="font-size: 14px; color: #8A847A">{{r.num}}</span>
 <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: #26334B">{{r.title}}</span><span style="font-size: 14px; line-height: 1.5; color: #5C6879">{{r.short}}</span></span>
@@ -625,7 +685,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 <button class="lift" onClick="{{t.open}}" style="text-align: left; font: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{t.cat}}</span>
 <span class="serif" style="font-size: 22px; line-height: 1.25; color: #26334B">{{t.title}}</span>
-<span style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; color: #5C6879; margin-top: auto; padding-top: 6px"><span class="num">{{t.before}}</span><span>→</span><span class="num" style="color: #26334B; font-weight: 600">{{t.after}}</span></span>
+<span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; color: #5C6879; margin-top: auto; padding-top: 6px"><span class="num">{{t.before}}</span><span>→</span><span class="num" style="color: #26334B; font-weight: 600">{{t.after}}</span></span>
 <span style="font-size: 15px; font-weight: 600; color: #2F6E49">{{t.result}}</span>
 </button>
 </template>
@@ -663,7 +723,7 @@ html.lr-anim section.rv.in{opacity:1;transform:none}
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A; margin-bottom: 12px">The options they weighed</div>
 <div style="border: 1px solid #ECEAE3; border-radius: 14px; overflow: hidden">
 <template data-sc="for" list="{{t.options}}" as="o" hint-placeholder-count="3">
-<div style="display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.8fr); gap: 16px; align-items: baseline; padding: 14px 18px; border-top: 1px solid #ECEAE3; background: {{o.bg}}; font-size: 15px; line-height: 1.45">
+<div class="opt" style="display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.8fr); gap: 16px; align-items: baseline; padding: 14px 18px; border-top: 1px solid #ECEAE3; background: {{o.bg}}; font-size: 15px; line-height: 1.45">
 <div style="color: #26334B; font-weight: 500">{{o.label}} <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9D7A33; font-weight: 600; margin-left: 6px">{{o.tag}}</span></div>
 <div class="num" style="color: #26334B; font-weight: 600">{{o.rate}}</div>
 <div class="num" style="color: #23201D">{{o.pay}}</div>
