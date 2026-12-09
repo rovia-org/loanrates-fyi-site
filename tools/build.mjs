@@ -34,6 +34,8 @@ const css = fs.readFileSync(cssPath, 'utf8').split('\n').filter((l) => {
 fs.writeFileSync(cssPath, css.replace(/^\/\*[\s\S]*?\*\/\s*/, ''));
 fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), path.join(out, 'js/preact.min.js'));
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
+// pdf.js reads uploaded loan documents in the visitor's browser (files are never sent anywhere).
+fs.cpSync(path.join(path.dirname(src), 'vendor/pdfjs'), path.join(out, 'js/pdfjs'), { recursive: true });
 fs.writeFileSync(path.join(out, 'js/site.js'), liveRates() + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n');
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };

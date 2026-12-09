@@ -346,18 +346,29 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <template data-sc="if" value="{{ck.isForm}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><template data-sc="for" list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></template></div>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
 
+<template data-sc="if" value="{{ck.showUpload}}" hint-placeholder-val="{{ true }}">
+<div onDragOver="{{ck.onDragOver}}" onDragLeave="{{ck.onDragLeave}}" onDrop="{{ck.onDrop}}" style="border: {{ck.dropBorder}}; background: #FBF8F1; border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div class="serif" style="font-size: 24px; line-height: 1.25; color: #26334B">Drag in your {{ck.docName}}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #5C6879; max-width: 520px">{{ck.docSub}} We read it right here in your browser. It never leaves your device.</div>
+<label for="ck-file" class="btn-gold" style="padding: 10px 22px; font-size: 15px; margin-top: 4px">Choose a PDF</label>
+<input id="ck-file" type="file" accept="application/pdf,.pdf" onChange="{{ck.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<template data-sc="if" value="{{ck.upMsg}}" hint-placeholder-val="{{ '' }}"><div role="status" style="font-size: 14px; line-height: 1.5; color: {{ck.upFg}}; max-width: 560px">{{ck.upMsg}}</div></template>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; color: #8A847A; font-size: 14px"><span class="rule"></span>or enter your numbers<span class="rule r"></span></div>
+</template>
 <template data-sc="if" value="{{ck.hasFields}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px">
 <template data-sc="for" list="{{ck.fields}}" as="fd" hint-placeholder-count="6">
 <div style="grid-column: {{fd.span}}">
 <label for="{{fd.id}}" class="lbl">{{fd.label}}</label>
-<template data-sc="if" value="{{fd.isSelect}}" hint-placeholder-val="{{ true }}"><select id="{{fd.id}}" class="field" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}"><option value="">Choose</option><template data-sc="for" list="{{fd.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.label}}</option></template></select></template>
-<template data-sc="if" value="{{fd.isInput}}" hint-placeholder-val="{{ false }}"><input id="{{fd.id}}" class="field num" type="text" inputmode="{{fd.mode}}" placeholder="{{fd.ph}}" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}"></template>
+<template data-sc="if" value="{{fd.isSelect}}" hint-placeholder-val="{{ true }}"><select id="{{fd.id}}" class="field" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}; background-color: {{fd.bg}}"><option value="">Choose</option><template data-sc="for" list="{{fd.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.label}}</option></template></select></template>
+<template data-sc="if" value="{{fd.isInput}}" hint-placeholder-val="{{ false }}"><input id="{{fd.id}}" class="field num" type="text" inputmode="{{fd.mode}}" placeholder="{{fd.ph}}" value="{{fd.val}}" onChange="{{fd.on}}" style="border-color: {{fd.b}}; background-color: {{fd.bg}}"></template>
 <template data-sc="if" value="{{fd.why}}" hint-placeholder-val="{{ '' }}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">{{fd.why}}</div></template>
 <div class="err">{{fd.err}}</div>
 </div>
@@ -371,6 +382,7 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #ECEAE3; font-size: 15px"><span style="color: #5C6879">{{r.k}}</span><span class="num" style="color: #26334B; font-weight: 500; text-align: right">{{r.v}}</span></div>
 </template>
 </div>
+<div><label for="ck-note" class="lbl">Anything else you'd like us to know? (optional)</label><textarea id="ck-note" class="field" rows="3" maxlength="1000" placeholder="For example: I'm refinancing soon, my lender quoted two options, or I'm a first-time buyer." value="{{ck.note}}" onChange="{{ck.onNote}}" style="resize: vertical; font: inherit; font-size: 15px"></textarea></div>
 <div><label for="ck-email" class="lbl">Email (optional)</label><input id="ck-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" value="{{ck.email}}" onChange="{{ck.onEmail}}" style="border-color: {{ck.emailB}}"><div style="font-size: 13px; line-height: 1.45; color: #8A847A; margin-top: 6px">Add it and we'll get in touch with options for a better rate. Leave it blank to stay anonymous.</div><div class="err">{{ck.emailErr}}</div></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #26334B; cursor: pointer"><input type="checkbox" checked="{{ck.consent}}" onChange="{{ck.onConsent}}" style="margin-top: 4px; accent-color: #26334B">Share my rate anonymously</label>
 <div class="err" style="margin-top: -14px">{{ck.consentErr}}</div>
