@@ -797,7 +797,7 @@ POSTS.concat(NEWL).forEach(function(l){ var add=MORE_FAQ[l.id]; if (!add || !l.b
 var CK_SLUG = {mortgage:'mortgage', auto:'auto-loan', personal:'personal-loan', margin:'margin-loan', credit:'portfolio-line-of-credit', heloc:'heloc'};
 // Where an uploaded loan document is saved when the visitor agrees: the company's Google Drive, through its Apps Script web app (tools/drive-upload.gs). Empty keeps every file on the visitor's device.
 var CK_DOC_URL = 'https://script.google.com/macros/s/AKfycbyC9pUC-XgGqDDFzrJ0qWjrCKfu-hevlhnaK2LJTl5IbwANXqrm-0o-GV9izp2vUCN7/exec';
-var CK_FILE = null;
+var CK_FILE = null; var CK_DOC_P = null;
 var CK_DOC = {mortgage:['Loan Estimate or Closing Disclosure','The PDF from your lender.'], auto:['car loan contract','The retail installment contract from the dealer, or your loan agreement.'], personal:['loan disclosure','The Truth in Lending disclosure or loan agreement.'], heloc:['HELOC agreement or statement','Your account agreement or a recent statement.'], margin:['brokerage statement','A recent monthly statement from your broker.'], credit:['line of credit statement','A recent statement for your portfolio line.']};
 function ckMoney(x){ if (x==null) return null; var v=parseFloat(String(x).replace(/[$,\s]/g,'')); return isFinite(v)?v:null; }
 function ckG(t,re){ var m=t.match(re); return m?m[1]:null; }
@@ -971,20 +971,23 @@ class Component extends DCLogic {
   }
   // check my rate
   var ckUp = s.ckUp||null;
+  // A kept upload (photo, or a PDF we could not fully read) stands in for the loan numbers: they become optional.
+  var ckHasDoc = !!(CK_DOC_URL && CK_FILE && ckUp && (ckUp.st==='kept' || ckUp.st==='ok'));
   var ckP = s.ckProd, ckDef = ckP ? CK_FORMS[ckP] : null, ckStep = s.ckStep||0, ckV = s.ckV||{}, ckTried = s.ckTried||{};
   self.__ckV = null;
   function ckSet(k){ return function(e){ var v=Object.assign({}, self.__ckV||self.state.ckV||{}); v[k]=e.target.value; self.__ckV=v; self.setState({ckV:v}); }; }
   function ckNum(v){ var x=parseFloat(String(v==null?'':v).replace(/[$,\s%]/g,'')); return isFinite(x)?x:NaN; }
   function ckShown(f){ return !f.show || f.show(ckV); }
-  function ckErr(f){ var v=ckV[f.k]; if (v==null || String(v).trim()===''){ return f.opt ? '' : (f.t==='s' ? 'Choose one.' : 'Enter a number.'); } if (f.t!=='s'){ var x=ckNum(v); if (isNaN(x) || x<0) return 'Enter a number.'; if (f.t==='d' && x>=40 && !f.big) return 'Enter a rate below 40%.'; } return ''; }
+  function ckErr(f){ var v=ckV[f.k]; if (v==null || String(v).trim()===''){ return (f.opt || (ckHasDoc && f.k.indexOf('ab_')!==0)) ? '' : (f.t==='s' ? 'Choose one.' : 'Enter a number.'); } if (f.t!=='s'){ var x=ckNum(v); if (isNaN(x) || x<0) return 'Enter a number.'; if (f.t==='d' && x>=40 && !f.big) return 'Enter a rate below 40%.'; } return ''; }
   function ckFieldList(step){ if (!ckDef) return []; if (step===1) return ckDef.fields.filter(ckShown); if (step===2) return ckDef.about.map(function(a){ return Object.assign({k:'ab_'+a[0]}, CK_ABOUT[a[0]], {why:a[1]}); }); return []; }
   var ckFields = ckFieldList(ckStep).map(function(f){ var err=ckTried[f.k]?ckErr(f):''; var o=(f.t==='s')?(typeof f.o==='function'?f.o():f.o).map(function(x){ return Array.isArray(x)?{v:x[0], label:x[1]}:{v:x, label:x}; }):[];
    var filled=!!(ckUp && ckUp.filled && ckUp.filled.indexOf(f.k)>=0 && !err);
    return {id:'ck-'+f.k, label:f.l, isSelect:f.t==='s', isInput:f.t!=='s', mode:f.t==='d'?'decimal':'numeric', ph:f.ph||'', val:ckV[f.k]==null?'':ckV[f.k], on:ckSet(f.k), opts:o, why:f.why||'', err:err, b:err?'#C98B7B':(filled?'#5E9A72':'#DCE4EF'), bg:filled?'#F3F8F4':'#FFFFFF', span: f.wide?'1 / -1':'auto'}; });
   function ckFmt(f, v){ if (v==null || String(v).trim()==='') return '—'; if (f.t==='s'){ var opts=(typeof f.o==='function'?f.o():f.o); var hit=opts.find(function(x){ return (Array.isArray(x)?String(x[0]):x)===String(v); }); return hit?(Array.isArray(hit)?hit[1]:hit):v; } var x=ckNum(v); if (/\(\$/.test(f.l)) return usd(x); if (/\(%/.test(f.l)) return x+'%'; return String(x); }
-  function ckRows(){ if (!ckDef) return []; var rows=[{k:'Loan', v:ckDef.label}]; ckFieldList(1).forEach(function(f){ rows.push({k:f.l.replace(/ \(.*\)$/,''), v:ckFmt(f, ckV[f.k])}); }); ckFieldList(2).forEach(function(f){ rows.push({k:f.l, v:ckFmt(f, ckV[f.k])}); }); return rows; }
+  function ckRows(){ if (!ckDef) return []; var rows=[{k:'Loan', v:ckDef.label}]; ckFieldList(1).forEach(function(f){ var e=ckV[f.k]==null || String(ckV[f.k]).trim()===''; rows.push({k:f.l.replace(/ \(.*\)$/,''), v:(e && ckHasDoc)?'In your document':ckFmt(f, ckV[f.k])}); }); ckFieldList(2).forEach(function(f){ rows.push({k:f.l, v:ckFmt(f, ckV[f.k])}); }); return rows; }
   var ckEmail = (s.ckEmail||'').trim(), ckEmailBad = ckEmail!=='' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ckEmail);
-  var ckShareOn = !!(CK_DOC_URL && CK_FILE && ckUp && s.ckShare!==false);
+  var ckDocNeeded = ckHasDoc && ckFieldList(1).some(function(f){ return !f.opt && (ckV[f.k]==null || String(ckV[f.k]).trim()===''); });
+  var ckShareOn = !!(CK_DOC_P && ckUp && ckUp.st!=='err');
   function ckSaveDoc(f){
    if (!f || !CK_DOC_URL) return Promise.resolve('');
    if (f.size > 10*1024*1024) return Promise.resolve('');
@@ -1001,13 +1004,13 @@ class Component extends DCLogic {
    if (ckEmailBad || !s.ckConsent){ self.setState({ckTried:t}); return; }
    var rows=ckRows(), st=ckV.ab_st ? ((ST.find(function(x){ return x[0]===ckV.ab_st; })||[0,ckV.ab_st])[1]) : '';
    var page=(typeof location!=='undefined'?location.href:'');
-   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':(ckUp&&ckUp.st==='kept'?'No, numbers typed in (document attached for review)':'No')),'','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
+   var msg=['loanrates.fyi rate check: '+ckDef.label,''].concat(rows.slice(1).map(function(r){ return r.k+': '+r.v; })).concat(['','Anything else they shared: '+(ckNote||'—'),'Filled from an uploaded document: '+((ckUp&&ckUp.st==='ok')?'Yes ('+ckUp.filled.length+' fields)':(ckUp&&ckUp.st==='kept'?(ckDocNeeded?'No, numbers skipped: read them from the attached document':'No, numbers typed in (document attached for review)'):'No')),'','Email: '+(ckEmail||'not given (anonymous)'),'Shared anonymously: Yes','Page: '+page]).join('\n');
    var live = typeof location!=='undefined' && /(^|\.)loanrates|vercel\.app$|^localhost$/.test(location.hostname);
    if (!live){ self.setState({ckStep:4, ckTried:t, sendErr:''}); return; }
    self.setState({sending:true, sendErr:'', ckTried:t});
-   var docF = (ckShareOn && CK_FILE) ? CK_FILE : null;
-   ckSaveDoc(docF).then(function(link){
-   if (docF) msg=msg.replace('\n\nEmail: ', '\nUploaded document: '+(link||'upload failed, ask the borrower for it')+'\n\nEmail: ');
+   var docP = ckShareOn ? CK_DOC_P : null;
+   (docP || Promise.resolve('')).then(function(link){
+   if (docP) msg=msg.replace('\n\nEmail: ', '\nUploaded document: '+(link||'upload failed, ask the borrower for it')+'\n\nEmail: ');
    // Same EmailJS service and template as the company's other contact forms.
    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
      service_id:'service_7zkod5r', template_id:'template_bri60vs', user_id:'IaFmI0mvchoLnhhaG',
@@ -1034,18 +1037,18 @@ class Component extends DCLogic {
   function ckUpload(file){ if (!file || !ckP) return; var prod=ckP;
    var isPdf=/pdf/i.test(file.type||'') || /\.pdf$/i.test(file.name||''), isImg=/^image\//i.test(file.type||'') || /\.(jpe?g|png|heic|heif|webp)$/i.test(file.name||'');
    // With Drive storage on, every PDF or photo is kept for the team to review, even when its numbers can't be read.
-   var keep=!!CK_DOC_URL, kept=' We\u2019ll keep the file with your details so our team can review it.';
+   var keep=!!CK_DOC_URL, kept=' We\u2019ve saved it for our team to review.';
    if (!isPdf && !(keep && isImg)){ self.setState({ckUp:{st:'err', msg: keep?'Please choose a PDF or a photo (JPG, PNG or HEIC).':'Please choose a PDF file.'}}); return; }
    if (keep && file.size > 10*1024*1024){ self.setState({ckUp:{st:'err', msg:'That file is over 10 MB. Please choose a smaller one.'}}); return; }
-   CK_FILE=file;
-   if (!isPdf){ self.setState({ckUp:{st:'kept', msg:'Got your photo.'+kept+' Fill in your numbers below.'}}); return; }
+   CK_FILE=file; CK_DOC_P = keep ? ckSaveDoc(file) : null;
+   if (!isPdf){ self.setState({ckUp:{st:'kept', msg:'Got your photo.'+kept+' You can continue now. Adding your numbers below is optional and gets you a faster answer.'}}); return; }
    self.setState({ckUp:{st:'reading', msg:'Reading your document\u2026'}});
-   var miss=function(m){ self.setState({ckUp: keep?{st:'kept', msg:'We couldn\u2019t read the numbers from this file.'+kept+' Fill in your numbers below.'}:{st:'err', msg:m}}); };
+   var miss=function(m){ self.setState({ckUp: keep?{st:'kept', msg:'We couldn\u2019t read the numbers from this file.'+kept+' You can continue now. Adding your numbers below is optional and gets you a faster answer.'}:{st:'err', msg:m}}); };
    ckReadPdf(file).then(function(t){ if (self.state.ckProd!==prod) return; var raw=CK_READ[prod](t);
      if (!raw){ miss('This doesn\u2019t look like a '+CK_DOC[prod][0]+'. Enter your numbers below instead.'); return; }
      var vals=ckFit(prod, raw), keys=Object.keys(vals); if (!keys.length){ miss('We couldn\u2019t find your loan numbers in this file. Enter them below instead.'); return; }
      var v=Object.assign({}, self.state.ckV||{}, vals); self.__ckV=v;
-     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(keep?'You choose at the end whether to send us a copy.':'Your name, address and account numbers were left out, and the file never left your device.')+' Check the green fields, then fill in the rest.'}}); })
+     self.setState({ckV:v, ckUp:{st:'ok', filled:keys, name:file.name, msg:'Filled '+keys.length+' field'+(keys.length>1?'s':'')+' from your document. '+(keep?'We\u2019ve saved a copy for our team to review.':'Your name, address and account numbers were left out, and the file never left your device.')+(keep?' Check the green fields. The rest are optional, since we have your document.':' Check the green fields, then fill in the rest.')}}); })
     .catch(function(){ if (self.state.ckProd!==prod) return; miss('We couldn\u2019t read this file. It may be a scan or password-protected. Enter your numbers below instead.'); });
   }
   var ckNote = (s.ckNote||'').trim().slice(0,1000);
@@ -1060,8 +1063,8 @@ class Component extends DCLogic {
    isPick: ckStep===0, isForm: ckStep>=1 && ckStep<=3, isDone: ckStep===4, step: ckStep,
    products: CK_PICK.map(function(p){ var on=(p[0]==='invest' && s.ckPick==='invest'); return {label:p[1], sub:p[2], on:on, bg:on?'#F5EEDC':'#FFFFFF', border:on?'#D7C397':'#DCE4EF', pick:function(){ if (p[0]==='invest') self.setState({ckPick:'invest'}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
    switchList: CK_PICK.map(function(p){ var on = p[0]===ckP || (p[0]==='invest' && (ckP==='margin'||ckP==='credit')); return {label:p[1], on:on, bg:on?'#26334B':'#FFFFFF', fg:on?'#FFFFFF':'#26334B', border:on?'#26334B':'#DCE4EF', pick:function(){ if (on) return; if (p[0]==='invest') self.setState({ckStep:0, ckPick:'invest', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); else self.setState({ckPick:p[0], ckProd:p[0], ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; }),
-   showUpload: ckStep===1 && !!ckP, accept: CK_DOC_URL?'application/pdf,.pdf,image/*,.heic,.heif':'application/pdf,.pdf', chooseLabel: CK_DOC_URL?'Choose a PDF or photo':'Choose a PDF', docPrivacy: CK_DOC_URL?'We read it in your browser to fill in the form. At the end you choose whether to send us a copy.':'We read it right here in your browser. It never leaves your device.',
-   showShare: !!(CK_DOC_URL && CK_FILE && ckUp), share: s.ckShare!==false, onShare: function(e){ self.setState({ckShare:e.target.checked}); }, fileName: CK_FILE?CK_FILE.name:'', docName: ckP?CK_DOC[ckP][0]:'', docSub: ckP?CK_DOC[ckP][1]:'',
+   showUpload: ckStep===1 && !!ckP, accept: CK_DOC_URL?'application/pdf,.pdf,image/*,.heic,.heif':'application/pdf,.pdf', chooseLabel: CK_DOC_URL?'Choose a PDF or photo':'Choose a PDF', docPrivacy: CK_DOC_URL?'When you add it, we save a copy in a private folder for our team to review your loan, and read it in your browser to fill in the form.':'We read it right here in your browser. It never leaves your device.',
+   showShare: false, docOnly: false, share: s.ckShare!==false, onShare: function(e){ self.setState({ckShare:e.target.checked}); }, fileName: CK_FILE?CK_FILE.name:'', docName: ckP?CK_DOC[ckP][0]:'', docSub: ckP?CK_DOC[ckP][1]:'',
    onFile: function(e){ var f=e.target.files&&e.target.files[0]; ckUpload(f); try { e.target.value=''; } catch(err){} },
    onDragOver: function(e){ e.preventDefault(); if (!s.ckHot) self.setState({ckHot:true}); }, onDragLeave: function(){ self.setState({ckHot:false}); },
    onDrop: function(e){ e.preventDefault(); self.setState({ckHot:false}); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; ckUpload(f); },
@@ -1075,10 +1078,10 @@ class Component extends DCLogic {
    consent: !!s.ckConsent, onConsent: function(e){ self.setState({ckConsent:e.target.checked}); }, consentErr: (ckTried.consent && !s.ckConsent)?'Tick this to share your rate.':'',
    back: function(){ if (ckStep>1) self.setState({ckStep:ckStep-1}); else self.setState({ckStep:0}); },
    next: ckNext, nextLabel: ckStep<3?'Continue':(s.sending?'Sending…':'Share my rate'), sendErr: s.sendErr||'',
-   doneTitle: ckContact ? 'Thanks. We\'ll be in touch with a better rate.' : 'Thanks. Your rate is in.',
-   doneSub: ckContact ? 'We\'ll look at your '+ckLower+' terms and email '+ckContact+' with options that could lower your rate.' : 'Your rate is shared anonymously. Leave your email below if you\'d like us to look for a better rate.',
+   doneTitle: ckContact ? 'Thanks. We\'ll be in touch with a better rate.' : (ckDocNeeded ? 'Thanks. We have your document.' : 'Thanks. Your rate is in.'),
+   doneSub: ckContact ? (ckDocNeeded?'Our team will read your document and email ':'We\'ll look at your '+ckLower+' terms and email ')+ckContact+' with options that could lower your rate.' : ckDocNeeded ? 'We have your document. Leave your email below so our team can send you what they find.' : 'Your rate is shared anonymously. Leave your email below if you\'d like us to look for a better rate.',
    hasContact: !!ckContact, needContact: !ckContact, prodLower: ckLower,
-   nextSteps: [ 'We compare your terms with published lender rates and national averages.', 'We email you the options that could lower your rate, and what each would save.', 'You decide. There\'s no obligation, and we never share your details without asking.' ].map(function(t,i){ return {i:i+1, t:t}; }),
+   nextSteps: [ (ckDocNeeded?'We read your loan terms from your document and compare them':'We compare your terms')+' with published lender rates and national averages.', 'We email you the options that could lower your rate, and what each would save.', 'You decide. There\'s no obligation, and we never share your details without asking.' ].map(function(t,i){ return {i:i+1, t:t}; }),
    follow: s.ckFollow||'', onFollow: function(e){ self.setState({ckFollow:e.target.value}); }, sendFollow: ckSendFollow, followLabel: s.sending?'Sending…':'Get in touch',
    followErr: s.ckFollowTried && ckFollowBad ? 'Enter a valid email.' : (s.ckFollowErr||''), followB: (s.ckFollowTried && ckFollowBad)?'#C98B7B':'#DCE4EF',
    hasCmp: !!ckCmp, cmpVerdict: ckCmp?ckCmp.verdict:'', cmpFg: ckCmp?ckCmp.fg:'#5C6879', cmpTxt: ckCmp?ckCmp.txt:'', cmpSrc: ckCmp?ckCmp.src:'', needle: ckCmp?ckCmp.needle:0,
