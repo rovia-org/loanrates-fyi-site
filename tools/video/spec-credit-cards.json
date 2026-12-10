@@ -33,13 +33,17 @@
     {
      "l": "Minimum payments only",
      "v": "18 years",
-     "s": "$9,674 in interest"
+     "s": "$9,674 in interest",
+     "at": "Pay only",
+     "n": 9674
     },
     {
      "hi": 1,
      "l": "A fixed $250 a month",
      "v": "33 months",
-     "s": "$2,027 in interest"
+     "s": "$2,027 in interest",
+     "at": "A fixed",
+     "n": 2027
     }
    ],
    "src": "Our calculation. Minimum = 1% of balance plus interest, or $35"
@@ -50,20 +54,24 @@
    "rows": [
     {
      "l": "Balance moved",
-     "v": "$6,000"
+     "v": "$6,000",
+     "at": "Move"
     },
     {
      "l": "3% transfer fee",
-     "v": "$180"
+     "v": "$180",
+     "at": "3"
     },
     {
      "l": "Pay each month",
-     "v": "$344"
+     "v": "$344",
+     "at": "Pay"
     },
     {
      "l": "Interest",
      "v": "$0",
-     "g": 1
+     "g": 1,
+     "at": "no interest"
     }
    ],
    "src": "Worked example from the guide. Fees are usually 3% to 5%"
@@ -81,17 +89,22 @@
     {
      "l": "Average card APR",
      "v": "22.36%",
-     "s": "Federal Reserve, Sep 2026"
+     "s": "Federal Reserve, Sep 2026",
+     "at": "Too big",
+     "n": 22.36
     },
     {
      "hi": 1,
      "l": "Average personal loan",
      "v": "12.41%",
-     "s": "Bankrate, early Dec 2026"
+     "s": "Bankrate, early Dec 2026",
+     "at": "Look",
+     "n": 12.41
     }
    ],
    "sub": "Or a nonprofit debt management plan.",
-   "vert": {}
+   "vert": {},
+   "subAt": "or a"
   },
   {
    "at": "Read the full",
