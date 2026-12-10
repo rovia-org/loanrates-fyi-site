@@ -39,7 +39,7 @@ export function loadPosts() {
 }
 
 const header = () => `<header class="hd"><div class="wrap">
- <a href="/" class="logo">loanrates<span>.fyi</span></a>
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
  <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
  <a href="/check" class="btn-gold">Check my rate</a>
 </div></header>`;
@@ -76,7 +76,10 @@ ${gtm}
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/og/blog.png">${extra}
 <meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
@@ -86,7 +89,7 @@ ${fs.readFileSync(path.join(root, 'source/blog/blog.css'), 'utf8')}
 </style>
 </head>`;
 
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/favicon.svg' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png' };
 const AUTHOR = { '@type': 'Person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/blog', image: SITE + AUTHOR_PHOTO };
 const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
 

@@ -27,7 +27,10 @@
 <meta name="twitter:description" content="Are you overpaying on your loan? Add your mortgage, auto, personal, HELOC or margin loan terms and see how they compare.">
 <meta name="twitter:image" content="https://loanrates.fyi/og/check.png">
 <meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loanrates.fyi/check","url":"https://loanrates.fyi/check","name":"Check my rate | loanrates.fyi","description":"Are you overpaying on your loan? Add your mortgage, auto, personal, HELOC or margin loan terms and see how they compare.","isPartOf":{"@id":"https://loanrates.fyi/#site"},"inLanguage":"en-US"}]}</script>
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
@@ -81,6 +84,7 @@ img,video,iframe{max-width:100%}
 [style*="font-size: 72px"]{font-size:56px !important}
 [style*="font-size: 64px"]{font-size:52px !important}
 }
+@media (max-width:480px){header img[alt="loanrates.fyi"]{height:28px !important}header>div{gap:10px !important}}
 @media (max-width:760px){
 section{padding-left:16px !important;padding-right:16px !important;padding-top:48px !important;padding-bottom:48px !important}
 section#top{padding-top:40px !important}
@@ -205,7 +209,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <header class="{{hdCls}}" style="position: relative; z-index: 20; background: #FAF9F6; border-bottom: 1px solid #ECEAE3">
 <div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
 <a href="#top" data-href="/" onClick="{{go.home}}" style="display: flex; align-items: center; gap: 12px">
-<span style="font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span>
+<img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display: block; height: 36px; width: auto">
 
 </a>
 <nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center">
@@ -245,7 +249,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </template>
 </div>
 <div class="hcbox" style="width: 100%; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 24px; box-shadow: 0 18px 40px -24px rgba(38,51,75,0.35); overflow: hidden; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #EEF1F5; background: #FBFAF7"><span style="width: 32px; height: 32px; border-radius: 50%; background: #26334B; color: #E5D5AE; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">%</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 600; color: #26334B">loanrates.fyi</span><span style="font-size: 12px; color: #2F6E49">Rate check · free</span></span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #EEF1F5; background: #FBFAF7"><img src="/ds/brand/assets/loanrates-symbol.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 600; color: #26334B">loanrates.fyi</span><span style="font-size: 12px; color: #2F6E49">Rate check · free</span></span></div>
 <div style="padding: 18px; min-height: 236px; display: flex; flex-direction: column; gap: 10px; background: #FAF9F6">
 <template data-sc="for" list="{{hc.items}}" as="c" hint-placeholder-count="1">
 <template data-sc="if" value="{{c.on}}" hint-placeholder-val="{{ true }}">
@@ -915,7 +919,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 
 <footer style="border-top: 1px solid #ECEAE3; padding: 40px 24px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
-<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: #26334B">loanrates<span style="color: #9D7A33">.fyi</span></span><span>United States only</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
 <div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
