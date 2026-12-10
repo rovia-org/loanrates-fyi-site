@@ -23,7 +23,7 @@ body = body.replace('<helmet>' + helmet + '</helmet>', '');
 body = body.replace(/<sc-(if|for)\b/g, '<template data-sc="$1"').replace(/<\/sc-(if|for)>/g, '</template>');
 body = body.replace(/(src|href)="\.\/ds\//g, '$1="/ds/');
 // Canvas uploads (/_blob/<id>) map to files kept in source/ds/rovia/assets.
-const BLOBS = { 'a2d92511ad822fdfde887418c1a75226': '/ds/brand/assets/shivang-badaya.jpg' };
+const BLOBS = { 'a2d92511ad822fdfde887418c1a75226': '/ds/brand/assets/shivang-badaya.jpg', 'cb1e5d212220891da6bcf4ba962191e3': '/ds/brand/assets/loanrates-logo.svg', '156e79657fffcddb8c1053b2dc8d7bd4': '/ds/brand/assets/loanrates-symbol.svg' };
 const unblob = (t) => t.replace(/\/_blob\/([0-9a-f]+)/g, (x, id) => BLOBS[id] || x);
 body = unblob(body);
 const m = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(html);
@@ -48,7 +48,7 @@ const LIVE = liveRates();
 fs.writeFileSync(path.join(out, 'js/site.js'), LIVE + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n' + (LIVE ? LIVE_LOADER : ''));
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/favicon.svg' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png' };
 const AUTHOR = { '@type': 'Person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/learn' };
 function ldFor(p) {
   const g = [];
@@ -100,7 +100,10 @@ ${gtmHead()}
 <meta name="twitter:description" content="${esc(p.desc)}">
 <meta name="twitter:image" content="${SITE}/og/${p.og || p.key}.png">
 <meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">${ldFor(p)}</script>
 <link rel="preload" href="/ds/rovia/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/rovia/colors_and_type.css">
@@ -130,10 +133,10 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...PAGES, ...SUB].map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${iso(p.upd) || today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-fs.writeFileSync(path.join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#26334B"/><text x="16" y="22" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#E5D5AE">lr</text></svg>\n');
+for (const f of fs.readdirSync(path.join(path.dirname(src), 'brand-root'))) fs.copyFileSync(path.join(path.dirname(src), 'brand-root', f), path.join(out, f));
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!api/|js/|ds/|og/|favicon|sitemap|robots).*)', destination: '/' }],
+  rewrites: [{ source: '/((?!api/|js/|ds/|og/|favicon|apple-touch-icon|icon-|site\.webmanifest|sitemap|robots).*)', destination: '/' }],
   headers: [
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
   ]
