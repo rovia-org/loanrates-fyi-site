@@ -1,0 +1,86 @@
+{
+ "tag": "TLDR · Auto loans",
+ "narration": "The average new-car loan is now nearly forty-four thousand dollars, at six point three six percent, with a seven hundred seventy-three dollar monthly payment. Used-car loans average eleven point one six percent. Your credit score moves the rate more than anything. On the average new-car loan, deep subprime borrowers pay about nineteen thousand dollars more in interest than super prime borrowers. So get pre-approved by a credit union or bank before you visit the dealer. Then let the dealer try to beat it. Watch the term. Longer loans lower the payment but raise the total cost. A quarter of new-car loans now run eighty-four months or more. Negotiate the price, your trade-in and the financing separately, and say no to add-ons you didn't ask for. And for new US-assembled cars, you may be able to deduct up to ten thousand dollars a year of loan interest, through 2028. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "The average",
+   "kick": "Average new-car loan, Q3 2026",
+   "rows": [
+    {
+     "l": "Amount",
+     "v": "$43,898"
+    },
+    {
+     "l": "Rate",
+     "v": "6.36%"
+    },
+    {
+     "l": "Monthly payment",
+     "v": "$773"
+    },
+    {
+     "l": "Used-car rate",
+     "v": "11.16%",
+     "g": 1
+    }
+   ],
+   "src": "Source: Experian, State of the Automotive Finance Market, Q3 2026"
+  },
+  {
+   "at": "Your credit",
+   "kick": "Deep subprime vs super prime, average new-car loan",
+   "big": "+$19,000",
+   "sub": "more in interest for the lowest credit tier"
+  },
+  {
+   "at": "So get",
+   "kick": "Before you go to the dealer",
+   "head": "Get pre-approved<br>first",
+   "sub": "By a credit union or bank. Then let the dealer try to beat it."
+  },
+  {
+   "at": "Watch the",
+   "kick": "New-car loans",
+   "big": "1 <em>in</em> 4",
+   "sub": "now run 84 months or more. Lower payment, higher total cost."
+  },
+  {
+   "at": "Negotiate",
+   "kick": "Three separate deals",
+   "rows": [
+    {
+     "l": "Price of the car",
+     "v": "1"
+    },
+    {
+     "l": "Your trade-in",
+     "v": "2"
+    },
+    {
+     "l": "The financing",
+     "v": "3"
+    }
+   ],
+   "sub": "And say no to add-ons you didn't ask for."
+  },
+  {
+   "at": "And for",
+   "kick": "New, US-assembled cars",
+   "big": "$10,000<em>/yr</em>",
+   "sub": "of loan interest may be deductible, through 2028"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "auto-loans",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

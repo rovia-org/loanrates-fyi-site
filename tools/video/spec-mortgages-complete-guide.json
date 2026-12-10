@@ -1,0 +1,114 @@
+{
+ "tag": "TLDR · Mortgages",
+ "narration": "A mortgage is the biggest loan most people ever take. Here's the whole guide, fast. Most buyers pick from five types: conventional, FHA, VA, USDA and jumbo. In 2027, a conventional loan goes up to eight hundred fifty-five thousand, four hundred dollars in most of the country. Above that, it's a jumbo loan, with stricter rules. Short on savings? FHA takes three and a half percent down with a 580 score. VA and USDA loans can be zero down. Your payment is more than principal and interest. Taxes, insurance and mortgage insurance can add hundreds a month. The biggest lever on your rate is your credit score. On a three hundred fifty thousand dollar loan, a 620 score costs about a hundred ninety-two dollars a month more than a 760. The second is shopping. Get Loan Estimates from at least three lenders on the same day. Freddie Mac found four or more quotes saved about twelve hundred dollars a year. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "A mortgage",
+   "kick": "Mortgages, the short version",
+   "head": "The biggest loan<br>most people <em style=\"font-style:normal;color:#9D7A33\">ever take</em>",
+   "sub": "Here's the whole guide, fast."
+  },
+  {
+   "at": "Most buyers",
+   "kick": "Five main types",
+   "rows": [
+    {
+     "l": "Conventional",
+     "v": "620+"
+    },
+    {
+     "l": "FHA",
+     "v": "580+"
+    },
+    {
+     "l": "VA",
+     "v": "0% down"
+    },
+    {
+     "l": "USDA",
+     "v": "0% down"
+    },
+    {
+     "l": "Jumbo",
+     "v": "700+"
+    }
+   ],
+   "src": "Typical credit score or down payment. FHFA, HUD, VA, USDA, Dec 2026"
+  },
+  {
+   "at": "In 2027",
+   "kick": "Conforming loan limit, 2027",
+   "big": "$855,400",
+   "sub": "in most counties. Above it, a jumbo loan with stricter rules.",
+   "src": "Source: FHFA, November 24, 2026"
+  },
+  {
+   "at": "Short on",
+   "kick": "Lowest down payments",
+   "cmp": [
+    {
+     "l": "FHA, with a 580+ score",
+     "v": "3.5%",
+     "s": "down"
+    },
+    {
+     "hi": 1,
+     "l": "VA and USDA",
+     "v": "0%",
+     "s": "down"
+    }
+   ],
+   "src": "Sources: HUD, VA, USDA"
+  },
+  {
+   "at": "Your payment",
+   "kick": "Your real monthly payment",
+   "rows": [
+    {
+     "l": "Principal and interest",
+     "v": "P&I"
+    },
+    {
+     "l": "Property taxes",
+     "v": "+"
+    },
+    {
+     "l": "Homeowners insurance",
+     "v": "+"
+    },
+    {
+     "l": "Mortgage insurance",
+     "v": "+"
+    }
+   ],
+   "sub": "Can add hundreds of dollars a month."
+  },
+  {
+   "at": "The biggest",
+   "kick": "$350,000 loan: 620 vs 760 credit score",
+   "big": "+$192<em>/mo</em>",
+   "sub": "what a 620 score costs over a 760",
+   "src": "Our calculation, from the guide"
+  },
+  {
+   "at": "The second",
+   "kick": "Shop at least three lenders",
+   "big": "~$1,200<em>/yr</em>",
+   "sub": "saved by borrowers who got four or more quotes",
+   "src": "Source: Freddie Mac"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "mortgages-complete-guide",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

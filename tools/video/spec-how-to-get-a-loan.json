@@ -1,0 +1,71 @@
+{
+ "tag": "TLDR · How to get a loan",
+ "narration": "Here's how to get a loan without overpaying, in six steps. One. Start with the purpose. The cheapest loan is the one built for what you're buying: a mortgage for a home, an auto loan for a car. Two. Check your credit reports and your debt-to-income ratio before any lender does. Three. Pre-qualify with soft credit checks. Then do your formal applications within about two weeks, so they count as one inquiry. Four. Compare offers on APR and total cost, not the monthly payment. Five. If you're denied, the lender must tell you why. Fix that before applying again. Six. Read the final paperwork against the offer you accepted. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Here's how",
+   "kick": "How to get a loan",
+   "head": "Six steps to<br><em style=\"font-style:normal;color:#9D7A33\">not overpaying</em>"
+  },
+  {
+   "at": "One",
+   "kick": "Step 1",
+   "head": "Match the loan<br>to the purpose",
+   "sub": "A mortgage for a home, an auto loan for a car. Not a credit card for either."
+  },
+  {
+   "at": "Two",
+   "kick": "Step 2",
+   "head": "Check your credit<br>and your DTI",
+   "sub": "Before any lender does. Small fixes can move your rate tier."
+  },
+  {
+   "at": "Three",
+   "kick": "Step 3",
+   "big": "~2 <em>weeks</em>",
+   "sub": "Pre-qualify with soft checks, then apply within about two weeks so it counts as one inquiry."
+  },
+  {
+   "at": "Four",
+   "kick": "Step 4",
+   "cmp": [
+    {
+     "l": "Compare",
+     "v": "APR",
+     "s": "and total cost"
+    },
+    {
+     "hi": 1,
+     "l": "Not",
+     "v": "Payment",
+     "s": "the monthly number alone"
+    }
+   ]
+  },
+  {
+   "at": "Five",
+   "kick": "Step 5",
+   "head": "Denied?<br>Ask why.",
+   "sub": "The lender must tell you. Fix it before applying again."
+  },
+  {
+   "at": "Six",
+   "kick": "Step 6",
+   "head": "Check the final<br>paperwork",
+   "sub": "Against the offer you accepted."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "how-to-get-a-loan",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

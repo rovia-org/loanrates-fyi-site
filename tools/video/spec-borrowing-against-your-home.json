@@ -1,0 +1,90 @@
+{
+ "tag": "TLDR · Home equity",
+ "narration": "Your home equity is its value, minus what you owe. Most lenders let you borrow until your total mortgage debt reaches about eighty to eighty-five percent of the home's value. On a four hundred fifty thousand dollar home with two hundred fifty thousand owed, that's up to about a hundred thirty-two thousand dollars. A HELOC is a revolving line with a variable rate. A home equity loan is a lump sum, with a fixed rate and payment. If your first mortgage rate is low, either one usually beats a cash-out refinance, because it leaves the cheap mortgage alone. HELOC rates follow prime, which rose to seven point two five percent on December ninth. And payments can jump when the interest-only draw period ends. Interest is deductible only if the money buys, builds or substantially improves the home. Miss payments, and you can lose your home. Use equity for things that build value, not everyday spending. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Your home",
+   "kick": "Home equity borrowing",
+   "head": "Borrow up to<br><em style=\"font-style:normal;color:#9D7A33\">80–85%</em> of value",
+   "sub": "minus what you still owe"
+  },
+  {
+   "at": "On a",
+   "kick": "Worked example",
+   "rows": [
+    {
+     "l": "Home value",
+     "v": "$450,000"
+    },
+    {
+     "l": "85% limit",
+     "v": "$382,500"
+    },
+    {
+     "l": "Mortgage owed",
+     "v": "−$250,000"
+    },
+    {
+     "l": "Available",
+     "v": "$132,500",
+     "g": 1
+    }
+   ]
+  },
+  {
+   "at": "A HELOC",
+   "kick": "Two ways to borrow",
+   "cmp": [
+    {
+     "l": "HELOC",
+     "v": "Variable",
+     "s": "A revolving line you draw as needed"
+    },
+    {
+     "hi": 1,
+     "l": "Home equity loan",
+     "v": "Fixed",
+     "s": "A lump sum with a fixed payment"
+    }
+   ]
+  },
+  {
+   "at": "If your",
+   "kick": "Got a low mortgage rate?",
+   "head": "Keep it.",
+   "sub": "A HELOC or home equity loan usually beats a cash-out refinance."
+  },
+  {
+   "at": "HELOC rates",
+   "kick": "Prime rate after the Fed's Dec 9, 2026 increase",
+   "big": "7.25<em>%</em>",
+   "sub": "HELOC rates follow it. Payments can jump when the draw period ends."
+  },
+  {
+   "at": "Interest is",
+   "kick": "Tax rule",
+   "head": "Deductible only<br>for the home",
+   "sub": "Buy, build or substantially improve it, and only if you itemize.",
+   "src": "Source: IRS"
+  },
+  {
+   "at": "Miss payments",
+   "kick": "The risk",
+   "head": "Your home is<br>the collateral",
+   "sub": "Use equity for things that build value, not everyday spending."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "borrowing-against-your-home",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "tag": "TLDR · Borrowing against investments",
+ "narration": "Need cash but don't want to sell your stocks? You can borrow against them. Borrowing can defer capital gains tax, and your money stays invested. But margin rates vary hugely. On a hundred thousand dollars, five big brokers charged from four point seven five percent to ten point seven five percent. That's six thousand dollars a year of difference. Bank lines of credit against your portfolio are often cheaper, but you can't use them to buy more securities. Box spreads, an options trade that works like a loan, can price close to Treasury yields. Cheap, but technical. The big risk is a margin call. Borrow twenty percent of your portfolio, and it takes a seventy-one percent fall to trigger one. Borrow forty percent, just forty-three. Four-oh-one-k loans are easy, but you lose growth, and they can turn taxable if you leave your job. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Need cash",
+   "kick": "Borrowing against investments",
+   "head": "Borrow against<br>your stocks, <em style=\"font-style:normal;color:#9D7A33\">don't sell</em>"
+  },
+  {
+   "at": "Borrowing can",
+   "kick": "Why borrow instead of selling",
+   "rows": [
+    {
+     "l": "Capital gains tax now",
+     "v": "$0"
+    },
+    {
+     "l": "Your investments",
+     "v": "stay invested",
+     "g": 1
+    }
+   ]
+  },
+  {
+   "at": "But margin",
+   "kick": "Margin rate on $100,000, five large brokers",
+   "cmp": [
+    {
+     "l": "Cheapest",
+     "v": "4.75%",
+     "s": "$4,750 a year"
+    },
+    {
+     "hi": 1,
+     "l": "Most expensive",
+     "v": "10.75%",
+     "s": "$10,750 a year"
+    }
+   ],
+   "src": "Published rates checked Dec 8 to 9, 2026. Rates are variable"
+  },
+  {
+   "at": "Bank lines",
+   "kick": "Securities-based lines of credit",
+   "head": "Often cheaper<br>than margin",
+   "sub": "But you can't use the money to buy more securities."
+  },
+  {
+   "at": "Box spreads",
+   "kick": "Box spreads",
+   "head": "≈ Treasury<br>yields",
+   "sub": "An options trade that works like a loan. Cheap, but technical."
+  },
+  {
+   "at": "The big",
+   "kick": "Market fall that triggers a margin call",
+   "rows": [
+    {
+     "l": "Borrow 20% of portfolio",
+     "v": "−71%"
+    },
+    {
+     "l": "Borrow 40% of portfolio",
+     "v": "−43%",
+     "g": 1
+    }
+   ],
+   "src": "Our calculation, 30% maintenance requirement"
+  },
+  {
+   "at": "Four",
+   "kick": "401(k) loans",
+   "head": "Easy, but<br>not free",
+   "sub": "You lose growth, and they can turn taxable if you leave your job."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "borrowing-against-investments",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}
