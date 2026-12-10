@@ -1928,7 +1928,7 @@ var LR_ROUTES = {
  // every addressable page, for the static build (one HTML file each, with its own title and description)
  all: function(){ var out=[];
   function clip(t,n){ t=String(t||'').replace(/\s+/g,' ').trim(); if (t.length<=n) return t; var parts=(t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).map(function(x){ return x.trim(); }), o=''; for (var i=0;i<parts.length;i++){ if ((o+' '+parts[i]).trim().length>n) break; o=(o+' '+parts[i]).trim(); } if (o.length>=80) return o; var c=t.slice(0,n-1); return c.slice(0,c.lastIndexOf(' '))+'…'; }
-  function ttl(t){ var f=t+' | '+LR_SITE; return f.length<=65 ? f : t; }
+  function ttl(t){ var f=t+' | '+LR_SITE; return f.length<=60 ? f : t; }
   function faqOf(l){ var on=false, qa=[]; (l.body||[]).forEach(function(b){ if (b[0]==='h'){ on=/frequently asked/i.test(b[1]); return; } if (!on || b[0]!=='p') return; var i=b[1].indexOf('? '); if (i>0 && i<220) qa.push([b[1].slice(0,i+1), b[1].slice(i+2)]); }); return qa; }
   CALC_PAGES.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', kind:'calc', name:c[2], title:ttl(c[2]), desc:clip(c[3],158), crumbs:[['Calculators','/calculators'],[c[2],'/calculators/'+c[1]]]}); });
   LR_LESSONS.forEach(function(l){ var m=MODULES.find(function(x){ return x[0]===l.mod; }); out.push({path:'/learn/'+LR_SLUG[l.id], og:'blog', kind:'lesson', name:l.title, title:ttl(l.title), desc:clip(l.short||l.dek,158), pub:l.pub, upd:l.upd, faq:faqOf(l), module:m?m[1]:'', crumbs:[['Borrowing 101','/learn'],[l.title,'/learn/'+LR_SLUG[l.id]]]}); });

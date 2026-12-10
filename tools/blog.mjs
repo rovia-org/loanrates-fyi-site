@@ -118,7 +118,7 @@ function postPage(p, posts, gtm) {
   // Links to guides that aren't published yet become plain text, so no page links to a 404.
   const have = new Set(posts.map((x) => x.slug));
   const body = p.body.replace(/<a href="\/blog\/([a-z0-9-]+)(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, s, h, t) => have.has(s) ? m : t);
-  return `${head({ title: p.seo || p.title + ' | loanrates.fyi', desc: p.desc, url, type: 'article', ld, gtm: gtm[0],
+  return `${head({ title: p.seo || p.title + ' | loanrates.fyi', desc: p.meta || p.desc, url, type: 'article', ld, gtm: gtm[0],
     extra: `\n<meta property="article:published_time" content="${p.pub}">\n<meta property="article:modified_time" content="${p.upd || p.pub}">\n<meta property="article:author" content="Shivang Badaya">\n<meta property="article:section" content="${esc(cat[1])}">` })}
 <body>
 ${gtm[1]}
@@ -162,7 +162,7 @@ document.querySelectorAll('.toc-m a').forEach(function(x){x.addEventListener('cl
 
 function indexPage(posts, gtm) {
   const url = SITE + '/blog';
-  const desc = 'Complete, plain-English guides to every kind of US loan and everything around borrowing: mortgages, auto, personal and student loans, credit, costs and your rights.';
+  const desc = 'Plain-English guides to every kind of US loan: mortgages, car, personal and student loans, credit cards, credit scores, costs and your rights.';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': url, url, name: 'Blog', description: desc, isPartOf: { '@id': SITE + '/#site' }, inLanguage: 'en-US',
       mainEntity: { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/blog/' + p.slug, name: p.title })) } },
