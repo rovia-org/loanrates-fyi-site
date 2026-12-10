@@ -127,3 +127,4 @@ article.prose{font-size:18px;line-height:1.7;color:#2E3A52;max-width:720px}
  .pc{grid-template-columns:minmax(0,1fr)}
  .stack i{font-size:10.5px}
 }
+.flow li,.flow li>*{min-width:0;overflow-wrap:anywhere}
