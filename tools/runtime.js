@@ -170,21 +170,26 @@
       sel.value = HQ_MAP[i]; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
     }, 400);
   }
-  // Hero chat: steps through the questions until the visitor taps or touches it.
-  var hcTimer = null;
+  // Hero chat: steps through the questions on its own, like a slideshow. A tap on a question pauses it
+  // for a while so the visitor can read, then it carries on. Scrolling past it never stops it.
+  var hcTimer = null, hcNext = 0;
   function heroChat() {
-    if (hcTimer || FX_OFF) return;
+    if (hcTimer) return;
+    hcNext = Date.now() + 6500;
     hcTimer = setInterval(function () {
       var box = document.querySelector('.hc'); if (!box || document.hidden) return;
-      if (!box.__wired) { box.__wired = true; ['pointerdown', 'keydown', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function (e) { if (e.isTrusted) box.__touched = true; }); }); }
-      if (box.__touched) return;
+      if (!box.__wired) { box.__wired = true;
+        box.addEventListener('click', function (e) { if (e.isTrusted) hcNext = Date.now() + 15000; });
+        box.addEventListener('focusin', function (e) { if (e.target && e.target.tagName === 'A') hcNext = Date.now() + 15000; }); }
+      if (Date.now() < hcNext) return;
       var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       var cs = box.querySelectorAll('.hcchip'), i = 0;
       for (var k = 0; k < cs.length; k++) if (cs[k].getAttribute('aria-pressed') === 'true') i = k;
       var nx = cs[(i + 1) % cs.length]; if (!nx) return;
+      hcNext = Date.now() + 6500;
       nx.click();
-      var row = nx.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, nx.offsetLeft - 24), behavior: 'smooth' });
-    }, 7000);
+      var row = nx.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, nx.offsetLeft - (row.clientWidth - nx.offsetWidth) / 2), behavior: 'smooth' });
+    }, 250);
   }
   var scrollOn = false;
   function fx() {
