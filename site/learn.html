@@ -31,7 +31,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loanrates.fyi/learn","url":"https://loanrates.fyi/learn","name":"Borrowing 101 | loanrates.fyi","description":"Borrowing 101: a free course on loan rates, APR, credit scores, refinancing and home equity, in 22 short lessons.","isPartOf":{"@id":"https://loanrates.fyi/#site"},"inLanguage":"en-US"},{"@type":"Course","name":"Borrowing 101","description":"Borrowing 101: a free course on loan rates, APR, credit scores, refinancing and home equity, in 22 short lessons.","provider":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/","logo":"https://loanrates.fyi/icon-512.png"},"url":"https://loanrates.fyi/learn","isAccessibleForFree":true,"inLanguage":"en-US"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loanrates.fyi/learn","url":"https://loanrates.fyi/learn","name":"Borrowing 101 | loanrates.fyi","description":"Borrowing 101: a free course on loan rates, APR, credit scores, refinancing and home equity, in 22 short lessons.","isPartOf":{"@id":"https://loanrates.fyi/#site"},"inLanguage":"en-US"},{"@type":"Course","name":"Borrowing 101","description":"Borrowing 101: a free course on loan rates, APR, credit scores, refinancing and home equity, in 22 short lessons.","provider":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/","logo":"https://loanrates.fyi/icon-512.png","description":"Free US loan rate comparisons, public borrowing data and plain-English guides. Not a lender."},"url":"https://loanrates.fyi/learn","isAccessibleForFree":true,"inLanguage":"en-US"}]}</script>
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
 <style>
@@ -90,7 +90,7 @@ section{padding-left:16px !important;padding-right:16px !important;padding-top:4
 section#top{padding-top:40px !important}
 [style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
 [style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
 [style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
 [style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
 [style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
@@ -171,7 +171,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
 }
 @media (max-width:400px){
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
 }
 
 .slide{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#ECE6D6;outline:none;margin:6px 0}
@@ -201,7 +201,458 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div id="root"></div>
+<div id="root">
+
+<div style="font-family: TWKLausanne, Arial, sans-serif; color: rgb(35, 32, 29); background: rgb(250, 249, 246); min-height: 100vh;">
+
+<header class="hd" style="position: relative; z-index: 20; background: rgb(250, 249, 246); border-bottom: 1px solid rgb(236, 234, 227);">
+<div style="max-width: 1120px; margin: 0px auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+<a href="/" style="display: flex; align-items: center; gap: 12px;">
+<img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display: block; height: 36px; width: auto;">
+
+</a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center;">
+<button aria-expanded="false" style="background: none; border: 0px; padding: 10px 12px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75); cursor: pointer; display: flex; align-items: center; gap: 6px;">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
+<a href="/calculators" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Calculators</a>
+<a href="/learn" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(157, 122, 51);">Learn</a><a href="/blog" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Blog</a><a href="/stories" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Stories</a>
+
+</nav>
+<a href="/check" class="btn-gold" style="padding: 10px 22px; font-size: 16px;">Check my rate</a>
+<button class="mbtn" aria-expanded="false" aria-label="Menu" style="display: none; background: none; border: 1px solid rgb(220, 228, 239); border-radius: 12px; width: 44px; height: 40px; align-items: center; justify-content: center; cursor: pointer; padding: 0px;"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2 H17 M1 7 H17 M1 12 H17" stroke="#26334B" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+
+</header>
+
+<div class="sticky" style="display: none;"><span style="font-size: 15px; font-weight: 500; color: rgb(38, 51, 75);">Is your rate too high?</span><a href="/check" class="btn-gold" style="padding: 11px 20px; font-size: 15px; white-space: nowrap;">Check my rate</a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="blog" style="padding: 72px 24px;">
+<div style="max-width: 1120px; margin: 0px auto;">
+
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px;"><span class="rule"></span><h1 class="serif" style="margin: 0px; font-size: 44px; letter-spacing: -1.2px; color: rgb(38, 51, 75); text-align: center;">Borrowing 101</h1><span class="rule r"></span></div>
+<p style="margin: 0px auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: rgb(92, 104, 121);">A free course on how borrowing works in the US. 22 short lessons that answer the questions people search for, each with its sources.</p>
+
+
+
+<div style="max-width: 880px; margin: 0px auto; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; padding: 8px 32px 24px;">
+
+
+<div id="mod-basics" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 1</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Borrowing basics</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">How interest, APR and repayment actually work.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 4 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/how-do-lenders-decide-your-interest-rate" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">1.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How do lenders decide your interest rate?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Lenders start from market rates and add a margin for risk and cost. Your credit score, down payment or equity, loan size, loan type, term, and whether you pay points all move the price. Two people can get very different rates on the same day.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-is-apr-apr-vs-interest-rate-explained" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">1.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What is APR? APR vs. interest rate, explained</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">The interest rate is the yearly cost of borrowing the money. APR adds the lender's required fees, such as points and origination fees, and spreads them over the loan's term. Use APR to compare offers on the same amount and term.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/fixed-vs-variable-rate-which-is-better" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">1.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Fixed vs. variable rate: which is better?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">A fixed rate stays the same for the life of the loan, so your payment never changes. A variable or adjustable rate moves with a market index, so it can start lower but rise later. Fixed suits long holds and tight budgets; adjustable can suit shorter holds.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/how-does-loan-amortization-work" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">1.4</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How does loan amortization work?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Amortization is how each payment is split between interest and principal. Early payments are mostly interest because interest is charged on the full balance. As the balance falls, more of each payment goes to principal. Extra principal payments shorten the loan.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/basics" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 1 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+
+<div id="mod-credit" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 2</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Credit and qualifying</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">What lenders check, and how to look better on paper.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 4 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/what-credit-score-do-you-need-for-a-loan" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">2.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What credit score do you need for a loan?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">There is no single minimum. Each lender and loan program sets its own standards. Government-backed mortgages such as FHA are designed for lower scores and smaller down payments. A higher score mainly buys you a lower rate, not just approval.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/does-shopping-for-a-loan-hurt-your-credit-score" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">2.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Does shopping for a loan hurt your credit score?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Only a little, if you shop within a short window. FICO scoring treats multiple mortgage, auto or student loan inquiries within about 45 days as one inquiry, and the CFPB encourages getting several mortgage quotes. Checking your own score never hurts it.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/how-to-improve-your-credit-score-before-applying-for-a-loan" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">2.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How to improve your credit score before applying for a loan</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Pay every bill on time, bring credit card balances down well below their limits, avoid opening new accounts before you apply, and dispute errors on your credit reports. Lower card balances can lift a score within a billing cycle or two.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-is-a-debt-to-income-ratio-and-what-is-a-good-one" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">2.4</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What is a debt-to-income ratio, and what is a good one?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Debt-to-income ratio, or DTI, is your total monthly debt payments divided by your gross monthly income. Lenders use it to judge whether you can afford a new payment. Lower is better; many mortgage lenders look for 43% or less, though some programs allow more.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/credit" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 2 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+
+<div id="mod-mortgage" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 3</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Mortgages</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">Buying a home: affordability, points, PMI and rates.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 4 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/how-much-house-can-i-afford" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">3.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How much house can I afford?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">A common guideline is to keep your total housing payment, including taxes and insurance, at or below about 28% of gross monthly income, and all debts at or below about 36%. On $120,000 a year, that is about $2,800 a month for housing. Your own budget matters more than any rule.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-are-mortgage-points-and-are-they-worth-it" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">3.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What are mortgage points, and are they worth it?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">A discount point costs 1% of the loan amount and lowers your rate, often by around a quarter of a percentage point, though it varies. Points pay off only if you keep the loan past the break-even month: the cost of the points divided by the monthly savings.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/why-do-mortgage-rates-differ-by-state" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">3.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Why do mortgage rates differ by state?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Rates differ by state because of local competition among lenders, typical loan sizes, foreclosure timelines, and state taxes and fees. The gap is usually small next to the effect of your credit score, down payment and loan type.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-is-pmi-and-how-do-you-get-rid-of-it" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">3.4</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What is PMI, and how do you get rid of it?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Private mortgage insurance protects the lender on a conventional loan with less than 20% down. You can ask to cancel it once your balance is scheduled to reach 80% of the home's original value, and it must end automatically at 78% if you are current on payments.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/mortgage" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 3 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+
+<div id="mod-equity" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 4</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Refinancing and home equity</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">When to refinance, and how to borrow against your home.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 3 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/when-does-refinancing-make-sense-the-break-even-math" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">4.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">When does refinancing make sense? The break-even math</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Refinancing pays off when the monthly savings recover your closing costs before you sell or refinance again. Divide total closing costs by monthly savings to get your break-even month, then compare it with how long you expect to keep the loan.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/heloc-vs-home-equity-loan-vs-cash-out-refinance" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">4.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">HELOC vs. home equity loan vs. cash-out refinance</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">A home equity loan is a lump sum at a fixed rate. A HELOC is a revolving line with a variable rate. A cash-out refinance replaces your whole mortgage with a bigger one. If your current mortgage rate is low, a HELOC or home equity loan usually keeps it intact.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/how-much-can-you-borrow-against-your-home" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">4.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How much can you borrow against your home?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Lenders usually cap your combined loan-to-value, meaning all loans on the home divided by its value, at around 80% to 85%, and some go higher. On a $600,000 home with a $360,000 mortgage, an 85% limit allows about $150,000 of new borrowing, subject to income and credit.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/equity" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 4 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+
+<div id="mod-consumer" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 5</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Auto, personal and student loans</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">Shopping everyday loans without overpaying.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 4 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">5.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">How to get the best auto loan rate: dealer vs. credit union</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Get pre-approved by a bank or credit union before visiting the dealer, so you know your rate. Then let the dealer try to beat it. Compare APR and term, not just the monthly payment, and avoid stretching the term to fit a car.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-do-lenders-look-at-for-a-personal-loan" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">5.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What do lenders look at for a personal loan?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Lenders look at your credit score, income, debt-to-income ratio, employment and credit history. The score gets you approved; income and existing debt largely decide the rate and amount.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">7 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/personal-loan-vs-credit-card-which-is-cheaper" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">5.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Personal loan vs. credit card: which is cheaper?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">For balances you will carry for more than a few months, a personal loan is usually cheaper. Card accounts charged interest averaged 22.36% in the Federal Reserve's latest data, against 11.90% for 24-month personal loans at commercial banks. Check origination fees before you switch.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">5 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/should-you-refinance-your-student-loans" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">5.4</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Should you refinance your student loans?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Refinancing private student loans to a lower rate is usually a straightforward win. Refinancing federal loans is different: the new private loan ends access to income-driven repayment, Public Service Loan Forgiveness, and federal deferment and discharge options. Only do it if you are sure you will not need them.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/consumer" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 5 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+
+<div id="mod-invest" style="padding: 28px 0px 10px; border-bottom: 1px solid rgb(236, 234, 227); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 122, 51);">Module 6</span>
+<span class="serif" style="font-size: 28px; line-height: 1.2; color: rgb(38, 51, 75);">Borrowing against investments</span>
+<span style="font-size: 15px; color: rgb(92, 104, 121);">Margin, credit lines and box spreads, with the risks.</span>
+<span style="font-size: 13px; color: rgb(47, 110, 73);">0 of 3 lessons done</span>
+</div>
+
+
+
+
+
+
+<a class="lrow4" href="/learn/what-is-a-margin-loan-or-securities-based-line-of-credit" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">6.1</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What is a margin loan or securities-based line of credit?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Both let you borrow against stocks, ETFs or bonds without selling them. A margin loan is used inside a brokerage account, often to buy more securities. A securities-based line of credit is for other purposes. If your portfolio falls, the lender can demand more collateral or sell your holdings.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/should-you-sell-stock-or-borrow-against-it" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">6.2</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">Should you sell stock or borrow against it?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">Selling raises cash with no debt, but may trigger capital gains tax. Borrowing avoids a sale and keeps you invested, but adds interest and the risk of a margin call. Compare the tax you would owe with the interest you would pay, and think about how a market drop would affect you.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">6 min</span>
+</a>
+
+
+
+
+
+<a class="lrow4" href="/learn/what-is-a-box-spread-loan" style="display: grid; grid-template-columns: 28px 40px minmax(0px, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: none; border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(241, 239, 233); border-image: none; padding: 16px 0px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgb(215, 221, 230); background: rgb(255, 255, 255); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; align-self: center;"></span>
+<span class="num" style="font-size: 14px; color: rgb(138, 132, 122);">6.3</span>
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.35; color: rgb(38, 51, 75);">What is a box spread loan?</span><span style="font-size: 14px; line-height: 1.5; color: rgb(92, 104, 121);">A box spread combines four options on a stock index so that the payoff at expiry is fixed. Selling one raises cash today that you repay at a set date, at an implied rate close to Treasury yields. It needs an options-approved account and carries margin risk.</span></span>
+<span style="font-size: 13px; color: rgb(138, 132, 122); white-space: nowrap;">10 min</span>
+</a>
+
+
+
+
+
+
+<a href="/learn/quiz/invest" style="display: grid; grid-template-columns: 28px minmax(0px, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; background: rgb(251, 248, 241); border: 0px; border-radius: 12px; padding: 14px 12px; margin: 8px 0px 4px;">
+<span style="width: 22px; height: 22px; border-radius: 999px; background: rgb(245, 238, 220); color: rgb(157, 122, 51); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">?</span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px; font-weight: 600; color: rgb(38, 51, 75);">Module 6 quiz · 3 questions</span><span style="font-size: 14px; color: rgb(92, 104, 121);">Check what you learned</span></span>
+<span style="font-size: 14px; font-weight: 500; color: rgb(157, 122, 51); white-space: nowrap;">Take quiz →</span>
+</a>
+
+
+</div>
+
+
+
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+<footer style="border-top: 1px solid rgb(236, 234, 227); padding: 40px 24px;">
+<div style="max-width: 1120px; margin: 0px auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: rgb(92, 104, 121);">
+<div style="display: flex; align-items: center; gap: 12px;"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto;"><span>United States only</span></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 24px; padding: 8px 0px 12px;">
+<div><div class="fh">Rates</div><a href="/rates">Loan rates</a><a href="/check">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Calculators</div><a href="/calculators/savings-vs-other-loans">Savings vs every loan</a><a href="/calculators/monthly-payment">Monthly payment calculator</a><a href="/calculators/refinance">Refinance calculator</a><a href="/calculators/borrow-against-investments">Borrow against investments</a></div>
+<div><div class="fh">Learn</div><a href="/learn">Borrowing 101</a><a href="/blog">Loan guides</a><a href="/learn/when-does-refinancing-make-sense-the-break-even-math">When does refinancing make sense? The break-even math</a><a href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">How to get the best auto loan rate: dealer vs. credit union</a><a href="/learn/how-do-lenders-decide-your-interest-rate">How do lenders decide your interest rate?</a><a href="/learn/what-credit-score-do-you-need-for-a-loan">What credit score do you need for a loan?</a></div>
+<div><div class="fh">Stories</div><a href="/stories">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
+<div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: rgb(138, 132, 122);">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
+</div>
+</footer>
+</div>
+</div>
 <template id="dc-tpl">
 
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -297,7 +748,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
 <section id="latest" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
 <template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
@@ -394,7 +845,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4">
@@ -541,7 +992,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><template data-sc="for" list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></template></div>
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h1 class="ey" style="margin: 0; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</h1>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
@@ -640,7 +1091,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="blog" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{blogList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -699,7 +1150,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
-<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
 <template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -722,7 +1173,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
-<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h1>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
@@ -820,7 +1271,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -921,7 +1372,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
-<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
 <div><div class="fh">Learn</div><a href="#top" data-href="/learn" onClick="{{go.blog}}">Borrowing 101</a><a href="/blog">Loan guides</a><template data-sc="for" list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="#top" data-href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></template></div>
 <div><div class="fh">Stories</div><a href="#top" data-href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>

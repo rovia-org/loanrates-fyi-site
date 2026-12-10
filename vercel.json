@@ -3,12 +3,7 @@
   "outputDirectory": "site",
   "framework": null,
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/((?!api/|js/|ds/|og/|favicon|apple-touch-icon|icon-|site\\.webmanifest|sitemap|robots).*)",
-      "destination": "/"
-    }
-  ],
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/ds/(.*)",

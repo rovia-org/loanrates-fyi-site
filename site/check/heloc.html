@@ -90,7 +90,7 @@ section{padding-left:16px !important;padding-right:16px !important;padding-top:4
 section#top{padding-top:40px !important}
 [style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
 [style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
 [style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
 [style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
 [style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
@@ -171,7 +171,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
 }
 @media (max-width:400px){
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
 }
 
 .slide{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#ECE6D6;outline:none;margin:6px 0}
@@ -201,7 +201,188 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div id="root"></div>
+<div id="root">
+
+<div style="font-family: TWKLausanne, Arial, sans-serif; color: rgb(35, 32, 29); background: rgb(250, 249, 246); min-height: 100vh;">
+
+<header class="hd" style="position: relative; z-index: 20; background: rgb(250, 249, 246); border-bottom: 1px solid rgb(236, 234, 227);">
+<div style="max-width: 1120px; margin: 0px auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+<a href="/" style="display: flex; align-items: center; gap: 12px;">
+<img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display: block; height: 36px; width: auto;">
+
+</a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center;">
+<button aria-expanded="false" style="background: none; border: 0px; padding: 10px 12px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75); cursor: pointer; display: flex; align-items: center; gap: 6px;">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
+<a href="/calculators" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Calculators</a>
+<a href="/learn" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Learn</a><a href="/blog" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Blog</a><a href="/stories" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Stories</a>
+
+</nav>
+<a href="/check" class="btn-gold" style="padding: 10px 22px; font-size: 16px;">Check my rate</a>
+<button class="mbtn" aria-expanded="false" aria-label="Menu" style="display: none; background: none; border: 1px solid rgb(220, 228, 239); border-radius: 12px; width: 44px; height: 40px; align-items: center; justify-content: center; cursor: pointer; padding: 0px;"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2 H17 M1 7 H17 M1 12 H17" stroke="#26334B" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="check" style="padding: 72px 24px 112px;">
+<div style="max-width: 760px; margin: 0px auto; display: flex; flex-direction: column; gap: 28px;">
+
+
+
+
+<div style="display: flex; flex-direction: column; gap: 24px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; padding: 32px;">
+<div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;"><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Mortgage</button><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Auto loan</button><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Personal loan</button><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Against investments</button><button aria-pressed="true" style="border: 1px solid rgb(38, 51, 75); background: rgb(38, 51, 75); color: rgb(255, 255, 255); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">HELOC</button><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Student loan</button><button aria-pressed="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 7px 14px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Credit card</button></div>
+<h1 class="ey" style="margin: 0px; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">HELOC · Step 1 of 3 · Your terms</h1>
+<h2 class="serif" style="margin: 8px 0px 0px; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: rgb(38, 51, 75);">Your HELOC terms</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 6px;"><div style="height: 4px; border-radius: 999px; background: rgb(200, 171, 100);"></div><div style="height: 4px; border-radius: 999px; background: rgb(236, 234, 227);"></div><div style="height: 4px; border-radius: 999px; background: rgb(236, 234, 227);"></div></div>
+
+
+<div style="border: 2px dashed rgb(215, 195, 151); background: rgb(251, 248, 241); border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+<div class="serif" style="font-size: 24px; line-height: 1.25; color: rgb(38, 51, 75);">Drag in your HELOC agreement or statement</div>
+<div style="font-size: 15px; line-height: 1.5; color: rgb(92, 104, 121); max-width: 520px;">Your account agreement or a recent statement. When you add it, we save a copy in a private folder for our team to review your loan, and read it in your browser to fill in the form.</div>
+<label for="ck-file" class="btn-gold" style="padding: 10px 22px; font-size: 15px; margin-top: 4px;">Choose a PDF or photo</label>
+<input id="ck-file" type="file" accept="application/pdf,.pdf,image/*,.heic,.heif" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;">
+
+
+</div>
+<div style="display: flex; align-items: center; gap: 14px; color: rgb(138, 132, 122); font-size: 14px;"><span class="rule"></span>or enter your numbers<span class="rule r"></span></div>
+
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 18px 16px;">
+
+<div style="grid-column: auto;">
+<label for="ck-h_lt" class="lbl">Lender type</label>
+<select id="ck-h_lt" class="field" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);"><option value="">Choose</option><option value="Credit union">Credit union</option><option value="Bank">Bank</option><option value="Online lender">Online lender</option></select>
+
+
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_line" class="lbl">Credit line size ($)</label>
+
+<input id="ck-h_line" class="field num" type="text" inputmode="numeric" placeholder="e.g. 150000" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_rate" class="lbl">Interest rate now (%)</label>
+
+<input id="ck-h_rate" class="field num" type="text" inputmode="decimal" placeholder="e.g. 8.25" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+<div style="font-size: 13px; line-height: 1.45; color: rgb(138, 132, 122); margin-top: 6px;">On your latest statement or offer.</div>
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_intro" class="lbl">Is that an introductory rate?</label>
+<select id="ck-h_intro" class="field" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);"><option value="">Choose</option><option value="No">No</option><option value="Yes">Yes</option></select>
+
+<div style="font-size: 13px; line-height: 1.45; color: rgb(138, 132, 122); margin-top: 6px;">Intro rates end, often after 6 to 12 months.</div>
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_home" class="lbl">Home value ($)</label>
+
+<input id="ck-h_home" class="field num" type="text" inputmode="numeric" placeholder="e.g. 900000" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_mort" class="lbl">Mortgage balance ($, 0 if none)</label>
+
+<input id="ck-h_mort" class="field num" type="text" inputmode="numeric" placeholder="e.g. 450000" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_upf" class="lbl">Upfront fees ($, 0 if none)</label>
+
+<input id="ck-h_upf" class="field num" type="text" inputmode="numeric" placeholder="e.g. 0" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+<div style="font-size: 13px; line-height: 1.45; color: rgb(138, 132, 122); margin-top: 6px;">Origination, appraisal and closing costs.</div>
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_anf" class="lbl">Annual fee ($, 0 if none)</label>
+
+<input id="ck-h_anf" class="field num" type="text" inputmode="numeric" placeholder="e.g. 0" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);">
+
+<div class="err"></div>
+</div>
+
+<div style="grid-column: auto;">
+<label for="ck-h_fico" class="lbl">Credit score range</label>
+<select id="ck-h_fico" class="field" style="border-color: rgb(220, 228, 239); background-color: rgb(255, 255, 255);"><option value="">Choose</option><option value="740+">740+</option><option value="720-739">720-739</option><option value="700-719">700-719</option><option value="680-699">680-699</option><option value="below 680">below 680</option></select>
+
+
+<div class="err"></div>
+</div>
+
+</div>
+
+
+
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid rgb(236, 234, 227);">
+<button style="background: none; border: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500; color: rgb(92, 104, 121); cursor: pointer; padding: 12px 0px;">← Back</button>
+<button class="btn-gold" style="padding: 14px 32px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 17px; font-weight: 500;">Continue</button>
+</div>
+
+</div>
+
+
+
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<footer style="border-top: 1px solid rgb(236, 234, 227); padding: 40px 24px;">
+<div style="max-width: 1120px; margin: 0px auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: rgb(92, 104, 121);">
+<div style="display: flex; align-items: center; gap: 12px;"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto;"><span>United States only</span></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 24px; padding: 8px 0px 12px;">
+<div><div class="fh">Rates</div><a href="/rates">Loan rates</a><a href="/check">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Calculators</div><a href="/calculators/savings-vs-other-loans">Savings vs every loan</a><a href="/calculators/monthly-payment">Monthly payment calculator</a><a href="/calculators/refinance">Refinance calculator</a><a href="/calculators/borrow-against-investments">Borrow against investments</a></div>
+<div><div class="fh">Learn</div><a href="/learn">Borrowing 101</a><a href="/blog">Loan guides</a><a href="/learn/when-does-refinancing-make-sense-the-break-even-math">When does refinancing make sense? The break-even math</a><a href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">How to get the best auto loan rate: dealer vs. credit union</a><a href="/learn/how-do-lenders-decide-your-interest-rate">How do lenders decide your interest rate?</a><a href="/learn/what-credit-score-do-you-need-for-a-loan">What credit score do you need for a loan?</a></div>
+<div><div class="fh">Stories</div><a href="/stories">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
+<div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: rgb(138, 132, 122);">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
+</div>
+</footer>
+</div>
+</div>
 <template id="dc-tpl">
 
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -297,7 +478,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
 <section id="latest" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
 <template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
@@ -394,7 +575,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4">
@@ -541,7 +722,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><template data-sc="for" list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></template></div>
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h1 class="ey" style="margin: 0; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</h1>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
@@ -640,7 +821,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="blog" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{blogList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -699,7 +880,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
-<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
 <template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -722,7 +903,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
-<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h1>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
@@ -820,7 +1001,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -921,7 +1102,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
-<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
 <div><div class="fh">Learn</div><a href="#top" data-href="/learn" onClick="{{go.blog}}">Borrowing 101</a><a href="/blog">Loan guides</a><template data-sc="for" list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="#top" data-href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></template></div>
 <div><div class="fh">Stories</div><a href="#top" data-href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>

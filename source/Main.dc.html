@@ -66,7 +66,7 @@ section{padding-left:16px !important;padding-right:16px !important;padding-top:4
 section#top{padding-top:40px !important}
 [style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
 [style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
 [style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
 [style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
 [style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
@@ -147,7 +147,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
 }
 @media (max-width:400px){
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
 }
 
 .slide{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#ECE6D6;outline:none;margin:6px 0}
@@ -268,7 +268,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <sc-if value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
 <section id="latest" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
 <sc-if value="{{rt.full}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
@@ -365,7 +365,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <sc-if value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{calcCards}}" as="c" hint-placeholder-count="4">
@@ -512,7 +512,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><sc-for list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></sc-for></div>
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h1 class="ey" style="margin: 0; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</h1>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></sc-for></div>
@@ -611,7 +611,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="blog" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <sc-if value="{{blogList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2></sc-if><sc-if value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h1></sc-if><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -670,7 +670,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <sc-if value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
-<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
 <sc-for list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -693,7 +693,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
-<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h1>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
@@ -791,7 +791,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <sc-if value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2></sc-if><sc-if value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h1></sc-if><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <sc-if value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -892,7 +892,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/_blob/cb1e5d212220891da6bcf4ba962191e3" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
-<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><sc-for list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></sc-for></div>
 <div><div class="fh">Learn</div><a href="#top" data-href="/learn" onClick="{{go.blog}}">Borrowing 101</a><a href="/blog">Loan guides</a><sc-for list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="#top" data-href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></sc-for></div>
 <div><div class="fh">Stories</div><a href="#top" data-href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
@@ -1975,7 +1975,7 @@ class Component extends DCLogic {
   function nav(p, extra){ var o=Object.assign({page:p, menu:false, mnav:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
   var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}:{})))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
-  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
+  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog', inner:s.page!=='home'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Margin loan rates','Investments'],['Student refi rates','Student refi']].filter(function(x){ return x[1]==='All' || RATE_CATS.indexOf(x[1])>=0; }).map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
@@ -2174,6 +2174,11 @@ class Component extends DCLogic {
   function lkLesson(id){ var l=LR_LESSONS.find(function(x){ return x.id===id; }); return l?{kind:'Lesson', title:l.title, href:'/learn/'+LR_SLUG[id], open:openPost(id)}:null; }
   function lkCalc(cid){ var c=CALC_PAGES.find(function(x){ return x[0]===cid; }); return c?{kind:'Calculator', title:c[2], href:'/calculators/'+c[1], open:function(){ nav('tools',{tool:cid}); }}:null; }
   function lkStory(t){ return {kind:'Borrower story', title:t.title, href:'/stories/'+ST_SLUG[t.id], open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id}); }}; }
+  // Lessons link up to their full guide (/blog) and to rate data pages: static pages, so a click loads them.
+  var LESSON_GUIDE = {'apr':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'rate-set':['How to get a loan','/blog/how-to-get-a-loan'], 'fixed-var':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'amort':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'score-need':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'shopping-credit':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'improve-score':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'dti':['How to get a loan','/blog/how-to-get-a-loan'], 'afford':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'points':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'pmi':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'state':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'heloc-vs':['Borrowing against your home','/blog/borrowing-against-your-home'], 'equity-amt':['Borrowing against your home','/blog/borrowing-against-your-home'], 'refi':['Refinancing your mortgage','/blog/refinancing-your-mortgage'], 'personal-vs-card':['Personal loans','/blog/personal-loans'], 'personal':['Personal loans','/blog/personal-loans'], 'student-refi':['Student loans','/blog/student-loans'], 'auto':['Auto loans: the complete guide','/blog/auto-loans'], 'sbloc':['Borrowing against investments','/blog/borrowing-against-investments'], 'sell-vs-borrow':['Borrowing against investments','/blog/borrowing-against-investments'], 'box':['Borrowing against investments','/blog/borrowing-against-investments']};
+  var LESSON_DATA = {'state':['Mortgage rates by state','/mortgage-rates'], 'afford':['Mortgage rates by state','/mortgage-rates'], 'points':['Mortgage lenders compared','/mortgage-lenders'], 'pmi':['Mortgage rates by state','/mortgage-rates'], 'auto':['Car loan rates by state and credit score','/auto-loans'], 'score-need':['Car loan rates by credit score','/auto-loans']};
+  function lkGuide(id){ var g=LESSON_GUIDE[id]; return g?{kind:'Full guide', title:g[0], href:g[1], open:function(){ location.href=g[1]; }}:null; }
+  function lkData(id){ var g=LESSON_DATA[id]; return g?{kind:'Data', title:g[0], href:g[1], open:function(){ location.href=g[1]; }}:null; }
   var lkCheck = {kind:'Check my rate', title:'See how your own rate compares', href:'/check', open:function(){ nav('check'); }};
   var lkRates = {kind:'Rates', title:'Today\'s published lender rates', href:'/rates', open:function(){ nav('rates'); }};
   var cur = s.page==='blog' && !s.quiz ? LES.find(function(p){ return p.id===s.post; }) : null;
@@ -2192,7 +2197,7 @@ class Component extends DCLogic {
     video: ((typeof VIDEOS!=='undefined' && VIDEOS[cur.id]) || '')+'#t=0.5', calc: calcVals(cur.id), info: infoVals(cur.id), script: (typeof SCRIPTS!=='undefined' && SCRIPTS[cur.id]) || videoScript(cur), showScript: !!s.showScript, toggleScript:function(){ self.setState({showScript:!s.showScript}); }, scriptLabel: s.showScript?'Hide the script':'Read the video script',
     isDone:isDone, doneLabel: isDone?'✓ Lesson complete':'Mark lesson complete', doneBg: isDone?'#2F6E49':'#E5D5AE', doneFg: isDone?'#FFFFFF':'#26334B', toggleDone:function(){ self.setState({done:setDone(cur.id,!isDone)}); },
     lastInMod:lastInMod, quizLabel:'Take the Module '+(MI[cur.mod]+1)+' quiz →', openQuiz: function(){ var d=setDone(cur.id,true); self.setState({done:d}); openQuiz(cur.mod)(); },
-    related: [lkCalc(LESSON_CALC[cur.id])].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,6),
+    related: [lkGuide(cur.id), lkCalc(LESSON_CALC[cur.id]), lkData(cur.id)].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,8),
     hasPrev:!!pv, hasNext:!!nx, prev: pv?{title:pv.title, open:openPost(pv.id)}:{title:'',open:null}, next: nx?{title:nx.title, open:function(){ var d=setDone(cur.id,true); self.setState({done:d}); openPost(nx.id)(); }}:{title:'',open:null}};
   } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};

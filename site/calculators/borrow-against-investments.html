@@ -90,7 +90,7 @@ section{padding-left:16px !important;padding-right:16px !important;padding-top:4
 section#top{padding-top:40px !important}
 [style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
 [style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
 [style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
 [style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
 [style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
@@ -171,7 +171,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
 }
 @media (max-width:400px){
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
 }
 
 .slide{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#ECE6D6;outline:none;margin:6px 0}
@@ -201,7 +201,135 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div id="root"></div>
+<div id="root">
+
+<div style="font-family: TWKLausanne, Arial, sans-serif; color: rgb(35, 32, 29); background: rgb(250, 249, 246); min-height: 100vh;">
+
+<header class="hd" style="position: relative; z-index: 20; background: rgb(250, 249, 246); border-bottom: 1px solid rgb(236, 234, 227);">
+<div style="max-width: 1120px; margin: 0px auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+<a href="/" style="display: flex; align-items: center; gap: 12px;">
+<img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display: block; height: 36px; width: auto;">
+
+</a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center;">
+<button aria-expanded="false" style="background: none; border: 0px; padding: 10px 12px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75); cursor: pointer; display: flex; align-items: center; gap: 6px;">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
+<a href="/calculators" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(157, 122, 51);">Calculators</a>
+<a href="/learn" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Learn</a><a href="/blog" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Blog</a><a href="/stories" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Stories</a>
+
+</nav>
+<a href="/check" class="btn-gold" style="padding: 10px 22px; font-size: 16px;">Check my rate</a>
+<button class="mbtn" aria-expanded="false" aria-label="Menu" style="display: none; background: none; border: 1px solid rgb(220, 228, 239); border-radius: 12px; width: 44px; height: 40px; align-items: center; justify-content: center; cursor: pointer; padding: 0px;"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2 H17 M1 7 H17 M1 12 H17" stroke="#26334B" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+
+</header>
+
+<div class="sticky" style="display: none;"><span style="font-size: 15px; font-weight: 500; color: rgb(38, 51, 75);">Is your rate too high?</span><a href="/check" class="btn-gold" style="padding: 11px 20px; font-size: 15px; white-space: nowrap;">Check my rate</a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="tools" style="padding: 72px 24px;">
+<div style="max-width: 1120px; margin: 0px auto;">
+
+
+<a href="/calculators" style="display: inline-block; font-size: 15px; font-weight: 500; color: rgb(92, 104, 121); margin-bottom: 20px;">← All calculators</a>
+<h1 class="serif" style="margin: 0px 0px 12px; font-size: 48px; line-height: 1.1; letter-spacing: -1.2px; color: rgb(38, 51, 75); font-weight: 400;">Borrow against investments</h1>
+<p style="margin: 0px 0px 32px; font-size: 18px; line-height: 1.55; color: rgb(92, 104, 121); max-width: 760px;">What borrowing against a portfolio costs next to another loan, and how much of the portfolio you would be borrowing.</p>
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1 1 380px; min-width: 0px; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 16px; align-content: start;">
+
+
+
+
+<div><label for="b-val" class="lbl">Investments you borrow against ($)</label><input id="b-val" class="field num" type="number" min="0" step="1000"></div>
+<div><label for="b-amt" class="lbl">Amount to borrow ($)</label><input id="b-amt" class="field num" type="number" min="0" step="1000"></div>
+<div><label for="b-alt" class="lbl">Compare with</label><select id="b-alt" class="field"><option value="11.9">Personal loan, 11.90%</option><option value="22.36">Credit card, 22.36%</option><option value="7.48">HELOC, 7.48%</option><option value="7.21">30-yr mortgage, 7.21%</option></select></div>
+<div><label for="b-yrs" class="lbl">Years</label><input id="b-yrs" class="field num" type="number" min="1" max="10" step="1"></div>
+<div style="grid-column: 1 / -1;"><label for="b-cr" class="lbl">Margin or portfolio line rate (%)</label><input id="b-cr" class="field num" type="number" min="0" step="0.01"></div>
+
+</div>
+<div style="flex: 1 1 460px; min-width: 0px; padding: 32px; background: rgb(248, 246, 240);">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(38, 51, 75); font-weight: 600;">Borrowing against investments saves you</div>
+<div class="serif num" style="font-size: 64px; line-height: 1.05; color: rgb(47, 110, 73);">$16,500</div>
+<div style="font-size: 16px; line-height: 1.5; color: rgb(38, 51, 75);">over 3 years on $100,000, and your $500,000 stays invested.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div><div style="display: flex; justify-content: space-between; font-size: 14px; color: rgb(92, 104, 121); margin-bottom: 6px;"><span>Personal loan at 11.90%: interest over 3 yr</span><span class="num" style="font-weight: 600; color: rgb(157, 74, 58);">$35,700</span></div><div style="height: 18px; background: rgb(236, 234, 227); border-radius: 6px; overflow: hidden;"><div style="height: 100%; width: 100%; background: rgb(201, 139, 123); border-radius: 6px;"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px; color: rgb(38, 51, 75); margin-bottom: 6px;"><span style="font-weight: 600;">Borrowing against investments at 6.40%: interest over 3 yr</span><span class="num" style="font-weight: 600; color: rgb(47, 110, 73);">$19,200</span></div><div style="height: 18px; background: rgb(236, 234, 227); border-radius: 6px; overflow: hidden;"><div style="height: 100%; width: 53.7815%; background: rgb(157, 122, 51); border-radius: 6px;"></div></div></div>
+<div style="font-size: 13px; color: rgb(138, 132, 122);">Simple interest on the full amount, no repayments during the term.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; border-top: 1px solid rgb(226, 222, 211);">
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0px; border-bottom: 1px solid rgb(226, 222, 211); font-size: 15px;"><span style="color: rgb(92, 104, 121);">Saved each year</span><span class="num" style="font-weight: 500; color: rgb(47, 110, 73);">$5,500</span></div>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0px; border-bottom: 1px solid rgb(226, 222, 211); font-size: 15px;"><span style="color: rgb(92, 104, 121);">Share of portfolio borrowed</span><span class="num" style="font-weight: 500; color: rgb(38, 51, 75);">20%</span></div>
+
+</div>
+
+<button class="btn-gold" style="align-self: flex-start; padding: 12px 24px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500;">Check my rate</button>
+</div>
+</div>
+</div>
+
+</div>
+<div style="margin-top: 32px; display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: baseline;"><span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">Other calculators</span>
+<a href="/calculators/savings-vs-other-loans" style="font-size: 16px; font-weight: 500;">Savings vs every loan →</a><a href="/calculators/monthly-payment" style="font-size: 16px; font-weight: 500;">Monthly payment calculator →</a><a href="/calculators/refinance" style="font-size: 16px; font-weight: 500;">Refinance calculator →</a>
+</div>
+<div style="margin-top: 32px;">
+<div style="margin-top: 8px;">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122); margin-bottom: 12px;">Learn more</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+<a href="/learn/what-is-a-box-spread-loan" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">What is a box spread loan?</span></a><a href="/learn/what-is-a-margin-loan-or-securities-based-line-of-credit" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">What is a margin loan or securities-based line of credit?</span></a><a href="/learn/should-you-sell-stock-or-borrow-against-it" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Should you sell stock or borrow against it?</span></a><a href="/stories/borrowed-against-stocks-instead-of-selling-for-a-down-payment" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Borrower story</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Borrowed against stocks instead of selling for a down payment</span></a><a href="/stories/asked-a-broker-to-lower-a-margin-rate" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Borrower story</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Asked a broker to lower a margin rate</span></a><a href="/check" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Check my rate</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">See how your own rate compares</span></a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer style="border-top: 1px solid rgb(236, 234, 227); padding: 40px 24px;">
+<div style="max-width: 1120px; margin: 0px auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: rgb(92, 104, 121);">
+<div style="display: flex; align-items: center; gap: 12px;"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto;"><span>United States only</span></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 24px; padding: 8px 0px 12px;">
+<div><div class="fh">Rates</div><a href="/rates">Loan rates</a><a href="/check">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Calculators</div><a href="/calculators/savings-vs-other-loans">Savings vs every loan</a><a href="/calculators/monthly-payment">Monthly payment calculator</a><a href="/calculators/refinance">Refinance calculator</a><a href="/calculators/borrow-against-investments">Borrow against investments</a></div>
+<div><div class="fh">Learn</div><a href="/learn">Borrowing 101</a><a href="/blog">Loan guides</a><a href="/learn/when-does-refinancing-make-sense-the-break-even-math">When does refinancing make sense? The break-even math</a><a href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">How to get the best auto loan rate: dealer vs. credit union</a><a href="/learn/how-do-lenders-decide-your-interest-rate">How do lenders decide your interest rate?</a><a href="/learn/what-credit-score-do-you-need-for-a-loan">What credit score do you need for a loan?</a></div>
+<div><div class="fh">Stories</div><a href="/stories">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
+<div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: rgb(138, 132, 122);">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
+</div>
+</footer>
+</div>
+</div>
 <template id="dc-tpl">
 
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -297,7 +425,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
 <section id="latest" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
 <template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
@@ -394,7 +522,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4">
@@ -541,7 +669,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><template data-sc="for" list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></template></div>
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h1 class="ey" style="margin: 0; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</h1>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
@@ -640,7 +768,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="blog" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{blogList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -699,7 +827,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
-<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
 <template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -722,7 +850,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
-<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h1>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
@@ -820,7 +948,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -921,7 +1049,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
-<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
 <div><div class="fh">Learn</div><a href="#top" data-href="/learn" onClick="{{go.blog}}">Borrowing 101</a><a href="/blog">Loan guides</a><template data-sc="for" list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="#top" data-href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></template></div>
 <div><div class="fh">Stories</div><a href="#top" data-href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>

@@ -48,7 +48,7 @@ const footer = (posts) => `<footer><div class="wrap">
  <div class="bgrid" style="gap:24px;margin-bottom:24px;font-size:14px;line-height:1.9">
   <div><div class="eyebrow" style="margin-bottom:6px">Guides</div>${posts.filter((p) => p.cat === 'types').map((p) => `<a href="/blog/${p.slug}" style="display:block;color:#5C6879">${esc(p.short || p.title)}</a>`).join('')}</div>
   <div><div class="eyebrow" style="margin-bottom:6px">Taking a loan</div>${posts.filter((p) => p.cat === 'taking').map((p) => `<a href="/blog/${p.slug}" style="display:block;color:#5C6879">${esc(p.short || p.title)}</a>`).join('')}</div>
-  <div><div class="eyebrow" style="margin-bottom:6px">loanrates.fyi</div><a href="/rates" style="display:block;color:#5C6879">Loan rates</a><a href="/check" style="display:block;color:#5C6879">Check my rate</a><a href="/calculators" style="display:block;color:#5C6879">Calculators</a><a href="/learn" style="display:block;color:#5C6879">Borrowing 101</a><a href="/stories" style="display:block;color:#5C6879">Borrower stories</a><a href="/report" style="display:block;color:#5C6879">Borrowing cost report</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">loanrates.fyi</div><a href="/rates" style="display:block;color:#5C6879">Loan rates</a><a href="/check" style="display:block;color:#5C6879">Check my rate</a><a href="/calculators" style="display:block;color:#5C6879">Calculators</a><a href="/learn" style="display:block;color:#5C6879">Borrowing 101</a><a href="/stories" style="display:block;color:#5C6879">Borrower stories</a><a href="/report" style="display:block;color:#5C6879">Borrowing cost report</a><a href="/mortgage-rates" style="display:block;color:#5C6879">Mortgage rates by state</a><a href="/auto-loans" style="display:block;color:#5C6879">Car loan rates by state</a><a href="/methodology" style="display:block;color:#5C6879">How we get our numbers</a></div>
  </div>
  loanrates.fyi shows published rates and official data for information only. It is not a lender and does not make loans, and nothing here is financial, tax or legal advice. United States only.
 </div></footer>`;
@@ -90,8 +90,19 @@ ${fs.readFileSync(path.join(root, 'source/blog/blog.css'), 'utf8')}
 </head>`;
 
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png' };
-const AUTHOR = { '@type': 'Person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/blog', image: SITE + AUTHOR_PHOTO };
+const AUTHOR = { '@type': 'Person', '@id': SITE + '/authors/shivang-badaya#person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/authors/shivang-badaya', image: SITE + AUTHOR_PHOTO };
 const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
+
+// Data pages each guide links to, so guides and the rate data reinforce each other in search.
+const R = ['Today\'s lender rates', '/rates'], MR = ['Mortgage rates by state', '/mortgage-rates'], ML = ['Mortgage lenders compared', '/mortgage-lenders'],
+  AL = ['Car loan rates by state and credit score', '/auto-loans'], REP = ['What borrowing costs in America', '/report'], RC = ['Borrowing cost calculator by state', '/report/calculator'];
+const DATA = {
+  'mortgages-complete-guide': [MR, ML, R, REP], 'refinancing-your-mortgage': [MR, ML, R], 'borrowing-against-your-home': [R, MR, REP],
+  'auto-loans': [AL, R, RC], 'personal-loans': [R, RC], 'student-loans': [R, RC], 'credit-cards': [REP, RC],
+  'borrowing-against-investments': [R, RC], 'payday-loans-bnpl-and-alternatives': [RC, REP], 'small-business-loans': [R],
+  'how-to-get-a-loan': [R, MR, AL, RC], 'credit-scores-for-borrowers': [AL, RC], 'true-cost-of-a-loan': [REP, RC, R],
+  'debt-consolidation': [R, REP], 'cant-make-your-payments': [REP], 'borrower-rights-and-loan-scams': [ML, REP],
+};
 
 function postPage(p, posts, gtm) {
   const url = `${SITE}/blog/${p.slug}`;
@@ -103,7 +114,7 @@ function postPage(p, posts, gtm) {
   ] };
   const related = (p.related || []).map((s) => posts.find((x) => x.slug === s)).filter(Boolean);
   const tocList = p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('');
-  const lessons = p.lessons || [], tools = p.tools || [];
+  const lessons = p.lessons || [], tools = p.tools || [], data = DATA[p.slug] || [];
   // Links to guides that aren't published yet become plain text, so no page links to a 404.
   const have = new Set(posts.map((x) => x.slug));
   const body = p.body.replace(/<a href="\/blog\/([a-z0-9-]+)(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, s, h, t) => have.has(s) ? m : t);
@@ -118,19 +129,19 @@ ${header()}
   <div class="eyebrow">${esc(p.kicker || 'Complete guide')}</div>
   <h1>${esc(p.title)}</h1>
   <p class="dek">${esc(p.dek || p.desc)}</p>
-  <div class="byline"><img src="${AUTHOR_PHOTO}" alt="" width="44" height="44"><div><b>Shivang Badaya</b>, Author, Borrowing 101<br>Updated <time datetime="${p.upd || p.pub}">${fmt(p.upd || p.pub)}</time> · ${p.mins} min read</div></div>
+  <div class="byline"><img src="${AUTHOR_PHOTO}" alt="" width="44" height="44"><div><b><a href="/authors/shivang-badaya" rel="author">Shivang Badaya</a></b>, Author, Borrowing 101<br>Updated <time datetime="${p.upd || p.pub}">${fmt(p.upd || p.pub)}</time> · ${p.mins} min read</div></div>
  </div>
  <div class="post-grid">
   <article class="prose">
    <div class="takeaways"><div class="eyebrow">Key takeaways</div><ul>${p.takeaways.map((t) => `<li>${t}</li>`).join('')}</ul></div>
    <details class="toc-m"><summary>In this guide</summary><ol>${tocList}</ol></details>
    ${body}
-   ${lessons.length || tools.length ? `<h2 id="keep-learning">Keep learning</h2><div class="links">${lessons.map(([t, h]) => `<a href="${h}"><small>Borrowing 101</small>${esc(t)}</a>`).join('')}${tools.map(([t, h]) => `<a href="${h}"><small>Tool</small>${esc(t)}</a>`).join('')}</div>` : ''}
+   ${lessons.length || tools.length || data.length ? `<h2 id="keep-learning">Keep learning</h2><div class="links">${lessons.map(([t, h]) => `<a href="${h}"><small>Borrowing 101</small>${esc(t)}</a>`).join('')}${tools.map(([t, h]) => `<a href="${h}"><small>Tool</small>${esc(t)}</a>`).join('')}${data.map(([t, h]) => `<a href="${h}"><small>Data</small>${esc(t)}</a>`).join('')}</div>` : ''}
    ${p.faq && p.faq.length ? `<h2 id="faq">Frequently asked questions</h2><div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>` : ''}
    ${related.length ? `<h2 id="related-guides">Related guides</h2><div class="links">${related.map((r) => `<a href="/blog/${r.slug}"><small>Guide</small>${esc(r.title)}</a>`).join('')}</div>` : ''}
    <h2 id="sources">Sources</h2>
    <ol class="sources">${p.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(t)}</a></li>`).join('')}</ol>
-   <div class="author"><img src="${AUTHOR_PHOTO}" alt="Shivang Badaya" width="64" height="64"><div><b>About the author</b><br>${AUTHOR_BIO}</div></div>
+   <div class="author"><img src="${AUTHOR_PHOTO}" alt="Shivang Badaya" width="64" height="64"><div><b>About the author</b><br>${AUTHOR_BIO} <a href="/authors/shivang-badaya">More from Shivang</a> · <a href="/methodology">How we get our numbers</a></div></div>
    <p class="disc">This guide explains how borrowing works in the United States. It is general education, not financial, tax or legal advice, and it is not an offer of credit. Figures are as of the dates shown and change often; confirm current terms with a lender before you apply. loanrates.fyi is not a lender and is not paid by any lender named here.</p>
   </article>
   <aside class="toc" aria-label="In this guide"><div class="eyebrow">In this guide</div><ol>${tocList}</ol>${p.check ? `<a class="btn-gold" href="/check/${p.check}">Check my rate</a>` : ''}</aside>
