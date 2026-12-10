@@ -985,11 +985,13 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="text-align: center; margin-top: 28px"><a href="#top" data-href="/stories" onClick="{{go.stories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
 </template>
 <template data-sc="if" value="{{pg.stories}}" hint-placeholder-val="{{ false }}">
+<template data-sc="if" value="{{storyIdx}}" hint-placeholder-val="{{ true }}">
 <div class="schips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px">
 <template data-sc="for" list="{{storyCats}}" as="c" hint-placeholder-count="6">
 <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: 0 0 auto">{{c.label}} <span style="color: #8A847A; font-weight: 400">{{c.n}}</span></button>
 </template>
 </div>
+</template>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <template data-sc="for" list="{{storyList}}" as="t" hint-placeholder-count="4">
 <div id="{{t.anchor}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden; scroll-margin-top: 24px">
@@ -1041,13 +1043,24 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <a href="#top" data-href="{{t.lessonHref}}" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500">Lesson: {{t.lessonTitle}} →</a>
 <template data-sc="if" value="{{t.calcTitle}}" hint-placeholder-val="{{ true }}"><a href="#top" data-href="{{t.calcHref}}" onClick="{{t.calcOpen}}" style="font-size: 15px; font-weight: 500">Calculator: {{t.calcTitle}} →</a></template>
 <a href="#top" data-href="{{t.ckHref}}" onClick="{{t.ckOpen}}" style="font-size: 15px; font-weight: 500">Check my rate →</a>
-<button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button>
+<template data-sc="if" value="{{t.canClose}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button></template>
 </div>
 </div>
 </template>
 </div>
 </template>
 </div>
+<template data-sc="if" value="{{storySolo}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 40px">
+<h2 class="serif" style="margin: 0 0 16px; font-size: 28px; line-height: 1.2; color: #26334B">More borrower stories</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<template data-sc="for" list="{{storyMore}}" as="m" hint-placeholder-count="4">
+<a href="#top" data-href="{{m.href}}" onClick="{{m.open}}" class="lift" style="display: block; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 18px 20px; text-decoration: none; color: #26334B"><span style="display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{m.cat}}</span><span class="serif" style="display: block; font-size: 19px; line-height: 1.3; margin-top: 6px">{{m.title}}</span><span class="num" style="display: block; font-size: 15px; color: #2F6E49; margin-top: 6px">{{m.result}}</span></a>
+</template>
+</div>
+<div style="text-align: center; margin-top: 24px"><a href="#top" data-href="/stories" onClick="{{allStories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
+</div>
+</template>
 <p style="margin: 24px 0 0; text-align: center; font-size: 13px; color: #8A847A">These stories are composite examples based on common borrowing situations; names and details are changed. Figures use standard loan math and the rates shown, and your numbers will differ. For education, not advice.</p>
 </template>
 </div>
