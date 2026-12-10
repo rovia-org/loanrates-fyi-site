@@ -1,0 +1,428 @@
+{
+ "checked": "2026-12-10",
+ "states": {
+  "AK": {
+   "kind": "none",
+   "note": "No state sales tax on cars. Some Alaska towns and boroughs charge their own sales tax.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "AL": {
+   "kind": "sales",
+   "rate": 2,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "AR": {
+   "kind": "sales",
+   "rate": 6.5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "AZ": {
+   "kind": "sales",
+   "rate": 5.6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "CA": {
+   "kind": "sales",
+   "rate": 7.25,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "CO": {
+   "kind": "sales",
+   "rate": 2.9,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "CT": {
+   "kind": "sales",
+   "rate": 6.35,
+   "note": "6.35% on cars up to $50,000; 7.75% above $50,000.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "DC": {
+   "kind": "varies",
+   "note": "No sales tax on cars. DC charges a one-time excise tax when you title the car, set by its weight and fuel economy.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "DE": {
+   "kind": "excise",
+   "rate": 5.25,
+   "note": "No sales tax, but a motor vehicle document fee of 5.25% of the price or book value, whichever is higher (since October 1, 2025).",
+   "src": [
+    "Delaware News, DMV fees increase in October 2025",
+    "https://news.delaware.gov/2025/09/30/dmv-fees-increase-in-october-2025/"
+   ]
+  },
+  "FL": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ],
+   "note": "Florida’s state rate; counties can add a local surtax."
+  },
+  "GA": {
+   "kind": "excise",
+   "rate": 7,
+   "note": "Title ad valorem tax (TAVT) of 7% of the car’s fair market value, paid once when you title it, in place of sales tax.",
+   "src": [
+    "Georgia Department of Revenue, Vehicle taxes: TAVT",
+    "https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax"
+   ]
+  },
+  "HI": {
+   "kind": "sales",
+   "rate": 4,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "IA": {
+   "kind": "excise",
+   "rate": 5,
+   "note": "Fee for new registration of 5% of the price plus $10, in place of sales tax.",
+   "src": [
+    "Iowa Code section 321.105A (2026)",
+    "https://www.legis.iowa.gov/docs/code/2026/321.105A.pdf"
+   ]
+  },
+  "ID": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "IL": {
+   "kind": "sales",
+   "rate": 6.25,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "IN": {
+   "kind": "sales",
+   "rate": 7,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "KS": {
+   "kind": "sales",
+   "rate": 6.5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "KY": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "LA": {
+   "kind": "sales",
+   "rate": 5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MA": {
+   "kind": "sales",
+   "rate": 6.25,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MD": {
+   "kind": "excise",
+   "rate": 6.5,
+   "note": "Titling excise tax of 6.5% for cars bought on or after July 1, 2025 (6% before), in place of sales tax.",
+   "src": [
+    "Maryland MVA industry bulletin, HB 352 (2025) changes",
+    "https://mva.maryland.gov/businesses/Documents/bulletins/2025/Industry%20Bulletin%20-%20HB%20352%20%28BRFA%29%20%282025%29%20Changes%2005222025.pdf"
+   ]
+  },
+  "ME": {
+   "kind": "sales",
+   "rate": 5.5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MI": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MN": {
+   "kind": "sales",
+   "rate": 6.875,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MO": {
+   "kind": "sales",
+   "rate": 4.225,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MS": {
+   "kind": "sales",
+   "rate": 5,
+   "note": "5% on cars; 3% on trucks over 10,000 lbs and 7% on motorcycles.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "MT": {
+   "kind": "none",
+   "note": "No state sales tax on cars. You still pay title and registration fees.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "NC": {
+   "kind": "excise",
+   "rate": 3,
+   "note": "Highway use tax of 3% of the car’s value, paid when the title changes hands, in place of sales tax.",
+   "src": [
+    "North Carolina General Statutes, Article 5A (G.S. 105-187.3)",
+    "https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_105/Article_5A.html"
+   ]
+  },
+  "ND": {
+   "kind": "excise",
+   "rate": 5,
+   "note": "Motor vehicle excise tax of 5% of the price or fair market value, paid at registration, in place of sales tax.",
+   "src": [
+    "North Dakota Office of State Tax Commissioner, Special taxes",
+    "https://www.tax.nd.gov/special-taxes"
+   ]
+  },
+  "NE": {
+   "kind": "sales",
+   "rate": 5.5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "NH": {
+   "kind": "none",
+   "note": "No state sales tax on cars. You still pay title and registration fees.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "NJ": {
+   "kind": "sales",
+   "rate": 6.625,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "NM": {
+   "kind": "excise",
+   "rate": 4,
+   "note": "Motor vehicle excise tax of 4% of the price, paid when you title the car, in place of sales tax.",
+   "src": [
+    "New Mexico MVD, Chapter 6: fees, penalties and excise tax",
+    "https://www.mvd.newmexico.gov/chapter-6-fees-penalties-and-excise-tax/"
+   ]
+  },
+  "NV": {
+   "kind": "sales",
+   "rate": 6.85,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "NY": {
+   "kind": "sales",
+   "rate": 4,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "OH": {
+   "kind": "sales",
+   "rate": 5.75,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "OK": {
+   "kind": "sales",
+   "rate": 1.25,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "OR": {
+   "kind": "excise",
+   "rate": 0.5,
+   "note": "No sales tax. A vehicle privilege tax of 0.5% applies to new cars bought from Oregon dealers (7,500 miles or less, never titled in Oregon).",
+   "src": [
+    "Oregon Department of Revenue, Vehicle privilege and use taxes",
+    "https://www.oregon.gov/dor/programs/businesses/Pages/vehicle-privilege-and-use-taxes.aspx"
+   ]
+  },
+  "PA": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "RI": {
+   "kind": "sales",
+   "rate": 7,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "SC": {
+   "kind": "sales",
+   "rate": 5,
+   "note": "5%, capped at $500 in total.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "SD": {
+   "kind": "excise",
+   "rate": 4,
+   "note": "Motor vehicle excise tax of 4% of the purchase price, in place of sales tax.",
+   "src": [
+    "South Dakota Department of Revenue, Cars, trucks and vans",
+    "https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/"
+   ]
+  },
+  "TN": {
+   "kind": "sales",
+   "rate": 7,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "TX": {
+   "kind": "sales",
+   "rate": 6.25,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "UT": {
+   "kind": "sales",
+   "rate": 4.85,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "VA": {
+   "kind": "sales",
+   "rate": 4.15,
+   "note": "4.15%, with a $75 minimum.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "VT": {
+   "kind": "sales",
+   "rate": 6,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "WA": {
+   "kind": "sales",
+   "rate": 6.5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "WI": {
+   "kind": "sales",
+   "rate": 5,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "WV": {
+   "kind": "sales",
+   "rate": 6,
+   "note": "6% on vehicles over $500.",
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  },
+  "WY": {
+   "kind": "sales",
+   "rate": 4,
+   "src": [
+    "Florida Department of Revenue, Motor Vehicle Sales Tax Rates by State (TIP 26A01-01, Feb 11, 2026)",
+    "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-01.pdf"
+   ]
+  }
+ }
+}

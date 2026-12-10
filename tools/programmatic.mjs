@@ -223,6 +223,7 @@ function buildAuto(out, head, body) {
   const A = R.auto;
   const rates = JSON.parse(fs.readFileSync(path.join(root, 'data/rates.json'), 'utf8'));
   const ELIG = JSON.parse(fs.readFileSync(path.join(SRC, 'lenders-auto.json'), 'utf8'));
+  const CTAX = JSON.parse(fs.readFileSync(path.join(SRC, 'state-car-tax.json'), 'utf8'));
   const today = new Date().toISOString().slice(0, 10);
   const fresh = (r) => (Date.parse(today) - Date.parse(r.checked)) / 864e5 <= 14;
   const autoRows = rates.rows.filter((r) => r.cat === 'Auto' && typeof r.value === 'number' && fresh(r));
@@ -280,17 +281,38 @@ const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['Ne
     emit(out, head, body, p);
   }
 
+  // State car tax: one rate per state with its own official source (source/programmatic/state-car-tax.json).
+  // The example tax is plain arithmetic on a $30,000 car; the financing cost uses the prime-tier new-car APR over 60 months.
+  const taxFor = (st) => {
+    const t = CTAX.states[st]; if (!t) return null;
+    const PRICE = 30000;
+    let amt = t.rate != null ? PRICE * t.rate / 100 : null;
+    if (st === 'SC') amt = Math.min(amt, 500);
+    if (st === 'IA') amt += 10;
+    if (st === 'VA') amt = Math.max(amt, 75);
+    const label = t.kind === 'sales' ? 'State sales tax on a car' : t.kind === 'excise' ? (st === 'DE' ? 'Document fee on a car' : st === 'OR' ? 'Privilege tax on a new car' : 'Tax on a car, in place of sales tax') : t.kind === 'varies' ? 'Excise tax when you title a car' : 'State sales tax on a car';
+    const big = t.rate != null ? pct(t.rate) : t.kind === 'varies' ? 'Varies' : 'None';
+    const fin = amt ? pmt(tiers[1].nw, 60, amt) * 60 - amt : 0;
+    const lines = [t.note || (t.kind === 'sales' ? `${pct(t.rate)} state rate. Cities and counties can add their own sales tax on top.` : '')];
+    if (amt) lines.push(`On a $30,000 car that is about <b>${usd(amt)}</b>${t.kind === 'sales' ? ' before any local tax' : ''}. Roll it into a 60-month loan at the prime-borrower average of ${pct(tiers[1].nw, 2)} and it costs about ${usd(fin)} more in interest, so pay it up front if you can.`);
+    const html = `<div class="card"><div class="row" style="padding-top:0"><div><div class="n">${label}</div><div class="m">Checked ${CTAX.checked.slice(0, 7) === '2026-12' ? 'December 2026' : CTAX.checked} · ${esc(t.src[0].split(',')[0])}</div></div><div class="r">${big}</div></div>${lines.map((l) => `<p class="lede" style="margin:12px 0 0">${l}</p>`).join('')}</div>`;
+    const faqA = t.rate != null ? `${t.note || `${pct(t.rate)} at the state level, before any city or county tax.`}${amt ? ` That is about ${usd(amt)} on a $30,000 car.` : ''}` : t.note;
+    const lede = t.kind === 'none' ? 'No state tax on the price, which keeps the amount you borrow down. Fees still apply when you title and register the car.' : 'Tax is due when you buy or title the car, and many buyers add it to the loan without noticing.';
+    return { html, faqA, src: t.src, amt, lede };
+  };
+
   for (const st of Object.keys(STATES)) {
     const name = STATES[st], ss = stSlug(st), cta = `/check/auto-loan?st=${st}`;
-    const ls = lendersFor(st), rank = rankAuto.indexOf(st) + 1, debt = S[st].auto, best = ls[0];
-    const debtCard = `<div class="card"><div class="row" style="padding-top:0"><div><div class="n">Car debt per person</div><div class="m">${ord(rank)} highest of 51 · New York Fed</div></div><div class="r">${usd(debt)}</div></div>
+    const ls = lendersFor(st), rank = rankAuto.indexOf(st) + 1, debt = S[st].auto, best = ls[0], tx = taxFor(st);
+    const debtCard = `<div class="card"><div class="row" style="padding-top:0"><div><div class="n">Car debt per person</div><div class="m">${rank === 51 ? "lowest of 51" : rank > 26 ? ord(52 - rank) + " lowest of 51" : ord(rank) + " highest of 51"} · New York Fed</div></div><div class="r">${usd(debt)}</div></div>
 <div class="rng" style="height:44px;margin-top:10px"><div class="bar"></div>${(() => { const mn = S[rankAuto[50]].auto, mx = S[rankAuto[0]].auto, x = (v) => ((v - mn) / (mx - mn) * 100).toFixed(1); return `<div class="tick" style="left:${x(debt)}%;background:#C8AB64;width:4px;margin-left:-2px"></div><div class="lbl" style="left:0;transform:none">${usd(mn)} ${STATES[rankAuto[50]]}</div><div class="lbl" style="left:auto;right:0;transform:none">${STATES[rankAuto[0]]} ${usd(mx)}</div>`; })()}</div></div>`;
     // State hub
     {
       const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans'], [name, '/auto-loans/' + ss]];
       const faq = [
         [`What is a good car loan rate in ${name}?`, `One at or below the average for your credit tier. In ${Q}, prime borrowers (661 to 780) averaged ${pct(tiers[1].nw, 2)} on new cars and super-prime borrowers ${pct(tiers[0].nw, 2)}.${best ? ` The lowest published rate we track from a credit union open to ${name} residents is ${pct(best.value, 2)} (${best.lender}).` : ''}`],
-        [`How much car debt do people in ${name} have?`, `${usd(debt)} per person with a credit file, ${ord(rank)} highest of 51 (New York Fed).`],
+        [`How much car debt do people in ${name} have?`, `${usd(debt)} per person with a credit file, ${rank === 51 ? "lowest of 51" : rank > 26 ? ord(52 - rank) + " lowest of 51" : ord(rank) + " highest of 51"} (New York Fed).`],
+        ...(tx ? [[`How much is the tax on a car in ${name}?`, tx.faqA]] : []),
         [`Which credit unions offer car loans in ${name}?`, ls.length ? `In our rate feed: ${[...new Set(ls.map((r) => r.lender))].join(', ')}. Membership rules are on each credit union’s site.` : `None of the credit unions in our feed takes members by living in ${name}; Navy Federal and First Tech are open nationwide to people who meet their conditions.`],
       ];
       const p = { path: '/auto-loans/' + ss, crumbs, mod, cta,
@@ -300,12 +322,13 @@ const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['Ne
           + sec(`Credit unions you can join`, cuRows(st, ls), best ? `Best published rate open to ${name} residents: <b>${pct(best.value, 2)}</b>. Banks averaged ${pct(A.bank, 2)} on 60-month new-car loans.` : '')
           + sec('Rates by credit score', tierTable(1), `Lenders don’t publish car loan rates by state, so these are national averages for each credit tier. Your score moves your rate far more than your state does.`)
           + sec('How to move up a tier', tierTips)
+          + (tx ? sec(`Car tax in ${name}`, tx.html, tx.lede) : '')
           + sec(`Car debt in ${name}`, debtCard)
           + callout(`Paying too much on your car?`, `See how your rate compares with ${name} borrowers. Free, about a minute.`, cta, 'Check my car loan')
           + faqBlock(faq)
           + sec('Another state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search a state'))
           + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
-          + sources(SRCS, METHOD) };
+          + sources(tx ? [...SRCS, tx.src] : SRCS, METHOD) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
