@@ -48,8 +48,8 @@ const LIVE = liveRates();
 fs.writeFileSync(path.join(out, 'js/site.js'), LIVE + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n' + (LIVE ? LIVE_LOADER : ''));
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png' };
-const AUTHOR = { '@type': 'Person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/learn' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png', description: 'Free US loan rate comparisons, public borrowing data and plain-English guides. Not a lender.' };
+const AUTHOR = { '@type': 'Person', '@id': SITE + '/authors/shivang-badaya#person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/authors/shivang-badaya' };
 function ldFor(p) {
   const g = [];
   const url = SITE + p.path;
@@ -60,7 +60,7 @@ function ldFor(p) {
     g.push({ '@type': 'Article', headline: p.name, description: p.desc, url, mainEntityOfPage: url, author: AUTHOR, publisher: ORG, datePublished: iso(p.pub), dateModified: iso(p.upd || p.pub), image: SITE + '/og/' + p.og + '.png', articleSection: p.module, inLanguage: 'en-US', isPartOf: { '@type': 'Course', name: 'Borrowing 101', url: SITE + '/learn' } });
     if (p.faq && p.faq.length) g.push({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   }
-  if (p.kind === 'story') g.push({ '@type': 'Article', headline: p.name, description: p.desc, url, mainEntityOfPage: url, publisher: ORG, image: SITE + '/og/stories.png', inLanguage: 'en-US' });
+  if (p.kind === 'story') g.push({ '@type': 'Article', headline: p.name, description: p.desc, url, mainEntityOfPage: url, publisher: ORG, image: SITE + '/og/stories.png', inLanguage: 'en-US', genre: 'Composite example', isPartOf: { '@type': 'CollectionPage', name: 'Borrower stories', url: SITE + '/stories' } });
   if (p.kind === 'calc') g.push({ '@type': 'WebApplication', name: p.name, description: p.desc, url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
   if (p.crumbs) g.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...p.crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
@@ -136,7 +136,6 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 for (const f of fs.readdirSync(path.join(path.dirname(src), 'brand-root'))) fs.copyFileSync(path.join(path.dirname(src), 'brand-root', f), path.join(out, f));
 fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
-  rewrites: [{ source: '/((?!api/|js/|ds/|og/|favicon|apple-touch-icon|icon-|site\.webmanifest|sitemap|robots).*)', destination: '/' }],
   headers: [
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
   ]
@@ -184,3 +183,11 @@ buildBlog(out, gtmHead(), gtmBody());
 // Programmatic data pages (/auto-loans, /mortgage-rates, /mortgage-lenders), built from source/programmatic/.
 import { buildProgrammatic } from './programmatic.mjs';
 buildProgrammatic(out, gtmHead(), gtmBody());
+
+// 404 page (unknown addresses get a real 404, not the homepage), methodology and author pages.
+import { buildStaticPages } from './static-pages.mjs';
+buildStaticPages(out, gtmHead(), gtmBody(), SUB.filter((p) => p.kind === 'lesson'));
+
+// Write each app page's rendered HTML into the file, for crawlers that don't run JavaScript.
+import { prerender } from './prerender.mjs';
+console.log('prerendered', await prerender(out, [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file)]), 'app pages');

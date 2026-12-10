@@ -1011,7 +1011,7 @@ var LR_ROUTES = {
   if (!top) return null; o.page=top;
   if (top==='blog'){ o.post=null; o.quiz=null; if (seg[1]==='quiz' && seg[2]) o.quiz=seg[2]; else if (seg[1] && LR_BYSLUG[seg[1]]) o.post=LR_BYSLUG[seg[1]]; }
   if (top==='tools'){ var c=CALC_PAGES.find(function(x){ return x[1]===seg[1]; }); o.tool=c?c[0]:''; }
-  if (top==='stories'){ o.storyCat='All'; o.storyOpen = (seg[1] && ST_BYSLUG[seg[1]]) ? ST_BYSLUG[seg[1]] : null; }
+  if (top==='stories'){ o.storyCat='All'; o.storyOpen = (seg[1] && ST_BYSLUG[seg[1]]) ? ST_BYSLUG[seg[1]] : null; o.storySolo = !!o.storyOpen; }
   if (top==='check'){ var cp=null; for (var ck in CK_SLUG) if (CK_SLUG[ck]===seg[1]) cp=ck; o.ckProd=cp||''; o.ckStep=cp?1:0; o.ckPick=cp?((cp==='margin'||cp==='credit')?'invest':cp):''; o.ckV={}; o.ckTried={}; o.ckUp=null; o.sendErr=''; }
   return o; },
  title: function(s){ var t={home:'loanrates.fyi | Compare US loan rates', rates:'Loan rates', tools:'Loan calculators', check:'Check my rate', blog:'Borrowing 101', stories:'Borrower stories'}[s.page]||LR_SITE;
@@ -1025,7 +1025,7 @@ var LR_ROUTES = {
  // every addressable page, for the static build (one HTML file each, with its own title and description)
  all: function(){ var out=[];
   function clip(t,n){ t=String(t||'').replace(/\s+/g,' ').trim(); if (t.length<=n) return t; var parts=(t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).map(function(x){ return x.trim(); }), o=''; for (var i=0;i<parts.length;i++){ if ((o+' '+parts[i]).trim().length>n) break; o=(o+' '+parts[i]).trim(); } if (o.length>=80) return o; var c=t.slice(0,n-1); return c.slice(0,c.lastIndexOf(' '))+'…'; }
-  function ttl(t){ var f=t+' | '+LR_SITE; return f.length<=65 ? f : t; }
+  function ttl(t){ var f=t+' | '+LR_SITE; return f.length<=60 ? f : t; }
   function faqOf(l){ var on=false, qa=[]; (l.body||[]).forEach(function(b){ if (b[0]==='h'){ on=/frequently asked/i.test(b[1]); return; } if (!on || b[0]!=='p') return; var i=b[1].indexOf('? '); if (i>0 && i<220) qa.push([b[1].slice(0,i+1), b[1].slice(i+2)]); }); return qa; }
   CALC_PAGES.forEach(function(c){ out.push({path:'/calculators/'+c[1], og:'tools', kind:'calc', name:c[2], title:ttl(c[2]), desc:clip(c[3],158), crumbs:[['Calculators','/calculators'],[c[2],'/calculators/'+c[1]]]}); });
   LR_LESSONS.forEach(function(l){ var m=MODULES.find(function(x){ return x[0]===l.mod; }); out.push({path:'/learn/'+LR_SLUG[l.id], og:'blog', kind:'lesson', name:l.title, title:ttl(l.title), desc:clip(l.short||l.dek,158), pub:l.pub, upd:l.upd, faq:faqOf(l), module:m?m[1]:'', crumbs:[['Borrowing 101','/learn'],[l.title,'/learn/'+LR_SLUG[l.id]]]}); });
@@ -1070,9 +1070,9 @@ class Component extends DCLogic {
   var rvCheck = 'Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.';
   // calculators
   function nav(p, extra){ var o=Object.assign({page:p, menu:false, mnav:false}, extra||{}); self.setState(o); try { window.scrollTo(0,0); } catch(err){} }
-  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}:{})))); }; });
+  var go = {}; ['home','rates','tools','check','blog','stories'].forEach(function(p){ go[p]=function(){ nav(p, p==='blog'?{post:null, quiz:null}:(p==='stories'?{storyCat:'All', storyOpen:null, storySolo:false}:(p==='tools'?{tool:''}:(p==='check' && (s.page==='check' || s.ckStep===4 || !s.ckStep)?{ckStep:0, ckPick:'', ckProd:'', ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}:{})))); }; });
   var navc = {}; ['rates','tools','check','blog','stories'].forEach(function(p){ navc[p]= s.page===p ? '#9D7A33' : '#26334B'; });
-  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog'};
+  var pg = {home:s.page==='home', rates:s.page==='rates', tools:s.page==='tools', check:s.page==='check', blog:s.page==='blog', stories:s.page==='stories', storySec:s.page==='home'||s.page==='stories', latest:s.page==='rates', blogSec:s.page==='home'||s.page==='blog', inner:s.page!=='home'};
   var menuRates = [['All rates','All'],['Mortgage rates','Mortgage'],['HELOC rates','HELOC'],['Auto loan rates','Auto'],['Personal loan rates','Personal'],['Margin loan rates','Investments'],['Student refi rates','Student refi']].filter(function(x){ return x[1]==='All' || RATE_CATS.indexOf(x[1])>=0; }).map(function(x){ return {label:x[0], go:function(){ nav('rates',{cat:x[1]}); }}; });
   var on = {}; ['saveAlt','saveAmt','saveYrs','payAmt','payRate','payYrs','refiBal','refiCur','refiNew','refiYrs','refiCost','portVal','portAmt','portAlt','portYrs','cmpRate','portRate'].forEach(function(k){ on[k]=function(e){ var o={}; o[k]=e.target.value; self.setState(o); }; });
   ['name','email','phone','state','band','income','use','amt','cur'].forEach(function(k){ on['f'+k.charAt(0).toUpperCase()+k.slice(1)] = function(e){ var f=Object.assign({}, self.state.f); f[k]=e.target.value; self.setState({f:f}); }; });
@@ -1270,7 +1270,12 @@ class Component extends DCLogic {
    reset:function(){ saveLP({},{}); self.setState({done:{}, qa:{}}); }};
   function lkLesson(id){ var l=LR_LESSONS.find(function(x){ return x.id===id; }); return l?{kind:'Lesson', title:l.title, href:'/learn/'+LR_SLUG[id], open:openPost(id)}:null; }
   function lkCalc(cid){ var c=CALC_PAGES.find(function(x){ return x[0]===cid; }); return c?{kind:'Calculator', title:c[2], href:'/calculators/'+c[1], open:function(){ nav('tools',{tool:cid}); }}:null; }
-  function lkStory(t){ return {kind:'Borrower story', title:t.title, href:'/stories/'+ST_SLUG[t.id], open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id}); }}; }
+  function lkStory(t){ return {kind:'Borrower story', title:t.title, href:'/stories/'+ST_SLUG[t.id], open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id, storySolo:true}); }}; }
+  // Lessons link up to their full guide (/blog) and to rate data pages: static pages, so a click loads them.
+  var LESSON_GUIDE = {'apr':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'rate-set':['How to get a loan','/blog/how-to-get-a-loan'], 'fixed-var':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'amort':['The true cost of a loan','/blog/true-cost-of-a-loan'], 'score-need':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'shopping-credit':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'improve-score':['Credit scores for borrowers','/blog/credit-scores-for-borrowers'], 'dti':['How to get a loan','/blog/how-to-get-a-loan'], 'afford':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'points':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'pmi':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'state':['Mortgages: the complete guide','/blog/mortgages-complete-guide'], 'heloc-vs':['Borrowing against your home','/blog/borrowing-against-your-home'], 'equity-amt':['Borrowing against your home','/blog/borrowing-against-your-home'], 'refi':['Refinancing your mortgage','/blog/refinancing-your-mortgage'], 'personal-vs-card':['Personal loans','/blog/personal-loans'], 'personal':['Personal loans','/blog/personal-loans'], 'student-refi':['Student loans','/blog/student-loans'], 'auto':['Auto loans: the complete guide','/blog/auto-loans'], 'sbloc':['Borrowing against investments','/blog/borrowing-against-investments'], 'sell-vs-borrow':['Borrowing against investments','/blog/borrowing-against-investments'], 'box':['Borrowing against investments','/blog/borrowing-against-investments']};
+  var LESSON_DATA = {'state':['Mortgage rates by state','/mortgage-rates'], 'afford':['Mortgage rates by state','/mortgage-rates'], 'points':['Mortgage lenders compared','/mortgage-lenders'], 'pmi':['Mortgage rates by state','/mortgage-rates'], 'auto':['Car loan rates by state and credit score','/auto-loans'], 'score-need':['Car loan rates by credit score','/auto-loans']};
+  function lkGuide(id){ var g=LESSON_GUIDE[id]; return g?{kind:'Full guide', title:g[0], href:g[1], open:function(){ location.href=g[1]; }}:null; }
+  function lkData(id){ var g=LESSON_DATA[id]; return g?{kind:'Data', title:g[0], href:g[1], open:function(){ location.href=g[1]; }}:null; }
   var lkCheck = {kind:'Check my rate', title:'See how your own rate compares', href:'/check', open:function(){ nav('check'); }};
   var lkRates = {kind:'Rates', title:'Today\'s published lender rates', href:'/rates', open:function(){ nav('rates'); }};
   var cur = s.page==='blog' && !s.quiz ? LES.find(function(p){ return p.id===s.post; }) : null;
@@ -1289,18 +1294,18 @@ class Component extends DCLogic {
     video: ((typeof VIDEOS!=='undefined' && VIDEOS[cur.id]) || '')+'#t=0.5', calc: calcVals(cur.id), info: infoVals(cur.id), script: (typeof SCRIPTS!=='undefined' && SCRIPTS[cur.id]) || videoScript(cur), showScript: !!s.showScript, toggleScript:function(){ self.setState({showScript:!s.showScript}); }, scriptLabel: s.showScript?'Hide the script':'Read the video script',
     isDone:isDone, doneLabel: isDone?'✓ Lesson complete':'Mark lesson complete', doneBg: isDone?'#2F6E49':'#E5D5AE', doneFg: isDone?'#FFFFFF':'#26334B', toggleDone:function(){ self.setState({done:setDone(cur.id,!isDone)}); },
     lastInMod:lastInMod, quizLabel:'Take the Module '+(MI[cur.mod]+1)+' quiz →', openQuiz: function(){ var d=setDone(cur.id,true); self.setState({done:d}); openQuiz(cur.mod)(); },
-    related: [lkCalc(LESSON_CALC[cur.id])].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,6),
+    related: [lkGuide(cur.id), lkCalc(LESSON_CALC[cur.id]), lkData(cur.id)].concat(STORIES.filter(function(t){ return t.lesson===cur.id; }).slice(0,2).map(lkStory)).concat(LES.filter(function(l){ return l.mod===cur.mod && l.id!==cur.id; }).slice(0,2).map(function(l){ return lkLesson(l.id); })).concat([lkCheck, lkRates]).filter(Boolean).slice(0,8),
     hasPrev:!!pv, hasNext:!!nx, prev: pv?{title:pv.title, open:openPost(pv.id)}:{title:'',open:null}, next: nx?{title:nx.title, open:function(){ var d=setDone(cur.id,true); self.setState({done:d}); openPost(nx.id)(); }}:{title:'',open:null}};
   } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
   if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
-   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
+   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], intro:'Three questions on '+MODULES[qmi][1]+': '+MODULES[qmi][2], lessons: LES.filter(function(l){ return l.mod===qm; }).map(function(l){ return lkLesson(l.id); }).filter(Boolean), score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
     retry:function(){ var q=Object.assign({},qa); delete q[qm]; saveLP(done,q); self.setState({qa:q}); },
     nextLabel: nm ? 'Next: Module '+(qmi+2)+', '+nm[1]+' →' : 'Back to the course →', next: nm ? openPost(LES.find(function(l){ return l.mod===nm[0]; }).id) : function(){ nav('blog',{post:null, quiz:null}); },
     qs: Q.map(function(q,qi){ var pick=a[qi]; var answered=pick!=null;
      function opt(oi){ var isPick=pick===oi, isRight=q[2]===oi; return {t:q[1][oi], bg: answered ? (isRight?'#E7F1EA':(isPick?'#F6E4DF':'#FFFFFF')) : '#FFFFFF', border: answered ? (isRight?'#2F6E49':(isPick?'#9D4A3A':'#E6EAF0')) : '#DCE4EF',
       pick:function(){ if(answered) return; var q2=Object.assign({},qa); var arr=(q2[qm]||[]).slice(); arr[qi]=oi; q2[qm]=arr; saveLP(done,q2); self.setState({qa:q2}); }}; }
-     return {n:qi+1, q:q[0], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
+     return {n:qi+1, q:q[0], ans:q[1][q[2]], why:q[3], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
   }
   var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans','Credit cards','Investments'];
   var SC_PROD = {'Mortgage':'mortgage','HELOC':'heloc','Auto':'auto','Personal':'personal','Student loans':'student','Credit cards':'card','Investments':'margin'};
@@ -1311,15 +1316,18 @@ class Component extends DCLogic {
    var isOpen = (s.storyOpen==null ? (storyFirst===t.id) : s.storyOpen===t.id);
    return {anchor:'story-'+t.id, cat:t.cat, title:t.title, who:t.who, before:t.before, after:t.after, result:t.result, resultSub:t.resultSub, situation:t.situation, d1:t.did[0], d2:t.did[1], d3:t.did[2],
     options:t.options.map(function(o){ return {label:o[0], rate:o[1], pay:o[2], note:o[3], chosen:o[4], bg:o[4]?'#F5EEDC':'transparent', tag:o[4]?'Chosen':''}; }), outcome:t.outcome, takeaway:t.takeaway,
-    isOpen:isOpen, notOpen:!isOpen, toggle:function(){ self.setState({storyOpen:isOpen?'':t.id}); },
+    isOpen:isOpen, notOpen:!isOpen, canClose:!(s.storySolo && s.storyOpen), toggle:function(){ self.setState({storyOpen:isOpen?'':t.id}); },
     lessonHref:'/learn/'+LR_SLUG[t.lesson], calcTitle:(lkCalc(LESSON_CALC[t.lesson])||{}).title||'', calcHref:(lkCalc(LESSON_CALC[t.lesson])||{}).href||'', calcOpen:(lkCalc(LESSON_CALC[t.lesson])||{}).open||null,
-    lessonTitle:L?L.title:'', lessonOpen:openPost(t.lesson), ckHref:'/check/'+CK_SLUG[SC_PROD[t.cat]], ckOpen:function(){ var pr=SC_PROD[t.cat]; nav('check',{ckPick:pr, ckProd:pr, ckStep:1, ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); }, open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id}); }}; }
-  var storyList = STORIES.filter(function(t){ return sc==='All' || t.cat===sc; }).map(storyVals);
+    lessonTitle:L?L.title:'', lessonOpen:openPost(t.lesson), ckHref:'/check/'+CK_SLUG[SC_PROD[t.cat]], ckOpen:function(){ var pr=SC_PROD[t.cat]; nav('check',{ckPick:pr, ckProd:pr, ckStep:1, ckV:{}, ckTried:{}, ckUp:null, sendErr:''}); }, open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id, storySolo:true}); }}; }
+  // A story's own address shows that story alone, with links to others, so the 33 story pages are not copies of the list.
+  var soloT = s.storySolo && s.storyOpen ? STORIES.find(function(t){ return t.id===s.storyOpen; }) : null;
+  var storyList = soloT ? [storyVals(soloT)] : STORIES.filter(function(t){ return sc==='All' || t.cat===sc; }).map(storyVals);
+  var storyMore = soloT ? STORIES.filter(function(t){ return t.id!==soloT.id && t.cat===soloT.cat; }).concat(STORIES.filter(function(t){ return t.cat!==soloT.cat; })).slice(0,8).map(function(t){ return {title:t.title, cat:t.cat, result:t.result, href:'/stories/'+ST_SLUG[t.id], open:function(){ nav('stories',{storyCat:'All', storyOpen:t.id, storySolo:true}); }}; }) : [];
   var storyTeaser = ['s-card','s-heloc','s-shop'].map(function(id){ return storyVals(STORIES.find(function(t){ return t.id===id; })); });
   return {
    author: AUTHOR, disclose: DISCLOSE,
    learn: learn, post: post, blogList: !cur && !quiz.show, blogReader: !!cur, quiz: quiz, closePost: function(){ self.setState({post:null, quiz:null}); },
-   storyCats: storyCats, storyList: storyList, storyTeaser: storyTeaser, storyCount: STORIES.length,
+   storyCats: storyCats, storyList: storyList, storyTeaser: storyTeaser, storyCount: STORIES.length, storySolo: !!soloT, storyIdx: !soloT, storyMore: storyMore, allStories: function(){ nav('stories',{storyCat:'All', storyOpen:null, storySolo:false}); },
    footLessons: LR_LESSONS.filter(function(l){ return l.ord===1; }).slice(0,4).map(function(l){ return {title:l.title, href:'/learn/'+LR_SLUG[l.id], open:function(){ nav('blog',{post:l.id, quiz:null}); }}; }),
    calcRelated: s.tool ? Object.keys(LESSON_CALC).filter(function(id){ return LESSON_CALC[id]===s.tool; }).slice(0,4).map(lkLesson).concat(STORIES.filter(function(t){ return LESSON_CALC[t.lesson]===s.tool; }).slice(0,2).map(lkStory)).concat([lkCheck]).filter(Boolean) : [],
    ratesRelated: RATES_LESSONS.map(lkLesson).concat([lkCalc('save'), lkCalc('refi')]).filter(Boolean),

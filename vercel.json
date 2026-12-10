@@ -3,12 +3,7 @@
   "outputDirectory": "site",
   "framework": null,
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/((?!api/|js/|ds/|og/|favicon|apple-touch-icon|icon-|site\\.webmanifest|sitemap|robots).*)",
-      "destination": "/"
-    }
-  ],
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/ds/(.*)",
@@ -36,6 +31,1031 @@
       "source": "/borrow",
       "destination": "/check",
       "permanent": false
+    },
+    {
+      "source": "/auto-loans/:state/:tier(credit-score-\\d+-\\d+)",
+      "destination": "/auto-loans/:state",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/state-employees/north-carolina",
+      "destination": "/mortgage-lenders/state-employees",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/lake-michigan-credit-union/michigan",
+      "destination": "/mortgage-lenders/lake-michigan-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/ruoff-mortgage/indiana",
+      "destination": "/mortgage-lenders/ruoff-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/premium-mortgage/new-york",
+      "destination": "/mortgage-lenders/premium-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/leader-bank/massachusetts",
+      "destination": "/mortgage-lenders/leader-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/homestead-funding/new-york",
+      "destination": "/mortgage-lenders/homestead-funding",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/third-federal-savings-and-loan-association-of-cleveland/ohio",
+      "destination": "/mortgage-lenders/third-federal-savings-and-loan-association-of-cleveland",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mortgage-1-incorporated/michigan",
+      "destination": "/mortgage-lenders/mortgage-1-incorporated",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/boeing-employees-credit-union/washington",
+      "destination": "/mortgage-lenders/boeing-employees-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/idaho-central-credit-union/idaho",
+      "destination": "/mortgage-lenders/idaho-central-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/gvc-mortgage/indiana",
+      "destination": "/mortgage-lenders/gvc-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/university-of-wisconsin-credit-union/wisconsin",
+      "destination": "/mortgage-lenders/university-of-wisconsin-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/sefcu-services/new-york",
+      "destination": "/mortgage-lenders/sefcu-services",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/wright-patt-credit-union/ohio",
+      "destination": "/mortgage-lenders/wright-patt-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/suncoast-credit-union/florida",
+      "destination": "/mortgage-lenders/suncoast-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/a-and-d-mortgage/florida",
+      "destination": "/mortgage-lenders/a-and-d-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/associated-bank/wisconsin",
+      "destination": "/mortgage-lenders/associated-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/pnc-bank/pennsylvania",
+      "destination": "/mortgage-lenders/pnc-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/staunton-financial/michigan",
+      "destination": "/mortgage-lenders/staunton-financial",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/summit-credit-union/wisconsin",
+      "destination": "/mortgage-lenders/summit-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-colony-mortgage/utah",
+      "destination": "/mortgage-lenders/first-colony-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/intercap-lending/utah",
+      "destination": "/mortgage-lenders/intercap-lending",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/onpoint-community-credit-union/oregon",
+      "destination": "/mortgage-lenders/onpoint-community-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/union-savings-bank/ohio",
+      "destination": "/mortgage-lenders/union-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/das-acquisition/missouri",
+      "destination": "/mortgage-lenders/das-acquisition",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/american-security-mortgage/north-carolina",
+      "destination": "/mortgage-lenders/american-security-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mortgage-investors-group/tennessee",
+      "destination": "/mortgage-lenders/mortgage-investors-group",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/the-mortgage-firm/florida",
+      "destination": "/mortgage-lenders/the-mortgage-firm",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/flagstar-bank/michigan",
+      "destination": "/mortgage-lenders/flagstar-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/1st-priority-mortgage/new-york",
+      "destination": "/mortgage-lenders/1st-priority-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/iowa-bankers-mortgage/iowa",
+      "destination": "/mortgage-lenders/iowa-bankers-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/contour-mortgage/new-york",
+      "destination": "/mortgage-lenders/contour-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/the-dart-bank/michigan",
+      "destination": "/mortgage-lenders/the-dart-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/originpoint/illinois",
+      "destination": "/mortgage-lenders/originpoint",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/elevations/colorado",
+      "destination": "/mortgage-lenders/elevations",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/ent-credit-union/colorado",
+      "destination": "/mortgage-lenders/ent-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/genesee-regional-bank/new-york",
+      "destination": "/mortgage-lenders/genesee-regional-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/hills-bank-and-trust/iowa",
+      "destination": "/mortgage-lenders/hills-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/associated-mortgage/oklahoma",
+      "destination": "/mortgage-lenders/associated-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/taylor-morrison-home-funding/arizona",
+      "destination": "/mortgage-lenders/taylor-morrison-home-funding",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/pinnacle-bank-5493/tennessee",
+      "destination": "/mortgage-lenders/pinnacle-bank-5493",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/alcova-mortgage/virginia",
+      "destination": "/mortgage-lenders/alcova-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/advisors-mortgage-group/new-jersey",
+      "destination": "/mortgage-lenders/advisors-mortgage-group",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mortgage-center-lc/michigan",
+      "destination": "/mortgage-lenders/mortgage-center-lc",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/key-mortgage-services/illinois",
+      "destination": "/mortgage-lenders/key-mortgage-services",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/oceanfirst-bank/new-jersey",
+      "destination": "/mortgage-lenders/oceanfirst-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/consumers-credit-union/michigan",
+      "destination": "/mortgage-lenders/consumers-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/johnson-financial-group/wisconsin",
+      "destination": "/mortgage-lenders/johnson-financial-group",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/nova-financial-and-investment/arizona",
+      "destination": "/mortgage-lenders/nova-financial-and-investment",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-united-bank-and-trust/oklahoma",
+      "destination": "/mortgage-lenders/first-united-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mortgage-america/pennsylvania",
+      "destination": "/mortgage-lenders/mortgage-america",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/landmark-credit-union/wisconsin",
+      "destination": "/mortgage-lenders/landmark-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/stockton-mortgage/kentucky",
+      "destination": "/mortgage-lenders/stockton-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/intercoastal-mortgage/virginia",
+      "destination": "/mortgage-lenders/intercoastal-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/everett-financial/georgia",
+      "destination": "/mortgage-lenders/everett-financial",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/banksouth-mortgage/georgia",
+      "destination": "/mortgage-lenders/banksouth-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mercantile-bank/michigan",
+      "destination": "/mortgage-lenders/mercantile-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-world-mortgage/connecticut",
+      "destination": "/mortgage-lenders/first-world-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/affordable-mortgage-advisors/new-jersey",
+      "destination": "/mortgage-lenders/affordable-mortgage-advisors",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/delta-community-credit-union/georgia",
+      "destination": "/mortgage-lenders/delta-community-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/three-rivers-federal-credit-union/indiana",
+      "destination": "/mortgage-lenders/three-rivers-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/salem-five-mortgage/massachusetts",
+      "destination": "/mortgage-lenders/salem-five-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/luminate-bank/minnesota",
+      "destination": "/mortgage-lenders/luminate-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/towne-bank/maryland",
+      "destination": "/mortgage-lenders/towne-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/stifel-bank-and-trust/missouri",
+      "destination": "/mortgage-lenders/stifel-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/absolute-home-mortgage/new-jersey",
+      "destination": "/mortgage-lenders/absolute-home-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/old-national-bank/indiana",
+      "destination": "/mortgage-lenders/old-national-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/legacy-home-loans/tennessee",
+      "destination": "/mortgage-lenders/legacy-home-loans",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/tradition-mortgage/minnesota",
+      "destination": "/mortgage-lenders/tradition-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/gmfs/louisiana",
+      "destination": "/mortgage-lenders/gmfs",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bangor-savings-bank/maine",
+      "destination": "/mortgage-lenders/bangor-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/nations-direct-mortgage/oregon",
+      "destination": "/mortgage-lenders/nations-direct-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/granite-bank/minnesota",
+      "destination": "/mortgage-lenders/granite-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/charter-west-bank/nebraska",
+      "destination": "/mortgage-lenders/charter-west-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/zillow-home-loans/georgia",
+      "destination": "/mortgage-lenders/zillow-home-loans",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/residential-mortgage/alaska",
+      "destination": "/mortgage-lenders/residential-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/boxcar-mortgage/georgia",
+      "destination": "/mortgage-lenders/boxcar-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/dsld-mortgage/louisiana",
+      "destination": "/mortgage-lenders/dsld-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/liberty-bank/connecticut",
+      "destination": "/mortgage-lenders/liberty-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/waterstone-mortgage/new-mexico",
+      "destination": "/mortgage-lenders/waterstone-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-community-mortgage/tennessee",
+      "destination": "/mortgage-lenders/first-community-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/eastrise-federal-credit-union/vermont",
+      "destination": "/mortgage-lenders/eastrise-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/stride-bank/oklahoma",
+      "destination": "/mortgage-lenders/stride-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mjw-financial/indiana",
+      "destination": "/mortgage-lenders/mjw-financial",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-merchants-bank/indiana",
+      "destination": "/mortgage-lenders/first-merchants-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bank-five-nine/wisconsin",
+      "destination": "/mortgage-lenders/bank-five-nine",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/gate-city-bank/north-dakota",
+      "destination": "/mortgage-lenders/gate-city-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/pike-creek-mortgage-services/delaware",
+      "destination": "/mortgage-lenders/pike-creek-mortgage-services",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/eastman-credit-union/tennessee",
+      "destination": "/mortgage-lenders/eastman-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/my-move-mortgage/utah",
+      "destination": "/mortgage-lenders/my-move-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/covantage-credit-union/wisconsin",
+      "destination": "/mortgage-lenders/covantage-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/northwest-bank/iowa",
+      "destination": "/mortgage-lenders/northwest-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/pinnacle-bank/nebraska",
+      "destination": "/mortgage-lenders/pinnacle-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/homeamerican-mortgage/colorado",
+      "destination": "/mortgage-lenders/homeamerican-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/firstbank-5493/colorado",
+      "destination": "/mortgage-lenders/firstbank-5493",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/rockland-trust/massachusetts",
+      "destination": "/mortgage-lenders/rockland-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/fidelity-bank-5493/louisiana",
+      "destination": "/mortgage-lenders/fidelity-bank-5493",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/liberty/kentucky",
+      "destination": "/mortgage-lenders/liberty",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/global-federal-credit-union/alaska",
+      "destination": "/mortgage-lenders/global-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/stock-yards-bank-and-trust/kentucky",
+      "destination": "/mortgage-lenders/stock-yards-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mortgage-express/oregon",
+      "destination": "/mortgage-lenders/mortgage-express",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/direct-mortgage-loans/maryland",
+      "destination": "/mortgage-lenders/direct-mortgage-loans",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/hancock-whitney-bank/louisiana",
+      "destination": "/mortgage-lenders/hancock-whitney-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/stockman-bank-of-montana/montana",
+      "destination": "/mortgage-lenders/stockman-bank-of-montana",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/lincoln-fsb-of-nebraska/nebraska",
+      "destination": "/mortgage-lenders/lincoln-fsb-of-nebraska",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/community-choice-credit-union/iowa",
+      "destination": "/mortgage-lenders/community-choice-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/american-savings-bank/hawaii",
+      "destination": "/mortgage-lenders/american-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/kbhs-home-loans/nevada",
+      "destination": "/mortgage-lenders/kbhs-home-loans",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/firsttrust-home-loans/arkansas",
+      "destination": "/mortgage-lenders/firsttrust-home-loans",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bank-of-hawaii/hawaii",
+      "destination": "/mortgage-lenders/bank-of-hawaii",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/securitynational-mortgage/utah",
+      "destination": "/mortgage-lenders/securitynational-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-financial-bank/kentucky",
+      "destination": "/mortgage-lenders/first-financial-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/great-plains-national-bank/oklahoma",
+      "destination": "/mortgage-lenders/great-plains-national-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/victory-mortgage/kentucky",
+      "destination": "/mortgage-lenders/victory-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/assurance-financial-group/louisiana",
+      "destination": "/mortgage-lenders/assurance-financial-group",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/columbia-bank/oregon",
+      "destination": "/mortgage-lenders/columbia-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-federal-bank/alabama",
+      "destination": "/mortgage-lenders/first-federal-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/union-bank-and-trust/nebraska",
+      "destination": "/mortgage-lenders/union-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/centennial-bank/arkansas",
+      "destination": "/mortgage-lenders/centennial-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/dupaco-community/iowa",
+      "destination": "/mortgage-lenders/dupaco-community",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/city-national-bank-of-west-virginia/west-virginia",
+      "destination": "/mortgage-lenders/city-national-bank-of-west-virginia",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mountain-america-federal-credit-union/utah",
+      "destination": "/mortgage-lenders/mountain-america-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/provident-funding-associates/utah",
+      "destination": "/mortgage-lenders/provident-funding-associates",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/premier-mortgage-resources/idaho",
+      "destination": "/mortgage-lenders/premier-mortgage-resources",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/guardian-savings-bank/kentucky",
+      "destination": "/mortgage-lenders/guardian-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bancfirst/oklahoma",
+      "destination": "/mortgage-lenders/bancfirst",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/capitol-federal-savings-bank/kansas",
+      "destination": "/mortgage-lenders/capitol-federal-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/toll-brothers-mortgage/idaho",
+      "destination": "/mortgage-lenders/toll-brothers-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/navigant-credit-union/rhode-island",
+      "destination": "/mortgage-lenders/navigant-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-national-bank-of-omaha/nebraska",
+      "destination": "/mortgage-lenders/first-national-bank-of-omaha",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/william-raveis-mortgage/connecticut",
+      "destination": "/mortgage-lenders/william-raveis-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/eagle-bank-and-trust/arkansas",
+      "destination": "/mortgage-lenders/eagle-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/abound-federal-credit-union/kentucky",
+      "destination": "/mortgage-lenders/abound-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/northpointe-bank/kentucky",
+      "destination": "/mortgage-lenders/northpointe-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/meritrust-federal-credit-union/kansas",
+      "destination": "/mortgage-lenders/meritrust-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/peoples-bank-and-trust/kansas",
+      "destination": "/mortgage-lenders/peoples-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/eustis-mortgage/louisiana",
+      "destination": "/mortgage-lenders/eustis-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/redstone-federal-credit-union/alabama",
+      "destination": "/mortgage-lenders/redstone-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-savings-mortgage/district-of-columbia",
+      "destination": "/mortgage-lenders/first-savings-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/gulf-coast-bank-and-trust/louisiana",
+      "destination": "/mortgage-lenders/gulf-coast-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/zions-bancorporation/utah",
+      "destination": "/mortgage-lenders/zions-bancorporation",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/the-camden-national-bank/maine",
+      "destination": "/mortgage-lenders/the-camden-national-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/wesbanco-bank/west-virginia",
+      "destination": "/mortgage-lenders/wesbanco-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/guaranty-bank-and-trust/mississippi",
+      "destination": "/mortgage-lenders/guaranty-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/synergy-one-lending/louisiana",
+      "destination": "/mortgage-lenders/synergy-one-lending",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bankers-trust/iowa",
+      "destination": "/mortgage-lenders/bankers-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/northeast-home-loan/vermont",
+      "destination": "/mortgage-lenders/northeast-home-loan",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/fidelity-bank/kansas",
+      "destination": "/mortgage-lenders/fidelity-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/landmark-national-bank/kansas",
+      "destination": "/mortgage-lenders/landmark-national-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/sunward-federal-credit-union/new-mexico",
+      "destination": "/mortgage-lenders/sunward-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-bank-and-trust/south-dakota",
+      "destination": "/mortgage-lenders/first-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/arkansas-federal-credit-union/arkansas",
+      "destination": "/mortgage-lenders/arkansas-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-community-bank/arkansas",
+      "destination": "/mortgage-lenders/first-community-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/opportunity-bank-of-montana/montana",
+      "destination": "/mortgage-lenders/opportunity-bank-of-montana",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-security-bank/arkansas",
+      "destination": "/mortgage-lenders/first-security-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/central-pacific-bank/hawaii",
+      "destination": "/mortgage-lenders/central-pacific-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/union-bank/vermont",
+      "destination": "/mortgage-lenders/union-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-dakota-national-bank/south-dakota",
+      "destination": "/mortgage-lenders/first-dakota-national-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-hawaiian-bank/hawaii",
+      "destination": "/mortgage-lenders/first-hawaiian-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bankplus/mississippi",
+      "destination": "/mortgage-lenders/bankplus",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/centris/nebraska",
+      "destination": "/mortgage-lenders/centris",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-premier-bank/south-dakota",
+      "destination": "/mortgage-lenders/first-premier-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/nusenda/new-mexico",
+      "destination": "/mortgage-lenders/nusenda",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/keystone-funding/delaware",
+      "destination": "/mortgage-lenders/keystone-funding",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/churchill-mortgage/nebraska",
+      "destination": "/mortgage-lenders/churchill-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mld-mortgage/oklahoma",
+      "destination": "/mortgage-lenders/mld-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/hope-federal-credit-union/mississippi",
+      "destination": "/mortgage-lenders/hope-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/androscoggin-savings-bank/maine",
+      "destination": "/mortgage-lenders/androscoggin-savings-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/access-bank/nebraska",
+      "destination": "/mortgage-lenders/access-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/k-hovnanian-american-mortgage/delaware",
+      "destination": "/mortgage-lenders/k-hovnanian-american-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/the-washington-trust-company-of-westerly/rhode-island",
+      "destination": "/mortgage-lenders/the-washington-trust-company-of-westerly",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/simmons-bank/arkansas",
+      "destination": "/mortgage-lenders/simmons-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/highlands-residential-mortgage/arkansas",
+      "destination": "/mortgage-lenders/highlands-residential-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/wilmington-savings-fund-society/delaware",
+      "destination": "/mortgage-lenders/wilmington-savings-fund-society",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/sunflower-bank/new-mexico",
+      "destination": "/mortgage-lenders/sunflower-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/vermont-federal-credit-union/vermont",
+      "destination": "/mortgage-lenders/vermont-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/first-community-credit-union/north-dakota",
+      "destination": "/mortgage-lenders/first-community-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/dacotah-bank/south-dakota",
+      "destination": "/mortgage-lenders/dacotah-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/clear-mountain-bank/west-virginia",
+      "destination": "/mortgage-lenders/clear-mountain-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/baycoast-mortgage/rhode-island",
+      "destination": "/mortgage-lenders/baycoast-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/meridian-bank/delaware",
+      "destination": "/mortgage-lenders/meridian-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/cuso-mortgage/maine",
+      "destination": "/mortgage-lenders/cuso-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/jonah-bank-of-wyoming/wyoming",
+      "destination": "/mortgage-lenders/jonah-bank-of-wyoming",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/service-federal-credit-union/new-hampshire",
+      "destination": "/mortgage-lenders/service-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/st-marys-bank-credit-union/new-hampshire",
+      "destination": "/mortgage-lenders/st-marys-bank-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/mascoma-bank/vermont",
+      "destination": "/mortgage-lenders/mascoma-bank",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/town-and-country-credit-union/north-dakota",
+      "destination": "/mortgage-lenders/town-and-country-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/directors-mortgage/new-mexico",
+      "destination": "/mortgage-lenders/directors-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/keesler/mississippi",
+      "destination": "/mortgage-lenders/keesler",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/american-bank-and-trust/south-dakota",
+      "destination": "/mortgage-lenders/american-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/province-mortgage-associates/rhode-island",
+      "destination": "/mortgage-lenders/province-mortgage-associates",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/community-mortgage/mississippi",
+      "destination": "/mortgage-lenders/community-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/citizens-bank-of-las-cruces/new-mexico",
+      "destination": "/mortgage-lenders/citizens-bank-of-las-cruces",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/cortrust-mortgage/south-dakota",
+      "destination": "/mortgage-lenders/cortrust-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/integrity-home-mortgage/west-virginia",
+      "destination": "/mortgage-lenders/integrity-home-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/community-bank-of-mississippi/mississippi",
+      "destination": "/mortgage-lenders/community-bank-of-mississippi",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/banknewport/rhode-island",
+      "destination": "/mortgage-lenders/banknewport",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/capital/north-dakota",
+      "destination": "/mortgage-lenders/capital",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/hawaii-state-federal-credit-union/hawaii",
+      "destination": "/mortgage-lenders/hawaii-state-federal-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/coastal1-credit-union/rhode-island",
+      "destination": "/mortgage-lenders/coastal1-credit-union",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/bankwest/south-dakota",
+      "destination": "/mortgage-lenders/bankwest",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/valley-mortgage/north-dakota",
+      "destination": "/mortgage-lenders/valley-mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/dakota-community-bank-and-trust/north-dakota",
+      "destination": "/mortgage-lenders/dakota-community-bank-and-trust",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-lenders/black-hills-federal-credit-union/south-dakota",
+      "destination": "/mortgage-lenders/black-hills-federal-credit-union",
+      "permanent": true
     }
   ],
   "functions": {

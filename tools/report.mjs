@@ -16,10 +16,24 @@ export function buildReport(out, head = '', body = '') {
     .replace('<!--GTM_BODY-->', body)
     .replace('/*STYLE*/', css)
     .replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
-  fs.writeFileSync(path.join(out, 'report.html'), page('report.html'));
+  // Structured data: the report is an Article built on a Dataset; the calculator is a free web app.
+  const SITE = 'https://loanrates.fyi', ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/' };
+  const crumbs = (c) => ({ '@type': 'BreadcrumbList', itemListElement: c.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
+  const src = ['Zillow Home Value Index', 'Federal Reserve Bank of New York Consumer Credit Panel / Equifax', 'Experian State of the Automotive Finance Market', 'Freddie Mac Primary Mortgage Market Survey', 'Federal Reserve G.19 Consumer Credit', 'US Census Bureau American Community Survey'];
+  const ld = (g) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>\n</head>`;
+  const reportLd = ld([
+    { '@type': 'Article', headline: 'What borrowing costs in America, ' + data.edition, url: SITE + '/report', mainEntityOfPage: SITE + '/report', datePublished: data.published, dateModified: data.published, image: SITE + '/og/home.png', publisher: ORG, author: ORG, inLanguage: 'en-US', isBasedOn: { '@id': SITE + '/report#data' } },
+    { '@type': 'Dataset', '@id': SITE + '/report#data', name: 'US borrowing costs by state, ' + data.edition, description: 'State-by-state costs of buying a home, buying a car, carrying card debt and borrowing against investments in the United States, compiled from public sources with each figure dated.', url: SITE + '/report', creator: ORG, datePublished: data.published, spatialCoverage: { '@type': 'Place', name: 'United States' }, isAccessibleForFree: true, isBasedOn: src.map((n) => ({ '@type': 'Dataset', name: n })) },
+    crumbs([['Home', '/'], ['Borrowing cost report', '/report']]),
+  ]);
+  const calcLd = ld([
+    { '@type': 'WebApplication', name: 'What will borrowing cost you? Calculator by state and credit score', url: SITE + '/report/calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isBasedOn: { '@id': SITE + '/report#data' }, publisher: ORG },
+    crumbs([['Home', '/'], ['Borrowing cost report', '/report'], ['Calculator', '/report/calculator']]),
+  ]);
+  fs.writeFileSync(path.join(out, 'report.html'), page('report.html').replace('</head>', () => reportLd));
   // Interactive version: pick a state, credit score and loan type.
   fs.mkdirSync(path.join(out, 'report'), { recursive: true });
-  fs.writeFileSync(path.join(out, 'report/calculator.html'), page('calculator.html'));
+  fs.writeFileSync(path.join(out, 'report/calculator.html'), page('calculator.html').replace('</head>', () => calcLd));
   const sm = path.join(out, 'sitemap.xml');
   if (fs.existsSync(sm)) {
     const x = fs.readFileSync(sm, 'utf8');

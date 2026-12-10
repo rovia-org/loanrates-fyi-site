@@ -90,7 +90,7 @@ section{padding-left:16px !important;padding-right:16px !important;padding-top:4
 section#top{padding-top:40px !important}
 [style*="repeat(3, minmax(0"],[style*="repeat(2, minmax(0"]:not(.ft),[style*="minmax(320px, 1fr)"],[style*="minmax(240px, 1fr)"],[style*="minmax(220px, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
 [style*="repeat(4, minmax(0"]:not(.ft){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !important;letter-spacing:-0.035em !important}
 [style*="font-size: 52px"],[style*="font-size: 48px"]{font-size:34px !important}
 [style*="font-size: 44px"]{font-size:30px !important;letter-spacing:-0.6px !important}
 [style*="font-size: 40px"],[style*="font-size: 36px"]{font-size:28px !important}
@@ -171,7 +171,7 @@ h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:40px !importa
 .rtab td:nth-child(3),.rtab td:nth-child(4){margin-top:6px}
 }
 @media (max-width:400px){
-h1,[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
+:where(h1:not(.ey)),[style*="font-size: 72px"],[style*="font-size: 64px"]{font-size:34px !important}
 }
 
 .slide{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:#ECE6D6;outline:none;margin:6px 0}
@@ -201,7 +201,590 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div id="root"></div>
+<div id="root">
+
+<div style="font-family: TWKLausanne, Arial, sans-serif; color: rgb(35, 32, 29); background: rgb(250, 249, 246); min-height: 100vh;">
+
+<header class="hd" style="position: relative; z-index: 20; background: rgb(250, 249, 246); border-bottom: 1px solid rgb(236, 234, 227);">
+<div style="max-width: 1120px; margin: 0px auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+<a href="/" style="display: flex; align-items: center; gap: 12px;">
+<img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display: block; height: 36px; width: auto;">
+
+</a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 auto; flex-wrap: wrap; align-items: center;">
+<button aria-expanded="false" style="background: none; border: 0px; padding: 10px 12px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 500; color: rgb(157, 122, 51); cursor: pointer; display: flex; align-items: center; gap: 6px;">Rates <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="#8A847A" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg></button>
+<a href="/calculators" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Calculators</a>
+<a href="/learn" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Learn</a><a href="/blog" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Blog</a><a href="/stories" style="padding: 10px 12px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Stories</a>
+
+</nav>
+<a href="/check" class="btn-gold" style="padding: 10px 22px; font-size: 16px;">Check my rate</a>
+<button class="mbtn" aria-expanded="false" aria-label="Menu" style="display: none; background: none; border: 1px solid rgb(220, 228, 239); border-radius: 12px; width: 44px; height: 40px; align-items: center; justify-content: center; cursor: pointer; padding: 0px;"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2 H17 M1 7 H17 M1 12 H17" stroke="#26334B" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+
+</header>
+
+<div class="sticky" style="display: none;"><span style="font-size: 15px; font-weight: 500; color: rgb(38, 51, 75);">Is your rate too high?</span><a href="/check" class="btn-gold" style="padding: 11px 20px; font-size: 15px; white-space: nowrap;">Check my rate</a></div>
+
+
+
+
+
+
+
+
+
+
+<section id="latest" style="padding: 72px 24px;">
+<div style="max-width: 1120px; margin: 0px auto;">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px;"><span class="rule"></span><h1 class="serif" style="margin: 0px; font-size: 44px; letter-spacing: -1.2px; color: rgb(38, 51, 75); text-align: center;">Real rates from US lenders</h1><span class="rule r"></span></div>
+<p style="margin: 0px 0px 40px; text-align: center; font-size: 18px; color: rgb(92, 104, 121);">Published rates with APR, points, fees and the assumptions behind each one, linked to the source.</p>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 16px; margin-bottom: 24px;">
+
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 16px; padding: 18px 20px;"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">Rates listed</div><div class="serif num" style="font-size: 32px; color: rgb(38, 51, 75); margin-top: 4px;">42</div><div style="font-size: 13px; color: rgb(138, 132, 122);">From lenders' own rate pages</div></div>
+
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 16px; padding: 18px 20px;"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">Lenders</div><div class="serif num" style="font-size: 32px; color: rgb(38, 51, 75); margin-top: 4px;">15</div><div style="font-size: 13px; color: rgb(138, 132, 122);">Banks, credit unions and brokers</div></div>
+
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 16px; padding: 18px 20px;"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">Lowest APR</div><div class="serif num" style="font-size: 32px; color: rgb(38, 51, 75); margin-top: 4px;">4.25%</div><div style="font-size: 13px; color: rgb(138, 132, 122);">State Employees' Credit Union (NC)</div></div>
+
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 16px; padding: 18px 20px;"><div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">US average</div><div class="serif num" style="font-size: 32px; color: rgb(38, 51, 75); margin-top: 4px;">—</div><div style="font-size: 13px; color: rgb(138, 132, 122);">Pick a loan type</div></div>
+
+</div>
+
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; overflow: hidden;">
+<div style="display: flex; gap: 16px; padding: 20px 24px; border-bottom: 1px solid rgb(236, 234, 227); flex-wrap: wrap; align-items: center; justify-content: space-between;">
+<div role="tablist" aria-label="Loan type" style="display: flex; gap: 8px; flex-wrap: wrap;">
+
+<button role="tab" aria-selected="true" style="border: 1px solid rgb(215, 195, 151); background: rgb(239, 228, 200); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">All</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Mortgage</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">HELOC</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Auto</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Personal</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Investments</button>
+
+<button role="tab" aria-selected="false" style="border: 1px solid rgb(220, 228, 239); background: rgb(255, 255, 255); color: rgb(38, 51, 75); border-radius: 999px; padding: 8px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px; font-weight: 500; cursor: pointer;">Student refi</button>
+
+</div>
+<span style="font-size: 13px; color: rgb(138, 132, 122);">Updated Dec 9, 2026, 6:00 AM ET</span>
+</div>
+<div style="overflow-x: auto;">
+<table class="rtab" style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 1080px;">
+<thead><tr style="text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122);">
+<th style="padding: 14px 12px 14px 24px; font-weight: 400;">Lender</th><th style="padding: 14px 10px; font-weight: 400;">Loan</th><th style="padding: 14px 10px; font-weight: 400; text-align: right;">Rate</th><th style="padding: 14px 10px; font-weight: 400; text-align: right;">APR</th><th style="padding: 14px 10px; font-weight: 400;">Points and fees</th><th style="padding: 14px 10px; font-weight: 400;">Based on</th><th style="padding: 14px 24px 14px 10px; font-weight: 400; text-align: right;">Source</th>
+</tr></thead>
+<tbody>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">PenFed Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>7/6 ARM, jumbo</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Adjustable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">5.75%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.322%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">1.25 points; 1% origination, max $1,995</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">$1,009,000 loan, 760 credit score, 70% LTV</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.penfed.org/mortgage/mortgage-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">PenFed</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>15-yr fixed, conventional</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.125%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.323%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">0.250 discount points</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">720 FICO, 20% down, up to the conforming limit</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>5/5 ARM, conforming</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Adjustable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">5.875%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.532%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">0.250 discount points</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">720 FICO, 30% down</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">PenFed Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, VA</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.25%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.573%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">1.375 points; $995 origination</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">$450,000 loan, 760 credit score, 95% LTV</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.penfed.org/mortgage/mortgage-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">PenFed</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">America First Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>15-yr fixed, conventional</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.375%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.61%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Utah pricing; rates vary by state</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.americafirst.com/rates/loan-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">America First</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, conventional</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.750%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.924%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">0.750 discount points</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">780 FICO, 25% down, up to the conforming limit</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, VA</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.500%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.944%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">0.500 discount points</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as rate for eligible service members and veterans</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">PenFed Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, conventional</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.75%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.952%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">1.25 points; 1% origination, max $1,995</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">$400,000 loan, 760 credit score, 75% LTV, DTI 18% or less</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.penfed.org/mortgage/mortgage-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">PenFed</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">America First Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, conventional</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">7.00%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.16%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Utah pricing; rates vary by state</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.americafirst.com/rates/loan-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">America First</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">PenFed Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, FHA</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">6.25%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.172%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">1.25 points; 1% origination, max $1,995</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">$400,000 loan, 760 credit score, 96.5% LTV</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.penfed.org/mortgage/mortgage-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">PenFed</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>30-yr fixed, jumbo</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">7.000%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.176%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">0.750 discount points</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as rate; strong credit and down payment</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Third Federal Savings and Loan</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Bank</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>HELOC</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.49%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">See lender</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Listed by Bankrate as of Dec 1, 2026</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.bankrate.com/home-equity/heloc-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Bankrate</a><div style="color: rgb(138, 132, 122);">Dec 1, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">PenFed Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>HELOC, 10-yr draw</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">7.00%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.00%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">$99 annual fee</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Prime + margin; up to 85% CLTV; $25,000–$500,000</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.penfed.org/mortgage/mortgage-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">PenFed</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Digital Federal Credit Union (DCU)</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>HELOC</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.000%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Prime minus 0.00%; floor 3.00%, cap 18%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.dcu.org/about/rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Digital</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Fifth Third Bank</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Bank</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>HELOC</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.00%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">See lender</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Listed by Bankrate as of Dec 1, 2026</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.bankrate.com/home-equity/heloc-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Bankrate</a><div style="color: rgb(138, 132, 122);">Dec 1, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Home equity line</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.250%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR; lines up to $500,000</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Home equity loan, 10 years</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">7.650%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR; up to $500,000</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">State Employees' Credit Union (NC)</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>New auto, 60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">4.25%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">APR range by credit; lowest shown; range 4.25%–7.50%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://ncsecu.org/rates-fees/lending-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">State Employees'</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">State Employees' Credit Union (NC)</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Used auto (0–5 yrs old), 60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.00%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">APR range by credit; lowest shown; range 5.00%–9.00%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://ncsecu.org/rates-fees/lending-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">State Employees'</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>New auto, 37–60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.19%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Golden 1 Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>New auto</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.24%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers; term not stated</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.golden1.com/manage-accounts/all-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Golden 1</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>New auto, 61–72 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.49%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Golden 1 Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Used auto</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.49%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers; term not stated</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.golden1.com/manage-accounts/all-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Golden 1</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">America First Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Auto loan, 6 years</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.49%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.americafirst.com/rates/loan-rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">America First</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">First Tech Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>New auto, 72 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.74%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers; 2025 and newer models</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.firsttechfed.com/rates/loans" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">First Tech</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Used auto, 37–60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">6.19%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for well-qualified borrowers</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, up to 36 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">8.74%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR; range up to 18.00%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Golden 1 Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">8.74%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR for existing members; higher for new members</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.golden1.com/manage-accounts/all-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Golden 1</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">State Employees' Credit Union (NC)</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, 48 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">9.50%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">APR range by credit; lowest shown; range 9.50%–12.50%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://ncsecu.org/rates-fees/lending-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">State Employees'</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Connexus Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, 24–84 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">9.99%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR with autopay and eStatement discounts; range to 18.49%</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.connexuscu.org/loans/personal" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Connexus</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Navy Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, 37–60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">10.69%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.navyfederal.org/rates/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Navy</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Digital Federal Credit Union (DCU)</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, up to 60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">11.99%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.dcu.org/about/rates.html" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Digital</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">First Tech Federal Credit Union</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Credit union</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Personal loan, 60 months</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">11.99%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">As low as APR</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.firsttechfed.com/rates/loans" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">First Tech</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Robinhood</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $100,000–$1 million</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">4.75%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate on the full margin balance. Variable.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://robinhood.com/us/en/support/articles/margin-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Robinhood</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Robinhood</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, up to $50,000</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">5.25%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate on the full margin balance. Gold members pay no interest on the first $1,000.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://robinhood.com/us/en/support/articles/margin-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Robinhood</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Charles Schwab</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $100,000–$249,999</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">10.575%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate for this debit balance; base rate plus the broker's spread. Variable.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.schwab.com/margin/rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Charles Schwab</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Fidelity Investments</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $100,000–$249,999</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">10.575%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate for this debit balance; base rate plus the broker's spread. Variable.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.fidelity.com/trading/margin-loans/margin-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Fidelity</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Vanguard</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $100,000–$249,999</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">10.75%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Standard tier; base rate plus spread. Lower rates for Premier and Preferred clients.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://investor.vanguard.com/client-benefits/margin" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Vanguard</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Charles Schwab</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $25,000–$49,999</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">11.575%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate for this debit balance; base rate plus the broker's spread. Variable.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.schwab.com/margin/rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Charles Schwab</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">Fidelity Investments</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Broker</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Margin loan, $25,000–$49,999</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Variable</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">11.575%</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">—</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">Rate for this debit balance; base rate plus the broker's spread. Variable.</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://www.fidelity.com/trading/margin-loans/margin-rates" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">Fidelity</a><div style="color: rgb(138, 132, 122);">Dec 9, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">SoFi</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Online lender</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Student loan refi, 5 years</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">4.850%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">SoFi example: $50,000 balance, top-tier credit</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://sofi.com/refinance-student-loan/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">SoFi</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+<tr style="border-top: 1px solid rgb(236, 234, 227); vertical-align: top;">
+<td style="padding: 20px 12px 20px 24px;"><div style="font-weight: 600; color: rgb(38, 51, 75);">SoFi</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Online lender</div></td>
+<td style="padding: 20px 10px; color: rgb(35, 32, 29);"><div>Student loan refi, 10 years</div><div style="font-size: 13px; color: rgb(138, 132, 122); margin-top: 2px;">Fixed</div></td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; color: rgb(35, 32, 29);">—</td>
+<td class="num" style="padding: 18px 10px; text-align: right; font-size: 18px; font-weight: 600; color: rgb(38, 51, 75);">5.380%</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 170px;">None stated</td>
+<td style="padding: 20px 10px; color: rgb(92, 104, 121); font-size: 14px; max-width: 260px;">SoFi example: $50,000 balance, top-tier credit</td>
+<td style="padding: 20px 24px 20px 10px; text-align: right; font-size: 14px; white-space: nowrap;"><a href="https://sofi.com/refinance-student-loan/" target="_blank" rel="noopener" style="color: rgb(38, 51, 75); text-decoration: underline rgb(215, 195, 151);">SoFi</a><div style="color: rgb(138, 132, 122);">Dec 8, 2026</div></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+<div style="padding: 18px 24px; border-top: 1px solid rgb(236, 234, 227); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: rgb(92, 104, 121);">
+<span>Advertised "as low as" rates for well-qualified borrowers. Your rate depends on credit, loan amount and other factors.</span>
+<a href="#top" class="btn-gold" style="padding: 10px 20px; font-size: 15px; white-space: nowrap;">Is my rate good? Check it →</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 24px;">
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; padding: 28px;">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122); margin-bottom: 10px;">How to read this table</div>
+<div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">Rate.</span> The yearly interest rate the lender publishes, before fees. Some lenders publish only the APR, shown here as a dash.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">APR.</span> Annual percentage rate: the rate plus required finance charges such as points and origination fees, spread over the term. For HELOCs the APR is the interest rate alone and leaves out fees, as federal rules require.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">As low as.</span> Most published rates are the lowest a lender offers, usually for borrowers with excellent credit, a large down payment and autopay. Your rate may be higher.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">Points and fees.</span> Discount points are prepaid interest: one point costs 1% of the loan amount and lowers the rate. Origination fees are lender charges for making the loan.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">Fixed, adjustable, variable.</span> A fixed rate never changes. A 5/5 ARM is fixed for 5 years, then adjusts every 5 years; a 7/6 ARM is fixed for 7 years, then adjusts every 6 months. A variable rate, as on a HELOC, moves with its index, usually the prime rate.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">Based on.</span> The loan amount, credit score and down payment the lender assumed when publishing the rate.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);"><span style="font-weight: 600; color: rgb(38, 51, 75);">Margin rates.</span> Brokers publish margin loan rates as a yearly rate by balance tier, with no fees, so they appear in the Rate column. They are variable and follow the broker's base rate.</div>
+</div>
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; padding: 28px;">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122); margin-bottom: 10px;">Methodology</div>
+<div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);">Lender rates are copied from each lender's public rate page, or from Bankrate where noted, on the date shown. Follow the source link to see the lender's full terms.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);">National averages come from Freddie Mac's Primary Mortgage Market Survey, the Federal Reserve's G.19 consumer credit release and Bankrate.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);">Rates are read again from each lender's page several times a day. If a page can't be read, the last rate we confirmed stays up with its date, and rates not confirmed for two weeks come off the table.</div><div style="padding: 10px 0px; border-top: 1px solid rgb(236, 234, 227); font-size: 14px; line-height: 1.55; color: rgb(92, 104, 121);">Margin loan rates are each broker's published rate for the balance tier shown.</div>
+</div>
+</div>
+<div style="margin-top: 32px;">
+<div style="margin-top: 8px;">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 132, 122); margin-bottom: 12px;">Understand these rates</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+<a href="/learn/what-is-apr-apr-vs-interest-rate-explained" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">What is APR? APR vs. interest rate, explained</span></a><a href="/learn/how-do-lenders-decide-your-interest-rate" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">How do lenders decide your interest rate?</span></a><a href="/learn/what-are-mortgage-points-and-are-they-worth-it" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">What are mortgage points, and are they worth it?</span></a><a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Does shopping for a loan hurt your credit score?</span></a><a href="/learn/what-credit-score-do-you-need-for-a-loan" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">What credit score do you need for a loan?</span></a><a href="/learn/fixed-vs-variable-rate-which-is-better" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Lesson</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Fixed vs. variable rate: which is better?</span></a><a href="/calculators/savings-vs-other-loans" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Calculator</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Savings vs every loan</span></a><a href="/calculators/refinance" style="display: flex; flex-direction: column; gap: 6px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 14px; padding: 16px 18px;"><span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(157, 122, 51);">Calculator</span><span style="font-size: 16px; font-weight: 500; line-height: 1.4; color: rgb(38, 51, 75);">Refinance calculator</span></a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+
+<section id="check" style="padding: 72px 24px;">
+<div style="max-width: 1120px; margin: 0px auto;">
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px;"><span class="rule"></span><h2 class="serif" style="margin: 0px; font-size: 44px; letter-spacing: -1.2px; color: rgb(38, 51, 75); text-align: center;">Is my rate good?</h2><span class="rule r"></span></div>
+<p style="margin: 0px 0px 40px; text-align: center; font-size: 18px; color: rgb(92, 104, 121);">Compare a quote with the latest published national average for that loan.</p>
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; display: flex; flex-wrap: wrap;">
+<div style="flex: 1 1 400px; min-width: 0px; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 16px; align-content: start;">
+<div style="grid-column: 1 / -1;"><label for="c-prod" style="display: block; font-size: 13px; color: rgb(92, 104, 121); margin-bottom: 6px;">Loan type</label><select id="c-prod" class="field"><option value="m30">Mortgage, 30-yr fixed</option><option value="m15">Mortgage, 15-yr fixed</option><option value="heloc">HELOC</option><option value="auto">New auto, 60 months</option><option value="personal">Personal loan, 24 months</option></select></div>
+
+<div style="grid-column: 1 / -1;"><label for="c-rate" style="display: block; font-size: 13px; color: rgb(92, 104, 121); margin-bottom: 6px;">Your quoted rate (%)</label><input id="c-rate" class="field num" type="number" step="0.01" min="0"></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0px; padding: 32px; background: rgb(248, 246, 240); border-radius: 0px 20px 20px 0px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(157, 74, 58);">Above average, worth shopping around</div>
+<div class="serif" style="font-size: 32px; line-height: 1.25; color: rgb(38, 51, 75);">0.54 points above the national average</div>
+<div style="font-size: 15px; line-height: 1.55; color: rgb(92, 104, 121);">National average: <span class="num" style="color: rgb(38, 51, 75); font-weight: 500;">7.21%</span> (Freddie Mac PMMS, week of Dec 3, 2026). At the average rate you would pay about $148 less a month on $400,000. Averages are not split by credit score; strong credit usually gets below-average rates.</div>
+<div style="font-size: 15px; line-height: 1.5; color: rgb(38, 51, 75);">Want a fuller answer? Add your points, fees and credit score and see how your whole loan compares.</div>
+<a href="/check" class="btn-gold" style="align-self: flex-start; padding: 12px 24px; font-size: 16px;">Check my rate →</a>
+</div>
+</div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer style="border-top: 1px solid rgb(236, 234, 227); padding: 40px 24px;">
+<div style="max-width: 1120px; margin: 0px auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: rgb(92, 104, 121);">
+<div style="display: flex; align-items: center; gap: 12px;"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto;"><span>United States only</span></div>
+<div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 24px; padding: 8px 0px 12px;">
+<div><div class="fh">Rates</div><a href="/rates">Loan rates</a><a href="/check">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Calculators</div><a href="/calculators/savings-vs-other-loans">Savings vs every loan</a><a href="/calculators/monthly-payment">Monthly payment calculator</a><a href="/calculators/refinance">Refinance calculator</a><a href="/calculators/borrow-against-investments">Borrow against investments</a></div>
+<div><div class="fh">Learn</div><a href="/learn">Borrowing 101</a><a href="/blog">Loan guides</a><a href="/learn/when-does-refinancing-make-sense-the-break-even-math">When does refinancing make sense? The break-even math</a><a href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">How to get the best auto loan rate: dealer vs. credit union</a><a href="/learn/how-do-lenders-decide-your-interest-rate">How do lenders decide your interest rate?</a><a href="/learn/what-credit-score-do-you-need-for-a-loan">What credit score do you need for a loan?</a></div>
+<div><div class="fh">Stories</div><a href="/stories">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+</div>
+<div style="flex-basis: 100%; font-size: 13px; line-height: 1.6; color: rgb(138, 132, 122);">loanrates.fyi shows published rates and official averages for information only. It is not a lender and does not make loans. Rates change daily; check with the lender before you apply.</div>
+</div>
+</footer>
+</div>
+</div>
 <template id="dc-tpl">
 
 <div style="font-family: 'TWKLausanne', Arial, sans-serif; color: #23201D; background: #FAF9F6; min-height: 100vh">
@@ -297,7 +880,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.latest}}" hint-placeholder-val="{{ true }}">
 <section id="latest" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">{{rt.title}}</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">{{rt.sub}}</p>
 <template data-sc="if" value="{{rt.full}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
@@ -394,7 +977,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="tools" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{calcIndex}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Loan calculators</h1><span class="rule r"></span></div>
 <p style="margin: 0 0 40px; text-align: center; font-size: 18px; color: #5C6879">Payments, refinance break-even, and what a lower rate would save you.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4">
@@ -541,7 +1124,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="display: flex; flex-direction: column; gap: 24px; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 32px">
 <div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px"><template data-sc="for" list="{{ck.switchList}}" as="w" hint-placeholder-count="5"><button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{w.label}}</button></template></div>
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</div>
+<h1 class="ey" style="margin: 0; font-size: 13px; font-weight: 400; line-height: inherit; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">{{ck.prodLabel}} · Step {{ck.step}} of 3 · {{ck.stepName}}</h1>
 <h2 class="serif" style="margin: 8px 0 0; font-size: 36px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{ck.stepTitle}}</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><template data-sc="for" list="{{ck.bars}}" as="b" hint-placeholder-count="3"><div style="height: 4px; border-radius: 999px; background: {{b.bg}}"></div></template></div>
@@ -640,7 +1223,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <section id="blog" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
 <template data-sc="if" value="{{blogList}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrowing 101</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">A free course on how borrowing works in the US. {{learn.count}} short lessons that answer the questions people search for, each with its sources.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -699,7 +1282,8 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{quiz.show}}" hint-placeholder-val="{{ false }}">
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
-<h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C6879">{{quiz.intro}}</p>
 <template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -716,13 +1300,27 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <button onClick="{{quiz.next}}" class="btn-gold" style="font: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px">{{quiz.nextLabel}}</button>
 </span>
 </div>
+<details style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<summary style="cursor: pointer; font-size: 16px; font-weight: 500; color: #26334B">Answers explained</summary>
+<template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #23201D"><div style="font-weight: 500; color: #26334B">{{q.n}}. {{q.q}}</div><div><span style="color: #2F6E49; font-weight: 500">{{q.ans}}.</span> {{q.why}}</div></div>
+</template>
+</details>
+<div style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 500; color: #26334B">Lessons in this module</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-sc="for" list="{{quiz.lessons}}" as="l" hint-placeholder-count="3">
+<a href="#top" data-href="{{l.href}}" onClick="{{l.open}}" style="font-size: 15px; font-weight: 500">{{l.title}} →</a>
+</template>
+</div>
+</div>
 </div>
 </template>
 <template data-sc="if" value="{{blogReader}}" hint-placeholder-val="{{ false }}">
 <article class="lread" style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 18px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">Module {{post.modNum}} · {{post.modTitle}} · Lesson {{post.n}} of {{learn.count}}</span>
-<h3 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h3>
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -1px; color: #26334B">{{post.title}}</h1>
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ECEAE3">
 <img src="{{author.photo}}" alt="{{author.name}}" width="44" height="44" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #26334B; flex: none">
 <div style="font-size: 14px; line-height: 1.45"><div><a href="#author" style="font-weight: 600; color: #26334B">{{author.name}}</a> <span style="color: #5C6879">· {{author.role}}</span></div><div style="color: #8A847A">Published {{post.pub}} · Updated {{post.upd}} · {{post.mins}}</div></div>
@@ -820,7 +1418,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.storySec}}" hint-placeholder-val="{{ true }}">
 <section id="stories" style="padding: 72px 24px">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2><span class="rule r"></span></div>
+<div style="display: flex; align-items: center; gap: 24px; margin-bottom: 12px"><span class="rule"></span><template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}"><h2 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h2></template><template data-sc="if" value="{{pg.inner}}" hint-placeholder-val="{{ false }}"><h1 class="serif" style="margin: 0; font-size: 44px; letter-spacing: -1.2px; color: #26334B; text-align: center">Borrower stories</h1></template><span class="rule r"></span></div>
 <p style="margin: 0 auto 40px; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #5C6879">Common borrowing decisions, worked through with real numbers: the situation, the options, what they chose and what it saved.</p>
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <div class="swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
@@ -836,11 +1434,13 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="text-align: center; margin-top: 28px"><a href="#top" data-href="/stories" onClick="{{go.stories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
 </template>
 <template data-sc="if" value="{{pg.stories}}" hint-placeholder-val="{{ false }}">
+<template data-sc="if" value="{{storyIdx}}" hint-placeholder-val="{{ true }}">
 <div class="schips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px">
 <template data-sc="for" list="{{storyCats}}" as="c" hint-placeholder-count="6">
 <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: 0 0 auto">{{c.label}} <span style="color: #8A847A; font-weight: 400">{{c.n}}</span></button>
 </template>
 </div>
+</template>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <template data-sc="for" list="{{storyList}}" as="t" hint-placeholder-count="4">
 <div id="{{t.anchor}}" style="background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; overflow: hidden; scroll-margin-top: 24px">
@@ -892,13 +1492,24 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <a href="#top" data-href="{{t.lessonHref}}" onClick="{{t.lessonOpen}}" style="font-size: 15px; font-weight: 500">Lesson: {{t.lessonTitle}} →</a>
 <template data-sc="if" value="{{t.calcTitle}}" hint-placeholder-val="{{ true }}"><a href="#top" data-href="{{t.calcHref}}" onClick="{{t.calcOpen}}" style="font-size: 15px; font-weight: 500">Calculator: {{t.calcTitle}} →</a></template>
 <a href="#top" data-href="{{t.ckHref}}" onClick="{{t.ckOpen}}" style="font-size: 15px; font-weight: 500">Check my rate →</a>
-<button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button>
+<template data-sc="if" value="{{t.canClose}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.toggle}}" style="border: 0; background: none; font: inherit; font-size: 15px; color: #5C6879; cursor: pointer; padding: 0">Show less ↑</button></template>
 </div>
 </div>
 </template>
 </div>
 </template>
 </div>
+<template data-sc="if" value="{{storySolo}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 40px">
+<h2 class="serif" style="margin: 0 0 16px; font-size: 28px; line-height: 1.2; color: #26334B">More borrower stories</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<template data-sc="for" list="{{storyMore}}" as="m" hint-placeholder-count="4">
+<a href="#top" data-href="{{m.href}}" onClick="{{m.open}}" class="lift" style="display: block; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 18px 20px; text-decoration: none; color: #26334B"><span style="display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9D7A33">{{m.cat}}</span><span class="serif" style="display: block; font-size: 19px; line-height: 1.3; margin-top: 6px">{{m.title}}</span><span class="num" style="display: block; font-size: 15px; color: #2F6E49; margin-top: 6px">{{m.result}}</span></a>
+</template>
+</div>
+<div style="text-align: center; margin-top: 24px"><a href="#top" data-href="/stories" onClick="{{allStories}}" style="font-size: 16px; font-weight: 500">See all {{storyCount}} stories →</a></div>
+</div>
+</template>
 <p style="margin: 24px 0 0; text-align: center; font-size: 13px; color: #8A847A">These stories are composite examples based on common borrowing situations; names and details are changed. Figures use standard loan math and the rates shown, and your numbers will differ. For education, not advice.</p>
 </template>
 </div>
@@ -921,7 +1532,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #5C6879">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="145" height="28" style="display: block; height: 28px; width: auto"><span>United States only</span></div>
 <div class="ft" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 8px 0 12px">
-<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="#top" data-href="/rates" onClick="{{go.rates}}">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+<div><div class="fh">Rates</div><a href="#top" data-href="/rates" onClick="{{go.rates}}">Loan rates</a><a href="#top" data-href="/check" onClick="{{go.check}}">Check my rate</a><a href="/methodology">Methodology</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
 <div><div class="fh">Calculators</div><template data-sc="for" list="{{calcCards}}" as="c" hint-placeholder-count="4"><a href="#top" data-href="{{c.href}}" onClick="{{c.open}}">{{c.title}}</a></template></div>
 <div><div class="fh">Learn</div><a href="#top" data-href="/learn" onClick="{{go.blog}}">Borrowing 101</a><a href="/blog">Loan guides</a><template data-sc="for" list="{{footLessons}}" as="l" hint-placeholder-count="4"><a href="#top" data-href="{{l.href}}" onClick="{{l.open}}">{{l.title}}</a></template></div>
 <div><div class="fh">Stories</div><a href="#top" data-href="/stories" onClick="{{go.stories}}">Borrower stories</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
