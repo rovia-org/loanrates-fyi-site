@@ -173,3 +173,7 @@ function intercomTag() {
 // Monthly report page (/report), built from source/report/.
 import { buildReport } from './report.mjs';
 buildReport(out, gtmHead(), gtmBody());
+
+// Blog (/blog and /blog/<slug>), built from source/blog/.
+import { buildBlog } from './blog.mjs';
+buildBlog(out, gtmHead(), gtmBody());
