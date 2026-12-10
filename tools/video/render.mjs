@@ -44,9 +44,9 @@ function body(sc, V) {
   if (sc.kick) m += `<div class="kick">${esc(sc.kick)}</div>`;
   if (sc.big) m += `<div class="big">${sc.big}</div>`;
   if (sc.head) m += `<div class="head">${sc.head}</div>`;
-  if (sc.sub) m += `<div class="sub">${sc.sub}</div>`;
   if (sc.cmp) m += `<div class="cmp">${sc.cmp.map(c => `<div class="card${c.hi?' hi':''}"><div class="l">${c.l}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`).join('')}</div>`;
   if (sc.rows) m += `<div class="rows">${sc.rows.map(r => `<div class="row${r.g?' g':''}"><span>${r.l}</span><b>${r.v}</b></div>`).join('')}</div>`;
+  if (sc.sub) m += `<div class="sub">${sc.sub}</div>`;
   if (sc.btn) m += `<div class="btn">${sc.btn}</div>`;
   return `<div class="glow"></div><div class="top"><div class="logo">loanrates<span>.fyi</span></div><div class="tag">${spec.tag}</div></div><div class="main">${m}</div>${sc.src?`<div class="src">${sc.src}</div>`:''}`;
 }

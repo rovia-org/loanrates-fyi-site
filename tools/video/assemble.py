@@ -3,6 +3,7 @@ slug = sys.argv[1]; W = f'/home/user/work/{slug}'
 t = json.load(open(f'{W}/timing.json')); caps = json.load(open(f'{W}/caps.json'))
 starts, dur = t['starts'], t['dur']; TAIL = 1.8; total = dur + TAIL; F = 0.4; n = len(starts)
 ends = starts[1:] + [total]
+from PIL import Image; Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)).save(f'{W}/blank.png')
 def run(cmd): print(' '.join(cmd)[:300]); subprocess.run(cmd, check=True)
 for o, (Wd, H) in (('l', (1920, 1080)), ('v', (1080, 1920))):
     ins, fl = [], []
