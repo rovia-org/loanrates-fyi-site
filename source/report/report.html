@@ -301,8 +301,8 @@ bars('debtbars',dr.map(function(r){return [r[0],r[1],'$'+(r[1]>=1?r[1].toFixed(2
 $('debtnote').innerHTML='Total household debt '+'$'+D.total.toFixed(1)+' trillion.'+sup(D.src,D.url);
 
 // Margin
-$('mlede').innerHTML='Borrowing against a portfolio can be cheaper than selling and paying tax, but the rate depends almost entirely on the broker. Brokers don’t compete on it loudly, so most people never compare.';
-bars('mbars',mr.map(function(r){return [r[0].replace(' (IBKR Pro)',''),r[1],pct(r[1],2)+' · '+usd(r[1]*1000)]}),mr[mr.length-1][1],function(r,i){return i<2});
+$('mlede').innerHTML='Borrowing against a portfolio can be cheaper than selling and paying tax, but the rate depends almost entirely on the broker. The same $100,000 can cost more than twice as much at one broker as at another.';
+bars('mbars',mr.map(function(r){return [r[0].replace(' (IBKR Pro)',''),r[1],(+r[1].toFixed(3))+'% · '+usd(r[1]*1000)]}),mr[mr.length-1][1],function(r,i){return i<2});
 $('mnote').innerHTML='Variable rates for a $100,000 balance, as each broker publishes them. Some need a paid plan or a larger account, and several brokers negotiate.'+mr.map(function(r){return sup(r[2],r[3])}).join('');
 
 // Student
