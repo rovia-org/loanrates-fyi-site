@@ -1,0 +1,256 @@
+{
+ "slug": "cant-make-your-payments",
+ "tag": "Can't make your payments",
+ "scenes": [
+  {
+   "say": "Can't make a loan payment? You have more options, and more rights, than you might think. The key is acting early. Here's what to do.",
+   "kick": "Can't make your payments",
+   "head": "Act <em style=\"font-style:normal;color:#9D7A33\">early.</em><br>You have options."
+  },
+  {
+   "say": "The first thirty days matter most. Lenders usually don't report a late payment until it's thirty days past due. After that, the damage builds: penalty rates after sixty days, repossession or foreclosure risk, and charge-offs around a hundred and eighty days.",
+   "kick": "What happens when a payment goes unpaid",
+   "rows": [
+    {
+     "l": "Grace period, late fee",
+     "v": "Days 1–15",
+     "at": "Lenders"
+    },
+    {
+     "l": "Reported late",
+     "v": "Day 30",
+     "at": "thirty days past"
+    },
+    {
+     "l": "Penalty APRs, more marks",
+     "v": "Day 60–90",
+     "at": "sixty"
+    },
+    {
+     "l": "Charge-off, collectors",
+     "v": "Day 180+",
+     "g": 1,
+     "at": "hundred"
+    }
+   ]
+  },
+  {
+   "say": "When you can't pay everything, pay in order. First food, medicine and utilities. Then rent or mortgage. Then the car, if you need it for work. Then child support and taxes. Credit cards and other unsecured debts come last. And never take a payday loan to pay another debt.",
+   "kick": "What to pay first",
+   "rows": [
+    {
+     "l": "Food, medicine, utilities",
+     "v": "1",
+     "at": "food"
+    },
+    {
+     "l": "Rent or mortgage",
+     "v": "2",
+     "at": "rent"
+    },
+    {
+     "l": "Car, if you need it for work",
+     "v": "3",
+     "at": "car"
+    },
+    {
+     "l": "Child support, taxes",
+     "v": "4",
+     "at": "child"
+    },
+    {
+     "l": "Cards, unsecured debt",
+     "v": "Last",
+     "g": 1,
+     "at": "Credit"
+    }
+   ]
+  },
+  {
+   "say": "Then call the lender and ask for hardship help: forbearance, a repayment plan, a deferral, or a modification. Get any agreement in writing, and keep notes of every call.",
+   "kick": "Ask for hardship help",
+   "rows": [
+    {
+     "l": "Forbearance",
+     "v": "Pause",
+     "at": "forbearance"
+    },
+    {
+     "l": "Repayment plan",
+     "v": "Catch up",
+     "at": "repayment"
+    },
+    {
+     "l": "Deferral",
+     "v": "Move to the end",
+     "at": "deferral"
+    },
+    {
+     "l": "Modification",
+     "v": "New terms",
+     "g": 1,
+     "at": "modification"
+    }
+   ]
+  },
+  {
+   "say": "Mortgages have the strongest protections. In most cases, the servicer can't start foreclosure until you're more than a hundred and twenty days behind. And a complete application for help sent more than thirty-seven days before a sale must be reviewed.",
+   "kick": "If it's your mortgage",
+   "big": "120 <em>days</em>",
+   "sub": "behind before most foreclosures can start. A free HUD-approved counselor can help."
+  },
+  {
+   "say": "Cars are different. In many states, a lender can repossess as soon as you default, without warning. Ask for a deferral first. If the payment will never be affordable, selling the car yourself usually beats a repossession auction.",
+   "kick": "If it's your car loan",
+   "head": "Repossession can<br>come <em style=\"font-style:normal;color:#9D7A33\">without warning</em>"
+  },
+  {
+   "say": "Credit cards and personal loans are unsecured, so nothing can be taken without a court judgment. But late fees and penalty rates build fast, and around a hundred and eighty days the debt is charged off and sent to collectors. A hardship program or a nonprofit debt management plan can help.",
+   "kick": "Cards and personal loans",
+   "cmp": [
+    {
+     "l": "Unsecured",
+     "v": "No seizure",
+     "s": "without a court judgment",
+     "at": "unsecured"
+    },
+    {
+     "hi": 1,
+     "l": "Charge-off",
+     "v": "~180 days",
+     "s": "then collectors",
+     "at": "charged"
+    }
+   ]
+  },
+  {
+   "say": "Federal student loans are the most flexible. Income-driven plans can drop your payment as low as ten dollars a month. Default comes after two hundred seventy days, so use the options first.",
+   "kick": "Federal student loans",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Income-driven payment",
+     "v": "From $10",
+     "s": "a month",
+     "at": "Income"
+    },
+    {
+     "l": "Default",
+     "v": "270 days",
+     "s": "without a payment",
+     "at": "Default"
+    }
+   ]
+  },
+  {
+   "say": "Debt collectors have rules. They can't call more than seven times in seven days, call before eight a.m. or after nine p.m., or threaten arrest. Dispute a debt in writing within about thirty days, and they must stop until they verify it. Be careful with old debts: a small payment can restart the clock in some states.",
+   "kick": "Your rights with collectors",
+   "rows": [
+    {
+     "l": "Calls",
+     "v": "Max 7 in 7 days",
+     "at": "seven"
+    },
+    {
+     "l": "Hours",
+     "v": "8 a.m. to 9 p.m.",
+     "at": "eight"
+    },
+    {
+     "l": "Threats of arrest",
+     "v": "Banned",
+     "at": "threaten"
+    },
+    {
+     "l": "Dispute in writing",
+     "v": "~30 days",
+     "g": 1,
+     "at": "Dispute"
+    }
+   ]
+  },
+  {
+   "say": "Wage garnishment for most debts needs a court judgment, and is capped at twenty-five percent of disposable pay. Social Security and VA benefits are generally protected.",
+   "kick": "What's protected",
+   "cmp": [
+    {
+     "l": "Garnishment cap",
+     "v": "25%",
+     "s": "of disposable pay, most debts",
+     "at": "twenty"
+    },
+    {
+     "hi": 1,
+     "l": "Benefits",
+     "v": "Protected",
+     "s": "Social Security, VA",
+     "at": "Social"
+    }
+   ]
+  },
+  {
+   "say": "Bankruptcy is the right tool when your unsecured debts exceed what you could repay in five years, or you face lawsuits or garnishment. Chapter seven wipes out most debts. Chapter thirteen is a three-to-five-year repayment plan. Recovery is often faster than people expect.",
+   "kick": "Bankruptcy",
+   "cmp": [
+    {
+     "l": "Chapter 7",
+     "v": "Wipe out",
+     "s": "Most unsecured debts",
+     "at": "seven"
+    },
+    {
+     "hi": 1,
+     "l": "Chapter 13",
+     "v": "3–5 years",
+     "s": "Repayment plan",
+     "at": "thirteen"
+    }
+   ]
+  },
+  {
+   "say": "Get free help: a HUD-approved housing counselor for mortgages, a nonprofit credit counselor for cards, legal aid for lawsuits. And never pay upfront fees to a company promising to make debt disappear.",
+   "kick": "Free help",
+   "rows": [
+    {
+     "l": "Mortgage",
+     "v": "HUD counselor",
+     "at": "HUD"
+    },
+    {
+     "l": "Cards",
+     "v": "Nonprofit counselor",
+     "at": "nonprofit"
+    },
+    {
+     "l": "Lawsuits",
+     "v": "Legal aid",
+     "at": "legal"
+    },
+    {
+     "l": "Upfront-fee promises",
+     "v": "Scam",
+     "g": 1,
+     "at": "never"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "social": [
+  0,
+  1,
+  2,
+  8,
+  12
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

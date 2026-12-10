@@ -1,0 +1,263 @@
+{
+ "slug": "borrower-rights-and-loan-scams",
+ "tag": "Borrower rights and loan scams",
+ "scenes": [
+  {
+   "say": "As a borrower, federal law gives you more rights than most people know. And scammers count on you not knowing them. Here's what you're entitled to, and how to spot a scam.",
+   "kick": "Borrower rights and scams",
+   "head": "Know your rights.<br><em style=\"font-style:normal;color:#9D7A33\">Spot the scam.</em>"
+  },
+  {
+   "say": "Five federal laws do most of the work. Truth in Lending covers cost disclosures. Equal Credit Opportunity bans discrimination. Fair Credit Reporting covers your reports. Fair Debt Collection limits collectors. And the CARD Act protects card holders.",
+   "kick": "Your rights at a glance",
+   "rows": [
+    {
+     "l": "Truth in Lending",
+     "v": "Costs",
+     "at": "Truth"
+    },
+    {
+     "l": "Equal Credit Opportunity",
+     "v": "Fairness",
+     "at": "Equal"
+    },
+    {
+     "l": "Fair Credit Reporting",
+     "v": "Your reports",
+     "at": "Fair Credit"
+    },
+    {
+     "l": "Fair Debt Collection",
+     "v": "Collectors",
+     "at": "Debt"
+    },
+    {
+     "l": "CARD Act",
+     "v": "Credit cards",
+     "g": 1,
+     "at": "CARD"
+    }
+   ]
+  },
+  {
+   "say": "Before you sign, lenders must show the cost in a standard way. For mortgages, you get a Loan Estimate within three business days of applying, and the Closing Disclosure at least three business days before closing.",
+   "kick": "Mortgage disclosures",
+   "cmp": [
+    {
+     "l": "Loan Estimate",
+     "v": "3 days",
+     "s": "after you apply",
+     "at": "Loan Estimate"
+    },
+    {
+     "hi": 1,
+     "l": "Closing Disclosure",
+     "v": "3 days",
+     "s": "before closing",
+     "at": "Closing"
+    }
+   ]
+  },
+  {
+   "say": "When you apply, lenders can't discriminate based on race, color, religion, national origin, sex, marital status or age. And if you're denied, they must tell you why within thirty days.",
+   "kick": "Fair treatment",
+   "big": "30 <em>days</em>",
+   "sub": "for a lender to give you the reasons for a denial"
+  },
+  {
+   "say": "Your credit report rights: free weekly reports, disputes investigated in about thirty days, most negatives removed after seven years, and free credit freezes.",
+   "kick": "Credit report rights",
+   "rows": [
+    {
+     "l": "Free reports",
+     "v": "Weekly",
+     "at": "free weekly"
+    },
+    {
+     "l": "Disputes investigated",
+     "v": "~30 days",
+     "at": "disputes"
+    },
+    {
+     "l": "Most negatives removed",
+     "v": "7 years",
+     "at": "seven"
+    },
+    {
+     "l": "Credit freezes",
+     "v": "Free",
+     "g": 1,
+     "at": "freezes"
+    }
+   ]
+  },
+  {
+   "say": "While you're paying, the CARD Act requires forty-five days' notice before most rate increases, and generally no increase on an existing balance unless you're sixty days late. Payments above the minimum go to the highest-rate balance first.",
+   "kick": "Credit card rights",
+   "rows": [
+    {
+     "l": "Notice of rate increases",
+     "v": "45 days",
+     "at": "forty-five"
+    },
+    {
+     "l": "Existing balance protected",
+     "v": "Unless 60 days late",
+     "at": "sixty"
+    },
+    {
+     "l": "Extra payments",
+     "v": "Highest rate first",
+     "g": 1,
+     "at": "Payments"
+    }
+   ]
+  },
+  {
+   "say": "Service members get more. The SCRA caps interest at six percent on debts taken out before active duty. The Military Lending Act caps most credit to active-duty members at thirty-six percent.",
+   "kick": "If you serve",
+   "cmp": [
+    {
+     "l": "SCRA",
+     "v": "6%",
+     "s": "on debts from before active duty",
+     "n": 6,
+     "at": "SCRA"
+    },
+    {
+     "hi": 1,
+     "l": "Military Lending Act",
+     "v": "36%",
+     "s": "cap on most consumer credit",
+     "n": 36,
+     "at": "Military"
+    }
+   ]
+  },
+  {
+   "say": "Now the scams. Americans reported losing a record fifteen point nine billion dollars to fraud in twenty twenty-five, up from twelve point five billion the year before.",
+   "kick": "Reported fraud losses, US",
+   "cmp": [
+    {
+     "l": "2024",
+     "v": "$12.5B",
+     "n": 12.5,
+     "at": "twelve"
+    },
+    {
+     "hi": 1,
+     "l": "2025",
+     "v": "$15.9B",
+     "s": "a record",
+     "n": 15.9,
+     "at": "fifteen"
+    }
+   ],
+   "src": "FTC Consumer Sentinel, 2026"
+  },
+  {
+   "say": "Watch for the classics: advance-fee loans that approve you regardless of credit, then ask for a fee. Fake student loan forgiveness help. Foreclosure rescue. Debt relief that takes fees while your debts grow. And closing wire fraud, with fake bank details emailed just before you close on a home.",
+   "kick": "Common scams",
+   "rows": [
+    {
+     "l": "Advance-fee loans",
+     "v": "Fee first",
+     "at": "advance"
+    },
+    {
+     "l": "Student loan \"forgiveness\" help",
+     "v": "Free elsewhere",
+     "at": "student"
+    },
+    {
+     "l": "Foreclosure rescue",
+     "v": "Deed grab",
+     "at": "Foreclosure"
+    },
+    {
+     "l": "Debt relief",
+     "v": "Fees, no relief",
+     "at": "Debt"
+    },
+    {
+     "l": "Closing wire fraud",
+     "v": "Fake details",
+     "g": 1,
+     "at": "wire"
+    }
+   ]
+  },
+  {
+   "say": "Protect yourself: start from contact details you already know, check the lender's license on NMLS Consumer Access, get everything in writing, verify wiring instructions by phone, and freeze your credit.",
+   "kick": "Protect yourself",
+   "rows": [
+    {
+     "l": "Start from what you know",
+     "v": "1",
+     "at": "start"
+    },
+    {
+     "l": "Check the license, NMLS",
+     "v": "2",
+     "at": "license"
+    },
+    {
+     "l": "Everything in writing",
+     "v": "3",
+     "at": "writing"
+    },
+    {
+     "l": "Verify wire details by phone",
+     "v": "4",
+     "at": "verify"
+    },
+    {
+     "l": "Freeze your credit",
+     "v": "5",
+     "g": 1,
+     "at": "freeze"
+    }
+   ]
+  },
+  {
+   "say": "If something goes wrong, complain to the CFPB about a lender, report fraud to the FTC, and report identity theft at IdentityTheft dot gov.",
+   "kick": "Where to report",
+   "rows": [
+    {
+     "l": "A lender or collector",
+     "v": "CFPB",
+     "at": "CFPB"
+    },
+    {
+     "l": "Fraud or a scam",
+     "v": "FTC",
+     "at": "FTC"
+    },
+    {
+     "l": "Identity theft",
+     "v": "IdentityTheft.gov",
+     "g": 1,
+     "at": "Identity"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "social": [
+  0,
+  1,
+  7,
+  8,
+  11
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

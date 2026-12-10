@@ -1,0 +1,224 @@
+{
+ "slug": "student-loans",
+ "tag": "Student loans",
+ "scenes": [
+  {
+   "say": "Student loans changed in twenty twenty-six. New borrowing limits, new repayment plans, and Grad PLUS is gone for new borrowers. Here's what you need to know, whether you're borrowing now or already paying.",
+   "kick": "Student loans",
+   "head": "The rules <em style=\"font-style:normal;color:#9D7A33\">changed</em><br>in 2026"
+  },
+  {
+   "say": "Start with federal loans. For the twenty twenty-six to twenty-seven school year, rates are fixed: six point five two percent for undergraduates, eight point oh seven percent for graduate students, and nine point oh seven percent for PLUS loans.",
+   "kick": "Federal rates, 2026–27, fixed",
+   "rows": [
+    {
+     "l": "Undergraduate",
+     "v": "6.52%",
+     "at": "six"
+    },
+    {
+     "l": "Graduate",
+     "v": "8.07%",
+     "at": "eight"
+    },
+    {
+     "l": "PLUS",
+     "v": "9.07%",
+     "g": 1,
+     "at": "nine"
+    }
+   ],
+   "src": "Federal Student Aid"
+  },
+  {
+   "say": "Dependent undergraduates can borrow fifty-five hundred dollars in the first year, sixty-five hundred in the second, and seventy-five hundred after that, up to thirty-one thousand in total.",
+   "kick": "Dependent undergraduate limits",
+   "rows": [
+    {
+     "l": "Year 1",
+     "v": "$5,500",
+     "at": "first"
+    },
+    {
+     "l": "Year 2",
+     "v": "$6,500",
+     "at": "second"
+    },
+    {
+     "l": "Year 3 and later",
+     "v": "$7,500",
+     "at": "after"
+    },
+    {
+     "l": "Total",
+     "v": "$31,000",
+     "g": 1,
+     "at": "total"
+    }
+   ]
+  },
+  {
+   "say": "For graduate school, Grad PLUS ended for new borrowers on July first, twenty twenty-six. New caps apply: one hundred thousand dollars for graduate programs, two hundred thousand for professional programs like medicine or law, and sixty-five thousand per student for Parent PLUS.",
+   "kick": "New caps from July 1, 2026",
+   "rows": [
+    {
+     "l": "Graduate",
+     "v": "$100,000",
+     "at": "graduate programs"
+    },
+    {
+     "l": "Professional",
+     "v": "$200,000",
+     "at": "professional"
+    },
+    {
+     "l": "Parent PLUS, per student",
+     "v": "$65,000",
+     "g": 1,
+     "at": "Parent"
+    }
+   ]
+  },
+  {
+   "say": "New loans get two repayment plans. Tiered Standard spreads payments over ten to twenty-five years, depending on your balance. The Repayment Assistance Plan, or RAP, sets payments by income and forgives what's left after thirty years.",
+   "kick": "Two plans for new loans",
+   "cmp": [
+    {
+     "l": "Tiered Standard",
+     "v": "10–25 yrs",
+     "s": "Term set by your balance",
+     "at": "Tiered"
+    },
+    {
+     "hi": 1,
+     "l": "RAP",
+     "v": "Income-based",
+     "s": "Forgiveness after 30 years",
+     "at": "Repayment Assistance"
+    }
+   ]
+  },
+  {
+   "say": "Forgiveness: Public Service Loan Forgiveness still clears your balance after a hundred and twenty qualifying payments, tax-free. But forgiveness through income-driven plans is taxable again from twenty twenty-six.",
+   "kick": "Forgiveness",
+   "cmp": [
+    {
+     "l": "PSLF",
+     "v": "120",
+     "s": "qualifying payments, tax-free",
+     "at": "Public"
+    },
+    {
+     "hi": 1,
+     "l": "Income-driven",
+     "v": "Taxable",
+     "s": "again from 2026",
+     "at": "income-driven"
+    }
+   ]
+  },
+  {
+   "say": "Pausing payments gets harder. For loans made from July first, twenty twenty-seven, deferment narrows, and forbearance is limited to nine months in any twenty-four.",
+   "kick": "Pausing payments",
+   "big": "9 <em>of 24</em>",
+   "sub": "months of forbearance at most, loans made from July 1, 2027"
+  },
+  {
+   "say": "Missing payments has consequences. After ninety days late, it's reported to the credit bureaus. At two hundred seventy days, the loan is in default, and the government can take tax refunds and part of your wages.",
+   "kick": "If you fall behind",
+   "rows": [
+    {
+     "l": "Reported to credit bureaus",
+     "v": "90 days",
+     "at": "ninety"
+    },
+    {
+     "l": "Default",
+     "v": "270 days",
+     "g": 1,
+     "at": "two hundred"
+    }
+   ]
+  },
+  {
+   "say": "Private loans fill gaps, but borrow federal first. When you compare, look at fixed versus variable rates, fees, and whether a co-signer can be released later.",
+   "kick": "Private loans",
+   "rows": [
+    {
+     "l": "Borrow federal first",
+     "v": "1",
+     "at": "federal first"
+    },
+    {
+     "l": "Fixed or variable",
+     "v": "2",
+     "at": "fixed"
+    },
+    {
+     "l": "Co-signer release",
+     "v": "3",
+     "at": "co-signer"
+    }
+   ]
+  },
+  {
+   "say": "Refinancing can cut your rate. Lenders advertised from about four point eight five percent for five years. Refinancing fifty thousand dollars from eight point oh seven to five point three eight percent over ten years drops the payment from six hundred eight dollars to five hundred forty, and saves about eight thousand two hundred sixty. But refinanced federal loans lose federal protections for good.",
+   "kick": "Refinancing $50,000 over 10 years",
+   "cmp": [
+    {
+     "l": "Federal at 8.07%",
+     "v": "$608/mo",
+     "n": 608,
+     "at": "six hundred"
+    },
+    {
+     "hi": 1,
+     "l": "Private at 5.38%",
+     "v": "$540/mo",
+     "s": "saves ~$8,260, loses protections",
+     "n": 540,
+     "at": "five hundred forty"
+    }
+   ],
+   "src": "Our calculation. Lender rate advertised December 2026"
+  },
+  {
+   "say": "Two small wins. You can deduct up to twenty-five hundred dollars of student loan interest a year, and autopay usually takes a quarter point off your rate.",
+   "kick": "Small wins",
+   "cmp": [
+    {
+     "l": "Interest deduction",
+     "v": "$2,500",
+     "s": "a year, at most",
+     "at": "deduct"
+    },
+    {
+     "hi": 1,
+     "l": "Autopay discount",
+     "v": "0.25 pt",
+     "s": "off your rate",
+     "at": "autopay"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  1,
+  3,
+  4,
+  11
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

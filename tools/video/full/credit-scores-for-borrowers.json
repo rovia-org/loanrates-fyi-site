@@ -1,0 +1,309 @@
+{
+ "slug": "credit-scores-for-borrowers",
+ "tag": "Credit scores",
+ "scenes": [
+  {
+   "say": "Your credit score quietly sets the price of almost every loan you take. Here's how it works, what it costs you, and how to raise it.",
+   "kick": "Credit scores",
+   "head": "The number that<br><em style=\"font-style:normal;color:#9D7A33\">prices your loans</em>"
+  },
+  {
+   "say": "Your score comes from your credit reports at Equifax, Experian and TransUnion. It reflects payments, balances and history. Not your income, savings, age or address. And checking your own score never lowers it.",
+   "kick": "What a score is",
+   "cmp": [
+    {
+     "l": "Counts",
+     "v": "Credit habits",
+     "s": "Payments, balances, history",
+     "at": "reflects"
+    },
+    {
+     "hi": 1,
+     "l": "Doesn't count",
+     "v": "Who you are",
+     "s": "Income, savings, age, address",
+     "at": "Not"
+    }
+   ]
+  },
+  {
+   "say": "There isn't one score. FICO is used in most lending decisions. VantageScore is common in free apps, and since twenty twenty-six mortgage agencies accept it too. Most run from three hundred to eight hundred fifty, so your app's number may not match what a lender sees.",
+   "kick": "Two score families",
+   "cmp": [
+    {
+     "l": "FICO",
+     "v": "Most lenders",
+     "s": "FICO 8 is the most common",
+     "at": "FICO"
+    },
+    {
+     "hi": 1,
+     "l": "VantageScore",
+     "v": "Free apps",
+     "s": "Now accepted for mortgages",
+     "at": "VantageScore"
+    }
+   ]
+  },
+  {
+   "say": "On FICO, eight hundred and up is exceptional. Seven forty to seven ninety-nine is very good. Six seventy to seven thirty-nine is good. Five eighty to six sixty-nine is fair. Below that is poor.",
+   "kick": "FICO score ranges",
+   "rows": [
+    {
+     "l": "Exceptional",
+     "v": "800–850",
+     "at": "eight hundred"
+    },
+    {
+     "l": "Very good",
+     "v": "740–799",
+     "at": "seven forty"
+    },
+    {
+     "l": "Good",
+     "v": "670–739",
+     "at": "six seventy"
+    },
+    {
+     "l": "Fair",
+     "v": "580–669",
+     "at": "five eighty"
+    },
+    {
+     "l": "Poor",
+     "v": "300–579",
+     "g": 1,
+     "at": "poor"
+    }
+   ]
+  },
+  {
+   "say": "What does that cost? On a three hundred fifty thousand dollar mortgage, a six-twenty score pays about two hundred twelve dollars more a month than a seven-eighty.",
+   "kick": "Extra monthly cost, $350,000 mortgage vs a 780 score",
+   "rows": [
+    {
+     "l": "620 · 8.01%",
+     "v": "+$212",
+     "g": 1,
+     "at": "six-twenty"
+    },
+    {
+     "l": "660 · 7.69%",
+     "v": "+$134"
+    },
+    {
+     "l": "700 · 7.47%",
+     "v": "+$81"
+    },
+    {
+     "l": "740 · 7.30%",
+     "v": "+$40"
+    },
+    {
+     "l": "780 · 7.13%",
+     "v": "$0"
+    }
+   ],
+   "src": "Curinos via Experian, Nov 2026. Payments: our calculation"
+  },
+  {
+   "say": "On a typical seventy-two month new car loan, super prime borrowers pay about six thousand dollars in interest. Subprime borrowers pay about twenty thousand seven hundred.",
+   "kick": "Interest on a $43,898, 72-month new-car loan",
+   "cmp": [
+    {
+     "l": "Super prime, 4.37%",
+     "v": "$6,086",
+     "n": 6086,
+     "at": "super"
+    },
+    {
+     "hi": 1,
+     "l": "Subprime, 13.69%",
+     "v": "$20,706",
+     "n": 20706,
+     "at": "Subprime"
+    }
+   ],
+   "src": "Experian, Q3 2026. Interest: our calculation"
+  },
+  {
+   "say": "Five factors make up a FICO score. Payment history is about thirty-five percent. Amounts owed, thirty. Length of history, fifteen. New credit and credit mix, ten each.",
+   "kick": "The five factors",
+   "rows": [
+    {
+     "l": "Payment history",
+     "v": "35%",
+     "at": "Payment"
+    },
+    {
+     "l": "Amounts owed",
+     "v": "30%",
+     "at": "Amounts"
+    },
+    {
+     "l": "Length of history",
+     "v": "15%",
+     "at": "Length"
+    },
+    {
+     "l": "New credit",
+     "v": "10%",
+     "at": "New"
+    },
+    {
+     "l": "Credit mix",
+     "v": "10%",
+     "at": "mix"
+    }
+   ],
+   "src": "myFICO"
+  },
+  {
+   "say": "A payment isn't reported late until it's thirty days past due, so if you miss a date, pay before then. And watch utilization, your card balances divided by your limits. Top scorers typically use under ten percent, and it's the fastest factor to fix.",
+   "kick": "The two big levers",
+   "cmp": [
+    {
+     "l": "Late payments",
+     "v": "30 days",
+     "s": "before a miss is reported",
+     "at": "thirty"
+    },
+    {
+     "hi": 1,
+     "l": "Utilization",
+     "v": "Under 10%",
+     "s": "typical of top scores",
+     "at": "utilization"
+    }
+   ]
+  },
+  {
+   "say": "Negative items don't last forever. Late payments and collections can stay seven years. Chapter seven bankruptcy, ten. Hard inquiries, two years, and they only count for about one.",
+   "kick": "How long items stay",
+   "rows": [
+    {
+     "l": "Late payments, collections",
+     "v": "7 years",
+     "at": "Late"
+    },
+    {
+     "l": "Chapter 7 bankruptcy",
+     "v": "10 years",
+     "at": "Chapter"
+    },
+    {
+     "l": "Hard inquiries",
+     "v": "2 years",
+     "g": 1,
+     "at": "Hard"
+    }
+   ],
+   "src": "Fair Credit Reporting Act"
+  },
+  {
+   "say": "To raise your score fast: pay card balances down before the statement closes, fix errors on your reports, ask for a higher limit, or become an authorized user on a family member's old card. Over time, pay every bill on time and keep old cards open.",
+   "kick": "How to raise it",
+   "rows": [
+    {
+     "l": "Pay before the statement",
+     "v": "Fast",
+     "at": "pay card"
+    },
+    {
+     "l": "Fix report errors",
+     "v": "Fast",
+     "at": "fix"
+    },
+    {
+     "l": "Higher limit, authorized user",
+     "v": "Fast",
+     "at": "ask"
+    },
+    {
+     "l": "On time, old cards open",
+     "v": "Steady",
+     "g": 1,
+     "at": "Over"
+    }
+   ]
+  },
+  {
+   "say": "Protect it, too. A credit freeze at all three bureaus is free, doesn't affect your score, and blocks new accounts in your name.",
+   "kick": "Protect your credit",
+   "head": "Freeze it.<br><em style=\"font-style:normal;color:#9D7A33\">It's free.</em>",
+   "sub": "At Equifax, Experian and TransUnion"
+  },
+  {
+   "say": "And ignore the myths. Carrying a balance doesn't help. Checking your score doesn't hurt. Closing cards usually doesn't help. And no one can legally remove accurate negative items.",
+   "kick": "Myths that cost points",
+   "rows": [
+    {
+     "l": "Carry a balance",
+     "v": "✗",
+     "at": "Carrying"
+    },
+    {
+     "l": "Checking hurts",
+     "v": "✗",
+     "at": "Checking"
+    },
+    {
+     "l": "Closing cards helps",
+     "v": "✗",
+     "at": "Closing"
+    },
+    {
+     "l": "Paid repair removes accurate items",
+     "v": "✗",
+     "at": "no one"
+    }
+   ]
+  },
+  {
+   "say": "Before a big loan, start three to six months ahead: pull your reports, pay down cards, avoid new applications, and shop lenders within two weeks, so it counts as one inquiry.",
+   "kick": "Before a big loan",
+   "rows": [
+    {
+     "l": "Pull reports, dispute errors",
+     "v": "3–6 mo",
+     "at": "pull"
+    },
+    {
+     "l": "Pay down cards",
+     "v": "",
+     "at": "pay"
+    },
+    {
+     "l": "No new applications",
+     "v": "",
+     "at": "avoid"
+    },
+    {
+     "l": "Shop within two weeks",
+     "v": "1 inquiry",
+     "g": 1,
+     "at": "shop"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  4,
+  6,
+  7,
+  13
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

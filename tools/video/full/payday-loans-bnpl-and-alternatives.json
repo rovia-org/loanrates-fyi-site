@@ -1,0 +1,210 @@
+{
+ "slug": "payday-loans-bnpl-and-alternatives",
+ "tag": "Payday loans, BNPL and alternatives",
+ "scenes": [
+  {
+   "say": "Short on cash before payday? Payday loans, title loans and buy now, pay later are fast. But some of them cost far more than they look. Here's how they work, and what to try first.",
+   "kick": "Short-term borrowing",
+   "head": "Fast cash,<br><em style=\"font-style:normal;color:#9D7A33\">real cost</em>"
+  },
+  {
+   "say": "A payday loan is usually five hundred dollars or less, due on your next payday. Instead of interest, you pay a flat fee. The CFPB says a typical fee of fifteen dollars per hundred for two weeks works out to an APR of almost four hundred percent.",
+   "kick": "Payday loans",
+   "big": "~400<em>%</em>",
+   "sub": "APR of a typical $15 fee per $100 for two weeks (CFPB)"
+  },
+  {
+   "say": "The real trap is rolling over. CFPB research found more than eighty percent of payday loans were rolled over or followed by another loan within two weeks. Twenty states and D.C. cap rates around thirty-six percent. Elsewhere, three hundred to six hundred percent is legal.",
+   "kick": "The rollover trap",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Reborrowed within 14 days",
+     "v": "80%+",
+     "s": "of payday loans (CFPB)",
+     "at": "eighty"
+    },
+    {
+     "l": "States with ~36% caps",
+     "v": "20 + D.C.",
+     "s": "elsewhere 300–600% is legal",
+     "at": "Twenty"
+    }
+   ]
+  },
+  {
+   "say": "Car title loans let you borrow against your car, at an APR near three hundred percent. One in five borrowers in CFPB research had their car repossessed. Pawn loans are expensive too, but the most you can lose is the item, with no hit to your credit.",
+   "kick": "Title and pawn loans",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Title loans",
+     "v": "1 in 5",
+     "s": "lost their car (CFPB)",
+     "at": "Car"
+    },
+    {
+     "l": "Pawn loans",
+     "v": "Item only",
+     "s": "No credit damage",
+     "at": "Pawn"
+    }
+   ]
+  },
+  {
+   "say": "Buy now, pay later usually splits a purchase into four payments over six weeks, with no interest if you pay on time. Longer plans can charge over thirty percent. Forty-seven percent of Americans have used it, and forty-seven percent of users paid late in the past year.",
+   "kick": "Buy now, pay later",
+   "cmp": [
+    {
+     "l": "Have used BNPL",
+     "v": "47%",
+     "s": "of Americans 18 to 80",
+     "n": 47,
+     "at": "Forty-seven percent of Americans"
+    },
+    {
+     "hi": 1,
+     "l": "Paid late last year",
+     "v": "47%",
+     "s": "of users, up from 34%",
+     "n": 47,
+     "at": "users"
+    }
+   ],
+   "src": "LendingTree surveys, 2026"
+  },
+  {
+   "say": "It can work when you'd have the money anyway, the plan is truly zero percent, and you track every plan in one place. It's risky when you're using it for groceries because money is short, juggling several plans, or paying from a debit card that could overdraw.",
+   "kick": "When BNPL works, and when it doesn't",
+   "cmp": [
+    {
+     "l": "Works",
+     "v": "✓",
+     "s": "You'd have the money; truly 0%; plans tracked",
+     "at": "work"
+    },
+    {
+     "hi": 1,
+     "l": "Risky",
+     "v": "✗",
+     "s": "Groceries, several plans, debit overdrafts",
+     "at": "risky"
+    }
+   ]
+  },
+  {
+   "say": "Paycheck advance apps can cost more than they look. A five dollar fee to get a hundred dollars a week early is an APR above two hundred fifty percent. And rent-to-own often costs two to three times the retail price.",
+   "kick": "Other costly options",
+   "rows": [
+    {
+     "l": "$5 fee, $100 a week early",
+     "v": "250%+ APR",
+     "at": "five"
+    },
+    {
+     "l": "Rent-to-own",
+     "v": "2–3× price",
+     "at": "rent"
+    },
+    {
+     "l": "$35 overdraft on $50",
+     "v": "Very costly",
+     "g": 1,
+     "at": "overdraft"
+    }
+   ]
+  },
+  {
+   "say": "Try these first. Ask to delay the bill. Call two-one-one for local help. Ask your employer. Or try a credit union payday alternative loan: two hundred to two thousand dollars, at no more than twenty-eight percent APR.",
+   "kick": "Try these first",
+   "rows": [
+    {
+     "l": "Ask to delay the bill",
+     "v": "Free",
+     "at": "delay"
+    },
+    {
+     "l": "Call 211",
+     "v": "Local help",
+     "at": "two-one-one"
+    },
+    {
+     "l": "Your employer",
+     "v": "Often free",
+     "at": "employer"
+    },
+    {
+     "l": "Credit union PAL, $200–2,000",
+     "v": "≤28% APR",
+     "g": 1,
+     "at": "credit union"
+    }
+   ]
+  },
+  {
+   "say": "Some big banks also offer small loans to checking customers. Bank of America's Balance Assist charges a flat fifteen dollar fee. U.S. Bank's Simple Loan costs six dollars per hundred borrowed. Both are far below payday prices.",
+   "kick": "Small loans from your bank",
+   "cmp": [
+    {
+     "l": "Bank of America Balance Assist",
+     "v": "$15 fee",
+     "s": "$300 to $500, 4 payments",
+     "at": "Bank of America"
+    },
+    {
+     "l": "U.S. Bank Simple Loan",
+     "v": "$6 per $100",
+     "s": "$100 to $1,000, 3 payments",
+     "at": "U.S."
+    }
+   ],
+   "src": "Published terms, checked Dec 10, 2026"
+  },
+  {
+   "say": "Already caught in a cycle? Ask for an extended payment plan, which many states require. Stop automatic withdrawals that cause overdrafts. Refinance into a cheaper loan. And get free counseling.",
+   "kick": "Breaking the cycle",
+   "rows": [
+    {
+     "l": "Extended payment plan",
+     "v": "1",
+     "at": "extended"
+    },
+    {
+     "l": "Stop auto-withdrawals",
+     "v": "2",
+     "at": "Stop"
+    },
+    {
+     "l": "Refinance cheaper",
+     "v": "3",
+     "at": "Refinance"
+    },
+    {
+     "l": "Free counseling",
+     "v": "4",
+     "g": 1,
+     "at": "counseling"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  10
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

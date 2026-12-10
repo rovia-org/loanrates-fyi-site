@@ -1,0 +1,246 @@
+{
+ "slug": "small-business-loans",
+ "tag": "Small business loans",
+ "scenes": [
+  {
+   "say": "Need money for your business? The right financing can fuel growth. The wrong kind can sink you. Here's how the options compare, and how to get approved.",
+   "kick": "Small business loans",
+   "head": "Fund the business,<br><em style=\"font-style:normal;color:#9D7A33\">don't sink it</em>"
+  },
+  {
+   "say": "The main options: SBA loans, bank term loans, lines of credit, equipment financing, invoice financing, online loans and merchant cash advances. Match long-lived assets to long-term loans, and short-term needs to lines of credit.",
+   "kick": "The main types",
+   "rows": [
+    {
+     "l": "SBA 7(a)",
+     "v": "Prime + 3–6.5%",
+     "at": "SBA"
+    },
+    {
+     "l": "Bank term loan",
+     "v": "Prime + 1–4%",
+     "at": "bank"
+    },
+    {
+     "l": "Line of credit",
+     "v": "Variable",
+     "at": "lines"
+    },
+    {
+     "l": "Equipment, invoices",
+     "v": "Asset-backed",
+     "at": "equipment"
+    },
+    {
+     "l": "Merchant cash advance",
+     "v": "Very costly",
+     "g": 1,
+     "at": "merchant"
+    }
+   ]
+  },
+  {
+   "say": "The SBA doesn't usually lend. It guarantees seventy-five to eighty-five percent of loans from approved lenders, which means longer terms and capped rates. The main program, seven-A, goes up to five million dollars, for up to ten years, or twenty-five for real estate.",
+   "kick": "SBA 7(a) loans",
+   "rows": [
+    {
+     "l": "SBA guarantee",
+     "v": "75–85%",
+     "at": "guarantees"
+    },
+    {
+     "l": "Up to",
+     "v": "$5 million",
+     "at": "five"
+    },
+    {
+     "l": "Term",
+     "v": "10 years",
+     "at": "ten"
+    },
+    {
+     "l": "Real estate term",
+     "v": "25 years",
+     "g": 1,
+     "at": "twenty-five"
+    }
+   ]
+  },
+  {
+   "say": "At the cap, a five hundred thousand dollar, ten-year seven-A loan costs about sixty-six hundred seventy-seven dollars a month. There's also an upfront guarantee fee of two to three point seven five percent. Strong borrowers often get rates below the caps, so ask several lenders.",
+   "kick": "$500,000, 10-year SBA 7(a) at the 10.25% cap",
+   "big": "$6,677<em>/mo</em>",
+   "sub": "plus a 2% to 3.75% guarantee fee, usually rolled in"
+  },
+  {
+   "say": "For established businesses, bank loans are often the cheapest. Small banks had the highest full-approval rate in the Fed's survey, fifty-seven percent. A line of credit is one of the most useful tools for cash flow: draw for payroll, repay when customers pay.",
+   "kick": "Banks and credit unions",
+   "big": "57<em>%</em>",
+   "sub": "full-approval rate at small banks, the highest of any lender type (Fed survey)"
+  },
+  {
+   "say": "Equipment financing uses the equipment as collateral, so approval is easier. Invoice financing lets you borrow against unpaid invoices, but fees of one to five percent a month add up fast.",
+   "kick": "Asset-based financing",
+   "cmp": [
+    {
+     "l": "Equipment financing",
+     "v": "Easier",
+     "s": "The equipment secures it",
+     "at": "Equipment"
+    },
+    {
+     "hi": 1,
+     "l": "Invoice financing",
+     "v": "1–5%/mo",
+     "s": "adds up fast",
+     "at": "Invoice"
+    }
+   ]
+  },
+  {
+   "say": "Online lenders are fast, but sixty percent of their borrowers reported higher costs than expected, versus about a third at banks. And merchant cash advances deserve real caution. Get fifty thousand dollars, repay sixty-seven thousand five hundred over six months, and that's an APR of about a hundred and twenty-six percent.",
+   "kick": "A 1.35 factor rate on $50,000",
+   "cmp": [
+    {
+     "l": "You receive",
+     "v": "$50,000",
+     "n": 50000,
+     "at": "fifty"
+    },
+    {
+     "hi": 1,
+     "l": "You repay in ~6 months",
+     "v": "$67,500",
+     "s": "≈126% APR",
+     "n": 67500,
+     "at": "sixty-seven"
+    }
+   ],
+   "src": "Our calculation, 126 business days"
+  },
+  {
+   "say": "Lenders check five things: cash flow, usually at least one point two five times your debt payments, credit, time in business, with two years opening most doors, collateral, and your experience and plan.",
+   "kick": "What lenders check",
+   "rows": [
+    {
+     "l": "Cash flow",
+     "v": "1.25× payments",
+     "at": "cash"
+    },
+    {
+     "l": "Credit",
+     "v": "Personal + business",
+     "at": "credit"
+    },
+    {
+     "l": "Time in business",
+     "v": "2+ years",
+     "at": "time"
+    },
+    {
+     "l": "Collateral",
+     "v": "Often personal too",
+     "at": "collateral"
+    },
+    {
+     "l": "Character",
+     "v": "Plan, track record",
+     "g": 1,
+     "at": "experience"
+    }
+   ]
+  },
+  {
+   "say": "To apply: know exactly what you need and why, gather two to three years of tax returns, financial statements and bank statements, check your credit, and compare offers as APRs.",
+   "kick": "How to apply",
+   "rows": [
+    {
+     "l": "Know the amount and use",
+     "v": "1",
+     "at": "know"
+    },
+    {
+     "l": "Returns, statements, debts",
+     "v": "2",
+     "at": "gather"
+    },
+    {
+     "l": "Check your credit",
+     "v": "3",
+     "at": "check"
+    },
+    {
+     "l": "Compare as APRs",
+     "v": "4",
+     "g": 1,
+     "at": "compare"
+    }
+   ]
+  },
+  {
+   "say": "Not every business needs a loan. Look at grants, community development lenders that lend where banks won't, and equity investment.",
+   "kick": "Alternatives",
+   "rows": [
+    {
+     "l": "Grants",
+     "v": "Rare, competitive",
+     "at": "grants"
+    },
+    {
+     "l": "CDFIs",
+     "v": "Where banks won't",
+     "at": "community"
+    },
+    {
+     "l": "Equity",
+     "v": "Give up a share",
+     "at": "equity"
+    }
+   ]
+  },
+  {
+   "say": "And avoid the common mistakes: taking the first fast offer, using short-term money for long-term investments, stacking cash advances, signing a personal guarantee you don't understand, and waiting until cash is nearly gone to apply.",
+   "kick": "Mistakes to avoid",
+   "rows": [
+    {
+     "l": "First fast offer",
+     "v": "✗",
+     "at": "first"
+    },
+    {
+     "l": "Short money, long uses",
+     "v": "✗",
+     "at": "short-term"
+    },
+    {
+     "l": "Stacking cash advances",
+     "v": "✗",
+     "at": "stacking"
+    },
+    {
+     "l": "Waiting too long",
+     "v": "✗",
+     "at": "waiting"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "social": [
+  0,
+  1,
+  3,
+  6,
+  11
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "slug": "how-to-get-a-loan",
+ "tag": "How to get a loan",
+ "scenes": [
+  {
+   "say": "Getting a loan isn't just applying and hoping. Nine steps, done in order, get you approved at the lowest cost. Here they are.",
+   "kick": "How to get a loan",
+   "head": "Nine steps to<br><em style=\"font-style:normal;color:#9D7A33\">the best deal</em>"
+  },
+  {
+   "say": "Step one: match the loan to the purpose. A mortgage for a home, an auto loan for a car, federal loans for college. The product built for your purpose is almost always cheapest. And match the term to how long you'll use what you're buying.",
+   "kick": "Step 1 · Match the loan to the purpose",
+   "rows": [
+    {
+     "l": "A home",
+     "v": "Mortgage",
+     "at": "mortgage"
+    },
+    {
+     "l": "A car",
+     "v": "Auto loan",
+     "at": "auto"
+    },
+    {
+     "l": "College",
+     "v": "Federal loans first",
+     "at": "federal"
+    },
+    {
+     "l": "Card debt",
+     "v": "Personal loan, 0% transfer",
+     "g": 1,
+     "at": "product"
+    }
+   ]
+  },
+  {
+   "say": "Step two: work out what you can afford. A lender tells you the most it will lend. That's about its risk, not your comfort. Start from your own budget, leave room for savings and surprises, and use less than what's left.",
+   "kick": "Step 2 · What you can afford",
+   "head": "Your budget,<br><em style=\"font-style:normal;color:#9D7A33\">not the lender's max</em>"
+  },
+  {
+   "say": "Step three: check your credit reports for free at AnnualCreditReport dot com, and dispute any errors. Then work out your debt-to-income ratio. Six thousand dollars of income and twenty-six hundred of payments is forty-three percent. Lenders like under thirty-six.",
+   "kick": "Step 3 · Credit and debt-to-income",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Example DTI",
+     "v": "43%",
+     "s": "$2,600 ÷ $6,000",
+     "n": 43,
+     "at": "forty-three"
+    },
+    {
+     "l": "Best terms",
+     "v": "Under 36%",
+     "n": 36,
+     "at": "thirty-six"
+    }
+   ]
+  },
+  {
+   "say": "Step four: pre-qualify and shop. This is where the savings are. Freddie Mac found mortgage borrowers who got four or more quotes saved about twelve hundred dollars a year. Pre-qualifying is a soft check. And for mortgages, auto and student loans, shopping within a short window counts as one inquiry.",
+   "kick": "Step 4 · Shop around",
+   "big": "~$1,200<em>/yr</em>",
+   "sub": "saved by mortgage borrowers who got 4+ quotes (Freddie Mac)"
+  },
+  {
+   "say": "Ask at least three kinds of lender: your own bank, a credit union, and an online lender or broker.",
+   "kick": "Where to look",
+   "rows": [
+    {
+     "l": "Your bank",
+     "v": "1",
+     "at": "bank"
+    },
+    {
+     "l": "A credit union",
+     "v": "2",
+     "at": "credit"
+    },
+    {
+     "l": "Online lender or broker",
+     "v": "3",
+     "at": "online"
+    }
+   ]
+  },
+  {
+   "say": "Step five: compare offers properly. Look at the APR, the total cost over the time you'll keep the loan, upfront fees, fixed or variable, and flexibility, like prepayment penalties.",
+   "kick": "Step 5 · Compare offers",
+   "rows": [
+    {
+     "l": "APR",
+     "v": "✓",
+     "at": "APR"
+    },
+    {
+     "l": "Total cost while you keep it",
+     "v": "✓",
+     "at": "total"
+    },
+    {
+     "l": "Upfront fees",
+     "v": "✓",
+     "at": "upfront"
+    },
+    {
+     "l": "Fixed or variable",
+     "v": "✓",
+     "at": "fixed"
+    },
+    {
+     "l": "Flexibility",
+     "v": "✓",
+     "at": "flexibility"
+    }
+   ]
+  },
+  {
+   "say": "Step six: apply, with documents ready. ID, recent pay stubs, W-2s or tax returns, and bank statements. Self-employed borrowers should expect to show more.",
+   "kick": "Step 6 · Apply",
+   "rows": [
+    {
+     "l": "Photo ID, Social Security number",
+     "v": "✓",
+     "at": "ID"
+    },
+    {
+     "l": "Pay stubs",
+     "v": "30 days",
+     "at": "pay"
+    },
+    {
+     "l": "W-2s or tax returns",
+     "v": "2 years",
+     "at": "W"
+    },
+    {
+     "l": "Bank statements",
+     "v": "2 months",
+     "at": "bank"
+    }
+   ]
+  },
+  {
+   "say": "Step seven: if you're denied, the lender must tell you why within thirty days, and if it used your credit report, you get a free copy. Lenders can't deny you because of race, religion, sex, marital status or age.",
+   "kick": "Step 7 · If you're denied",
+   "big": "30 <em>days</em>",
+   "sub": "for the lender to tell you why (Equal Credit Opportunity Act)"
+  },
+  {
+   "say": "Step eight: read before you sign. Check the APR, payment and term match the offer, and that no extras like insurance or warranties were added. Mortgage borrowers get the Closing Disclosure three business days before closing.",
+   "kick": "Step 8 · Read before you sign",
+   "rows": [
+    {
+     "l": "Terms match the offer",
+     "v": "✓",
+     "at": "Check"
+    },
+    {
+     "l": "No surprise add-ons",
+     "v": "✓",
+     "at": "extras"
+    },
+    {
+     "l": "Closing Disclosure, mortgages",
+     "v": "3 days",
+     "g": 1,
+     "at": "Closing"
+    }
+   ]
+  },
+  {
+   "say": "Step nine: after you get the money, set up autopay, pay extra toward principal when you can, revisit the loan yearly, and if trouble comes, call your lender early.",
+   "kick": "Step 9 · After the money arrives",
+   "rows": [
+    {
+     "l": "Autopay",
+     "v": "✓",
+     "at": "autopay"
+    },
+    {
+     "l": "Extra to principal",
+     "v": "✓",
+     "at": "extra"
+    },
+    {
+     "l": "Review yearly",
+     "v": "✓",
+     "at": "revisit"
+    },
+    {
+     "l": "Trouble? Call early",
+     "v": "✓",
+     "g": 1,
+     "at": "trouble"
+    }
+   ]
+  },
+  {
+   "say": "If you co-sign, you're fully liable for the whole debt, so only agree if you could pay it yourself. And walk away from red flags: guaranteed approval, upfront fees by gift card or wire, and pressure to sign today.",
+   "kick": "Co-signing and red flags",
+   "cmp": [
+    {
+     "l": "Co-signing",
+     "v": "Fully liable",
+     "s": "Only if you could pay it all",
+     "at": "co-sign"
+    },
+    {
+     "hi": 1,
+     "l": "Red flags",
+     "v": "Walk away",
+     "s": "Guaranteed approval, upfront fees, pressure",
+     "at": "red"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  3,
+  4,
+  8,
+  12
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}
