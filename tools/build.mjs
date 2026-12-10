@@ -79,6 +79,7 @@ fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive:
 const pageHtml = (p) => `<!doctype html>
 <html lang="en-US">
 <head>
+${gtmHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
@@ -106,6 +107,7 @@ const pageHtml = (p) => `<!doctype html>
 ${helmet.trim()}
 </head>
 <body>
+${gtmBody()}
 <div id="root"></div>
 <template id="dc-tpl">${body}</template>
 <noscript><h1>${esc(p.name || p.head || p.title)}</h1><p>${esc(p.desc)}</p><p>loanrates.fyi needs JavaScript turned on.</p></noscript>
@@ -149,6 +151,16 @@ for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/sit
 
 // Intercom support chat on every page. The app id is the workspace id (public, it ships in every page).
 // Empty keeps the chat off. Set to 'l6sbuvo5' once the messenger shows the loanrates.fyi brand, not Rovia.
+// Google Tag Manager (Rovia's container for loanrates.fyi). GA4 is set up inside the container.
+
+function gtmHead() { const GTM_ID = 'GTM-NMJW7SQW';
+  return GTM_ID ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
+<!-- End Google Tag Manager -->` : '';
+}
+function gtmBody() { const GTM_ID = 'GTM-NMJW7SQW';
+  return GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : '';
+}
 function intercomTag() {
   const INTERCOM_APP_ID = '';
   if (!INTERCOM_APP_ID) return '';
