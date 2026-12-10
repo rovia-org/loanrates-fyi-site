@@ -1,0 +1,6 @@
+{
+ "year": 2025,
+ "built": "2026-12-10",
+ "snapshot": "snapshot dataset, retrieved Dec 10, 2026",
+ "national": { "n": 1683709, "all": 3576617, "rate": [5.75, 6.125, 6.5, 6.875, 7.125], "pv": 435000, "amt": 345000, "cost": 5600 }
+}
