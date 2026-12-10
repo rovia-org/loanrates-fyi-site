@@ -170,11 +170,27 @@
       sel.value = HQ_MAP[i]; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
     }, 400);
   }
+  // Hero chat: steps through the questions until the visitor taps or touches it.
+  var hcTimer = null;
+  function heroChat() {
+    if (hcTimer || FX_OFF) return;
+    hcTimer = setInterval(function () {
+      var box = document.querySelector('.hc'); if (!box || document.hidden) return;
+      if (!box.__wired) { box.__wired = true; ['pointerdown', 'keydown', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function (e) { if (e.isTrusted) box.__touched = true; }); }); }
+      if (box.__touched) return;
+      var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var cs = box.querySelectorAll('.hcchip'), i = 0;
+      for (var k = 0; k < cs.length; k++) if (cs[k].getAttribute('aria-pressed') === 'true') i = k;
+      var nx = cs[(i + 1) % cs.length]; if (!nx) return;
+      nx.click();
+      var row = nx.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, nx.offsetLeft - 24), behavior: 'smooth' });
+    }, 7000);
+  }
   var scrollOn = false;
   function fx() {
     if (!scrollOn) { scrollOn = true; var tick = function () { document.documentElement.classList.toggle('lr-down', (window.scrollY || 0) > 560); };
       window.addEventListener('scroll', tick, { passive: true }); tick(); }
-    decks(); heroSync();
+    decks(); heroSync(); heroChat();
     if (FX_OFF) return;
     document.documentElement.classList.add('lr-anim');
     if (!fxObs) fxObs = new IntersectionObserver(function (es) {

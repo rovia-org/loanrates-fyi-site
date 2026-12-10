@@ -52,6 +52,18 @@ a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
 .rot>span:nth-child(2){animation-delay:2.5s}.rot>span:nth-child(3){animation-delay:5s}.rot>span:nth-child(4){animation-delay:7.5s}.rot>span:nth-child(5){animation-delay:10s}
 @keyframes rotw{0%{opacity:0;transform:translateY(35%)}4%{opacity:1;transform:translateY(0)}18%{opacity:1;transform:translateY(0)}22%{opacity:0;transform:translateY(-35%)}100%{opacity:0;transform:translateY(-35%)}}
 .grad{background:linear-gradient(160deg,#22304A 0%,#26334B 45%,#3F5680 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sheen{background:linear-gradient(100deg,#26334B 0%,#26334B 38%,#B08F45 48%,#D7C397 50%,#B08F45 52%,#26334B 62%,#26334B 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5.5s ease-in-out 0.6s infinite}
+@keyframes sheen{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
+.hct i{width:7px;height:7px;border-radius:50%;background:#B9B2A4;display:block;animation:hcdot 1s infinite}.hct i:nth-child(2){animation-delay:.15s}.hct i:nth-child(3){animation-delay:.3s}
+@keyframes hcdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.hcu{animation:hcin .35s ease both}
+.hct{display:flex !important;animation:hcty 1.5s ease both .45s}
+.hca{animation:hcin .4s ease both 1.6s}
+.hcg{animation:hcin .4s ease both 2.1s}
+@keyframes hcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hcty{0%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}1%{opacity:1;max-height:40px;padding-top:12px;padding-bottom:12px;border-width:1px}99%{opacity:1;max-height:40px;padding-top:12px;padding-bottom:12px;border-width:1px}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.sheen{animation:none;background:none;color:#26334B}.hcu,.hca,.hcg{animation:none}.hct{display:none !important}}
+.hcchips{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;width:min(100vw,800px);margin-left:calc((100% - min(100vw,800px))/2);padding:2px 24px 8px;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 40px),transparent 100%)}.hcchips::-webkit-scrollbar{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.lr-anim section.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 html.lr-anim section.rv.in{opacity:1;transform:none}
@@ -219,17 +231,29 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{pg.home}}" hint-placeholder-val="{{ true }}">
 <section id="top" style="padding: 72px 24px 64px; text-align: center">
 <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; color: #26334B"><span class="grad">Are you overpaying on your</span><span class="sr"> loan?</span><span class="rot" aria-hidden="true"><span>mortgage?</span><span>HELOC?</span><span>auto loan?</span><span>student loan?</span><span>credit cards?</span></span></h1>
+<h1 style="margin: 0; font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; color: #26334B"><span class="sheen">Are you overpaying on your loan?</span></h1>
 <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #5C6879; max-width: 680px">See how your loan rate compares with what others pay, down to the lender, term and fees. A community-driven way to get the best deal on your loan.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 8px">
-<form class="hq" onSubmit="{{hq.go}}" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 8px 24px -12px rgba(38,51,75,0.18)">
-<label for="hq-rate" style="font-size: 16px; color: #5C6879; white-space: nowrap">My rate is</label>
-<span style="display: inline-flex; align-items: baseline; gap: 2px"><input id="hq-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="7.25" value="{{hq.rate}}" onChange="{{hq.onRate}}" aria-label="Your interest rate in percent" style="width: 64px; border: 0; border-bottom: 2px solid #E5D5AE; font: inherit; font-size: 20px; font-weight: 600; color: #26334B; text-align: center; padding: 4px 2px; background: transparent; outline: none"><span style="font-size: 18px; font-weight: 600; color: #26334B">%</span></span>
-<span style="font-size: 16px; color: #5C6879">on my</span>
-<select id="hq-prod" value="{{hq.prod}}" onChange="{{hq.onProd}}" aria-label="Loan type" style="border: 0; font: inherit; font-size: 16px; font-weight: 600; color: #26334B; background: transparent; padding: 6px 2px; cursor: pointer"><template data-sc="for" list="{{hq.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></template></select>
-<button type="submit" class="btn-gold" style="padding: 13px 24px; font: inherit; font-size: 17px; font-weight: 500">Check it →</button>
-</form>
-<span style="font-size: 14px; color: #8A847A">Free · About a minute</span>
+<div class="hc" style="width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 4px">
+<div style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A847A">What sounds like you?</div>
+<div class="hcchips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center">
+<template data-sc="for" list="{{hc.items}}" as="c" hint-placeholder-count="6">
+<button class="hcchip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border: 1px solid {{c.border}}; background: {{c.bg}}; color: #26334B; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: 0 0 auto">{{c.label}}</button>
+</template>
+</div>
+<div class="hcbox" style="width: 100%; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 24px; box-shadow: 0 18px 40px -24px rgba(38,51,75,0.35); overflow: hidden; text-align: left">
+<div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #EEF1F5; background: #FBFAF7"><span style="width: 32px; height: 32px; border-radius: 50%; background: #26334B; color: #E5D5AE; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">%</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 600; color: #26334B">loanrates.fyi</span><span style="font-size: 12px; color: #2F6E49">Rate check · free</span></span></div>
+<div style="padding: 18px; min-height: 236px; display: flex; flex-direction: column; gap: 10px; background: #FAF9F6">
+<template data-sc="for" list="{{hc.items}}" as="c" hint-placeholder-count="1">
+<template data-sc="if" value="{{c.on}}" hint-placeholder-val="{{ true }}">
+<div class="hcb hcu" style="align-self: flex-end; max-width: 82%; background: #26334B; color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 16px; line-height: 1.45">{{c.ask}}</div>
+<div class="hcb hct" aria-hidden="true" style="align-self: flex-start; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 18px 18px 18px 4px; padding: 12px 16px; display: none; gap: 5px"><i></i><i></i><i></i></div>
+<div class="hcb hca" style="align-self: flex-start; max-width: 88%; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 16px; line-height: 1.5; color: #23201D">{{c.reply}}</div>
+<a class="hcb hcg btn-gold" href="#top" data-href="{{c.href}}" onClick="{{c.go}}" style="align-self: flex-start; padding: 11px 20px; font-size: 16px; font-weight: 500; text-decoration: none">{{c.cta}} →</a>
+</template>
+</template>
+</div>
+</div>
+<span style="font-size: 14px; color: #8A847A">Free · About a minute · Tap any question</span>
 </div>
 </div>
 </section>

@@ -1335,6 +1335,20 @@ class Component extends DCLogic {
    menuOpen: s.menu, toggleMenu: function(){ self.setState({menu: !s.menu}); },
    hdCls: 'hd'+(s.mnav?' open':''), navOpen: !!s.mnav, toggleNav: function(){ self.setState({mnav: !s.mnav, menu:false}); }, navIcon: s.mnav?'M3 1 L15 13 M15 1 L3 13':'M1 2 H17 M1 7 H17 M1 12 H17',
    showSticky: s.page!=='check' && !(s.page==='blog' && s.post),
+   hc: (function(){ var B=function(k){ return ((BENCH.find(function(x){ return x[0]===k; })||[])[2]||0).toFixed(2); }; var cur=s.hcI||0;
+     var ck=function(pr){ return {href:'/check'+(pr?'/'+CK_SLUG[pr]:''), go:function(){ if(!pr){ nav('check'); return; } nav('check',{ckPick:pr, ckProd:pr, ckStep:1, ckV:{}, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; };
+     var lk=function(o){ return o?{href:o.href, go:o.open}:{href:'/learn', go:function(){ nav('blog'); }}; };
+     var Q=[
+      ['My loan looks expensive','My loan looks expensive. Am I overpaying?','Let\'s find out. Tell me your rate, loan type and credit score, and I\'ll show you how it compares with what others pay, down to the lender, term and fees.','Check my rate',ck(null)],
+      ['My credit score is low','My credit score is low. What can I do?','Lenders price loans by score band, so moving up one band can lower the rate you\'re offered. Paying down card balances is often the fastest lift. Here\'s what lenders look at.','How to raise my score',lk(lkLesson('improve-score'))],
+      ['I need to save on loans','I need to save money on my loans.','Start with your most expensive debt. Credit cards average '+B('card')+'%, personal loans '+B('personal')+'% (Federal Reserve). See what you\'d save by moving a balance to a cheaper loan.','See my savings',lk(lkCalc('save'))],
+      ['Should I refinance?','Should I refinance my mortgage?','The 30-year fixed averages '+B('m30')+'% this week (Freddie Mac). If yours is well above that, refinancing can pay off. It comes down to your break-even month.','Find my break-even',lk(lkCalc('refi'))],
+      ['I have card debt','I\'m carrying credit card debt.','At the '+B('card')+'% average, every $10,000 on a card costs about $'+Math.round(100*B('card')).toLocaleString('en-US')+' a year in interest. A lower-rate loan or a 0% transfer can stop that.','Check my card rate',ck('card')],
+      ['My car loan feels high','The dealer\'s car loan feels high.','New-car loans average '+B('auto')+'% at banks (Federal Reserve). If you took the dealer\'s rate on the spot, a credit union refinance can lower your payment.','Check my auto loan',ck('auto')],
+      ['My student loan rate is high','My student loan rate feels high.','New federal loans for 2026\u201327 are 6.52% for undergraduates and 8.07% for graduate students. Private loans above that may be worth refinancing, but you\'d give up federal protections.','Check my student loan',ck('student')],
+      ['I don\'t want to sell my stocks','I need cash but don\'t want to sell my stocks.','You may not have to. You can borrow against a portfolio instead of selling, but a market drop can force a sale. Here\'s how to weigh it.','Borrow or sell?',lk(lkLesson('sell-vs-borrow'))]
+     ];
+     return {items:Q.map(function(q,i){ var o=i===cur; return {label:q[0], ask:q[1], reply:q[2], cta:q[3], href:q[4].href, go:q[4].go, on:o, bg:o?'#EFE4C8':'#FFFFFF', border:o?'#D7C397':'#DCE4EF', pick:function(){ self.setState({hcI:i}); }}; })}; })(),
    hq: (function(){ var opts=[['mortgage','mortgage'],['heloc','HELOC'],['auto','auto loan'],['student','student loan'],['card','credit card'],['personal','personal loan']]; var prod=s.hqProd||'mortgage';
      return {rate:s.hqRate||'', prod:prod, opts:opts.map(function(o){ return {v:o[0], l:o[1]}; }), onRate:function(e){ self.setState({hqRate:e.target.value.replace(/[^\d.]/g,'').slice(0,6)}); }, onProd:function(e){ self.setState({hqProd:e.target.value}); },
       go:function(e){ if (e && e.preventDefault) e.preventDefault(); var v={}, r=parseFloat(s.hqRate); if (!isNaN(r) && r>0 && r<40) v[CK_FORMS[prod].rateKey]=String(r); nav('check',{ckPick:prod, ckProd:prod, ckStep:1, ckV:v, ckTried:{}, ckUp:null, ckShare:true, sendErr:''}); }}; })(),
