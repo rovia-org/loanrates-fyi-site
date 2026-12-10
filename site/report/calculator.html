@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What will borrowing cost you? Calculator by state and credit score | loanrates.fyi</title>
+<meta name="description" content="Pick your state, credit score and loan type to see what a home, car, card balance, margin loan or student loan would cost you, using sourced December 2026 data.">
+<link rel="canonical" href="https://loanrates.fyi/report/calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="What will borrowing cost you?">
+<meta property="og:description" content="Your state, your credit score, your loan: the full picture in a minute.">
+<meta property="og:url" content="https://loanrates.fyi/report/calculator">
+<meta property="og:image" content="https://loanrates.fyi/og/tools.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#26334B;font-family:'TWKLausanne',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;padding:12px 24px;font-size:16px;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(96,81,52,.04)}
+.btn-gold:hover{background:#DCC99A;color:#26334B}
+header.hd{border-bottom:1px solid #ECEAE3;background:#FAF9F6}
+header.hd .wrap{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
+nav.mn{display:flex;gap:2px;flex:1}nav.mn a{padding:10px 12px;font-size:16px;font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 16px;background:linear-gradient(180deg,#26334B,#3E4F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:19px;line-height:1.5;color:#5C6879;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.card{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat .l{font-size:14px;line-height:1.45;color:#5C6879;margin-top:8px}
+.stat .s{font-size:12px;color:#8A847A;margin-top:10px}
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;line-height:1.1}
+.sh .rule{min-width:24px}
+.sh .rule{flex:1;height:1px;background:#E2DCCB}
+.lede{font-size:17px;line-height:1.55;color:#5C6879;max-width:720px;margin:6px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.tab[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:8px;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;padding:0;transition:transform .15s}
+.tile small{font-size:9px;font-weight:500;opacity:.85}
+.tile:hover{transform:scale(1.06)}
+.tile[aria-pressed="true"]{outline:2px solid #9D7A33;outline-offset:2px}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A847A;margin-top:14px;flex-wrap:wrap}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.detail h3{font-size:28px;margin:0 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.kv b{font-weight:600;text-align:right}
+.kv:first-of-type{border-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#26334B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:#F1ECDF;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:#26334B}
+.bar .t i.g{background:#C8AB64}
+.bar b{text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font-weight:500;color:#8A847A;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 10px}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 0;border-top:1px solid #F0EDE5;text-align:right}
+.big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;line-height:1.55;color:#8A847A;margin-top:14px}
+.callout{background:#26334B;color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:72px 0 0}
+.callout h2{color:#fff;font-size:32px;margin:0 0 6px}
+.callout p{margin:0;color:#C9D1DE;font-size:16px}
+.src{font-size:14px;line-height:1.7;color:#5C6879;padding-left:18px}
+.src a{color:#5C6879;text-decoration:underline;text-decoration-color:#D7C397}
+footer{border-top:1px solid #ECEAE3;padding:40px 0;margin-top:72px;font-size:13px;line-height:1.6;color:#8A847A}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapgrid,.two{grid-template-columns:minmax(0,1fr)}
+ nav.mn{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ header.hd .wrap{gap:12px;justify-content:space-between}
+ .hd .btn-gold{padding:9px 16px;font-size:15px}
+ .stats{gap:10px}.card{padding:18px;border-radius:16px}
+ .stat .n{font-size:26px}
+ .map{gap:2px}.tile{border-radius:5px;font-size:10px}.tile small{display:none}
+ .bar{grid-template-columns:84px minmax(0,1fr) 76px;font-size:13px;gap:8px}
+ .big{font-size:36px}
+ .callout{padding:26px}.callout h2{font-size:26px}
+ table.t{font-size:13px}
+ .rank{grid-template-columns:minmax(0,1fr)}
+}
+
+.cgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start;margin-top:36px}
+.ctrl{position:sticky;top:16px}
+.fl{display:block;font-size:13px;font-weight:500;color:#5C6879;margin:20px 0 8px}
+.fl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.chip[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+select,input[type=number]{width:100%;font:inherit;font-size:16px;color:#26334B;background:#fff;border:1px solid #DCE4EF;border-radius:12px;padding:12px 14px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M2 3.5l3 3 3-3' stroke='%238A847A' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=range]{width:100%;accent-color:#9D7A33;height:28px}
+.scoreval{display:flex;justify-content:space-between;align-items:baseline}
+.scoreval b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.scoreval span{font-size:13px;color:#8A847A}
+.res .big{font-size:56px}
+.sub{font-size:15px;line-height:1.55;color:#5C6879;margin-top:10px}
+.lev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.lev:first-of-type{border-top:0}
+.lev b{font-weight:600;text-align:right;white-space:nowrap}
+.lev small{grid-column:1/-1;color:#8A847A;font-size:13px;line-height:1.45}
+.good{color:#3F7A4E}.bad{color:#A0473B}
+.stack{display:flex;flex-direction:column;gap:16px}
+.cta{background:#26334B;color:#fff;border-radius:20px;padding:26px}
+.cta h3{color:#fff;font-size:26px;margin:0 0 6px}
+.cta p{color:#C9D1DE;margin:0 0 16px;font-size:15px;line-height:1.5}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.ctrl{position:static}}
+@media (max-width:560px){.res .big{font-size:42px}.cta h3{font-size:22px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo">loanrates<span>.fyi</span></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+
+<main class="wrap">
+ <div style="padding-top:48px">
+  <div class="eyebrow"><a href="/report">What borrowing costs in America</a> · <span id="edition"></span></div>
+  <h1>What will borrowing cost you?</h1>
+  <p class="dek">Pick your state, your credit score and the loan you have in mind. You'll see what it costs, what moves the number, and how your state compares.</p>
+ </div>
+
+ <div class="cgrid">
+  <div class="card ctrl" id="ctrl">
+   <span class="fl">What are you borrowing for?</span>
+   <div class="chips" id="types" role="group" aria-label="Loan type"></div>
+   <label class="fl" for="st">Your state</label>
+   <select id="st"></select>
+   <label class="fl" for="score">Your credit score</label>
+   <div class="scoreval"><b id="scoreTxt"></b><span id="bandTxt"></span></div>
+   <input type="range" id="score" min="500" max="850" step="10" value="740" aria-describedby="bandTxt">
+   <label class="fl" for="amt" id="amtLabel">Amount</label>
+   <input type="number" id="amt" inputmode="numeric" min="0" step="1000">
+   <div id="opts"></div>
+  </div>
+
+  <div class="stack">
+   <div class="card res" aria-live="polite">
+    <div class="eyebrow" id="resHead"></div>
+    <div class="big" id="resBig" style="margin-top:12px"></div>
+    <div class="sub" id="resSub"></div>
+   </div>
+   <div class="card"><div class="eyebrow">What moves your cost</div><div id="levers" style="margin-top:8px"></div></div>
+   <div class="card"><div class="eyebrow" id="stHead"></div><div id="stBody" style="margin-top:8px"></div></div>
+   <div class="cta"><h3 class="serif" id="ctaH"></h3><p id="ctaP"></p><a class="btn-gold" id="ctaA" href="/check">Check my rate</a></div>
+   <p class="note" id="srcs"></p>
+  </div>
+ </div>
+</main>
+
+<footer><div class="wrap">Estimates for information only, from published averages; your actual rate depends on your full application. loanrates.fyi is not a lender and does not make loans. <a href="/report#method" style="color:#8A847A;text-decoration:underline">Method and sources</a>.</div></footer>
+
+<script>window.R = {"title":"What borrowing costs in America","edition":"December 2026","published":"2026-12-10","debt":{"total":19.105,"mortgage":13.374,"heloc":0.481,"auto":1.734,"card":1.285,"student":1.656,"other":0.575,"src":"New York Fed, Household Debt and Credit Report, Q3 2026 (released Nov 10, 2026)","url":"https://www.newyorkfed.org/newsevents/news/research/2026/20261110"},"pmms":{"m30":7.21,"m15":6.5,"src":"Freddie Mac PMMS, week of Dec 3, 2026","url":"https://www.freddiemac.com/pmms"},"mortgageByScore":{"rows":[[620,8.01],[640,7.82],[660,7.69],[680,7.62],[700,7.47],[720,7.43],[740,7.3],[760,7.21],[780,7.13]],"loan":350000,"src":"Curinos via Experian, 30-year conventional, $350,000 loan, Nov 2026","url":"https://www.experian.com/blogs/ask-experian/average-mortgage-rates-by-credit-score"},"shopping":{"two":600,"four":1200,"src":"Freddie Mac research, Feb 16, 2023 (Oct to Nov 2022 data)","url":"https://www.freddiemac.com/research/insight/20230216-when-rates-are-higher-borrowers-who-shop-around-save"},"auto":{"newLoan":43898,"newTerm":72,"usedLoan":28358,"usedTerm":60,"tiers":[["Super prime","781 to 850",4.37,6.36],["Prime","661 to 780",6.2,8.85],["Near prime","601 to 660",9.87,13.95],["Subprime","501 to 600",13.69,19.04],["Deep subprime","300 to 500",16.31,21.54]],"src":"Experian, State of the Automotive Finance Market, Q3 2026","url":"https://bankrate.com/loans/auto-loans/average-car-loan-interest-rates-by-credit-score","bank":7.54,"bankSrc":"Federal Reserve G.19, 60-month new car loan at commercial banks, Aug 2026","bankUrl":"https://www.federalreserve.gov/releases/g19/current/default.htm","cu":{"new":4.25,"used":5,"src":"State Employees’ Credit Union (NC), 60 months, best tier, Dec 9, 2026 (loanrates.fyi lender feed)","url":"https://loanrates.fyi/rates"}},"card":{"apr":22.36,"src":"Federal Reserve G.19, accounts assessed interest, Sep 2026","url":"https://www.federalreserve.gov/releases/g19/current/default.htm"},"personal":{"g19":11.9,"g19Src":"Federal Reserve G.19, 24-month personal loan at commercial banks, Sep 2026","bankrate":12.41,"bankrateSrc":"Bankrate personal loan index, Dec 9, 2026","bankrateUrl":"https://www.bankrate.com/loans/personal-loans/average-personal-loan-rates/","cu":8.74,"cuSrc":"Navy Federal Credit Union, personal loan up to 36 months, best tier, Dec 8, 2026 (loanrates.fyi lender feed)","excellent":5.96,"badMax":36,"rangeSrc":"Bankrate, Dec 9, 2026: lowest rates near 6% for 740+ credit, up to 36% under 580"},"margin":{"rows":[["Interactive Brokers (IBKR Pro)",4.89,"IBKR margin rates page, $100,000 to $1M tier, Dec 2026","https://www.interactivebrokers.com/en/trading/margin-rates.php"],["Robinhood",4.75,"Robinhood, $100,000 to $1M, Dec 9, 2026","https://robinhood.com/us/en/support/articles/margin-rates/"],["Fidelity",10.575,"Fidelity, $100,000 to $249,999, Dec 9, 2026","https://www.fidelity.com/trading/margin-loans/margin-rates"],["Charles Schwab",10.575,"Schwab, $100,000 to $249,999, Dec 8, 2026","https://www.schwab.com/margin-rates"],["Vanguard",10.75,"Vanguard standard tier, $100,000 to $249,999, Dec 8, 2026","https://investor.vanguard.com/investor-resources-education/understanding-investment-types/margin-rates"]]},"student":{"rows":[["Undergraduate",6.52],["Graduate",8.07],["Parent PLUS and Grad PLUS",9.07]],"src":"Federal Direct Loans, 2026 to 27 school year","url":"https://fsapartners.ed.gov/","refi":[["5 years",4.85],["10 years",5.38]],"refiSrc":"SoFi student loan refinance example, $50,000, top-tier credit, Dec 8, 2026","refiUrl":"https://www.sofi.com/refinance-student-loan/"},"states":{"CA":{"name":"California","home":760612,"homePrev":755718,"ptax":0.77,"card":5000,"auto":5210,"mortgage":69660,"student":4650,"total":87850,"cardDq":13.2},"TX":{"name":"Texas","home":294311,"homePrev":298517,"ptax":1.49,"card":4620,"auto":8000,"mortgage":39230,"student":5140,"total":60020,"cardDq":14.19},"FL":{"name":"Florida","home":375056,"homePrev":376879,"ptax":0.8,"card":5050,"auto":6570,"mortgage":41600,"student":5110,"total":61890,"cardDq":14.94},"NY":{"name":"New York","home":523217,"homePrev":496499,"ptax":1.43,"card":4820,"auto":4320,"mortgage":41110,"student":6060,"total":59420,"cardDq":12.91},"PA":{"name":"Pennsylvania","home":285897,"homePrev":279853,"ptax":1.18,"card":3950,"auto":4850,"mortgage":31540,"student":6450,"total":50360,"cardDq":12.34},"IL":{"name":"Illinois","home":295631,"homePrev":280970,"ptax":1.96,"card":4260,"auto":4880,"mortgage":36470,"student":5940,"total":54050,"cardDq":11.59},"OH":{"name":"Ohio","home":244978,"homePrev":237612,"ptax":1.23,"card":3560,"auto":5410,"mortgage":28700,"student":5860,"total":46780,"cardDq":11.14},"GA":{"name":"Georgia","home":326830,"homePrev":328968,"ptax":0.81,"card":4610,"auto":6490,"mortgage":40310,"student":7120,"total":62070,"cardDq":13.91},"NC":{"name":"North Carolina","home":330220,"homePrev":331744,"ptax":0.63,"card":4160,"auto":5980,"mortgage":41240,"student":5630,"total":61070,"cardDq":12.5},"MI":{"name":"Michigan","home":260573,"homePrev":251957,"ptax":1.19,"card":3670,"auto":4960,"mortgage":30600,"student":5700,"total":48050,"cardDq":11.28},"NJ":{"name":"New Jersey","home":574261,"homePrev":553515,"ptax":1.85,"card":5160,"auto":4860,"mortgage":49650,"student":6540,"total":69550,"cardDq":11.41},"VA":{"name":"Virginia","home":410270,"homePrev":402620,"ptax":0.71,"card":4770,"auto":5560,"mortgage":57130,"student":6100,"total":77060,"cardDq":9.85},"WA":{"name":"Washington","home":580939,"homePrev":586068,"ptax":0.77,"card":4640,"auto":4810,"mortgage":67840,"student":4250,"total":85880,"cardDq":9.34},"AZ":{"name":"Arizona","home":414580,"homePrev":418912,"ptax":0.42,"card":4530,"auto":6130,"mortgage":51800,"student":4960,"total":70850,"cardDq":13.67},"MA":{"name":"Massachusetts","home":653666,"homePrev":640363,"ptax":0.99,"card":4650,"auto":4310,"mortgage":58200,"student":6120,"total":77400,"cardDq":10.33},"TN":{"name":"Tennessee","home":329716,"homePrev":328422,"ptax":0.46,"card":3710,"auto":5810,"mortgage":37910,"student":5120,"total":56690,"cardDq":11.59},"IN":{"name":"Indiana","home":256138,"homePrev":249007,"ptax":0.73,"card":3410,"auto":5220,"mortgage":32520,"student":4830,"total":49330,"cardDq":11.72},"MD":{"name":"Maryland","home":423482,"homePrev":424718,"ptax":0.95,"card":5090,"auto":5850,"mortgage":59910,"student":6830,"total":81390,"cardDq":11.65},"MO":{"name":"Missouri","home":263994,"homePrev":255637,"ptax":0.82,"card":3550,"auto":5150,"mortgage":32450,"student":5180,"total":49420,"cardDq":11.35},"WI":{"name":"Wisconsin","home":333806,"homePrev":318736,"ptax":1.23,"card":3400,"auto":4560,"mortgage":33260,"student":4600,"total":49210,"cardDq":8.03},"CO":{"name":"Colorado","home":524797,"homePrev":532798,"ptax":0.5,"card":4910,"auto":5340,"mortgage":72210,"student":5760,"total":92690,"cardDq":11.06},"MN":{"name":"Minnesota","home":345239,"homePrev":338170,"ptax":1.02,"card":3990,"auto":4570,"mortgage":46300,"student":5820,"total":63860,"cardDq":8.55},"SC":{"name":"South Carolina","home":302917,"homePrev":300912,"ptax":0.46,"card":4090,"auto":6050,"mortgage":39360,"student":6120,"total":59460,"cardDq":13.36},"AL":{"name":"Alabama","home":237755,"homePrev":233725,"ptax":0.4,"card":3400,"auto":6370,"mortgage":29890,"student":5470,"total":48910,"cardDq":12.22},"LA":{"name":"Louisiana","home":212191,"homePrev":208279,"ptax":0.58,"card":3610,"auto":7000,"mortgage":28450,"student":6010,"total":48250,"cardDq":14.24},"KY":{"name":"Kentucky","home":228639,"homePrev":229121,"ptax":0.73,"card":3140,"auto":5080,"mortgage":26280,"student":5270,"total":43160,"cardDq":11.84},"OR":{"name":"Oregon","home":488374,"homePrev":489061,"ptax":0.77,"card":4030,"auto":4360,"mortgage":52060,"student":5600,"total":69640,"cardDq":9.49},"OK":{"name":"Oklahoma","home":219842,"homePrev":214946,"ptax":0.84,"card":3460,"auto":6370,"mortgage":26000,"student":4490,"total":43170,"cardDq":13.28},"CT":{"name":"Connecticut","home":444831,"homePrev":423532,"ptax":1.63,"card":4960,"auto":4460,"mortgage":48380,"student":6470,"total":67530,"cardDq":10.53},"UT":{"name":"Utah","home":527865,"homePrev":523993,"ptax":0.48,"card":4260,"auto":6030,"mortgage":63650,"student":3980,"total":83350,"cardDq":9.45},"IA":{"name":"Iowa","home":234795,"homePrev":227853,"ptax":1.31,"card":3250,"auto":5130,"mortgage":31150,"student":4730,"total":47410,"cardDq":10.26},"NV":{"name":"Nevada","home":437905,"homePrev":444674,"ptax":0.48,"card":5060,"auto":6230,"mortgage":52540,"student":4480,"total":71260,"cardDq":16.28},"AR":{"name":"Arkansas","home":221102,"homePrev":214791,"ptax":0.54,"card":3310,"auto":6420,"mortgage":25550,"student":4890,"total":43090,"cardDq":13.84},"MS":{"name":"Mississippi","home":192138,"homePrev":188432,"ptax":0.64,"card":3030,"auto":6680,"mortgage":21690,"student":6120,"total":41450,"cardDq":13.36},"KS":{"name":"Kansas","home":245071,"homePrev":237489,"ptax":1.23,"card":3670,"auto":4930,"mortgage":30510,"student":5190,"total":46720,"cardDq":10.74},"NM":{"name":"New Mexico","home":313576,"homePrev":309010,"ptax":0.68,"card":3520,"auto":7000,"mortgage":31940,"student":3900,"total":49260,"cardDq":11.9},"NE":{"name":"Nebraska","home":276069,"homePrev":268296,"ptax":1.43,"card":3650,"auto":4960,"mortgage":33170,"student":4990,"total":49530,"cardDq":9.75},"ID":{"name":"Idaho","home":472522,"homePrev":462379,"ptax":0.43,"card":3870,"auto":5670,"mortgage":50320,"student":4480,"total":69450,"cardDq":9.52},"WV":{"name":"West Virginia","home":175778,"homePrev":171940,"ptax":0.54,"card":3180,"auto":6650,"mortgage":20770,"student":4240,"total":37850,"cardDq":13.72},"HI":{"name":"Hawaii","home":833001,"homePrev":821775,"ptax":0.27,"card":5220,"auto":3990,"mortgage":63810,"student":3810,"total":83480,"cardDq":10.17},"NH":{"name":"New Hampshire","home":507111,"homePrev":493997,"ptax":1.44,"card":4500,"auto":5930,"mortgage":45690,"student":5950,"total":66480,"cardDq":9.84},"ME":{"name":"Maine","home":405310,"homePrev":399946,"ptax":0.91,"card":3760,"auto":5860,"mortgage":34340,"student":5320,"total":53360,"cardDq":9.83},"RI":{"name":"Rhode Island","home":505848,"homePrev":488735,"ptax":1.1,"card":4490,"auto":4380,"mortgage":41690,"student":5630,"total":60090,"cardDq":11.38},"MT":{"name":"Montana","home":463530,"homePrev":455440,"ptax":0.68,"card":3850,"auto":4990,"mortgage":40740,"student":4390,"total":58390,"cardDq":9.78},"DE":{"name":"Delaware","home":404010,"homePrev":399098,"ptax":0.49,"card":4520,"auto":5650,"mortgage":46450,"student":6320,"total":66170,"cardDq":12.22},"SD":{"name":"South Dakota","home":315529,"homePrev":309227,"ptax":1.02,"card":3530,"auto":5370,"mortgage":34380,"student":4820,"total":52270,"cardDq":9.14},"ND":{"name":"North Dakota","home":288259,"homePrev":275643,"ptax":0.98,"card":3970,"auto":6640,"mortgage":34410,"student":4880,"total":53300,"cardDq":9.02},"AK":{"name":"Alaska","home":394924,"homePrev":376550,"ptax":1.03,"card":5250,"auto":5790,"mortgage":51070,"student":3860,"total":69460,"cardDq":9.79},"DC":{"name":"District of Columbia","home":566813,"homePrev":571748,"ptax":0.65,"card":5500,"auto":3350,"mortgage":78140,"student":12650,"total":102400,"cardDq":11.16},"VT":{"name":"Vermont","home":389136,"homePrev":387158,"ptax":1.44,"card":3790,"auto":6110,"mortgage":34090,"student":5670,"total":52910,"cardDq":8.99},"WY":{"name":"Wyoming","home":367297,"homePrev":360572,"ptax":0.57,"card":3990,"auto":5430,"mortgage":40830,"student":3180,"total":57120,"cardDq":10.54}},"stateSrc":{"home":["Zillow Home Value Index, typical mid-tier home, Oct 2026","https://www.zillow.com/research/data/"],"ptax":["Effective property tax rate, Census ACS 2024 (median tax paid / median home value), via The Motley Fool, Sep 2025","https://www.fool.com/research/property-tax-rates-by-state/"],"debt":["New York Fed Consumer Credit Panel / Equifax, State Level Household Debt Statistics, Q4 2025 (published Feb 2026); per person with a credit file","https://www.newyorkfed.org/microeconomics/databank.html"]}};</script>
+<script>
+(function(){
+var R=window.R, S=R.states, $=function(id){return document.getElementById(id)};
+var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+var pct=function(v){return (+v.toFixed(3))+'%'};
+var pmt=function(rate,n,P){var r=rate/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+var interest=function(rate,n,P){return pmt(rate,n,P)*n-P};
+$('edition').textContent=R.edition+' data';
+
+var TYPES=[['home','Buying a home','mortgage'],['car','Buying a car','auto-loan'],['card','Card debt','credit-card'],['invest','Against investments','margin-loan'],['student','Student loan','student-loan']];
+var st={type:'home',st:'CA',score:740,amt:null,down:20,car:'new',term:72,years:3};
+// Read a shared link: ?type=car&st=TX&score=700
+try{var q=new URLSearchParams(location.search);if(q.get('type')&&TYPES.some(function(t){return t[0]===q.get('type')}))st.type=q.get('type');if(S[q.get('st')])st.st=q.get('st');if(+q.get('score'))st.score=Math.max(500,Math.min(850,+q.get('score')));}catch(e){}
+
+$('types').innerHTML=TYPES.map(function(t){return '<button class="chip" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+$('st').innerHTML=Object.keys(S).sort(function(a,b){return S[a].name<S[b].name?-1:1}).map(function(c){return '<option value="'+c+'">'+S[c].name+'</option>'}).join('');
+
+function band(s){return s>=780?'Excellent':s>=720?'Very good':s>=660?'Good':s>=620?'Fair':'Poor'}
+// Rate tables
+function mortRate(s){var rows=R.mortgageByScore.rows,r=rows[0];rows.forEach(function(x){if(s>=x[0])r=x});return r}
+function carTier(s){var t=R.auto.tiers;return s>=781?t[0]:s>=661?t[1]:s>=601?t[2]:s>=501?t[3]:t[4]}
+// Score values the Check my rate form uses
+function ficoM(s){return s>=740?'740+':s>=720?'720-739':s>=700?'700-719':s>=680?'680-699':'below 680'}
+function ficoC(s){return s>=780?'780+':s>=720?'720–779':s>=660?'660–719':s>=620?'620–659':'Under 620'}
+
+function defAmt(){var s=S[st.st];return st.type==='home'?Math.round(s.home/1000)*1000:st.type==='car'?(st.car==='new'?R.auto.newLoan:R.auto.usedLoan):st.type==='card'?s.card:st.type==='invest'?100000:30000}
+function opts(){var h='';
+ if(st.type==='home')h='<span class="fl">Down payment</span><div class="chips">'+[3.5,10,20].map(function(d){return '<button class="chip" data-down="'+d+'" aria-pressed="'+(st.down===d)+'">'+d+'%</button>'}).join('')+'</div>';
+ if(st.type==='car')h='<span class="fl">New or used</span><div class="chips">'+[['new','New'],['used','Used']].map(function(c){return '<button class="chip" data-car="'+c[0]+'" aria-pressed="'+(st.car===c[0])+'">'+c[1]+'</button>'}).join('')+'</div><span class="fl">Loan length</span><div class="chips">'+[48,60,72].map(function(m){return '<button class="chip" data-term="'+m+'" aria-pressed="'+(st.term===m)+'">'+m+' months</button>'}).join('')+'</div>';
+ if(st.type==='card')h='<span class="fl">Pay it off in</span><div class="chips">'+[2,3,5].map(function(y){return '<button class="chip" data-years="'+y+'" aria-pressed="'+(st.years===y)+'">'+y+' years</button>'}).join('')+'</div>';
+ $('opts').innerHTML=h;}
+function lev(label,val,cls,note){return '<div class="lev"><span>'+label+'</span><b class="'+(cls||'')+'">'+val+'</b>'+(note?'<small>'+note+'</small>':'')+'</div>'}
+function kv(a,b){return '<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>'}
+
+function render(){
+ var s=S[st.st], A=st.amt==null?defAmt():st.amt, sc=st.score;
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.setAttribute('aria-pressed',b.dataset.t===st.type)});
+ $('st').value=st.st; $('score').value=sc; $('scoreTxt').textContent=sc+(sc>=850?'':''); $('bandTxt').textContent=band(sc)+' credit';
+ if(document.activeElement!==$('amt'))$('amt').value=Math.round(A);
+ var L='', srcs=[], slug=TYPES.filter(function(t){return t[0]===st.type})[0][2], fico='';
+ if(st.type==='home'){
+  $('amtLabel').textContent='Home price (typical in '+s.name+': '+usd(s.home)+')';
+  var r=mortRate(sc), best=R.mortgageByScore.rows[R.mortgageByScore.rows.length-1], loan=A*(1-st.down/100), n=360;
+  var pi=pmt(r[1],n,loan), tax=A*s.ptax/100/12, tot=pi+tax, inc=tot*12/0.28;
+  $('resHead').textContent='Your monthly cost, before insurance';
+  $('resBig').textContent=usd(tot)+'/mo';
+  $('resSub').innerHTML='At about '+pct(r[1])+' for a '+(sc>=780?'780+':r[0])+(sc<620?' (the lowest score lenders price here)':'')+' score: '+usd(pi)+' principal and interest on '+usd(loan)+', plus '+usd(tax)+' property tax. You’d need about <b>'+usd(inc)+'</b> a year in income to keep it under 28%.'+(st.down<20?' Under 20% down usually adds mortgage insurance on top.':'');
+  var piB=pmt(best[1],n,loan);
+  L+=lev('Credit score of 780+ instead', sc>=780?'You’re there':'−'+usd(pi-piB)+'/mo', sc>=780?'good':'good', sc>=780?'':'That’s '+usd((pi-piB)*n)+' over 30 years.');
+  L+=lev('Get four or more quotes','up to −'+usd(R.shopping.four)+'/yr','good','Freddie Mac found borrowers who shopped saved the most when rates were high.');
+  var hi=Object.keys(S).reduce(function(a,c){return S[c].ptax>S[a].ptax?c:a}),lo=Object.keys(S).reduce(function(a,c){return S[c].ptax<S[a].ptax?c:a});
+  L+=lev('Property tax in '+s.name, pct(s.ptax)+' a year','', 'Ranges from '+pct(S[lo].ptax)+' in '+S[lo].name+' to '+pct(S[hi].ptax)+' in '+S[hi].name+'.');
+  $('stHead').textContent='Buying in '+s.name;
+  var rk=Object.keys(S).filter(function(c){var o=S[c];return pmt(R.pmms.m30,360,o.home*.8)+o.home*o.ptax/1200>pmt(R.pmms.m30,360,s.home*.8)+s.home*s.ptax/1200}).length+1;
+  $('stBody').innerHTML=kv('Typical home value',usd(s.home))+kv('Change in a year',((s.home/s.homePrev-1)*100>=0?'+':'')+((s.home/s.homePrev-1)*100).toFixed(1)+'%')+kv('Rank for monthly cost','#'+rk+' of 51')+kv('Mortgage debt per person',usd(s.mortgage));
+  fico=ficoM(sc);
+  srcs=[R.mortgageByScore.src,R.stateSrc.home[0],R.stateSrc.ptax[0],R.shopping.src];
+  $('ctaH').textContent='Already have a mortgage, or a quote?'; $('ctaP').textContent='Add its rate and see how it compares with today’s lenders for a '+band(sc).toLowerCase()+' score in '+s.name+'.';
+ }
+ if(st.type==='car'){
+  $('amtLabel').textContent='Loan amount (average '+st.car+': '+usd(st.car==='new'?R.auto.newLoan:R.auto.usedLoan)+')';
+  var t=carTier(sc), rate=st.car==='new'?t[2]:t[3], top=R.auto.tiers[0], topR=st.car==='new'?top[2]:top[3], n=st.term, p=pmt(rate,n,A), I=interest(rate,n,A);
+  var cuR=st.car==='new'?R.auto.cu.new:R.auto.cu.used;
+  $('resHead').textContent='Your monthly payment';
+  $('resBig').textContent=usd(p)+'/mo';
+  $('resSub').innerHTML='At the average '+pct(rate)+' for '+t[0].toLowerCase()+' borrowers ('+t[1]+') on a '+st.car+' car, over '+n+' months. Total interest: <b>'+usd(I)+'</b>.';
+  L+=lev('Super prime credit (781+) instead', t===top?'You’re there':'−'+usd(I-interest(topR,n,A))+' interest','good');
+  L+=lev('A credit union instead of the dealer or a bank', 'from '+pct(cuR), 'good', 'Best advertised rate we track for strong credit, vs '+pct(R.auto.bank)+' at the average bank on new cars. On your loan that’s '+usd(Math.max(0,I-interest(cuR,n,A)))+' less interest if you qualify.');
+  if(n>60)L+=lev('60 months instead of '+n, '−'+usd(I-interest(rate,60,A))+' interest','', 'Higher monthly payment ('+usd(pmt(rate,60,A))+'), but you’re underwater for less time.');
+  $('stHead').textContent='Car loans in '+s.name;
+  $('stBody').innerHTML=kv('Car debt per person',usd(s.auto))+kv('Total debt per person',usd(s.total))+'<p class="note">Rates are national averages; lenders don’t publish rates by state.</p>';
+  fico=ficoC(sc);
+  srcs=[R.auto.src,R.auto.cu.src,R.auto.bankSrc,R.stateSrc.debt[0]];
+  $('ctaH').textContent='Is your car loan rate a good one?'; $('ctaP').textContent='Add your loan and see where it lands for your credit score.';
+ }
+ if(st.type==='card'){
+  $('amtLabel').textContent='Card balance (average in '+s.name+': '+usd(s.card)+')';
+  var n=st.years*12, ic=interest(R.card.apr,n,A), ib=interest(R.personal.g19,n,A), iu=interest(R.personal.cu,n,A);
+  $('resHead').textContent='Interest to pay it off in '+st.years+' years';
+  $('resBig').textContent=usd(ic);
+  $('resSub').innerHTML='At the average card rate of '+pct(R.card.apr)+', paying '+usd(pmt(R.card.apr,n,A))+' a month.';
+  L+=lev('Move it to a bank personal loan ('+pct(R.personal.g19)+')','−'+usd(ic-ib),'good');
+  L+=lev('Or a credit union loan (from '+pct(R.personal.cu)+')', sc>=720?'−'+usd(ic-iu):'needs strong credit', sc>=720?'good':'', sc<660?'With a score under 660, personal loan offers can run much higher, up to '+R.personal.badMax+'% at some lenders, so check the rate before you switch.':'Best advertised rate; members with top credit get it.');
+  L+=lev('Ask your card issuer for a lower rate','often free','','It costs nothing to ask, and some issuers lower the rate for customers in good standing. <a href="/stories/called-the-card-issuer-and-got-the-apr-cut-by-6-points" style="text-decoration:underline">Read a borrower story</a>.');
+  $('stHead').textContent='Card debt in '+s.name;
+  var avg=Object.keys(S).reduce(function(a,c){return a+S[c].card},0)/51;
+  $('stBody').innerHTML=kv('Card debt per person',usd(s.card))+kv('Compared with the average state',(s.card>=avg?'+':'−')+usd(Math.abs(s.card-avg)))+kv('Card balances 90+ days late',s.cardDq.toFixed(1)+'%');
+  fico=ficoC(sc);
+  srcs=[R.card.src,R.personal.g19Src,R.personal.cuSrc,R.personal.rangeSrc,R.stateSrc.debt[0]];
+  $('ctaH').textContent='What rate is your card charging you?'; $('ctaP').textContent='Add your card’s APR and see what a switch would save.';
+ }
+ if(st.type==='invest'){
+  $('amtLabel').textContent='Amount to borrow';
+  var mr=R.margin.rows.slice().sort(function(a,b){return a[1]-b[1]}), lo=mr[0], hi=mr[mr.length-1];
+  $('resHead').textContent='A year of interest, cheapest to priciest broker';
+  $('resBig').textContent=usd(A*lo[1]/100)+' to '+usd(A*hi[1]/100);
+  $('resSub').innerHTML='Margin rates don’t depend on your credit score or your state. They depend on the broker and the size of the loan. Rates shown are for a $100,000 balance.';
+  mr.forEach(function(r){L+=lev(r[0],pct(r[1])+' · '+usd(A*r[1]/100)+'/yr',r===lo?'good':'')});
+  $('stHead').textContent='Selling instead?';
+  $('stBody').innerHTML='<p class="sub" style="margin-top:0">Selling to raise '+usd(A)+' can mean a capital gains tax bill, and you give up future growth. Borrowing keeps the investments, but the loan can be called if markets fall. <a href="/learn/should-you-sell-stock-or-borrow-against-it" style="text-decoration:underline">Read the lesson</a>.</p>';
+  srcs=mr.map(function(r){return r[2]});
+  slug='margin-loan';
+  $('ctaH').textContent='Paying margin interest today?'; $('ctaP').textContent='Add your broker and rate, and see how it compares with lower-cost ways to borrow against your portfolio.';
+ }
+ if(st.type==='student'){
+  $('amtLabel').textContent='Amount borrowed';
+  var fr=R.student.rows, n=120;
+  $('resHead').textContent='Interest over 10 years, federal loan';
+  $('resBig').textContent=usd(interest(fr[0][1],n,A));
+  $('resSub').innerHTML='At the '+pct(fr[0][1])+' undergraduate rate for 2026–27, paying '+usd(pmt(fr[0][1],n,A))+' a month. Federal rates are the same in every state and for every credit score.';
+  fr.forEach(function(r){L+=lev(r[0]+' ('+pct(r[1])+')',usd(interest(r[1],n,A)))});
+  L+=lev('Private refinance, 10 years (from '+pct(R.student.refi[1][1])+')', sc>=720?usd(interest(R.student.refi[1][1],n,A)):'needs strong credit', sc>=720?'good':'', 'Advertised for top-tier credit. Refinancing federal loans gives up income-driven repayment and forgiveness.');
+  $('stHead').textContent='Student debt in '+s.name;
+  $('stBody').innerHTML=kv('Student debt per person',usd(s.student))+kv('Total debt per person',usd(s.total));
+  fico=ficoC(sc);
+  srcs=[R.student.src,R.student.refiSrc,R.stateSrc.debt[0]];
+  $('ctaH').textContent='Thinking about refinancing?'; $('ctaP').textContent='Add your loans and see whether a lower rate is worth what you’d give up.';
+ }
+ $('levers').innerHTML=L;
+ $('srcs').textContent='Sources: '+srcs.join('; ')+'.';
+ var qs='?st='+st.st+(fico?'&fico='+encodeURIComponent(fico):'');
+ $('ctaA').href='/check/'+slug+qs;
+ $('ctaA').textContent='Check my '+({home:'mortgage',car:'car loan',card:'card',invest:'margin',student:'student loan'})[st.type]+' rate';
+ try{history.replaceState(null,'','?type='+st.type+'&st='+st.st+'&score='+st.score)}catch(e){}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.t){st.type=d.t;st.amt=null;opts();}
+ else if(d.down){st.down=+d.down;}
+ else if(d.car){st.car=d.car;st.amt=null;}
+ else if(d.term){st.term=+d.term;}
+ else if(d.years){st.years=+d.years;}
+ else return;
+ opts();render();});
+$('st').addEventListener('change',function(){st.st=this.value;if(st.type==='home'||st.type==='card')st.amt=null;render()});
+$('score').addEventListener('input',function(){st.score=+this.value;render()});
+$('amt').addEventListener('input',function(){var v=+this.value;st.amt=v>0?v:null;render()});
+opts();render();
+})();
+</script>
+</body>
+</html>

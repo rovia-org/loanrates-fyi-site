@@ -109,7 +109,13 @@
   "url": "https://bankrate.com/loans/auto-loans/average-car-loan-interest-rates-by-credit-score",
   "bank": 7.54,
   "bankSrc": "Federal Reserve G.19, 60-month new car loan at commercial banks, Aug 2026",
-  "bankUrl": "https://www.federalreserve.gov/releases/g19/current/default.htm"
+  "bankUrl": "https://www.federalreserve.gov/releases/g19/current/default.htm",
+  "cu": {
+   "new": 4.25,
+   "used": 5,
+   "src": "State Employees’ Credit Union (NC), 60 months, best tier, Dec 9, 2026 (loanrates.fyi lender feed)",
+   "url": "https://loanrates.fyi/rates"
+  }
  },
  "card": {
   "apr": 22.36,
@@ -121,7 +127,12 @@
   "g19Src": "Federal Reserve G.19, 24-month personal loan at commercial banks, Sep 2026",
   "bankrate": 12.41,
   "bankrateSrc": "Bankrate personal loan index, Dec 9, 2026",
-  "bankrateUrl": "https://www.bankrate.com/loans/personal-loans/average-personal-loan-rates/"
+  "bankrateUrl": "https://www.bankrate.com/loans/personal-loans/average-personal-loan-rates/",
+  "cu": 8.74,
+  "cuSrc": "Navy Federal Credit Union, personal loan up to 36 months, best tier, Dec 8, 2026 (loanrates.fyi lender feed)",
+  "excellent": 5.96,
+  "badMax": 36,
+  "rangeSrc": "Bankrate, Dec 9, 2026: lowest rates near 6% for 740+ credit, up to 36% under 580"
  },
  "margin": {
   "rows": [
@@ -173,7 +184,19 @@
    ]
   ],
   "src": "Federal Direct Loans, 2026 to 27 school year",
-  "url": "https://fsapartners.ed.gov/"
+  "url": "https://fsapartners.ed.gov/",
+  "refi": [
+   [
+    "5 years",
+    4.85
+   ],
+   [
+    "10 years",
+    5.38
+   ]
+  ],
+  "refiSrc": "SoFi student loan refinance example, $50,000, top-tier credit, Dec 8, 2026",
+  "refiUrl": "https://www.sofi.com/refinance-student-loan/"
  },
  "states": {
   "CA": {

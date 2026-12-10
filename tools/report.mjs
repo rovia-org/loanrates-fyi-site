@@ -10,15 +10,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function buildReport(out, head = '', body = '') {
   const dir = path.join(root, 'source/report');
   const data = JSON.parse(fs.readFileSync(path.join(dir, 'data.json'), 'utf8'));
-  const html = fs.readFileSync(path.join(dir, 'report.html'), 'utf8')
+  const css = fs.readFileSync(path.join(dir, 'report.css'), 'utf8');
+  const page = (src) => fs.readFileSync(path.join(dir, src), 'utf8')
     .replace('<!--GTM_HEAD-->', head)
     .replace('<!--GTM_BODY-->', body)
+    .replace('/*STYLE*/', css)
     .replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
-  fs.writeFileSync(path.join(out, 'report.html'), html);
+  fs.writeFileSync(path.join(out, 'report.html'), page('report.html'));
+  // Interactive version: pick a state, credit score and loan type.
+  fs.mkdirSync(path.join(out, 'report'), { recursive: true });
+  fs.writeFileSync(path.join(out, 'report/calculator.html'), page('calculator.html'));
   const sm = path.join(out, 'sitemap.xml');
   if (fs.existsSync(sm)) {
     const x = fs.readFileSync(sm, 'utf8');
-    if (!x.includes('/report<')) fs.writeFileSync(sm, x.replace('</urlset>', `  <url><loc>https://loanrates.fyi/report</loc><lastmod>${data.published}</lastmod></url>\n</urlset>`));
+    const add = ['/report', '/report/calculator'].filter((u) => !x.includes(`fyi${u}<`))
+      .map((u) => `  <url><loc>https://loanrates.fyi${u}</loc><lastmod>${data.published}</lastmod></url>\n`).join('');
+    if (add) fs.writeFileSync(sm, x.replace('</urlset>', add + '</urlset>'));
   }
   console.log('report', path.join(out, 'report.html'));
 }
