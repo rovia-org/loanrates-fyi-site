@@ -240,16 +240,18 @@ function buildAuto(out, head, body) {
   const SRCS = [[A.src, A.url], [A.bankSrc, A.bankUrl], [R.stateSrc.debt[0], R.stateSrc.debt[1]], ['loanrates.fyi lender feed: each credit union’s own published rates, with the date checked', '/rates'], ...Object.values(ELIG).filter((e) => e.url).map((e) => [`${e.name}: who can join`, e.url])];
   const METHOD = `Average APRs by VantageScore tier come from Experian (${Q}). Payments are our calculation on the average new-car loan (${usd(A.newLoan)} over ${A.newTerm} months) and used-car loan (${usd(A.usedLoan)} over ${A.usedTerm} months). Lenders do not price car loans by state; what differs by state is which credit unions you can join and how much car debt people carry.`;
   const mod = R.published;
-  const tierData = (st) => tiers.map((t) => ({ nw: pct(t.nw, 2), used: pct(t.used, 2), pay: usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', name: `${t.name} · ${t.band}`, href: st ? `/auto-loans/${stSlug(st)}/${t.key}` : `/auto-loans/${stSlug('TX')}/${t.key}` }));
+  const tierData = (st) => tiers.map((t) => ({ nw: pct(t.nw, 2), used: pct(t.used, 2), pay: usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', name: `${t.name} · ${t.band}`, href: `/auto-loans/${t.key}` }));
   // Tier switcher: chips + three numbers; chips are links for crawlers, JS switches in place.
   const tierSwitch = (st, sel = 1, linkText) => `<div class="card" data-tiers='${esc(JSON.stringify(tierData(st)))}'>
 <div class="eyebrow">Your credit score</div>
-<div class="chips" style="margin-top:12px">${tiers.map((t, i) => `<a class="chip" href="${st ? `/auto-loans/${stSlug(st)}/${t.key}` : `#`}" data-t="${i}" aria-pressed="${i === sel}">${t.band}<small>${t.short}</small></a>`).join('')}</div>
+<div class="chips" style="margin-top:12px">${tiers.map((t, i) => `<a class="chip" href="/auto-loans/${t.key}" data-t="${i}" aria-pressed="${i === sel}">${t.band}<small>${t.short}</small></a>`).join('')}</div>
 <div class="tier"><div class="kpi"><b data-f="nw">${pct(tiers[sel].nw, 2)}</b><span>Average new-car APR</span></div><div class="kpi"><b data-f="used">${pct(tiers[sel].used, 2)}</b><span>Average used-car APR</span></div><div class="kpi"><b data-f="pay">${usd(tiers[sel].newPay)}<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small></b><span>On a typical ${usd(A.newLoan)} new-car loan</span></div></div>
 ${linkText ? `<a class="go" data-link href="${tierData(st)[sel].href}">${linkText}</a>` : ''}
 <p class="note">Experian averages for ${Q}, by VantageScore tier.</p></div>`;
   const cuRows = (st, ls, n = 3) => ls.length ? `<div class="card"><div class="rows" data-collapse="${n}">${ls.map((r) => `<div class="row" data-rk="${esc(r.lender + '|' + r.loan)}"><div><div class="n"><a href="${r.url}" target="_blank" rel="noopener">${esc(r.lender)}</a></div><div class="m">${esc(r.loan)} · ${r.el.all ? 'open nationwide, with conditions' : r.el.partial && r.el.partial.includes(st) ? 'parts of ' + STATES[st] : 'open to ' + STATES[st]}</div></div><div class="rr"><div class="r">${pct(r.value, 2)}</div><div class="m">from · <span class="d">${fmtDate(r.checked)}</span></div></div></div>`).join('')}</div><p class="note">Lowest published APR, for each credit union’s best credit tier, checked on the date shown.</p></div>`
     : `<div class="card"><p class="prose" style="margin:0">None of the credit unions in our rate feed takes members from ${STATES[st]} by where they live. Navy Federal and First Tech are open nationwide to people who meet their conditions.</p></div>`;
+const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['New car APR', { num: 1 }], ['Used car APR', { num: 1 }], ['New car payment', { num: 1, hideS: 1 }], ['Total interest', { num: 1 }]], tiers.map((t, i) => { const r = [[`<a href="/auto-loans/${t.key}">${t.band}</a><small>${t.short}</small>`, t.lo], [pct(t.nw, 2), t.nw], [pct(t.used, 2), t.used], [usd(t.newPay), t.newPay], [usd(t.newInt), t.newInt]]; if (i === sel) r.cls = 'hl'; return r; }), { sort: false })}<p class="note">Experian averages by VantageScore tier, ${Q}. Payment and interest are our calculation on the average new-car loan (${usd(A.newLoan)}, ${A.newTerm} months).</p></div>`;
+  const tierTips = `<div class="card faq">${tiers.map((t, i) => `<details${i === 1 ? ' open' : ''}><summary>${t.band} · ${t.name}</summary><p>${TIP[i]}${i > 0 ? ` Moving up to ${tiers[i - 1].band} saves about ${usd(t.newInt - tiers[i - 1].newInt)} of interest on the typical new-car loan.` : ''}</p></details>`).join('')}</div>`;
   const autoMap = (start) => tileMap({
     meas: [{ k: 'debt', label: 'Car debt per person', lo: 'Less', hi: 'More' }, { k: 'cu', label: 'Lowest credit union rate', lo: 'Lower', hi: 'Higher' }],
     vals: (st) => { const ls = lendersFor(st); return { cu: ls.length ? [ls[0].value, pct(ls[0].value, 2)] : null, debt: [S[st].auto, '$' + (S[st].auto / 1000).toFixed(1) + 'k'] }; },
@@ -267,7 +269,7 @@ ${linkText ? `<a class="go" data-link href="${tierData(st)[sel].href}">${linkTex
       ['Are car loan rates different by state?', 'Lenders price mainly on credit score, loan term, the car’s age and where you borrow, not on your state. What differs by state is which credit unions you can join and how much car debt people carry.'],
     ];
     const p = { path: '/auto-loans', crumbs, mod, cta: '/check/auto-loan',
-      title: `Car loan rates by state and credit score (${R.edition}) | loanrates.fyi`,
+      title: `Car loan rates by credit score and state (${R.edition})`,
       desc: `Average car loan APRs by credit score, from ${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)} for new cars, what they cost on a typical loan, and the credit unions you can join in each state.`,
       main: hero(`${R.edition} · Car loans`, 'Car loan rates by credit score and state', 'Your credit score sets most of your rate. Pick yours, then find the credit unions you can join where you live.', `<div style="margin-top:28px">${tierSwitch(null, 1)}</div>`)
         + sec('Find your state', stateSearch((st) => '/auto-loans/' + stSlug(st), 'Search your state') + autoMap('TX'))
@@ -292,49 +294,58 @@ ${linkText ? `<a class="go" data-link href="${tierData(st)[sel].href}">${linkTex
         [`Which credit unions offer car loans in ${name}?`, ls.length ? `In our rate feed: ${[...new Set(ls.map((r) => r.lender))].join(', ')}. Membership rules are on each credit union’s site.` : `None of the credit unions in our feed takes members by living in ${name}; Navy Federal and First Tech are open nationwide to people who meet their conditions.`],
       ];
       const p = { path: '/auto-loans/' + ss, crumbs, mod, cta,
-        title: `Car loan rates in ${name} by credit score (${R.edition}) | loanrates.fyi`,
+        title: `Car loan rates in ${name} by credit score (${R.edition})`,
         desc: `${name} car loan rates by credit score, from ${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)} for new cars, credit unions open to ${name} residents${best ? ` from ${pct(best.value, 2)}` : ''}, and local car-debt data.`,
-        main: hero(`${R.edition} · ${name}`, `Car loan rates in ${name}`, `Pick your credit score to see what borrowers like you pay, then compare the credit unions you can join in ${name}.`, `<div style="margin-top:28px">${tierSwitch(st, 1, 'Full breakdown for this score')}</div>`)
+        main: hero(`${R.edition} · ${name}`, `Car loan rates in ${name}`, `Pick your credit score to see what borrowers like you pay, then compare the credit unions you can join in ${name}.`, `<div style="margin-top:28px">${tierSwitch(st, 1, 'More on this credit score')}</div>`)
           + sec(`Credit unions you can join`, cuRows(st, ls), best ? `Best published rate open to ${name} residents: <b>${pct(best.value, 2)}</b>. Banks averaged ${pct(A.bank, 2)} on 60-month new-car loans.` : '')
+          + sec('Rates by credit score', tierTable(1), `Lenders don’t publish car loan rates by state, so these are national averages for each credit tier. Your score moves your rate far more than your state does.`)
+          + sec('How to move up a tier', tierTips)
           + sec(`Car debt in ${name}`, debtCard)
           + callout(`Paying too much on your car?`, `See how your rate compares with ${name} borrowers. Free, about a minute.`, cta, 'Check my car loan')
           + faqBlock(faq)
           + sec('Another state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search a state'))
+          + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
           + sources(SRCS, METHOD) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
-    // State x credit tier
-    tiers.forEach((t, i) => {
-      const up = i > 0 ? tiers[i - 1] : null;
-      const cta2 = `/check/auto-loan?st=${st}&fico=${encodeURIComponent(t.fico)}`;
-      const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans'], [name, '/auto-loans/' + ss], [`Credit ${t.band}`, `/auto-loans/${ss}/${t.key}`]];
-      const faq = [
-        [`What car loan rate can I get in ${name} with a ${t.lo === 300 ? '500' : t.lo + 19} credit score?`, `Borrowers in the ${t.name.toLowerCase()} tier (${t.band}) averaged ${pct(t.nw, 2)} APR on new cars and ${pct(t.used, 2)} on used cars in ${Q} (Experian). Lenders do not set different rates by state; your offer depends on the lender, term and car.`],
-        [`What would my payment be on a new car?`, `At ${pct(t.nw, 2)} on the average new-car loan (${usd(A.newLoan)}, ${A.newTerm} months), about ${usd(t.newPay)} a month and ${usd(t.newInt)} in total interest. On the average used-car loan (${usd(A.usedLoan)}, ${A.usedTerm} months) at ${pct(t.used, 2)}: ${usd(t.usedPay)} a month.`],
-        up ? [`How much would a better credit score save?`, `Moving up to ${up.name.toLowerCase()} (${up.band}) cuts the average new-car APR from ${pct(t.nw, 2)} to ${pct(up.nw, 2)}: ${usd(t.newPay - up.newPay)} a month, or ${usd(t.newInt - up.newInt)} over the loan.`]
-          : [`Can I get lower than the average with top credit?`, `Yes.${ls[0] ? ` ${ls[0].lender} publishes rates from ${pct(ls[0].value, 2)} for its best tier, and` : ''} carmakers’ promotions can go lower still on new cars. The average for your tier was ${pct(t.nw, 2)}.`],
-      ];
-      const maxN = tiers[4].nw;
-      const ladder = `<div class="card"><div class="bars">${tiers.map((x, j) => `<div class="bar"><span${j === i ? ' style="font-weight:600"' : ''}>${x.band}</span><div class="t"><i${j === i ? ' class="g"' : ''} style="width:${(x.nw / maxN * 100).toFixed(1)}%"></i></div><b${j === i ? '' : ' style="font-weight:400;color:#5C6879"'}>${pct(x.nw, 2)}</b></div>`).join('')}</div><p class="note">${up ? `One tier up saves <b>${usd(t.newInt - up.newInt)}</b> on the typical new-car loan (${usd(t.newPay - up.newPay)} a month).` : `The best-priced tier: ${usd(tiers[1].newInt - t.newInt)} less interest than prime on the typical new-car loan.`} Average new-car APR by credit score, Experian ${Q}.</p></div>`;
-      const check = `<div class="card ac" data-avg="${t.nw}" data-n="${A.newTerm}" style="display:block"><div class="eyebrow" style="margin-bottom:14px">Compare your loan with the ${t.band} average (${pct(t.nw, 2)})</div><div class="ac"><label>Your APR (%)<input name="apr" type="number" inputmode="decimal" step="0.01" value="${(t.nw + (i < 2 ? 1.5 : 2.5)).toFixed(2)}"></label><label>Loan amount ($)<input name="amt" type="number" inputmode="decimal" value="${A.newLoan}"></label><label>Months<input name="n" type="number" inputmode="numeric" value="${A.newTerm}"></label></div><div class="ac-out"></div></div>`;
-      const p = { path: `/auto-loans/${ss}/${t.key}`, crumbs, mod, cta: cta2,
-        title: `${name} car loan rates for a ${t.band} credit score (${R.edition}) | loanrates.fyi`,
-        desc: `With a ${t.band} credit score (${t.name.toLowerCase()}), car loans average ${pct(t.nw, 2)} APR new and ${pct(t.used, 2)} used. Compare your own rate, see what moving up a tier saves, and find credit unions open to ${name} residents.`,
-        main: hero(`${R.edition} · ${name} · ${t.name}`, `Car loan rates in ${name} with a ${t.band} credit score`, `Borrowers with your score paid an average <b>${pct(t.nw, 2)}</b> on new cars and <b>${pct(t.used, 2)}</b> on used cars in ${Q}.`,
-          kpis(null, [[pct(t.nw, 2), 'Average new-car APR'], [pct(t.used, 2), 'Average used-car APR'], [usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', `Typical new-car payment (${usd(A.newLoan)}, ${A.newTerm} months)`]]))
-          + sec('Is your rate a good one?', check)
-          + sec('How your score compares', ladder, TIP[i])
-          + sec(`Credit unions you can join in ${name}`, cuRows(st, ls), i === 0 ? 'Published “from” rates are for each credit union’s best tier, which is the tier you would most likely get.' : `Published “from” rates are for each credit union’s best tier; at ${t.band} expect to pay more.`)
-          + callout('Is your rate right for your score?', `See how it compares with ${name} borrowers in your range. Free, about a minute.`, cta2, 'Check my car loan')
-          + faqBlock(faq)
-          + sec('Other scores', `<div class="chips wrap">${tiers.map((x) => `<a class="chip" href="/auto-loans/${ss}/${x.key}"${x === t ? ' aria-pressed="true"' : ''}>${x.band}</a>`).join('')}<a class="chip" href="/auto-loans/${ss}">All of ${name}</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgages</a></div>`)
-          + sources(SRCS, METHOD) };
-      p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
-      emit(out, head, body, p);
-    });
   }
+  // National credit-tier pages (/auto-loans/credit-score-<lo>-<hi>). Experian publishes these averages
+  // nationally only, so there is one page per tier, not one per state and tier (those addresses redirect to the state page).
+  const nation = autoRows.filter((r) => { const e = ELIG[r.key.split('/')[0]]; return e && e.all; }).map((r) => ({ ...r, el: ELIG[r.key.split('/')[0]] })).sort((a, b) => a.value - b.value);
+  tiers.forEach((t, i) => {
+    const up = i > 0 ? tiers[i - 1] : null;
+    const cta2 = `/check/auto-loan?fico=${encodeURIComponent(t.fico)}`;
+    const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans'], [`Credit ${t.band}`, `/auto-loans/${t.key}`]];
+    const faq = [
+      [`What car loan rate can I get with a ${t.lo === 300 ? '500' : t.lo + 19} credit score?`, `Borrowers in the ${t.name.toLowerCase()} tier (${t.band}) averaged ${pct(t.nw, 2)} APR on new cars and ${pct(t.used, 2)} on used cars in ${Q} (Experian). Your own offer depends on the lender, the term and the car.`],
+      [`What would my payment be on a new car?`, `At ${pct(t.nw, 2)} on the average new-car loan (${usd(A.newLoan)}, ${A.newTerm} months), about ${usd(t.newPay)} a month and ${usd(t.newInt)} in total interest. On the average used-car loan (${usd(A.usedLoan)}, ${A.usedTerm} months) at ${pct(t.used, 2)}: ${usd(t.usedPay)} a month.`],
+      up ? [`How much would a better credit score save?`, `Moving up to ${up.name.toLowerCase()} (${up.band}) cuts the average new-car APR from ${pct(t.nw, 2)} to ${pct(up.nw, 2)}: ${usd(t.newPay - up.newPay)} a month, or ${usd(t.newInt - up.newInt)} over the loan.`]
+        : [`Can I get lower than the average with top credit?`, `Yes.${nation[0] ? ` ${nation[0].lender} publishes rates from ${pct(nation[0].value, 2)} for its best tier, and` : ''} carmakers’ promotions can go lower still on new cars. The average for your tier was ${pct(t.nw, 2)}.`],
+      [`Do car loan rates for a ${t.band} score differ by state?`, `Not in any published data: Experian reports these averages nationally, and lenders price mainly on credit, term and the car. What differs by state is which credit unions you can join; pick your state below.`],
+    ];
+    const maxN = tiers[4].nw;
+    const ladder = `<div class="card"><div class="bars">${tiers.map((x, j) => `<div class="bar"><span${j === i ? ' style="font-weight:600"' : ''}><a href="/auto-loans/${x.key}">${x.band}</a></span><div class="t"><i${j === i ? ' class="g"' : ''} style="width:${(x.nw / maxN * 100).toFixed(1)}%"></i></div><b${j === i ? '' : ' style="font-weight:400;color:#5C6879"'}>${pct(x.nw, 2)}</b></div>`).join('')}</div><p class="note">${up ? `One tier up saves <b>${usd(t.newInt - up.newInt)}</b> on the typical new-car loan (${usd(t.newPay - up.newPay)} a month).` : `The best-priced tier: ${usd(tiers[1].newInt - t.newInt)} less interest than prime on the typical new-car loan.`} Average new-car APR by credit score, Experian ${Q}.</p></div>`;
+    const check = `<div class="card ac" data-avg="${t.nw}" data-n="${A.newTerm}" style="display:block"><div class="eyebrow" style="margin-bottom:14px">Compare your loan with the ${t.band} average (${pct(t.nw, 2)})</div><div class="ac"><label>Your APR (%)<input name="apr" type="number" inputmode="decimal" step="0.01" value="${(t.nw + (i < 2 ? 1.5 : 2.5)).toFixed(2)}"></label><label>Loan amount ($)<input name="amt" type="number" inputmode="decimal" value="${A.newLoan}"></label><label>Months<input name="n" type="number" inputmode="numeric" value="${A.newTerm}"></label></div><div class="ac-out"></div></div>`;
+    const p = { path: `/auto-loans/${t.key}`, crumbs, mod, cta: cta2,
+      title: `Car loan rates for a ${t.band} credit score (${R.edition})`,
+      desc: `${t.name} borrowers (${t.band}) average ${pct(t.nw, 2)} APR on new cars and ${pct(t.used, 2)} used. Payments, what a better score saves, and credit unions by state.`,
+      main: hero(`${R.edition} · ${t.name}`, `Car loan rates with a ${t.band} credit score`, `Borrowers with your score paid an average <b>${pct(t.nw, 2)}</b> on new cars and <b>${pct(t.used, 2)}</b> on used cars in ${Q}.`,
+        kpis(null, [[pct(t.nw, 2), 'Average new-car APR'], [pct(t.used, 2), 'Average used-car APR'], [usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', `Typical new-car payment (${usd(A.newLoan)}, ${A.newTerm} months)`]]))
+        + sec('Is your rate a good one?', check)
+        + sec('How your score compares', ladder, TIP[i])
+        + sec('All credit tiers', tierTable(i))
+        + sec('Credit unions open nationwide', cuRows(null, nation), i === 0 ? 'Published “from” rates are for each credit union’s best tier, which is the tier you would most likely get.' : `Published “from” rates are for each credit union’s best tier; at ${t.band} expect to pay more.`)
+        + sec('Credit unions in your state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search your state'), 'Many credit unions only take members from one state. Pick yours to see the ones you can join.')
+        + callout('Is your rate right for your score?', 'See how it compares with borrowers in your range. Free, about a minute.', cta2, 'Check my car loan')
+        + faqBlock(faq)
+        + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a><a class="chip" href="/blog/credit-scores-for-borrowers">Credit scores for borrowers</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
+        + sources(SRCS, METHOD) };
+    p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
+    emit(out, head, body, p);
+  });
 }
+
 // ---------- MORTGAGE (HMDA) ----------
 const LTV = { a: '40% or more', b: '20% to 39%', c: '10% to 19%', d: 'Under 10%' };
 const BRANDS = { 'LOANDEPOT.COM': 'loanDepot.com', 'PRIMELENDING': 'PrimeLending', 'CROSSCOUNTRY': 'CrossCountry', 'PENNYMAC': 'PennyMac', 'NEWREZ': 'Newrez', 'JPMORGAN': 'JPMorgan', 'USAA': 'USAA', 'HOMESIDE': 'HomeSide', 'GUARANTEED': 'Guaranteed', 'NEXA': 'NEXA', 'UWM': 'UWM', 'BANCORPSOUTH': 'BancorpSouth', 'HOMESTREET': 'HomeStreet', 'MCLEAN': 'McLean' };

@@ -31,6 +31,11 @@
       "source": "/borrow",
       "destination": "/check",
       "permanent": false
+    },
+    {
+      "source": "/auto-loans/:state/:tier(credit-score-\\d+-\\d+)",
+      "destination": "/auto-loans/:state",
+      "permanent": true
     }
   ],
   "functions": {
