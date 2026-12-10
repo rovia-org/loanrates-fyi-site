@@ -15,13 +15,13 @@ body{width:${V?1080:1920}px;height:${V?1920:1080}px;background:#FAF9F6;color:#26
 .top{position:absolute;left:${V?72:120}px;right:${V?72:120}px;top:${V?110:64}px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:${V?40:34}px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
 .tag{font-size:${V?22:20}px;letter-spacing:.1em;text-transform:uppercase;color:#8A847A}
-.main{position:absolute;left:${V?72:160}px;right:${V?72:160}px;top:${V?300:200}px;bottom:${V?760:150}px;display:flex;flex-direction:column;justify-content:center}
+.main{position:absolute;left:${V?72:160}px;right:${V?72:160}px;top:${V?260:200}px;bottom:${V?640:150}px;display:flex;flex-direction:column;justify-content:center}
 .kick{font-size:${V?26:24}px;letter-spacing:.1em;text-transform:uppercase;color:#9D7A33;font-weight:500;margin-bottom:${V?28:24}px}
 .big{font-family:C,serif;font-size:${V?210:230}px;line-height:.95;letter-spacing:-.02em;color:#26334B}
 .big em{font-style:normal;color:#9D7A33}
 .head{font-family:C,serif;font-size:${V?92:96}px;line-height:1.04;letter-spacing:-.01em}
 .sub{font-size:${V?44:44}px;line-height:1.3;color:#5C6879;margin-top:${V?32:30}px;max-width:${V?'none':'1250px'}}
-.src{position:absolute;left:${V?72:160}px;bottom:${V?690:84}px;font-size:${V?22:22}px;color:#8A847A}
+.src{position:absolute;left:${V?72:160}px;bottom:${V?600:84}px;font-size:${V?22:22}px;color:#8A847A}
 .cmp{display:grid;grid-template-columns:${V?'1fr':'1fr 1fr'};gap:${V?28:40}px;margin-top:${V?30:40}px}
 .card{background:#fff;border:1px solid #E6EAF0;border-radius:28px;padding:${V?'34px 40px':'40px 48px'}}
 .card.hi{background:#26334B;color:#fff;border-color:#26334B}
@@ -34,7 +34,7 @@ body{width:${V?1080:1920}px;height:${V?1920:1080}px;background:#FAF9F6;color:#26
 .row b{font-family:C,serif;font-weight:400;font-size:${V?72:76}px}
 .row.g b{color:#9D7A33}
 .btn{display:inline-block;background:#E5D5AE;border:1px solid #D7C397;border-radius:999px;padding:${V?'26px 52px':'26px 56px'};font-size:${V?44:44}px;font-weight:500;margin-top:${V?50:50}px;align-self:flex-start}
-.cap{position:absolute;left:60px;right:60px;top:1330px;text-align:center}
+.cap{position:absolute;left:60px;right:60px;top:1400px;text-align:center}
 .cap span{display:inline;background:#26334B;color:#fff;font-weight:600;font-size:64px;line-height:1.35;padding:6px 22px;border-radius:18px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cap span i{font-style:normal;color:#E5D5AE}
 `;
@@ -56,7 +56,8 @@ for (const V of [false, true]) {
   const page = await browser.newPage({ viewport: { width: V?1080:1920, height: V?1920:1080 } });
   for (let i = 0; i < spec.scenes.length; i++) {
     const sc = { ...spec.scenes[i], ...(V ? spec.scenes[i].vert || {} : {}) };
-    await page.setContent(`<html><head><style>${css(V)}</style></head><body>${body(sc, V)}</body></html>`);
+    fs.writeFileSync(`${out}/_f.html`, `<html><head><style>${css(V)}</style></head><body>${body(sc, V)}</body></html>`);
+    await page.goto(`file://${out}/_f.html`);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `${out}/${V?'v':'l'}${String(i).padStart(2,'0')}.png` });
   }
@@ -67,7 +68,8 @@ if (fs.existsSync(`${out}/caps.json`)) {
   const caps = JSON.parse(fs.readFileSync(`${out}/caps.json`, 'utf8'));
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   for (let i = 0; i < caps.length; i++) {
-    await page.setContent(`<html><head><style>${css(true)} body{background:transparent}</style></head><body><div class="cap"><span>${caps[i].text}</span></div></body></html>`);
+    fs.writeFileSync(`${out}/_f.html`, `<html><head><style>${css(true)} body{background:transparent}</style></head><body><div class="cap"><span>${caps[i].text}</span></div></body></html>`);
+    await page.goto(`file://${out}/_f.html`);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `${out}/c${String(i).padStart(3,'0')}.png`, omitBackground: true });
   }
