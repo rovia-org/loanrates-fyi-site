@@ -135,7 +135,6 @@ fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({
   cleanUrls: true,
   rewrites: [{ source: '/((?!api/|js/|ds/|og/|favicon|sitemap|robots).*)', destination: '/' }],
   headers: [
-    { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/ds/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }
   ]
 }, null, 2) + '\n');
