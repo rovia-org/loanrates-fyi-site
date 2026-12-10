@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!--GTM_HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What borrowing costs in America, December 2026 | loanrates.fyi</title>
+<meta name="description" content="A state-by-state look at what it costs to borrow in the US: buying a home, buying a car, credit cards and borrowing against investments, with every number sourced.">
+<link rel="canonical" href="https://loanrates.fyi/report">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="What borrowing costs in America, December 2026">
+<meta property="og:description" content="Home, car, card and investment borrowing costs in every state, from Zillow, the New York Fed, Experian and Freddie Mac data.">
+<meta property="og:url" content="https://loanrates.fyi/report">
+<meta property="og:image" content="https://loanrates.fyi/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#26334B;font-family:'TWKLausanne',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;padding:12px 24px;font-size:16px;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(96,81,52,.04)}
+.btn-gold:hover{background:#DCC99A;color:#26334B}
+header.hd{border-bottom:1px solid #ECEAE3;background:#FAF9F6}
+header.hd .wrap{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
+nav.mn{display:flex;gap:2px;flex:1}nav.mn a{padding:10px 12px;font-size:16px;font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 16px;background:linear-gradient(180deg,#26334B,#3E4F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:19px;line-height:1.5;color:#5C6879;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.card{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat .l{font-size:14px;line-height:1.45;color:#5C6879;margin-top:8px}
+.stat .s{font-size:12px;color:#8A847A;margin-top:10px}
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;line-height:1.1}
+.sh .rule{min-width:24px}
+.sh .rule{flex:1;height:1px;background:#E2DCCB}
+.lede{font-size:17px;line-height:1.55;color:#5C6879;max-width:720px;margin:6px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.tab[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:8px;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;padding:0;transition:transform .15s}
+.tile small{font-size:9px;font-weight:500;opacity:.85}
+.tile:hover{transform:scale(1.06)}
+.tile[aria-pressed="true"]{outline:2px solid #9D7A33;outline-offset:2px}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A847A;margin-top:14px;flex-wrap:wrap}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.detail h3{font-size:28px;margin:0 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.kv b{font-weight:600;text-align:right}
+.kv:first-of-type{border-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#26334B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:#F1ECDF;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:#26334B}
+.bar .t i.g{background:#C8AB64}
+.bar b{text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font-weight:500;color:#8A847A;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 10px}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 0;border-top:1px solid #F0EDE5;text-align:right}
+.big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;line-height:1.55;color:#8A847A;margin-top:14px}
+.callout{background:#26334B;color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:72px 0 0}
+.callout h2{color:#fff;font-size:32px;margin:0 0 6px}
+.callout p{margin:0;color:#C9D1DE;font-size:16px}
+.src{font-size:14px;line-height:1.7;color:#5C6879;padding-left:18px}
+.src a{color:#5C6879;text-decoration:underline;text-decoration-color:#D7C397}
+footer{border-top:1px solid #ECEAE3;padding:40px 0;margin-top:72px;font-size:13px;line-height:1.6;color:#8A847A}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapgrid,.two{grid-template-columns:minmax(0,1fr)}
+ nav.mn{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ header.hd .wrap{gap:12px;justify-content:space-between}
+ .hd .btn-gold{padding:9px 16px;font-size:15px}
+ .stats{gap:10px}.card{padding:18px;border-radius:16px}
+ .stat .n{font-size:26px}
+ .map{gap:2px}.tile{border-radius:5px;font-size:10px}.tile small{display:none}
+ .bar{grid-template-columns:84px minmax(0,1fr) 76px;font-size:13px;gap:8px}
+ .big{font-size:36px}
+ .callout{padding:26px}.callout h2{font-size:26px}
+ table.t{font-size:13px}
+ .rank{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<!--GTM_BODY-->
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo">loanrates<span>.fyi</span></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+
+<main class="wrap">
+ <div style="padding-top:56px">
+  <div class="eyebrow" id="edition"></div>
+  <h1>What borrowing costs in America</h1>
+  <p class="dek">Americans owe $19.1 trillion. This report shows what that debt costs, state by state, and how much depends on choices borrowers can make: their credit score, the lender they pick and the kind of loan they use.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+
+ <section id="map">
+  <div class="sh"><h2 class="serif">Every state, side by side</h2><div class="rule"></div></div>
+  <p class="lede">Pick a measure, then tap a state. Home costs use each state's typical home value and today's 30-year rate; debt figures are per person with a credit file.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Measure"></div>
+  <div class="mapgrid">
+   <div>
+    <div class="map" id="tiles"></div>
+    <div class="legend" id="legend"></div>
+    <div class="rank" id="rank"></div>
+   </div>
+   <div class="card detail" id="detail" aria-live="polite"></div>
+  </div>
+  <p class="note" id="mapsrc"></p>
+ </section>
+
+ <section id="home">
+  <div class="sh"><h2 class="serif">Buying a home</h2><div class="rule"></div></div>
+  <p class="lede">Two choices move a mortgage payment more than most people expect: the credit score you bring, and how many lenders you ask.</p>
+  <div class="two">
+   <div class="card"><div class="eyebrow">Same $350,000 loan, by credit score</div><div class="bars" id="scorebars" style="margin-top:18px"></div><p class="note" id="scorenote"></p></div>
+   <div class="card"><div class="eyebrow">Shopping around</div><div class="big" id="shopbig" style="margin-top:18px"></div><p style="font-size:16px;line-height:1.5;color:#5C6879" id="shoptext"></p><p class="note" id="shopnote"></p><a class="btn-gold" href="/calculators/refinance" style="margin-top:8px;font-size:15px;padding:10px 20px">Refinance calculator</a></div>
+  </div>
+ </section>
+
+ <section id="car">
+  <div class="sh"><h2 class="serif">Buying a car</h2><div class="rule"></div></div>
+  <p class="lede" id="carlede"></p>
+  <div class="two">
+   <div class="card" style="overflow-x:auto"><table class="t" id="cartable"></table><p class="note" id="carnote"></p></div>
+   <div class="card"><div class="eyebrow">Where you borrow</div><div class="bars" id="carwhere" style="margin-top:18px"></div><p style="font-size:16px;line-height:1.5;color:#5C6879" id="carwheretext"></p><p class="note" id="carwherenote"></p></div>
+  </div>
+ </section>
+
+ <section id="cards">
+  <div class="sh"><h2 class="serif">Everyday debt</h2><div class="rule"></div></div>
+  <p class="lede" id="cardlede"></p>
+  <div class="two">
+   <div class="card"><div class="eyebrow">Paying off $6,000 over 3 years</div><div class="bars" id="cardbars" style="margin-top:18px"></div><p class="note" id="cardnote"></p></div>
+   <div class="card"><div class="eyebrow">What Americans owe</div><div class="bars" id="debtbars" style="margin-top:18px"></div><p class="note" id="debtnote"></p></div>
+  </div>
+ </section>
+
+ <section id="invest">
+  <div class="sh"><h2 class="serif">Borrowing against investments</h2><div class="rule"></div></div>
+  <p class="lede" id="mlede"></p>
+  <div class="card"><div class="eyebrow">Margin rate on a $100,000 balance, and a year of interest</div><div class="bars" id="mbars" style="margin-top:18px"></div><p class="note" id="mnote"></p><a class="btn-gold" href="/learn/should-you-sell-stock-or-borrow-against-it" style="margin-top:8px;font-size:15px;padding:10px 20px">Sell or borrow? Read the lesson</a></div>
+ </section>
+
+ <section id="student">
+  <div class="sh"><h2 class="serif">Student loans</h2><div class="rule"></div></div>
+  <p class="lede">Federal loan rates are set once a year by law, so they are the same everywhere. Refinancing can beat them, but it gives up income-driven repayment and forgiveness.</p>
+  <div class="card"><table class="t" id="stable"></table><p class="note" id="snote"></p></div>
+ </section>
+
+ <div class="callout">
+  <div><h2 class="serif">Are you paying more than you should?</h2><p>Add your loan and see how it compares. Free, about a minute.</p></div>
+  <a href="/check" class="btn-gold">Check my rate</a>
+ </div>
+
+ <section id="method">
+  <div class="sh"><h2 class="serif">Method and sources</h2><div class="rule"></div></div>
+  <p class="lede" style="margin-bottom:12px">Monthly home cost is principal and interest on 80% of the state's typical home value at the Freddie Mac 30-year average, plus property tax at the state's effective rate. It leaves out insurance, HOA fees and PMI, so real costs are higher. "Income needed" keeps that cost at 28% of gross income, a common lender guideline. Loan examples use standard amortization. Rates change daily and depend on the borrower; check with a lender before you apply.</p>
+  <ol class="src" id="sources"></ol>
+ </section>
+</main>
+
+<footer><div class="wrap">loanrates.fyi shows published rates and official data for information only. It is not a lender and does not make loans. <span id="pub"></span></div></footer>
+
+<script>window.R = /*DATA*/;</script>
+<script>
+(function(){
+var R=window.R, S=R.states;
+var $=function(id){return document.getElementById(id)};
+var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+var pct=function(v,d){return v.toFixed(d==null?2:d)+'%'};
+var pmt=function(rate,n,P){var r=rate/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+var srcs=[], srcIx={};
+function cite(label,url){var k=label+'|'+url;if(!(k in srcIx)){srcs.push([label,url]);srcIx[k]=srcs.length}return srcIx[k]}
+function sup(label,url){var i=cite(label,url);return ' <a href="#method" style="font-size:11px;vertical-align:super;color:#9D7A33">'+i+'</a>'}
+$('edition').textContent=R.edition+' edition';
+$('pub').textContent='Published '+new Date(R.published+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
+
+// State calculations
+var m30=R.pmms.m30;
+Object.keys(S).forEach(function(c){var s=S[c];
+ s.pi=pmt(m30,360,s.home*0.8); s.tax=s.home*s.ptax/100/12; s.cost=s.pi+s.tax; s.income=s.cost*12/0.28; s.yoy=(s.home/s.homePrev-1)*100;});
+var codes=Object.keys(S);
+function maxBy(f){return codes.reduce(function(a,c){return f(S[c])>f(S[a])?c:a})}
+function minBy(f){return codes.reduce(function(a,c){return f(S[c])<f(S[a])?c:a})}
+
+// Car
+var A=R.auto, carRows=A.tiers.map(function(t){var p=pmt(t[2],A.newTerm,A.newLoan);return {name:t[0],band:t[1],rate:t[2],pay:p,int:p*A.newTerm-A.newLoan}});
+var carGap=carRows[carRows.length-1].int-carRows[0].int;
+// Margin
+var mr=R.margin.rows.slice().sort(function(a,b){return a[1]-b[1]}), mGap=(mr[mr.length-1][1]-mr[0][1])*1000;
+
+// Stats
+var hi=maxBy(function(s){return s.cost}), lo=minBy(function(s){return s.cost});
+var stats=[
+ [usd(S[hi].cost)+'/mo', 'to buy a typical home in '+S[hi].name+', vs '+usd(S[lo].cost)+' in '+S[lo].name, 'Zillow, Freddie Mac, Census'],
+ [usd(carGap), 'more interest on the same new car with deep subprime credit vs super prime', 'Experian Q3 2026'],
+ [pct(R.card.apr), 'average credit card rate on balances that pay interest, on $1.29 trillion of card debt', 'Federal Reserve, NY Fed'],
+ [usd(mGap)+'/yr', 'difference in margin interest on $100,000, cheapest vs priciest broker we checked', 'Broker rate pages, Dec 2026']
+];
+$('stats').innerHTML=stats.map(function(s){return '<div class="card stat"><div class="n">'+s[0]+'</div><div class="l">'+s[1]+'</div><div class="s">'+s[2]+'</div></div>'}).join('');
+
+// Map
+var GRID={AK:[0,0],ME:[0,11],WI:[1,6],VT:[1,10],NH:[1,11],WA:[2,1],ID:[2,2],MT:[2,3],ND:[2,4],MN:[2,5],IL:[2,6],MI:[2,7],NY:[2,9],MA:[2,10],OR:[3,1],NV:[3,2],WY:[3,3],SD:[3,4],IA:[3,5],IN:[3,6],OH:[3,7],PA:[3,8],NJ:[3,9],CT:[3,10],RI:[3,11],CA:[4,1],UT:[4,2],CO:[4,3],NE:[4,4],MO:[4,5],KY:[4,6],WV:[4,7],VA:[4,8],MD:[4,9],DE:[4,10],AZ:[5,2],NM:[5,3],KS:[5,4],AR:[5,5],TN:[5,6],NC:[5,7],SC:[5,8],DC:[5,9],OK:[6,4],LA:[6,5],MS:[6,6],AL:[6,7],GA:[6,8],HI:[7,0],TX:[7,4],FL:[7,9]};
+var MEAS=[
+ {k:'cost',label:'Home cost / month',f:function(s){return s.cost},fmt:function(v){return usd(v)},short:function(v){return '$'+(v/1000).toFixed(1)+'k'},hiLabel:'Most expensive',loLabel:'Least expensive',src:'home'},
+ {k:'income',label:'Income needed',f:function(s){return s.income},fmt:function(v){return usd(v)+'/yr'},short:function(v){return '$'+Math.round(v/1000)+'k'},hiLabel:'Highest',loLabel:'Lowest',src:'home'},
+ {k:'home',label:'Typical home value',f:function(s){return s.home},fmt:function(v){return usd(v)},short:function(v){return '$'+Math.round(v/1000)+'k'},hiLabel:'Highest',loLabel:'Lowest',src:'home'},
+ {k:'card',label:'Card debt per person',f:function(s){return s.card},fmt:function(v){return usd(v)},short:function(v){return '$'+(v/1000).toFixed(1)+'k'},hiLabel:'Highest',loLabel:'Lowest',src:'debt'},
+ {k:'cardDq',label:'Card debt seriously late',f:function(s){return s.cardDq},fmt:function(v){return pct(v,1)},short:function(v){return v.toFixed(0)+'%'},hiLabel:'Highest',loLabel:'Lowest',src:'debt'},
+ {k:'auto',label:'Car debt per person',f:function(s){return s.auto},fmt:function(v){return usd(v)},short:function(v){return '$'+(v/1000).toFixed(1)+'k'},hiLabel:'Highest',loLabel:'Lowest',src:'debt'},
+ {k:'total',label:'Total debt per person',f:function(s){return s.total},fmt:function(v){return usd(v)},short:function(v){return '$'+Math.round(v/1000)+'k'},hiLabel:'Highest',loLabel:'Lowest',src:'debt'}
+];
+var SHADES=['#F3EBD6','#E5D5AE','#C8AB64','#6B7A95','#26334B'], INK=['#26334B','#26334B','#26334B','#fff','#fff'];
+var cur=MEAS[0], sel='CA';
+function quint(m){var v=codes.map(function(c){return m.f(S[c])}).sort(function(a,b){return a-b});return [v[Math.floor(v.length*.2)],v[Math.floor(v.length*.4)],v[Math.floor(v.length*.6)],v[Math.floor(v.length*.8)]]}
+function bucket(q,x){var i=0;while(i<4&&x>=q[i])i++;return i}
+function renderTabs(){$('tabs').innerHTML=MEAS.map(function(m,i){return '<button class="tab" data-i="'+i+'" aria-pressed="'+(m===cur)+'">'+m.label+'</button>'}).join('')}
+function renderMap(){var q=quint(cur),h='';
+ codes.forEach(function(c){var g=GRID[c],b=bucket(q,cur.f(S[c]));
+  h+='<button class="tile" data-c="'+c+'" aria-pressed="'+(c===sel)+'" aria-label="'+S[c].name+': '+cur.fmt(cur.f(S[c]))+'" style="grid-row:'+(g[0]+1)+';grid-column:'+(g[1]+1)+';background:'+SHADES[b]+';color:'+INK[b]+'">'+c+'<small>'+cur.short(cur.f(S[c]))+'</small></button>'});
+ $('tiles').innerHTML=h;
+ $('legend').innerHTML='<span>Lower</span>'+SHADES.map(function(s){return '<i style="background:'+s+'"></i>'}).join('')+'<span>Higher</span>';
+ var sorted=codes.slice().sort(function(a,b){return cur.f(S[b])-cur.f(S[a])});
+ var li=function(c){return '<li><a href="#map" data-c="'+c+'">'+S[c].name+'</a>, '+cur.fmt(cur.f(S[c]))+'</li>'};
+ $('rank').innerHTML='<div class="card"><div class="eyebrow">'+cur.hiLabel+'</div><ol>'+sorted.slice(0,5).map(li).join('')+'</ol></div><div class="card"><div class="eyebrow">'+cur.loLabel+'</div><ol>'+sorted.slice(-5).reverse().map(li).join('')+'</ol></div>';
+ var src=R.stateSrc[cur.src];
+ $('mapsrc').innerHTML='Source: '+(cur.src==='home'?R.stateSrc.home[0]+'; '+R.stateSrc.ptax[0]+'; '+R.pmms.src+' ('+pct(m30)+').':src[0]+'.');
+}
+function renderDetail(){var s=S[sel], rank=function(f){var v=f(s);return codes.filter(function(c){return f(S[c])>v}).length+1};
+ $('detail').innerHTML='<div class="eyebrow">State detail</div><h3 class="serif">'+s.name+'</h3><div style="font-size:14px;color:#8A847A;margin-bottom:14px">#'+rank(function(x){return x.cost})+' of 51 for monthly home cost</div>'+
+ [['Typical home value',usd(s.home)+' <span style="color:'+(s.yoy>=0?'#8A847A':'#8A847A')+';font-weight:400">('+(s.yoy>=0?'+':'')+s.yoy.toFixed(1)+'% in a year)</span>'],
+  ['Payment, 20% down at '+pct(m30),usd(s.pi)+'/mo'],
+  ['Property tax ('+pct(s.ptax)+')',usd(s.tax)+'/mo'],
+  ['Monthly home cost',usd(s.cost)],
+  ['Income needed (28% rule)',usd(s.income)+'/yr'],
+  ['Card debt per person',usd(s.card)],
+  ['Card debt 90+ days late',pct(s.cardDq,1)],
+  ['Car debt per person',usd(s.auto)],
+  ['Student debt per person',usd(s.student)],
+  ['Total debt per person',usd(s.total)]].map(function(r){return '<div class="kv"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+
+ '<a class="btn-gold" href="/check/mortgage" style="margin-top:16px;font-size:15px;padding:10px 20px">Check my mortgage rate</a>';
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-i],[data-c]');if(!t)return;
+ if(t.dataset.i!=null){cur=MEAS[+t.dataset.i];renderTabs();renderMap();}
+ else{sel=t.dataset.c;renderMap();renderDetail();if(t.tagName==='A'){e.preventDefault();$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}}});
+renderTabs();renderMap();renderDetail();
+
+// Bars helper
+function bars(el,rows,max,gold,base){base=base||0;$(el).innerHTML=rows.map(function(r,i){return '<div class="bar"><span>'+r[0]+'</span><div class="t"><i class="'+(gold&&gold(r,i)?'g':'')+'" style="width:'+Math.max(3,(r[1]-base)/(max-base)*100)+'%"></i></div><b>'+r[2]+'</b></div>'}).join('')}
+
+// Home by score
+var MS=R.mortgageByScore, sr=MS.rows.map(function(r){var p=pmt(r[1],360,MS.loan);return [r[0]+(r[0]===780?'+':'')+' · '+pct(r[1]),p,usd(p)+'/mo',p*360-MS.loan]});
+bars('scorebars',sr,sr[0][1],function(r,i){return i===sr.length-1},sr[sr.length-1][1]*0.97);
+var sGap=sr[0][3]-sr[sr.length-1][3];
+$('scorenote').innerHTML='A 620 score pays '+usd(sr[0][1]-sr[sr.length-1][1])+' more a month than 780+, or '+usd(sGap)+' over 30 years.'+sup(MS.src,MS.url);
+$('shopbig').textContent=usd(R.shopping.four)+'/yr';
+$('shoptext').innerHTML='What borrowers could save by getting at least four mortgage quotes instead of one. Two quotes alone could save up to '+usd(R.shopping.two)+' a year.';
+$('shopnote').innerHTML='Measured when rates were last this high, in late 2022.'+sup(R.shopping.src,R.shopping.url);
+
+// Car
+$('carlede').innerHTML='The average new-car loan is '+usd(A.newLoan)+' over '+A.newTerm+' months. On that exact loan, credit score alone changes the interest bill by '+usd(carGap)+'.'+sup(A.src,A.url);
+$('cartable').innerHTML='<tr><th>Credit tier</th><th>Rate</th><th>Payment</th><th>Total interest</th></tr>'+carRows.map(function(r){return '<tr><td>'+r.name+'<div style="font-size:12px;color:#8A847A">'+r.band+'</div></td><td>'+pct(r.rate)+'</td><td>'+usd(r.pay)+'</td><td>'+usd(r.int)+'</td></tr>'}).join('');
+$('carnote').innerHTML='New-car APRs by VantageScore tier; payments are our calculation.'+sup(A.src,A.url);
+bars('carwhere',[['Credit union',4.25,'from 4.25%'],['Bank average',A.bank,pct(A.bank)]],A.bank,function(r,i){return i===0});
+var cu=pmt(4.25,60,A.newLoan), bk=pmt(A.bank,60,A.newLoan);
+$('carwheretext').innerHTML='On the same loan over 60 months, the best credit union rate we track saves '+usd((bk-cu)*60)+' in interest compared with the bank average.';
+$('carwherenote').innerHTML='Credit union: State Employees’ Credit Union (NC), new auto, 60 months, best tier, Dec 9, 2026.'+sup('loanrates.fyi lender feed, Dec 2026','https://loanrates.fyi/rates')+sup(A.bankSrc,A.bankUrl);
+
+// Cards
+$('cardlede').innerHTML='Credit cards are the most expensive common debt, and carrying a balance is where most borrowers overpay. Moving a balance to a fixed-rate personal loan often cuts the rate by about half.'+sup(R.card.src,R.card.url);
+var c1=pmt(R.card.apr,36,6000), c2=pmt(R.personal.g19,36,6000), c3=pmt(8.74,36,6000);
+var cr=[['Credit card',c1*36-6000,usd(c1*36-6000)],['Bank personal loan',c2*36-6000,usd(c2*36-6000)],['Best credit union',c3*36-6000,usd(c3*36-6000)]];
+bars('cardbars',cr,cr[0][1],function(r,i){return i===2});
+$('cardnote').innerHTML='Total interest at '+pct(R.card.apr)+' (card average), '+pct(R.personal.g19,1)+' (bank personal loan average) and 8.74% (Navy Federal, best tier).'+sup(R.personal.g19Src,R.card.url)+sup('loanrates.fyi lender feed, Dec 2026','https://loanrates.fyi/rates');
+var D=R.debt, dr=[['Mortgage',D.mortgage],['Car loans',D.auto],['Student',D.student],['Credit card',D.card],['Other',D.other],['HELOC',D.heloc]];
+bars('debtbars',dr.map(function(r){return [r[0],r[1],'$'+(r[1]>=1?r[1].toFixed(2)+'T':Math.round(r[1]*1000)+'B')]}),D.mortgage,function(r){return r[0]==='Credit card'});
+$('debtnote').innerHTML='Total household debt '+'$'+D.total.toFixed(1)+' trillion.'+sup(D.src,D.url);
+
+// Margin
+$('mlede').innerHTML='Borrowing against a portfolio can be cheaper than selling and paying tax, but the rate depends almost entirely on the broker. Brokers don’t compete on it loudly, so most people never compare.';
+bars('mbars',mr.map(function(r){return [r[0].replace(' (IBKR Pro)',''),r[1],pct(r[1],2)+' · '+usd(r[1]*1000)]}),mr[mr.length-1][1],function(r,i){return i<2});
+$('mnote').innerHTML='Variable rates for a $100,000 balance, as each broker publishes them. Some need a paid plan or a larger account, and several brokers negotiate.'+mr.map(function(r){return sup(r[2],r[3])}).join('');
+
+// Student
+$('stable').innerHTML='<tr><th>Federal Direct Loan</th><th>Rate</th><th>Interest on $30k, 10 yrs</th></tr>'+R.student.rows.map(function(r){var p=pmt(r[1],120,30000);return '<tr><td>'+r[0]+'</td><td>'+pct(r[1])+'</td><td>'+usd(p*120-30000)+'</td></tr>'}).join('');
+$('snote').innerHTML='Fixed for the life of each loan.'+sup(R.student.src,R.student.url);
+
+// Sources: add state sources and render
+cite(R.stateSrc.home[0],R.stateSrc.home[1]);cite(R.stateSrc.ptax[0],R.stateSrc.ptax[1]);cite(R.stateSrc.debt[0],R.stateSrc.debt[1]);cite(R.pmms.src,R.pmms.url);
+$('sources').innerHTML=srcs.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></li>'}).join('');
+})();
+</script>
+</body>
+</html>
