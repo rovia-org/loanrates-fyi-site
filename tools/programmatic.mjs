@@ -8,6 +8,7 @@
 //   mortgage: HMDA 2025 loan-level data, summarised in source/programmatic/hmda-2025.json (tools/hmda-aggregate.js)
 // Called from build.mjs after site/ is written. Run alone with: node tools/programmatic.mjs
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,26 +30,74 @@ const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 
 const fmtDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 // ---------- shared page shell ----------
+
+// ---------- shared look ----------
+// Layout rules: one 1120px grid, one idea per section, at most three numbers in view at once,
+// long lists start short ("Show all"), detail sits behind tabs or a tap. Phones first.
 const CSS = `
-.crumbs{font-size:13px;color:#8A847A;padding-top:28px;display:flex;flex-wrap:wrap;gap:6px}.crumbs a{color:#8A847A}.crumbs a:hover{color:#9D7A33}
-.hero{padding-top:20px}
-.pill{display:inline-block;font-size:12px;border:1px solid #E2DCCB;border-radius:999px;padding:3px 10px;color:#5C6879;margin:0 6px 6px 0}
-.links{display:flex;flex-wrap:wrap;gap:8px}.links a{border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}.links a:hover{border-color:#D7C397}.links a.on{background:#26334B;border-color:#26334B;color:#fff}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.grid3 a{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #F0EDE5;font-size:15px}.grid3 a span{color:#8A847A;font-size:13px;white-space:nowrap}
-tr.hl td{background:#FBF7EC;font-weight:600}
-.tw{overflow-x:auto}
-table.t td small{display:block;font-size:12px;color:#8A847A;font-weight:400}
-.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.calc label{font-size:13px;color:#5C6879;display:flex;flex-direction:column;gap:6px}
-.calc input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #DCE4EF;border-radius:12px;background:#fff;color:#26334B;width:100%}
-.out{display:flex;gap:28px;flex-wrap:wrap}.out div{font-size:14px;color:#5C6879}.out b{display:block;font-size:28px;color:#26334B;font-weight:600;letter-spacing:-.02em}
-.faq details{border-top:1px solid #F0EDE5;padding:14px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';float:right;color:#9D7A33}.faq details[open] summary:after{content:'–'}.faq p{font-size:16px;line-height:1.6;color:#5C6879;margin:10px 0 0}
-.prose{font-size:17px;line-height:1.65;color:#3D4A61;max-width:760px}.prose p{margin:0 0 14px}
-.kpi{font-size:13px;color:#8A847A}
-.foot-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}.foot-links b{display:block;color:#26334B;font-weight:600;margin-bottom:6px}.foot-links a{display:block;color:#5C6879;line-height:1.9}
-@media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.out b{font-size:24px}.faq summary{font-size:16px}.prose{font-size:16px}}
+main.wrap{padding-bottom:24px}
+.crumbs{font-size:13px;color:#8A847A;padding-top:24px;display:flex;flex-wrap:wrap;gap:6px}.crumbs a{color:#8A847A}.crumbs a:hover{color:#9D7A33}
+.hero{padding:28px 0 8px}.hero h1{max-width:900px}.hero .dek{max-width:640px}
+section{padding:56px 0 0}
+.sh{margin-bottom:6px}.lede{margin:4px 0 22px;max-width:640px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{background:#fff;border:1px solid #E6EAF0;border-radius:18px;padding:18px 20px}
+.kpi b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.kpi span{display:block;font-size:14px;color:#5C6879;margin-top:6px;line-height:1.4}
+.kpi.main{grid-column:span 3;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:24px}
+.kpi.main b{font-size:56px}.kpi.main span{font-size:16px;max-width:360px;margin:0 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}.chips::-webkit-scrollbar{display:none}.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;color:#26334B;cursor:pointer;white-space:nowrap}
+.chip small{color:#8A847A;margin-left:6px}
+.chip[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}.chip[aria-pressed="true"] small{color:#C9D1DE}
+.chip:hover{border-color:#D7C397}
+.tier{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier .kpi b{font-size:34px}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;color:#9D7A33;margin-top:14px}.go:after{content:'→'}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+a.tile{text-decoration:none}
+.mapcard h3{font-size:30px;margin:2px 0 10px}.mapcard .btn-gold{margin-top:16px;font-size:15px;padding:10px 20px}
+.search{position:relative;max-width:420px;margin-bottom:16px}
+.search input,.filter{font:inherit;font-size:16px;width:100%;padding:12px 16px 12px 42px;border:1px solid #DCE4EF;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238A847A' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px center;color:#26334B}
+.search input:focus,.filter:focus{outline:2px solid #E5D5AE;border-color:#D7C397}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #E6EAF0;border-radius:16px;box-shadow:0 12px 32px rgba(38,51,75,.08);z-index:5;overflow:hidden}
+.sugg a,.sugg span{display:block;padding:12px 18px;font-size:16px;border-top:1px solid #F0EDE5}.sugg a:first-child{border-top:0}.sugg a:hover{background:#FBF7EC}.sugg span{color:#8A847A}
+.filter{max-width:340px;margin-bottom:12px;font-size:15px;padding:10px 14px 10px 40px}
+table.t th.sort{cursor:pointer;user-select:none;white-space:nowrap}table.t th.sort:after{content:'↕';opacity:.35;margin-left:4px;font-size:11px}
+table.t th[aria-sort="ascending"]:after{content:'↑';opacity:1}table.t th[aria-sort="descending"]:after{content:'↓';opacity:1}
+table.t td small{display:block;font-size:12px;color:#8A847A;font-weight:400;margin-top:2px}
+table.t td a{font-weight:500}
+.more{display:block;width:100%;margin-top:14px;border:1px solid #E6EAF0;background:#FAF9F6;border-radius:999px;padding:11px;font:inherit;font-size:14px;font-weight:500;color:#26334B;cursor:pointer}.more:hover{border-color:#D7C397}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #F0EDE5}.row:first-child{border-top:0}
+.row .n{font-size:16px;font-weight:500}.row .m{font-size:13px;color:#8A847A;margin-top:3px}
+.row .r{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.row .rr{text-align:right}.row .rr .m{white-space:nowrap}
+a.row:hover .n{color:#9D7A33}
+.rng{position:relative;height:56px;margin:26px 6px 8px}
+.rng .bar{position:absolute;left:0;right:0;top:22px;height:10px;border-radius:5px;background:#F1ECDF}
+.rng .mid{position:absolute;top:22px;height:10px;border-radius:5px;background:#C8AB64}
+.rng .tick{position:absolute;top:14px;width:2px;height:26px;background:#26334B;border-radius:1px}
+.rng .lbl{position:absolute;top:44px;transform:translateX(-50%);font-size:12px;color:#8A847A;white-space:nowrap}
+.rng .lbl.top{top:-6px;color:#26334B;font-weight:600}
+.rng .rc-you{position:absolute;top:10px;width:18px;height:34px;margin-left:-9px;border-radius:9px;background:#26334B;border:3px solid #fff;box-shadow:0 2px 6px rgba(38,51,75,.3);transition:left .2s}
+.rc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid #F0EDE5}
+.rc label{font-size:14px;color:#5C6879;display:flex;align-items:center;gap:10px}
+.rc input,.ac input{font:inherit;font-size:18px;font-weight:600;width:110px;padding:10px 14px;border:1px solid #DCE4EF;border-radius:12px;color:#26334B;background:#fff}
+.rc-out{font-size:16px;color:#26334B;flex:1;min-width:220px;line-height:1.45}
+.ac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ac label{font-size:13px;color:#5C6879;display:flex;flex-direction:column;gap:6px}.ac input{width:100%}
+.ac-out{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid #F0EDE5}
+.ac-out div{font-size:13px;color:#5C6879;max-width:200px}.ac-out b{display:block;font-size:26px;color:#26334B;font-weight:600;letter-spacing:-.02em}
+.ac-out b.bad{color:#A5512B}.ac-out b.good{color:#3D7A55}
+.tabsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}.tabsrow::-webkit-scrollbar{display:none}
+.faq details{border-top:1px solid #F0EDE5;padding:16px 0}.faq details:first-child{border-top:0;padding-top:4px}.faq summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';color:#9D7A33;font-size:20px;line-height:1}.faq details[open] summary:after{content:'–'}.faq p{font-size:16px;line-height:1.6;color:#5C6879;margin:10px 0 0}
+details.srcs{margin-top:56px;border-top:1px solid #ECEAE3;padding-top:18px}details.srcs summary{cursor:pointer;font-size:14px;color:#5C6879;list-style:none}details.srcs summary::-webkit-details-marker{display:none}details.srcs summary:after{content:' +';color:#9D7A33}details.srcs[open] summary:after{content:' –'}details.srcs p{font-size:14px;line-height:1.6;color:#5C6879;max-width:760px}
+.note{margin-top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}.foot-links b{display:block;color:#26334B;font-weight:600;margin-bottom:6px}.foot-links a{display:block;color:#5C6879;line-height:1.9}
+.callout{margin-top:64px}
+@media (max-width:900px){.mapwrap,.cols{grid-template-columns:minmax(0,1fr)}.kpis,.tier{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.main{grid-column:span 2}.tier .kpi:first-child{grid-column:span 2}}
+@media (max-width:560px){section{padding-top:44px}.kpi.main b{font-size:44px}.kpi b{font-size:24px}.tier .kpi b{font-size:28px}.ac{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ac label:first-child{grid-column:span 2}.ac-out{gap:18px}.ac-out b{font-size:22px}.hide-s{display:none}.foot-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .r{font-size:19px}.faq summary{font-size:16px}.rc-out{font-size:15px}}
 `;
 
 function shell(p, head, body) {
@@ -76,7 +125,7 @@ ${head}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
-<link rel="stylesheet" href="/css/data-pages.css">
+<link rel="stylesheet" href="/css/data-pages.css?v=${VER}">
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
@@ -92,25 +141,58 @@ ${p.main}
 </main>
 <footer><div class="wrap">
 <div class="foot-links">
- <div><b>Auto loans</b><a href="/auto-loans">Car loan rates by state</a><a href="/check/auto-loan">Check my car loan</a><a href="/calculators">Calculators</a></div>
- <div><b>Mortgages</b><a href="/mortgage-rates">Mortgage rates by state</a><a href="/mortgage-lenders">Mortgage lenders compared</a><a href="/check/mortgage">Check my mortgage</a></div>
- <div><b>Data</b><a href="/rates">Today's lender rates</a><a href="/report">Borrowing cost report</a><a href="/report/calculator">Borrowing cost calculator</a></div>
+ <div><b>Rates by state</b><a href="/auto-loans">Car loans</a><a href="/mortgage-rates">Mortgages</a><a href="/mortgage-lenders">Mortgage lenders</a></div>
+ <div><b>Data</b><a href="/rates">Today's lender rates</a><a href="/report">Borrowing cost report</a><a href="/calculators">Calculators</a></div>
  <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
 </div>
-loanrates.fyi shows published rates and official data for information only. It is not a lender and does not make loans. ${esc(p.foot || '')}</div></footer>
-${p.script ? `<script>${p.script}</script>` : ''}
+loanrates.fyi shows published rates and official data for information only. It is not a lender and does not make loans.</div></footer>
+<script src="/js/data-pages.js?v=${VER}" defer></script>
 </body>
 </html>
 `;
 }
+let VER = '1';
 const crumbsLd = (crumbs) => ({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
 const pageLd = (p) => ({ '@type': 'WebPage', '@id': SITE + p.path, url: SITE + p.path, name: p.title, description: p.desc, inLanguage: 'en-US', dateModified: p.mod, isPartOf: { '@type': 'WebSite', name: 'loanrates.fyi', url: SITE + '/' } });
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const faqHtml = (faq) => `<div class="card faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
-const sec = (title, inner, lede) => `<section><div class="sh"><h2 class="serif">${title}</h2><div class="rule"></div></div>${lede ? `<p class="lede">${lede}</p>` : ''}${inner}</section>`;
+
+// ---------- components ----------
+const hero = (eyebrow, h1, dek, extra = '') => `<div class="hero"><div class="eyebrow">${eyebrow}</div><h1>${h1}</h1>${dek ? `<p class="dek">${dek}</p>` : ''}${extra}</div>`;
+const sec = (title, inner, lede, id) => `<section${id ? ` id="${id}"` : ''}><div class="sh"><h2 class="serif">${title}</h2><div class="rule"></div></div>${lede ? `<p class="lede">${lede}</p>` : ''}${inner}</section>`;
 const callout = (h, p, href, btn) => `<div class="callout"><div><h2 class="serif">${h}</h2><p>${p}</p></div><a href="${href}" class="btn-gold">${btn}</a></div>`;
-const statCards = (arr) => `<div class="stats">${arr.map(([n, l, s]) => `<div class="card stat"><div class="n">${n}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`).join('')}</div>`;
-const srcList = (arr) => `<ol class="src">${arr.map(([t, u]) => `<li>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol>`;
+const kpis = (main, rest) => `<div class="kpis">${main ? `<div class="kpi main"><b>${main[0]}</b><span>${main[1]}</span></div>` : ''}${rest.map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const faqBlock = (faq) => sec('Questions', `<div class="card faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`);
+const sources = (arr, method = '') => `<details class="srcs"><summary>Sources and method</summary>${method ? `<p>${method}</p>` : ''}<ol class="src">${arr.map(([t, u]) => `<li>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol></details>`;
+// A table: cols = [[label, {num, hideS, nosort}]], rows = [[cell html, sortValue]]
+function table(cols, rows, { id, sort = true, collapse, note = '' } = {}) {
+  return `<table class="t"${id ? ` id="${id}"` : ''}${sort ? ' data-sort' : ''}${collapse ? ` data-collapse="${collapse}"` : ''}><thead><tr>${cols.map(([l, o = {}]) => `<th${o.hideS ? ' class="hide-s"' : ''}${o.nosort ? ' data-nosort' : ''}>${l}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${r.map((c, i) => { const [h, v] = Array.isArray(c) ? c : [c]; const o = (cols[i] && cols[i][1]) || {}; return `<td${o.hideS ? ' class="hide-s"' : ''}${v != null ? ` data-v="${v}"` : ''}>${h}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${note ? `<p class="note">${note}</p>` : ''}`;
+}
+const stateSearch = (hrefFor, placeholder) => `<div class="search" data-states='${esc(JSON.stringify(Object.keys(STATES).map((st) => [STATES[st], st, hrefFor(st)])))}'><input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off"><div class="sugg" hidden></div></div>`;
+// US tile map. meas: [{k, label, lo, hi, rev}], vals(st) -> {k: [value, short]}, card(st) -> {k, name, rows, cta}
+const GRID = { AK: [0, 0], ME: [0, 11], WI: [1, 6], VT: [1, 10], NH: [1, 11], WA: [2, 1], ID: [2, 2], MT: [2, 3], ND: [2, 4], MN: [2, 5], IL: [2, 6], MI: [2, 7], NY: [2, 9], MA: [2, 10], OR: [3, 1], NV: [3, 2], WY: [3, 3], SD: [3, 4], IA: [3, 5], IN: [3, 6], OH: [3, 7], PA: [3, 8], NJ: [3, 9], CT: [3, 10], RI: [3, 11], CA: [4, 1], UT: [4, 2], CO: [4, 3], NE: [4, 4], MO: [4, 5], KY: [4, 6], WV: [4, 7], VA: [4, 8], MD: [4, 9], DE: [4, 10], AZ: [5, 2], NM: [5, 3], KS: [5, 4], AR: [5, 5], TN: [5, 6], NC: [5, 7], SC: [5, 8], DC: [5, 9], OK: [6, 4], LA: [6, 5], MS: [6, 6], AL: [6, 7], GA: [6, 8], HI: [7, 0], TX: [7, 4], FL: [7, 9] };
+function tileMap({ meas, vals, card, href, start, note }) {
+  const tiles = Object.keys(GRID).map((st) => {
+    const v = vals(st), g = GRID[st];
+    const attrs = meas.map((m) => v[m.k] ? ` data-${m.k}="${v[m.k][0]}" data-${m.k}s="${esc(v[m.k][1])}"` : '').join('');
+    return `<a class="tile" href="${href(st)}" style="grid-row:${g[0] + 1};grid-column:${g[1] + 1};background:#F3EBD6" aria-label="${STATES[st]}"${attrs} data-card='${esc(JSON.stringify(card(st)))}'${st === start ? ' data-start' : ''}>${st}<small>${v[meas[0].k] ? esc(v[meas[0].k][1]) : ''}</small></a>`;
+  }).join('');
+  return `<div data-map data-meas='${esc(JSON.stringify(meas))}'>${meas.length > 1 ? `<div class="tabsrow">${meas.map((m, i) => `<button type="button" class="chip" data-m="${m.k}" aria-pressed="${i === 0}">${m.label}</button>`).join('')}</div>` : ''}<div class="mapwrap"><div><div class="map">${tiles}</div><div class="legend"></div>${note ? `<p class="note">${note}</p>` : ''}</div><div class="card mapcard" hidden></div></div></div>`;
+}
+// Where a rate sits among borrowers: pts = [[percentile, rate], ...]
+function rateRange(pts, where, { us, today } = {}) {
+  const have = pts.filter((p) => p[1] != null), rates = have.map((p) => p[1]);
+  const lo = Math.floor((Math.min(...rates, us || 99) - 0.4) * 4) / 4, hi = Math.ceil((Math.max(...rates, us || 0) + 0.4) * 4) / 4;
+  const x = (r) => ((r - lo) / (hi - lo) * 100).toFixed(2);
+  const p25 = have.find((p) => p[0] === 25)[1], p50 = have.find((p) => p[0] === 50)[1], p75 = have.find((p) => p[0] === 75)[1];
+  const ends = [have[0], have[have.length - 1]];
+  return `<div class="card" data-q='${JSON.stringify(have)}' data-lo="${lo}" data-hi="${hi}" data-where="${esc(where)}">
+<div class="eyebrow">Where does your rate fall?</div>
+<div class="rng"><div class="bar"></div><div class="mid" style="left:${x(p25)}%;width:${(x(p75) - x(p25)).toFixed(2)}%"></div><div class="tick" style="left:${x(p50)}%"></div><div class="lbl top" style="left:${x(p50)}%">Typical ${pct(p50)}</div>
+<div class="lbl" style="left:${x(p25)}%">${pct(p25)}</div><div class="lbl" style="left:${x(p75)}%">${pct(p75)}</div><div class="rc-you" hidden></div></div>
+<p class="note" style="margin-top:22px">Half of ${esc(where)} paid between ${pct(p25)} and ${pct(p75)} (the gold band). The line marks the typical rate: half paid less.${ends[0][0] === 10 ? ` One in ten paid ${pct(ends[0][1])} or less; one in ten paid ${pct(ends[1][1])} or more.` : ''}${us ? ` Typical across the US: ${pct(us)}.` : ''}${today ? ` ${today}` : ''}</p>
+<div class="rc"><label>Your rate <input type="number" inputmode="decimal" step="0.001" placeholder="e.g. ${pct(p75).replace('%', '')}" aria-label="Your mortgage rate"></label><div class="rc-out" data-empty="Type your rate to see how it compares.">Type your rate to see how it compares.</div></div>
+</div>`;
+}
 
 const pages = [];
 function emit(out, head, body, p) {
@@ -122,18 +204,18 @@ function emit(out, head, body, p) {
 
 // ---------- AUTO ----------
 const TIERS = [
-  { key: 'credit-score-781-850', lo: 781, hi: 850, fico: '780+' },
-  { key: 'credit-score-661-780', lo: 661, hi: 780, fico: '720–779' },
-  { key: 'credit-score-601-660', lo: 601, hi: 660, fico: '620–659' },
-  { key: 'credit-score-501-600', lo: 501, hi: 600, fico: 'Under 620' },
-  { key: 'credit-score-300-500', lo: 300, hi: 500, fico: 'Under 620' },
+  { key: 'credit-score-781-850', lo: 781, hi: 850, fico: '780+', short: 'Super prime' },
+  { key: 'credit-score-661-780', lo: 661, hi: 780, fico: '720–779', short: 'Prime' },
+  { key: 'credit-score-601-660', lo: 601, hi: 660, fico: '620–659', short: 'Near prime' },
+  { key: 'credit-score-501-600', lo: 501, hi: 600, fico: 'Under 620', short: 'Subprime' },
+  { key: 'credit-score-300-500', lo: 300, hi: 500, fico: 'Under 620', short: 'Deep subprime' },
 ];
 const TIP = {
-  0: 'You are already in the best tier. The rate you get now depends mostly on where you borrow, the loan term and the car’s age. Carmakers’ own finance arms often run promotional rates on new cars, which pulls this tier’s average down, so get a credit union quote and compare it with the dealer’s offer.',
+  0: 'You are already in the best tier. What you pay now depends on where you borrow, the term and the car’s age. Carmakers’ finance arms often run promotional rates on new cars, which pulls this tier’s average down, so get a credit union quote and compare it with the dealer’s offer.',
   1: 'Prime is a wide band. Lenders price in smaller steps inside it, so a borrower at 760 usually sees a better offer than one at 670. Paying card balances below 30% of their limits before you apply is the quickest lever.',
-  2: 'Near prime is where the jump in price is steepest. Two things move borrowers up fastest: bringing any late account current and paying revolving balances down before the lender pulls your credit.',
+  2: 'Near prime is where the jump in price is steepest. Two things move borrowers up fastest: bringing any late account current, and paying revolving balances down before the lender pulls your credit.',
   3: 'Subprime loans cost two to three times what prime borrowers pay. A larger down payment, a shorter term, a cheaper car or a co-signer with stronger credit all lower the rate or the amount at risk.',
-  4: 'At this tier, a loan of any size is expensive. Credit unions are often more flexible than dealer-arranged financing, and paying cash for a cheaper car while rebuilding credit can save thousands.',
+  4: 'At this tier any loan is expensive. Credit unions are often more flexible than dealer-arranged financing, and buying a cheaper car with cash while you rebuild credit can save thousands.',
 };
 
 function buildAuto(out, head, body) {
@@ -144,6 +226,7 @@ function buildAuto(out, head, body) {
   const today = new Date().toISOString().slice(0, 10);
   const fresh = (r) => (Date.parse(today) - Date.parse(r.checked)) / 864e5 <= 14;
   const autoRows = rates.rows.filter((r) => r.cat === 'Auto' && typeof r.value === 'number' && fresh(r));
+  const Q = A.src.split(', ').pop();
   const tiers = A.tiers.map((t, i) => ({ ...TIERS[i], name: t[0], band: t[1].replace(' to ', '–'), nw: t[2], used: t[3] }));
   tiers.forEach((t) => {
     t.newPay = pmt(t.nw, A.newTerm, A.newLoan); t.newInt = t.newPay * A.newTerm - A.newLoan;
@@ -153,34 +236,43 @@ function buildAuto(out, head, body) {
   const rankAuto = Object.keys(S).sort((a, b) => S[b].auto - S[a].auto);
   const lendersFor = (st) => autoRows.filter((r) => { const e = ELIG[r.key.split('/')[0]]; return e && (e.all || (e.states || []).includes(st)); })
     .map((r) => ({ ...r, el: ELIG[r.key.split('/')[0]] })).sort((a, b) => a.value - b.value);
-  const SRCS = [[A.src, A.url], [A.bankSrc, A.bankUrl], [R.stateSrc.debt[0], R.stateSrc.debt[1]], ['loanrates.fyi lender feed: each credit union’s own published rates, checked dates shown', '/rates']];
+  const local = (st) => [...new Set(lendersFor(st).filter((r) => !r.el.all).map((r) => r.lender))];
+  const SRCS = [[A.src, A.url], [A.bankSrc, A.bankUrl], [R.stateSrc.debt[0], R.stateSrc.debt[1]], ['loanrates.fyi lender feed: each credit union’s own published rates, with the date checked', '/rates'], ...Object.values(ELIG).filter((e) => e.url).map((e) => [`${e.name}: who can join`, e.url])];
+  const METHOD = `Average APRs by VantageScore tier come from Experian (${Q}). Payments are our calculation on the average new-car loan (${usd(A.newLoan)} over ${A.newTerm} months) and used-car loan (${usd(A.usedLoan)} over ${A.usedTerm} months). Lenders do not price car loans by state; what differs by state is which credit unions you can join and how much car debt people carry.`;
   const mod = R.published;
-  const tierTable = (hl) => `<div class="card tw"><table class="t"><tr><th>Credit tier</th><th>New car APR</th><th>Used car APR</th><th>New: payment</th><th>New: total interest</th></tr>${tiers.map((t, i) => `<tr${i === hl ? ' class="hl"' : ''}><td>${t.name}<small>${t.band}</small></td><td>${pct(t.nw, 2)}</td><td>${pct(t.used, 2)}</td><td>${usd(t.newPay)}/mo</td><td>${usd(t.newInt)}</td></tr>`).join('')}</table><p class="note">Average APRs by VantageScore tier, ${A.src.split(', ').pop()}. Payments are our calculation on the average new-car loan (${usd(A.newLoan)} over ${A.newTerm} months).<sup><a href="${A.url}" target="_blank" rel="noopener">source</a></sup></p></div>`;
-  const lenderTable = (st, ls) => ls.length ? `<div class="card tw"><table class="t"><tr><th>Credit union</th><th>Loan</th><th>APR from</th><th>Checked</th></tr>${ls.map((r) => `<tr><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.lender)}</a><small>${esc(r.el.states && !r.el.all ? (r.el.partial && r.el.partial.includes(st) ? 'Parts of ' + STATES[st] + ' only' : 'Open to ' + STATES[st]) : 'Open nationwide, with conditions')}</small></td><td>${esc(r.loan)}</td><td><b data-rk="${esc(r.lender + '|' + r.loan)}">${pct(r.value, 2)}</b></td><td data-rc="${esc(r.lender + '|' + r.loan)}">${fmtDate(r.checked)}</td></tr>`).join('')}</table><p class="note">“APR from” is each credit union’s lowest published rate, for its best credit tier. Who can join: ${[...new Set(ls.map((r) => r.el))].map((e) => `<a href="${e.url}" target="_blank" rel="noopener">${esc(e.name)}</a>: ${esc(e.who)}`).join(' ')}</p></div>` : `<div class="card"><p class="prose" style="margin:0">None of the credit unions in our lender feed takes members from ${STATES[st]} by where they live. Navy Federal and First Tech are open nationwide to people who meet their conditions (military ties, or joining a partner association).</p></div>`;
-  // After load, /api/rates (re-read from each lender's page, cached 3h) replaces the baked rate and date.
-  // Rows: [cat, lender, channel, loan, type, rate, apr, fees, basis, src, url, checked].
-  const liveScript = `(function(){try{fetch('/api/rates').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.rows)return;var q=function(a,k){return [].filter.call(document.querySelectorAll('['+a+']'),function(e){return e.getAttribute(a)===k})[0]};d.rows.forEach(function(r){if(r[0]!=='Auto'||!/^\\d+(\\.\\d+)?%$/.test(r[6]))return;var k=r[1]+'|'+r[3],a=q('data-rk',k),c=q('data-rc',k);if(a){a.textContent=r[6];a.setAttribute('data-ok','1');if(c&&r[11])c.textContent=r[11];}});if(d.rows.some(function(r){return r[0]==='Auto'}))[].forEach.call(document.querySelectorAll('[data-rk]:not([data-ok])'),function(e){var t=e.closest('tr');if(t)t.style.display='none'})}).catch(function(){})}catch(e){}})();`;
-  const calcScript = (rate, amt, n) => `(function(){var f=function(id){return document.getElementById(id)};function u(){var p=+f('ca').value||0,r=+f('cr').value||0,n=+f('cn').value||1,i=r/1200,m=i?p*i/(1-Math.pow(1+i,-n)):p/n;f('cm').textContent='$'+Math.round(m).toLocaleString('en-US');f('ci').textContent='$'+Math.round(m*n-p).toLocaleString('en-US');}['ca','cr','cn'].forEach(function(id){f(id).addEventListener('input',u)});u();})();`;
-  const calc = (rate, amt, n) => `<div class="card"><div class="calc"><label>Loan amount ($)<input id="ca" type="number" inputmode="decimal" value="${amt}"></label><label>APR (%)<input id="cr" type="number" inputmode="decimal" step="0.01" value="${rate}"></label><label>Months<input id="cn" type="number" inputmode="numeric" value="${n}"></label></div><div class="out"><div><b id="cm"></b>Monthly payment</div><div><b id="ci"></b>Total interest</div></div></div>`;
+  const tierData = (st) => tiers.map((t) => ({ nw: pct(t.nw, 2), used: pct(t.used, 2), pay: usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', name: `${t.name} · ${t.band}`, href: st ? `/auto-loans/${stSlug(st)}/${t.key}` : `/auto-loans/${stSlug('TX')}/${t.key}` }));
+  // Tier switcher: chips + three numbers; chips are links for crawlers, JS switches in place.
+  const tierSwitch = (st, sel = 1, linkText) => `<div class="card" data-tiers='${esc(JSON.stringify(tierData(st)))}'>
+<div class="eyebrow">Your credit score</div>
+<div class="chips" style="margin-top:12px">${tiers.map((t, i) => `<a class="chip" href="${st ? `/auto-loans/${stSlug(st)}/${t.key}` : `#`}" data-t="${i}" aria-pressed="${i === sel}">${t.band}<small>${t.short}</small></a>`).join('')}</div>
+<div class="tier"><div class="kpi"><b data-f="nw">${pct(tiers[sel].nw, 2)}</b><span>Average new-car APR</span></div><div class="kpi"><b data-f="used">${pct(tiers[sel].used, 2)}</b><span>Average used-car APR</span></div><div class="kpi"><b data-f="pay">${usd(tiers[sel].newPay)}<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small></b><span>On a typical ${usd(A.newLoan)} new-car loan</span></div></div>
+${linkText ? `<a class="go" data-link href="${tierData(st)[sel].href}">${linkText}</a>` : ''}
+<p class="note">Experian averages for ${Q}, by VantageScore tier.</p></div>`;
+  const cuRows = (st, ls, n = 3) => ls.length ? `<div class="card"><div class="rows" data-collapse="${n}">${ls.map((r) => `<div class="row" data-rk="${esc(r.lender + '|' + r.loan)}"><div><div class="n"><a href="${r.url}" target="_blank" rel="noopener">${esc(r.lender)}</a></div><div class="m">${esc(r.loan)} · ${r.el.all ? 'open nationwide, with conditions' : r.el.partial && r.el.partial.includes(st) ? 'parts of ' + STATES[st] : 'open to ' + STATES[st]}</div></div><div class="rr"><div class="r">${pct(r.value, 2)}</div><div class="m">from · <span class="d">${fmtDate(r.checked)}</span></div></div></div>`).join('')}</div><p class="note">Lowest published APR, for each credit union’s best credit tier, checked on the date shown.</p></div>`
+    : `<div class="card"><p class="prose" style="margin:0">None of the credit unions in our rate feed takes members from ${STATES[st]} by where they live. Navy Federal and First Tech are open nationwide to people who meet their conditions.</p></div>`;
+  const autoMap = (start) => tileMap({
+    meas: [{ k: 'debt', label: 'Car debt per person', lo: 'Less', hi: 'More' }, { k: 'cu', label: 'Lowest credit union rate', lo: 'Lower', hi: 'Higher' }],
+    vals: (st) => { const ls = lendersFor(st); return { cu: ls.length ? [ls[0].value, pct(ls[0].value, 2)] : null, debt: [S[st].auto, '$' + (S[st].auto / 1000).toFixed(1) + 'k'] }; },
+    href: (st) => '/auto-loans/' + stSlug(st), start,
+    card: (st) => { const ls = lendersFor(st); return { k: 'Car loans', name: STATES[st], cta: 'See ' + STATES[st], rows: [['Car debt per person', usd(S[st].auto)], ['Rank for car debt', ord(rankAuto.indexOf(st) + 1) + ' of 51'], ['Lowest credit union rate', ls.length ? pct(ls[0].value, 2) : '—'], ['Credit unions you can join', new Set(ls.map((r) => r.lender)).size]] }; },
+    note: `Tap a state to see it, tap again to open it. Car debt: New York Fed, per person with a credit file. Credit union rate: lowest published APR from a credit union you can join there (best credit tier).`,
+  });
 
   // Hub
   {
     const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans']];
     const faq = [
-      ['What is the average car loan rate right now?', `New-car loans averaged ${pct(tiers[1].nw, 2)} APR for prime borrowers and ${pct(tiers[0].nw, 2)} for super-prime borrowers in ${A.src.split(', ').pop()}, according to Experian. Commercial banks charged ${pct(A.bank, 2)} on 60-month new-car loans (${A.bankSrc.split(', ').pop()}, Federal Reserve).`],
+      ['What is the average car loan rate right now?', `Prime borrowers (661 to 780) averaged ${pct(tiers[1].nw, 2)} on new cars and ${pct(tiers[1].used, 2)} on used cars in ${Q}, according to Experian. Banks charged ${pct(A.bank, 2)} on 60-month new-car loans (Federal Reserve, ${A.bankSrc.split(', ').pop()}).`],
       ['How much does credit score change a car loan?', `On the average new-car loan of ${usd(A.newLoan)} over ${A.newTerm} months, a super-prime borrower pays about ${usd(tiers[0].newInt)} in interest and a deep-subprime borrower about ${usd(tiers[4].newInt)}, a gap of ${usd(tiers[4].newInt - tiers[0].newInt)}.`],
-      ['Are car loan rates different by state?', 'Lenders price mainly on credit score, loan term, the car’s age and where you borrow, not on your state. What does differ by state is which credit unions you can join, how much car debt people carry and local taxes and fees.'],
+      ['Are car loan rates different by state?', 'Lenders price mainly on credit score, loan term, the car’s age and where you borrow, not on your state. What differs by state is which credit unions you can join and how much car debt people carry.'],
     ];
-    const p = { path: '/auto-loans', crumbs, mod, cta: '/check/auto-loan', og: 'rates',
-      title: 'Car loan rates by state and credit score (' + R.edition + ') | loanrates.fyi',
-      desc: `Average car loan APRs by credit score (${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)} for new cars), what they cost on a typical loan, and credit unions you can join in each state.`,
-      main: `<div class="hero"><div class="eyebrow">${R.edition} · Car loans</div><h1>Car loan rates by state and credit score</h1><p class="dek">Your credit score sets most of your car loan rate. Here is what each credit tier pays on average, what that costs on a typical loan, and which credit unions lend in your state.</p>
-${statCards([[pct(tiers[0].nw, 2), 'Average new-car APR, credit 781 to 850', 'Experian'], [pct(tiers[2].nw, 2), 'Average new-car APR, credit 601 to 660', 'Experian'], [pct(A.bank, 2), 'Bank average, 60-month new car', 'Federal Reserve G.19'], [usd(tiers[4].newInt - tiers[0].newInt), 'Extra interest at the lowest tier vs the highest, average new-car loan', 'Our calculation']])}</div>
-${sec('What each credit tier pays', tierTable(-1))}
-${sec('Pick your state', `<div class="card grid3">${Object.keys(STATES).map((st) => `<a href="/auto-loans/${stSlug(st)}">${STATES[st]}<span>${usd(S[st].auto)} car debt/person</span></a>`).join('')}</div>`, 'Each state page shows the credit unions you can join there, local car-debt figures and a page for every credit tier.')}
-${callout('Is your car loan rate a good one?', 'Add your loan and see how it compares with borrowers like you. Free, about a minute.', '/check/auto-loan', 'Check my car loan')}
-${sec('Questions', faqHtml(faq))}
-${sec('Sources', srcList(SRCS))}`,
+    const p = { path: '/auto-loans', crumbs, mod, cta: '/check/auto-loan',
+      title: `Car loan rates by state and credit score (${R.edition}) | loanrates.fyi`,
+      desc: `Average car loan APRs by credit score, from ${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)} for new cars, what they cost on a typical loan, and the credit unions you can join in each state.`,
+      main: hero(`${R.edition} · Car loans`, 'Car loan rates by credit score and state', 'Your credit score sets most of your rate. Pick yours, then find the credit unions you can join where you live.', `<div style="margin-top:28px">${tierSwitch(null, 1)}</div>`)
+        + sec('Find your state', stateSearch((st) => '/auto-loans/' + stSlug(st), 'Search your state') + autoMap('TX'))
+        + callout('Is your car loan rate a good one?', 'Add your loan and see how it compares with borrowers like you. Free, about a minute.', '/check/auto-loan', 'Check my car loan')
+        + faqBlock(faq) + sources(SRCS, METHOD),
     };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
     emit(out, head, body, p);
@@ -188,31 +280,27 @@ ${sec('Sources', srcList(SRCS))}`,
 
   for (const st of Object.keys(STATES)) {
     const name = STATES[st], ss = stSlug(st), cta = `/check/auto-loan?st=${st}`;
-    const ls = lendersFor(st), rank = rankAuto.indexOf(st) + 1, debt = S[st].auto;
-    const best = ls[0];
-    const stateDebt = `<div class="card"><p class="prose" style="margin:0">People in ${name} with a credit file carry <b>${usd(debt)}</b> of car-loan debt on average, ${ord(rank)} highest of the 50 states and DC (highest: ${STATES[rankAuto[0]]}, ${usd(S[rankAuto[0]].auto)}; lowest: ${STATES[rankAuto[50]]}, ${usd(S[rankAuto[50]].auto)}).<sup><a href="${R.stateSrc.debt[1]}" target="_blank" rel="noopener">NY Fed</a></sup></p></div>`;
+    const ls = lendersFor(st), rank = rankAuto.indexOf(st) + 1, debt = S[st].auto, best = ls[0];
+    const debtCard = `<div class="card"><div class="row" style="padding-top:0"><div><div class="n">Car debt per person</div><div class="m">${ord(rank)} highest of 51 · New York Fed</div></div><div class="r">${usd(debt)}</div></div>
+<div class="rng" style="height:44px;margin-top:10px"><div class="bar"></div>${(() => { const mn = S[rankAuto[50]].auto, mx = S[rankAuto[0]].auto, x = (v) => ((v - mn) / (mx - mn) * 100).toFixed(1); return `<div class="tick" style="left:${x(debt)}%;background:#C8AB64;width:4px;margin-left:-2px"></div><div class="lbl" style="left:0;transform:none">${usd(mn)} ${STATES[rankAuto[50]]}</div><div class="lbl" style="left:auto;right:0;transform:none">${STATES[rankAuto[0]]} ${usd(mx)}</div>`; })()}</div></div>`;
     // State hub
     {
       const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans'], [name, '/auto-loans/' + ss]];
       const faq = [
-        [`What is a good car loan rate in ${name}?`, `A good rate is one at or below the average for your credit tier. In ${A.src.split(', ').pop()}, prime borrowers (661 to 780) averaged ${pct(tiers[1].nw, 2)} on new cars and ${pct(tiers[1].used, 2)} on used cars; super-prime borrowers averaged ${pct(tiers[0].nw, 2)}.${best ? ` The lowest published rate we track from a credit union open to ${name} residents is ${pct(best.value, 2)} (${best.lender}, ${best.loan.toLowerCase()}).` : ''}`],
-        [`How much car debt do people in ${name} have?`, `${usd(debt)} per person with a credit file, ${ord(rank)} highest of 51 (New York Fed, ${R.stateSrc.debt[0].match(/Q\d \d{4}/)[0]}).`],
-        [`Which credit unions offer car loans in ${name}?`, ls.length ? `In our lender feed: ${[...new Set(ls.map((r) => r.lender))].join(', ')}. Each has its own membership rules, listed on this page.` : `None of the credit unions in our feed takes members by living in ${name}; Navy Federal and First Tech are open nationwide to people who meet their conditions.`],
+        [`What is a good car loan rate in ${name}?`, `One at or below the average for your credit tier. In ${Q}, prime borrowers (661 to 780) averaged ${pct(tiers[1].nw, 2)} on new cars and super-prime borrowers ${pct(tiers[0].nw, 2)}.${best ? ` The lowest published rate we track from a credit union open to ${name} residents is ${pct(best.value, 2)} (${best.lender}).` : ''}`],
+        [`How much car debt do people in ${name} have?`, `${usd(debt)} per person with a credit file, ${ord(rank)} highest of 51 (New York Fed).`],
+        [`Which credit unions offer car loans in ${name}?`, ls.length ? `In our rate feed: ${[...new Set(ls.map((r) => r.lender))].join(', ')}. Membership rules are on each credit union’s site.` : `None of the credit unions in our feed takes members by living in ${name}; Navy Federal and First Tech are open nationwide to people who meet their conditions.`],
       ];
-      const p = { path: '/auto-loans/' + ss, crumbs, mod, cta, og: 'rates',
+      const p = { path: '/auto-loans/' + ss, crumbs, mod, cta,
         title: `Car loan rates in ${name} by credit score (${R.edition}) | loanrates.fyi`,
-        desc: `${name} car loan rates by credit score: average APRs from ${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)}, payments on a typical loan, credit unions open to ${name} residents and local car-debt data.`,
-        main: `<div class="hero"><div class="eyebrow">${R.edition} · ${name}</div><h1>Car loan rates in ${name}</h1><p class="dek">What ${name} drivers pay depends mostly on credit score and where they borrow. Pick your credit tier for a full breakdown.</p>
-${statCards([[pct(tiers[1].nw, 2), 'Average new-car APR, prime credit (661 to 780)', 'Experian'], [pct(tiers[1].used, 2), 'Average used-car APR, prime credit', 'Experian'], [best ? pct(best.value, 2) : pct(A.bank, 2), best ? `Lowest credit union rate open to ${name}` : 'Bank average, 60-month new car', best ? best.lender : 'Federal Reserve G.19'], [usd(debt), `Car debt per person in ${name}`, `${ord(rank)} highest of 51`]])}</div>
-${sec('Your credit score', `<div class="links">${tiers.map((t) => `<a href="/auto-loans/${ss}/${t.key}">${t.band} · ${t.name}</a>`).join('')}</div>`)}
-${sec('What each credit tier pays', tierTable(-1))}
-${sec(`Credit unions open to ${name} residents`, lenderTable(st, ls), 'Credit unions often price car loans well below the bank average. These are the ones in our lender feed that take members from ' + name + '.')}
-${sec(`Car debt in ${name}`, stateDebt)}
-${callout(`Paying too much on your car in ${name}?`, 'Add your loan and see how your rate compares. Free, about a minute.', cta, 'Check my car loan')}
-${sec('Questions', faqHtml(faq))}
-${sec('Other states', `<div class="links">${Object.keys(STATES).filter((x) => x !== st).map((x) => `<a href="/auto-loans/${stSlug(x)}">${STATES[x]}</a>`).join('')}</div>`)}
-${sec('Sources', srcList(SRCS))}`,
-        script: liveScript };
+        desc: `${name} car loan rates by credit score, from ${pct(tiers[0].nw, 2)} to ${pct(tiers[4].nw, 2)} for new cars, credit unions open to ${name} residents${best ? ` from ${pct(best.value, 2)}` : ''}, and local car-debt data.`,
+        main: hero(`${R.edition} · ${name}`, `Car loan rates in ${name}`, `Pick your credit score to see what borrowers like you pay, then compare the credit unions you can join in ${name}.`, `<div style="margin-top:28px">${tierSwitch(st, 1, 'Full breakdown for this score')}</div>`)
+          + sec(`Credit unions you can join`, cuRows(st, ls), best ? `Best published rate open to ${name} residents: <b>${pct(best.value, 2)}</b>. Banks averaged ${pct(A.bank, 2)} on 60-month new-car loans.` : '')
+          + sec(`Car debt in ${name}`, debtCard)
+          + callout(`Paying too much on your car?`, `See how your rate compares with ${name} borrowers. Free, about a minute.`, cta, 'Check my car loan')
+          + faqBlock(faq)
+          + sec('Another state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search a state'))
+          + sources(SRCS, METHOD) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
@@ -221,34 +309,32 @@ ${sec('Sources', srcList(SRCS))}`,
       const up = i > 0 ? tiers[i - 1] : null;
       const cta2 = `/check/auto-loan?st=${st}&fico=${encodeURIComponent(t.fico)}`;
       const crumbs = [['Home', '/'], ['Car loan rates', '/auto-loans'], [name, '/auto-loans/' + ss], [`Credit ${t.band}`, `/auto-loans/${ss}/${t.key}`]];
-      const vsBest = best ? `${best.lender} publishes rates from ${pct(best.value, 2)} for its best tier; ` : '';
       const faq = [
-        [`What car loan rate can I get in ${name} with a ${t.lo === 300 ? '500' : t.lo + 19} credit score?`, `Borrowers in the ${t.name.toLowerCase()} tier (${t.band}) averaged ${pct(t.nw, 2)} APR on new cars and ${pct(t.used, 2)} on used cars nationally in ${A.src.split(', ').pop()} (Experian). Lenders do not set different rates by state; your exact offer depends on the lender, term and car.`],
+        [`What car loan rate can I get in ${name} with a ${t.lo === 300 ? '500' : t.lo + 19} credit score?`, `Borrowers in the ${t.name.toLowerCase()} tier (${t.band}) averaged ${pct(t.nw, 2)} APR on new cars and ${pct(t.used, 2)} on used cars in ${Q} (Experian). Lenders do not set different rates by state; your offer depends on the lender, term and car.`],
         [`What would my payment be on a new car?`, `At ${pct(t.nw, 2)} on the average new-car loan (${usd(A.newLoan)}, ${A.newTerm} months), about ${usd(t.newPay)} a month and ${usd(t.newInt)} in total interest. On the average used-car loan (${usd(A.usedLoan)}, ${A.usedTerm} months) at ${pct(t.used, 2)}: ${usd(t.usedPay)} a month.`],
-        up ? [`How much would a better credit score save?`, `Moving up to the ${up.name.toLowerCase()} tier (${up.band}) cuts the average new-car APR from ${pct(t.nw, 2)} to ${pct(up.nw, 2)}: ${usd(t.newPay - up.newPay)} a month, or ${usd(t.newInt - up.newInt)} over the loan.`]
-          : [`Can I get lower than the average with top credit?`, `Yes. ${vsBest}manufacturer promotions can go lower still on new cars. The average for your tier was ${pct(t.nw, 2)}.`],
+        up ? [`How much would a better credit score save?`, `Moving up to ${up.name.toLowerCase()} (${up.band}) cuts the average new-car APR from ${pct(t.nw, 2)} to ${pct(up.nw, 2)}: ${usd(t.newPay - up.newPay)} a month, or ${usd(t.newInt - up.newInt)} over the loan.`]
+          : [`Can I get lower than the average with top credit?`, `Yes.${ls[0] ? ` ${ls[0].lender} publishes rates from ${pct(ls[0].value, 2)} for its best tier, and` : ''} carmakers’ promotions can go lower still on new cars. The average for your tier was ${pct(t.nw, 2)}.`],
       ];
-      const p = { path: `/auto-loans/${ss}/${t.key}`, crumbs, mod, cta: cta2, og: 'rates',
+      const maxN = tiers[4].nw;
+      const ladder = `<div class="card"><div class="bars">${tiers.map((x, j) => `<div class="bar"><span${j === i ? ' style="font-weight:600"' : ''}>${x.band}</span><div class="t"><i${j === i ? ' class="g"' : ''} style="width:${(x.nw / maxN * 100).toFixed(1)}%"></i></div><b${j === i ? '' : ' style="font-weight:400;color:#5C6879"'}>${pct(x.nw, 2)}</b></div>`).join('')}</div><p class="note">${up ? `One tier up saves <b>${usd(t.newInt - up.newInt)}</b> on the typical new-car loan (${usd(t.newPay - up.newPay)} a month).` : `The best-priced tier: ${usd(tiers[1].newInt - t.newInt)} less interest than prime on the typical new-car loan.`} Average new-car APR by credit score, Experian ${Q}.</p></div>`;
+      const check = `<div class="card ac" data-avg="${t.nw}" data-n="${A.newTerm}" style="display:block"><div class="eyebrow" style="margin-bottom:14px">Compare your loan with the ${t.band} average (${pct(t.nw, 2)})</div><div class="ac"><label>Your APR (%)<input name="apr" type="number" inputmode="decimal" step="0.01" value="${(t.nw + (i < 2 ? 1.5 : 2.5)).toFixed(2)}"></label><label>Loan amount ($)<input name="amt" type="number" inputmode="decimal" value="${A.newLoan}"></label><label>Months<input name="n" type="number" inputmode="numeric" value="${A.newTerm}"></label></div><div class="ac-out"></div></div>`;
+      const p = { path: `/auto-loans/${ss}/${t.key}`, crumbs, mod, cta: cta2,
         title: `${name} car loan rates for a ${t.band} credit score (${R.edition}) | loanrates.fyi`,
-        desc: `With a ${t.band} credit score (${t.name.toLowerCase()}), car loans average ${pct(t.nw, 2)} APR new and ${pct(t.used, 2)} used. Payment on a typical loan, what moving up a tier saves, and credit unions open to ${name} residents.`,
-        main: `<div class="hero"><div class="eyebrow">${R.edition} · ${name} · ${t.name}</div><h1>Car loan rates in ${name} with a ${t.band} credit score</h1><p class="dek">Borrowers in the ${t.name.toLowerCase()} tier paid an average ${pct(t.nw, 2)} on new cars and ${pct(t.used, 2)} on used cars in ${A.src.split(', ').pop()}. Here is what that costs, and how ${name} borrowers can pay less.</p>
-${statCards([[pct(t.nw, 2), 'Average new-car APR', 'Experian, ' + A.src.split(', ').pop()], [pct(t.used, 2), 'Average used-car APR', 'Experian'], [usd(t.newPay) + '/mo', `Payment on ${usd(A.newLoan)} over ${A.newTerm} months`, 'Our calculation'], [usd(t.newInt), 'Total interest on that loan', 'Our calculation']])}</div>
-${sec('How this tier compares', tierTable(i), up ? `One tier up, the same new-car loan costs ${usd(t.newInt - up.newInt)} less in interest (${usd(t.newPay - up.newPay)} a month). On a used car, ${usd(t.usedInt - up.usedInt)} less.` : `You are in the best-priced tier: ${usd(tiers[1].newInt - t.newInt)} less interest than prime borrowers on the same new-car loan.`)}
-${sec('What moves your rate', `<div class="card"><p class="prose" style="margin:0">${TIP[i]}</p></div>`)}
-${sec('Work out your payment', calc(t.nw, A.newLoan, A.newTerm), 'Starts at this tier’s average new-car APR. Change any number.')}
-${sec(`Credit unions open to ${name} residents`, lenderTable(st, ls), `${i === 0 ? 'Published “from” rates are for each credit union’s best credit tier, which is the tier you would most likely qualify for.' : `Published “from” rates are for each credit union’s best tier; at ${t.band} expect to pay more than that.`} For comparison, banks averaged ${pct(A.bank, 2)} on 60-month new-car loans (${A.bankSrc.split(', ').pop()}).`)}
-${sec(`Car debt in ${name}`, stateDebt)}
-${callout('Is your rate right for your score?', `Add your loan and see how it compares with ${name} borrowers in your credit range. Free, about a minute.`, cta2, 'Check my car loan')}
-${sec('Questions', faqHtml(faq))}
-${sec('More for ' + name, `<div class="links">${tiers.map((x) => `<a href="/auto-loans/${ss}/${x.key}"${x === t ? ' class="on"' : ''}>${x.band}</a>`).join('')}<a href="/auto-loans/${ss}">All of ${name}</a><a href="/mortgage-rates/${ss}">${name} mortgage rates</a><a href="/calculators">Calculators</a></div>`)}
-${sec('Sources', srcList(SRCS))}`,
-        script: liveScript + calcScript() };
+        desc: `With a ${t.band} credit score (${t.name.toLowerCase()}), car loans average ${pct(t.nw, 2)} APR new and ${pct(t.used, 2)} used. Compare your own rate, see what moving up a tier saves, and find credit unions open to ${name} residents.`,
+        main: hero(`${R.edition} · ${name} · ${t.name}`, `Car loan rates in ${name} with a ${t.band} credit score`, `Borrowers with your score paid an average <b>${pct(t.nw, 2)}</b> on new cars and <b>${pct(t.used, 2)}</b> on used cars in ${Q}.`,
+          kpis(null, [[pct(t.nw, 2), 'Average new-car APR'], [pct(t.used, 2), 'Average used-car APR'], [usd(t.newPay) + '<small style="font-size:15px;font-weight:500;color:#8A847A">/mo</small>', `Typical new-car payment (${usd(A.newLoan)}, ${A.newTerm} months)`]]))
+          + sec('Is your rate a good one?', check)
+          + sec('How your score compares', ladder, TIP[i])
+          + sec(`Credit unions you can join in ${name}`, cuRows(st, ls), i === 0 ? 'Published “from” rates are for each credit union’s best tier, which is the tier you would most likely get.' : `Published “from” rates are for each credit union’s best tier; at ${t.band} expect to pay more.`)
+          + callout('Is your rate right for your score?', `See how it compares with ${name} borrowers in your range. Free, about a minute.`, cta2, 'Check my car loan')
+          + faqBlock(faq)
+          + sec('Other scores', `<div class="chips wrap">${tiers.map((x) => `<a class="chip" href="/auto-loans/${ss}/${x.key}"${x === t ? ' aria-pressed="true"' : ''}>${x.band}</a>`).join('')}<a class="chip" href="/auto-loans/${ss}">All of ${name}</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgages</a></div>`)
+          + sources(SRCS, METHOD) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     });
   }
 }
-
 // ---------- MORTGAGE (HMDA) ----------
 const LTV = { a: '40% or more', b: '20% to 39%', c: '10% to 19%', d: 'Under 10%' };
 const BRANDS = { 'LOANDEPOT.COM': 'loanDepot.com', 'PRIMELENDING': 'PrimeLending', 'CROSSCOUNTRY': 'CrossCountry', 'PENNYMAC': 'PennyMac', 'NEWREZ': 'Newrez', 'JPMORGAN': 'JPMorgan', 'USAA': 'USAA', 'HOMESIDE': 'HomeSide', 'GUARANTEED': 'Guaranteed', 'NEXA': 'NEXA', 'UWM': 'UWM', 'BANCORPSOUTH': 'BancorpSouth', 'HOMESTREET': 'HomeStreet', 'MCLEAN': 'McLean' };
@@ -298,56 +384,74 @@ function countyName(raw) {
   return simpleTitle(raw).replace(/\bDe Kalb\b/, 'DeKalb').replace(/\bSt /g, 'St. ').replace(/\bSte /g, 'Ste. ');
 }
 
+// Plain words, used everywhere a number needs a label:
+//   "typical rate" = median rate (half of buyers paid less), "most buyers paid" = middle half (25th to 75th percentile)
 function buildMortgage(out, head, body) {
   const H = loadHmda();
   if (!H) { console.log('mortgage pages: no HMDA data, skipped'); return; }
   const R = JSON.parse(fs.readFileSync(path.join(root, 'source/report/data.json'), 'utf8'));
-  const P = R.pmms, Y = H.year, mod = H.built;
-  const HSRC = [`HMDA ${Y} public loan-level data (FFIEC/CFPB), home-purchase loans originated in ${Y}, snapshot ${H.snapshot}`, 'https://ffiec.cfpb.gov/data-browser/'];
+  const P = R.pmms, Y = H.year, mod = H.built, N = H.national;
+  const HSRC = [`HMDA ${Y} public loan-level data (FFIEC/CFPB), home-purchase loans closed in ${Y}, ${H.snapshot}`, 'https://ffiec.cfpb.gov/data-browser/'];
   const SRCS = [HSRC, [P.src, P.url]];
   const NAMES = H.names, CN = H.counties;
-  const MIN_C = 100, MIN_L = 50;
+  const MIN_C = 100, MIN_L = 50, MIN_LP = 100;
   const SUFFIX = /,?\s+(LLC\.?|L\.L\.C\.|Inc\.?|N\.A\.|NA|FSB|F\.S\.B\.|L\.P\.|LP|Ltd\.?|Corporation|Corp\.?|Company|Co\.?|National Association|A FSB|DBA .*)$/i;
   const fullName = (lei) => titleCase(NAMES[lei] || lei);
   const lname = (lei) => { let n = fullName(lei); for (let i = 0; i < 3; i++) { const m = n.replace(SUFFIX, ''); if (m === n || m.length < 3) break; n = m; } return n.replace(/,$/, ''); };
-  const MIN_LP = 100; // lender-in-state pages need at least this many loans
   const LSLUG = {};
   { const used = {}; for (const lei of Object.keys(NAMES)) { let s = slug(lname(lei)); if (used[s]) s += '-' + lei.slice(0, 4).toLowerCase(); used[s] = 1; LSLUG[lei] = s; } }
-  const what = `Rates below are what borrowers actually paid on 30-year fixed conventional loans for a home they live in, closed in ${Y}, as lenders reported them under the Home Mortgage Disclosure Act.`;
-  const range = (r) => `${(+r[1].toFixed(3))}–${pct(r[3])}`;
-  const typeMix = (s) => { const t = s.types, n = t[1] + t[2] + t[3] + t[4]; return n ? [['Conventional', t[1]], ['FHA', t[2]], ['VA', t[3]], ['USDA', t[4]]].map(([k, v]) => [k, v, v / n]) : []; };
-  const bars = (rows, max, fmt, hl) => `<div class="bars">${rows.map((r, i) => `<div class="bar"><span>${esc(r[0])}</span><div class="t"><i${hl && hl(r, i) ? ' class="g"' : ''} style="width:${Math.max(2, r[1] / max * 100).toFixed(1)}%"></i></div><b>${fmt(r)}</b></div>`).join('')}</div>`;
-  const ltvCard = (s) => { const k = Object.keys(LTV).filter((x) => s.byLtv && s.byLtv[x]); if (k.length < 2) return ''; const mx = Math.max(...k.map((x) => s.byLtv[x][0])); return `<div class="card"><div class="eyebrow">Median rate by down payment</div><div style="margin-top:18px">${bars(k.map((x) => [LTV[x], s.byLtv[x][0], s.byLtv[x][1]]), mx, (r) => pct(r[1]))}</div><p class="note">Down payment = 100% minus loan-to-value.${s.byLtv[k[0]][1] ? ' Loans counted: ' + k.map((x) => num(s.byLtv[x][1])).join(', ') + '.' : ''} Groups with fewer than 20 loans left out.</p></div>`; };
-  const typeCard = (s) => { const m = typeMix(s); if (!m.length) return ''; return `<div class="card"><div class="eyebrow">Loan types used to buy</div><div style="margin-top:18px">${bars(m.map(([k, v, sh]) => [k, sh, v]), 1, (r) => Math.round(r[1] * 100) + '%')}</div><p class="note">${s.fha ? `FHA median rate ${pct(s.fha)}. ` : ''}${s.va ? `VA median rate ${pct(s.va)}. ` : ''}All home-purchase loans counted: ${num(s.all)}.</p></div>`; };
-  const statsFor = (s, where) => statCards([[pct(s.rate[2]), `Median rate paid in ${where}, 30-year fixed, ${Y}`, `${num(s.n)} loans`], [range(s.rate), 'Middle half of borrowers paid', 'Shopping matters'], [usdK(s.pv), 'Median home price', `Median loan ${usdK(s.amt)}`], [s.cost != null ? usd(s.cost) : '—', 'Median closing costs', 'Lender-reported total loan costs']]);
-  const lenderTable = (rows, st) => `<div class="card tw"><table class="t"><tr><th>Lender</th><th>Loans</th><th>Median rate</th><th>Middle half</th><th>Closing costs</th></tr>${rows.map(([lei, s]) => `<tr><td>${st && s.n >= MIN_LP ? `<a href="/mortgage-lenders/${LSLUG[lei]}/${stSlug(st)}">${esc(lname(lei))}</a>` : esc(lname(lei))}${BUILDER.test(NAMES[lei] || '') ? '<small>Builder-owned</small>' : ''}</td><td>${num(s.n)}</td><td><b>${pct(s.rate[2])}</b></td><td>${range(s.rate)}</td><td>${s.cost != null ? usd(s.cost) : '—'}</td></tr>`).join('')}</table><p class="note">30-year fixed conventional purchase loans closed in ${Y}, owner-occupied single-family homes. Medians of what each lender's borrowers paid; borrowers' credit and down payments differ between lenders.${rows.some(([l]) => BUILDER.test(NAMES[l] || '')) ? ' “Builder-owned” marks lenders owned by home builders, which often pay to buy the rate down on new homes they sell, so their rates mostly reflect new-home deals.' : ''}</p></div>`;
-  const today = `<div class="card"><p class="prose" style="margin:0">These are ${Y} closings. For today’s market, Freddie Mac’s average 30-year fixed rate is <b>${pct(P.m30, 2)}</b> (${P.src.replace('Freddie Mac PMMS, ', '')}).<sup><a href="${P.url}" target="_blank" rel="noopener">Freddie Mac</a></sup> The spread between borrowers in the same place is the useful part: it is roughly what shopping well, and a stronger application, are worth.</p></div>`;
-  const N = H.national;
-
+  const isB = (lei) => BUILDER.test(NAMES[lei] || '');
+  const METHOD = `Every mortgage figure is from real loans: lenders report each home loan they make under the Home Mortgage Disclosure Act, and regulators publish them with personal details removed. We use 30-year fixed-rate conventional loans for a home the buyer lives in, closed in ${Y}. “Typical rate” is the median: half of buyers paid less. “Most buyers paid” is the middle half of buyers (25th to 75th percentile). Lenders and counties with fewer than ${MIN_C} of these loans are left out. Lenders owned by home builders are marked, because builders often pay to buy rates down on new homes they sell.`;
+  const range = (r) => `${pct(r[1])} to ${pct(r[3])}`;
+  const pts = (r) => [[10, r[0]], [25, r[1]], [50, r[2]], [75, r[3]], [90, r[4]]];
+  const todayNote = `For today’s market, Freddie Mac’s national average is ${pct(P.m30, 2)} (${P.src.replace('Freddie Mac PMMS, ', '')}).`;
   const stKeys = Object.keys(STATES).filter((st) => H.states[st] && H.states[st].state.rate);
-  // Lender index across states
   const LEND = {};
   for (const st of stKeys) for (const [lei, s] of Object.entries(H.states[st].lenders)) if (s.rate && s.n >= MIN_LP) (LEND[lei] = LEND[lei] || []).push([st, s]);
+
+  // Lender table: plain columns, short on phones, sortable, first rows only.
+  const lenderTable = (rows, st, { id, collapse = 6 } = {}) => `<div class="card tw">${table(
+    [['Lender'], ['Typical rate'], ['Most buyers paid', { hideS: 1 }], ['Closing costs', { hideS: 1 }]],
+    rows.map(([lei, s]) => [[`${st && s.n >= MIN_LP ? `<a href="/mortgage-lenders/${LSLUG[lei]}/${stSlug(st)}">${esc(lname(lei))}</a>` : esc(lname(lei))}<small>${num(s.n)} home loans${isB(lei) ? ' · builder-owned' : ''}</small>`], [`<b>${pct(s.rate[2])}</b>`, s.rate[2]], [range(s.rate), s.rate[1]], [s.cost != null ? usd(s.cost) : '—', s.cost]]),
+    { id, collapse, note: `Typical rate: half of each lender’s buyers paid less. 30-year fixed home loans closed in ${Y}.${rows.some(([l]) => isB(l)) ? ' Builder-owned lenders often pay to buy rates down on new homes, so their rates mostly reflect new-home deals.' : ''}` })}</div>`;
+  // Down payment / loan types / typical buyer behind tabs.
+  const moreTabs = (s, where, cmp) => {
+    const k = Object.keys(LTV).filter((x) => s.byLtv && s.byLtv[x]);
+    const t = s.types, tn = t[1] + t[2] + t[3] + t[4];
+    const panes = [];
+    if (k.length >= 2) { const vs = k.map((x) => s.byLtv[x][0]), mx = Math.max(...vs), mn = Math.min(...vs) - 0.25; panes.push(['Down payment', `<div class="bars">${k.map((x) => `<div class="bar"><span>${LTV[x]} down</span><div class="t"><i style="width:${(20 + 80 * (s.byLtv[x][0] - mn) / (mx - mn || 1)).toFixed(1)}%"></i></div><b>${pct(s.byLtv[x][0])}</b></div>`).join('')}</div><p class="note">Typical rate by how much buyers put down. Bigger down payments usually get better rates.</p>`]); }
+    if (tn) panes.push(['Loan types', `<div class="bars">${[['Conventional', t[1]], ['FHA', t[2]], ['VA', t[3]], ['USDA', t[4]]].map(([n, v]) => `<div class="bar"><span>${n}</span><div class="t"><i style="width:${(v / tn * 100).toFixed(1)}%"></i></div><b>${Math.round(v / tn * 100)}%</b></div>`).join('')}</div><p class="note">How ${esc(where)} buyers financed their homes.${s.fha ? ` Typical FHA rate ${pct(s.fha)}.` : ''}${s.va ? ` Typical VA rate ${pct(s.va)}.` : ''}</p>`]);
+    const kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+    panes.push(['Typical buyer', (s.inc ? kv('Household income', usd(s.inc * 1000)) : '') + kv('Home price', usd(s.pv)) + kv('Loan amount', usd(s.amt)) + (s.ltv ? kv('Down payment', pct(100 - s.ltv, 0)) : '') + (s.cost != null ? kv('Closing costs', usd(s.cost)) : '') + (cmp || '') + `<p class="note">Middle values (medians) for 30-year fixed conventional loans.</p>`]);
+    return `<div data-tabs><div class="tabsrow">${panes.map(([n], i) => `<button type="button" class="chip" data-tab aria-pressed="${i === 0}">${n}</button>`).join('')}</div><div class="card">${panes.map(([, h], i) => `<div data-pane${i ? ' hidden' : ''}>${h}</div>`).join('')}</div></div>`;
+  };
 
   // Hub
   {
     const crumbs = [['Home', '/'], ['Mortgage rates', '/mortgage-rates']];
     const rows = stKeys.map((st) => [st, H.states[st].state]).sort((a, b) => a[1].rate[2] - b[1].rate[2]);
     const faq = [
-      [`What mortgage rate did buyers actually get in ${Y}?`, `The median 30-year fixed conventional purchase rate in the HMDA ${Y} data was ${pct(N.rate[2])}; the middle half of borrowers paid between ${range(N.rate)} (${num(N.n)} loans).`],
-      ['Which state had the lowest mortgage rates?', `By median rate on ${Y} purchases: ${rows.slice(0, 3).map(([st, s]) => `${STATES[st]} (${pct(s.rate[2])})`).join(', ')}. Highest: ${rows.slice(-3).reverse().map(([st, s]) => `${STATES[st]} (${pct(s.rate[2])})`).join(', ')}.`],
-      ['What is HMDA data?', 'The Home Mortgage Disclosure Act requires most US mortgage lenders to report every application, including the rate on each loan they make. Regulators publish it each year with personal details removed, so it shows what borrowers really paid rather than advertised rates.'],
+      [`What mortgage rate did buyers actually get in ${Y}?`, `Half of US buyers with a 30-year fixed conventional loan paid ${pct(N.rate[2])} or less in ${Y}; most paid between ${range(N.rate)} (${num(N.n)} home loans, HMDA).`],
+      ['Which state had the lowest mortgage rates?', `By typical rate on ${Y} home purchases: ${rows.slice(0, 3).map(([st, s]) => `${STATES[st]} (${pct(s.rate[2])})`).join(', ')}. Highest: ${rows.slice(-3).reverse().map(([st, s]) => `${STATES[st]} (${pct(s.rate[2])})`).join(', ')}.`],
+      ['Where do these numbers come from?', 'Lenders must report every home loan they make under the Home Mortgage Disclosure Act (HMDA), including its rate. Regulators publish the loans each year with personal details removed, so they show what people really paid, not advertised rates.'],
     ];
-    const p = { path: '/mortgage-rates', crumbs, mod, cta: '/check/mortgage', og: 'rates',
+    const map = tileMap({
+      meas: [{ k: 'r', label: 'Typical rate', lo: 'Lower', hi: 'Higher' }, { k: 'p', label: 'Home price', lo: 'Lower', hi: 'Higher' }, { k: 'c', label: 'Closing costs', lo: 'Lower', hi: 'Higher' }],
+      vals: (st) => { const s = H.states[st].state; return { r: [s.rate[2], pct(s.rate[2], 2)], p: [s.pv, '$' + Math.round(s.pv / 1000) + 'k'], c: s.cost != null ? [s.cost, '$' + (s.cost / 1000).toFixed(1) + 'k'] : null }; },
+      href: (st) => '/mortgage-rates/' + stSlug(st), start: 'TX',
+      card: (st) => { const s = H.states[st].state; return { k: `${Y} home buyers`, name: STATES[st], cta: 'See ' + STATES[st], rows: [['Typical rate', pct(s.rate[2])], ['Most buyers paid', range(s.rate)], ['Typical home price', usd(s.pv)], ['Typical closing costs', s.cost != null ? usd(s.cost) : '—']] }; },
+      note: `Tap a state. Typical = half of ${Y} buyers paid less.`,
+    });
+    const p = { path: '/mortgage-rates', crumbs, mod, cta: '/check/mortgage',
       title: `Mortgage rates by state: what buyers actually paid in ${Y} | loanrates.fyi`,
-      desc: `Real mortgage rates from ${num(N.n)} home-purchase loans in public HMDA data: the median rate, spread, closing costs and lenders in every state and county.`,
-      main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · Mortgages</div><h1>Mortgage rates by state: what buyers actually paid</h1><p class="dek">Advertised rates are a starting point. These are the rates on real loans, reported by lenders to regulators: ${num(N.n)} 30-year fixed home-purchase loans closed in ${Y}.</p>
-${statCards([[pct(N.rate[2]), `US median rate, 30-year fixed, ${Y}`, `${num(N.n)} loans`], [range(N.rate), 'Middle half of US borrowers', ''], [pct(P.m30, 2), 'Freddie Mac average today', P.src.replace('Freddie Mac PMMS, ', '')], [usdK(N.pv), 'US median home price, these loans', '']])}</div>
-${sec('Every state', `<div class="card tw"><table class="t"><tr><th>State</th><th>Loans</th><th>Median rate</th><th>Middle half</th><th>Median price</th></tr>${rows.map(([st, s]) => `<tr><td><a href="/mortgage-rates/${stSlug(st)}">${STATES[st]}</a></td><td>${num(s.n)}</td><td><b>${pct(s.rate[2])}</b></td><td>${range(s.rate)}</td><td>${usdK(s.pv)}</td></tr>`).join('')}</table><p class="note">${what}</p></div>`, 'Sorted from lowest median rate to highest.')}
-${sec('Compare lenders', `<div class="links"><a href="/mortgage-lenders">Mortgage lenders compared by state</a></div>`)}
-${callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')}
-${sec('Questions', faqHtml(faq))}
-${sec('Sources', srcList(SRCS))}` };
+      desc: `Real mortgage rates from ${num(N.n)} home loans: the typical rate buyers paid, the range most paid, closing costs and lenders compared in every state and ${'1,300+'} counties.`,
+      main: hero(`${Y} home loans · Mortgages`, 'What home buyers actually paid for a mortgage', `Not advertised rates: the rates on ${num(N.n)} real 30-year fixed home loans closed in ${Y}, reported by lenders to regulators.`,
+        `<div style="margin-top:28px">${rateRange(pts(N.rate), `US buyers in ${Y}`, { today: todayNote })}</div>`)
+        + sec('Pick your state', stateSearch((st) => '/mortgage-rates/' + stSlug(st), 'Search your state') + map)
+        + sec('All states', `<div class="card tw">${table([['State'], ['Typical rate'], ['Home price', { hideS: 1 }], ['Closing costs']], rows.map(([st, s]) => [[`<a href="/mortgage-rates/${stSlug(st)}">${STATES[st]}</a>`], [`<b>${pct(s.rate[2])}</b>`, s.rate[2]], [usdK(s.pv), s.pv], [s.cost != null ? usd(s.cost) : '—', s.cost]]), { collapse: 8, note: `Typical = half of buyers paid less. Tap a column to sort.` })}</div>`)
+        + sec('Compare lenders', `<a class="card row" href="/mortgage-lenders" style="padding:20px 22px"><div><div class="n">What each lender’s buyers paid</div><div class="m">${Object.keys(LEND).length} lenders, state by state</div></div><span class="go" style="margin:0">Compare</span></a>`)
+        + callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
+        + faqBlock(faq) + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq), { '@type': 'Dataset', name: `Mortgage rates paid by state, ${Y} (HMDA)`, description: p.desc, url: SITE + p.path, creator: { '@type': 'Organization', name: 'loanrates.fyi' }, isBasedOn: HSRC[1], temporalCoverage: String(Y), spatialCoverage: 'United States' }];
     emit(out, head, body, p);
   }
@@ -355,59 +459,54 @@ ${sec('Sources', srcList(SRCS))}` };
   for (const st of stKeys) {
     const D = H.states[st], s = D.state, name = STATES[st], ss = stSlug(st), cta = `/check/mortgage?st=${st}`;
     const lenders = Object.entries(D.lenders).filter(([, x]) => x.rate && x.n >= MIN_L).sort((a, b) => b[1].n - a[1].n);
-    const top = lenders.slice(0, 15);
-    const cheapest = lenders.slice(0, 30).filter(([l]) => !BUILDER.test(NAMES[l] || '')).sort((a, b) => a[1].rate[2] - b[1].rate[2])[0];
+    const cheapest = lenders.filter(([l]) => !isB(l)).sort((a, b) => a[1].rate[2] - b[1].rate[2])[0];
     const counties = Object.entries(D.counties).filter(([c, x]) => x.rate && x.n >= MIN_C && CN[c]).sort((a, b) => b[1].n - a[1].n);
     const diffUS = s.rate[2] - N.rate[2];
     const loan = s.amt, payLo = pmt(s.rate[1], 360, loan), payHi = pmt(s.rate[3], 360, loan);
     const crumbs = [['Home', '/'], ['Mortgage rates', '/mortgage-rates'], [name, '/mortgage-rates/' + ss]];
     const faq = [
-      [`What is the average mortgage rate in ${name}?`, `Home buyers in ${name} paid a median ${pct(s.rate[2])} on 30-year fixed conventional loans closed in ${Y} (${num(s.n)} loans, HMDA), ${Math.abs(diffUS) < 0.0005 ? 'the same as' : pct(Math.abs(diffUS)) + (diffUS > 0 ? ' above' : ' below')} the US median. Freddie Mac’s national average today is ${pct(P.m30, 2)}.`],
-      [`How much do rates vary between ${name} borrowers?`, `The middle half paid between ${range(s.rate)}. On the median ${name} loan of ${usd(loan)}, that is ${usd(payLo)} versus ${usd(payHi)} a month in principal and interest, ${usd((payHi - payLo) * 360)} over 30 years.`],
-      [`Which lenders make the most home loans in ${name}?`, top.length ? `By 30-year fixed conventional purchase loans in ${Y}: ${top.slice(0, 5).map(([l, x]) => `${lname(l)} (${num(x.n)} loans, median ${pct(x.rate[2])})`).join('; ')}.` : 'No lender made enough loans to report a reliable median.'],
+      [`What is the average mortgage rate in ${name}?`, `Half of ${name} home buyers paid ${pct(s.rate[2])} or less on 30-year fixed loans closed in ${Y} (${num(s.n)} loans, HMDA), ${Math.abs(diffUS) < 0.0005 ? 'the same as' : pct(Math.abs(diffUS)) + (diffUS > 0 ? ' above' : ' below')} the US. Freddie Mac’s national average today is ${pct(P.m30, 2)}.`],
+      [`How much do rates vary between ${name} buyers?`, `Most paid between ${range(s.rate)}. On the typical ${name} loan of ${usd(loan)}, that is ${usd(payLo)} versus ${usd(payHi)} a month, or ${usd((payHi - payLo) * 360)} over 30 years.`],
+      [`Which lenders make the most home loans in ${name}?`, lenders.length ? `${lenders.slice(0, 5).map(([l, x]) => `${lname(l)} (typical rate ${pct(x.rate[2])})`).join('; ')}.` : 'No lender made enough loans to compare.'],
     ];
-    const p = { path: '/mortgage-rates/' + ss, crumbs, mod, cta, og: 'rates',
+    const p = { path: '/mortgage-rates/' + ss, crumbs, mod, cta,
       title: `${name} mortgage rates: what buyers actually paid in ${Y} | loanrates.fyi`,
-      desc: `${name} home buyers paid a median ${pct(s.rate[2])} on 30-year fixed loans in ${Y} (middle half ${range(s.rate)}). Lenders compared, closing costs, down payments and ${counties.length} counties, from HMDA data.`,
-      main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · ${name}</div><h1>Mortgage rates in ${name}: what buyers actually paid</h1><p class="dek">${num(s.n)} ${name} home buyers took a 30-year fixed conventional loan in ${Y}. Half paid ${pct(s.rate[2])} or less. ${diffUS > 0.0005 ? `That is ${pct(diffUS)} above the US median.` : diffUS < -0.0005 ? `That is ${pct(-diffUS)} below the US median.` : 'That matches the US median.'}</p>
-${statsFor(s, name)}</div>
-${sec('Same state, different rates', `<div class="two"><div class="card"><div class="eyebrow">Monthly payment on the median ${name} loan (${usd(loan)})</div><div style="margin-top:18px">${bars([['Lower quarter', payLo, s.rate[1]], ['Median', pmt(s.rate[2], 360, loan), s.rate[2]], ['Upper quarter', payHi, s.rate[3]]], payHi, (r) => usd(r[1]), (r, i) => i === 0)}</div><p class="note">Principal and interest at the 25th, 50th and 75th percentile rates. Our calculation.</p></div>${ltvCard(s)}</div>`, `The middle half of ${name} buyers paid between ${range(s.rate)}. The gap is ${usd((payHi - payLo) * 360)} over 30 years on the same loan.`)}
-${sec(`Lenders in ${name}`, top.length ? lenderTable(top, st) : '<div class="card"><p class="prose" style="margin:0">Not enough loans per lender to compare.</p></div>', top.length ? `The ${top.length} lenders that made the most 30-year fixed purchase loans in ${name} in ${Y}.${cheapest ? ` Leaving out home-builder lenders, ${lname(cheapest[0])}’s borrowers had the lowest median rate of the biggest lenders (${pct(cheapest[1].rate[2])}).` : ''}` : '')}
-${sec('Loan types and down payments', `<div class="two">${typeCard(s)}<div class="card"><div class="eyebrow">The typical ${name} buyer</div><div class="kv"><span>Median income</span><b>${s.inc ? usd(s.inc * 1000) : '—'}</b></div><div class="kv"><span>Median loan-to-value</span><b>${s.ltv ? pct(s.ltv, 0) : '—'}</b></div><div class="kv"><span>Median home price</span><b>${usd(s.pv)}</b></div><div class="kv"><span>Jumbo loans (above the conforming limit)</span><b>${s.n ? Math.round(s.jumbo / s.n * 100) + '%' : '—'}</b></div><p class="note">30-year fixed conventional loans. Income as reported on the application.</p></div></div>`)}
-${sec('Today', today)}
-${counties.length ? sec(`${name} counties`, `<div class="card grid3">${counties.map(([c, x]) => `<a href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}">${esc(countyName(CN[c]))}<span>${pct(x.rate[2])} · ${num(x.n)} loans</span></a>`).join('')}</div>`, `Counties with at least ${MIN_C} 30-year fixed purchase loans in ${Y}. Median rate and loan count.`) : ''}
-${callout(`Did you get a good rate in ${name}?`, 'Add your mortgage and see how it compares. Free, about a minute.', cta, 'Check my mortgage')}
-${sec('Questions', faqHtml(faq))}
-${sec('More', `<div class="links"><a href="/auto-loans/${ss}">${name} car loan rates</a><a href="/mortgage-rates">All states</a><a href="/calculators/refinance">Refinance calculator</a><a href="/rates">Today's lender rates</a></div>`)}
-${sec('Method and sources', `<p class="lede">${what} Lenders report rates as of closing; we take the median and middle half (25th to 75th percentile). Lenders and counties with fewer than ${MIN_L} such loans are left out.</p>` + srcList(SRCS))}` };
+      desc: `Half of ${name} home buyers paid ${pct(s.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(s.rate)}. Check where your rate falls, compare lenders and ${counties.length} counties.`,
+      main: hero(`${Y} home loans · ${name}`, `Mortgage rates in ${name}: what buyers actually paid`, `Half of ${name} buyers paid <b>${pct(s.rate[2])}</b> or less on a 30-year fixed loan in ${Y}${Math.abs(diffUS) < 0.0005 ? ', the same as the US' : `, ${pct(Math.abs(diffUS))} ${diffUS > 0 ? 'above' : 'below'} the US`}. Shopping well is worth ${usd((payHi - payLo) * 12)} a year on a typical loan.`,
+        `<div style="margin-top:28px">${rateRange(pts(s.rate), `${name} buyers`, { us: N.rate[2], today: todayNote })}</div>`)
+        + sec(`Lenders in ${name}`, lenders.length ? lenderTable(lenders.slice(0, 15), st, { collapse: 5 }) : '<div class="card"><p class="prose" style="margin:0">Not enough loans per lender to compare.</p></div>', lenders.length ? `The biggest home lenders in ${name}, and the typical rate their buyers paid.${cheapest ? ` Lowest of these: <b>${esc(lname(cheapest[0]))}</b> at ${pct(cheapest[1].rate[2])}.` : ''}` : '')
+        + sec(`About ${name} buyers`, moreTabs(s, name))
+        + (counties.length ? sec(`${name} counties`, `<div class="card"><input class="filter" type="search" placeholder="Search ${counties.length} counties" data-filter="cty-${st}" aria-label="Search counties"><div class="rows" id="cty-${st}" data-collapse="6">${counties.map(([c, x]) => `<a class="row" href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}"><div><div class="n">${esc(countyName(CN[c]))}</div><div class="m">Typical home ${usdK(x.pv)}</div></div><div class="rr"><div class="r">${pct(x.rate[2])}</div><div class="m">typical rate</div></div></a>`).join('')}</div></div>`, `Largest first.`) : '')
+        + callout(`Did you get a good rate?`, `See how your mortgage compares with ${name} buyers. Free, about a minute.`, cta, 'Check my mortgage')
+        + faqBlock(faq)
+        + sec('More', `<div class="chips wrap"><a class="chip" href="/auto-loans/${ss}">${name} car loans</a><a class="chip" href="/mortgage-rates">All states</a><a class="chip" href="/calculators/refinance">Refinance calculator</a><a class="chip" href="/rates">Today’s lender rates</a></div>`)
+        + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
     emit(out, head, body, p);
 
-    // Counties
     for (const [c, x] of counties) {
-      const cname = countyName(CN[c]), cs = slug(cname);
-      const d = x.rate[2] - s.rate[2];
+      const cname = countyName(CN[c]), cs = slug(cname), d = x.rate[2] - s.rate[2];
       const cl = pmt(x.rate[1], 360, x.amt), ch = pmt(x.rate[3], 360, x.amt);
       const crumbs = [['Home', '/'], ['Mortgage rates', '/mortgage-rates'], [name, '/mortgage-rates/' + ss], [cname, `/mortgage-rates/${ss}/${cs}`]];
       const faq = [
-        [`What mortgage rate did buyers get in ${cname}, ${name}?`, `A median ${pct(x.rate[2])} on 30-year fixed conventional purchase loans closed in ${Y} (${num(x.n)} loans, HMDA). The middle half paid ${range(x.rate)}. The ${name} median was ${pct(s.rate[2])}.`],
-        [`What does a typical home cost in ${cname}?`, `The median home price on these loans was ${usd(x.pv)}, with a median loan of ${usd(x.amt)}${x.ltv ? ` and a median loan-to-value of ${pct(x.ltv, 0)}` : ''}.`],
-        [`How much could a better rate save in ${cname}?`, `On the median loan of ${usd(x.amt)}, paying the lower-quarter rate (${pct(x.rate[1])}) instead of the upper-quarter rate (${pct(x.rate[3])}) is ${usd(ch - cl)} a month, ${usd((ch - cl) * 360)} over 30 years.`],
+        [`What mortgage rate did buyers get in ${cname}, ${name}?`, `Half paid ${pct(x.rate[2])} or less on 30-year fixed loans closed in ${Y} (${num(x.n)} loans, HMDA); most paid ${range(x.rate)}. ${name} as a whole: ${pct(s.rate[2])}.`],
+        [`What does a typical home cost in ${cname}?`, `${usd(x.pv)} on these loans, with a typical loan of ${usd(x.amt)}.`],
+        [`How much could a better rate save in ${cname}?`, `On the typical loan of ${usd(x.amt)}, paying ${pct(x.rate[1])} instead of ${pct(x.rate[3])} saves ${usd(ch - cl)} a month, ${usd((ch - cl) * 360)} over 30 years.`],
       ];
-      const near = counties.filter(([k]) => k !== c).slice(0, 12);
-      const cp = { path: `/mortgage-rates/${ss}/${cs}`, crumbs, mod, cta, og: 'rates',
+      const kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+      const cmp = `<div class="eyebrow" style="margin-top:18px">Compared with ${name}</div>` + kv('Typical rate', `${pct(x.rate[2])} vs ${pct(s.rate[2])}`) + kv('Home price', `${usdK(x.pv)} vs ${usdK(s.pv)}`);
+      const near = counties.filter(([k]) => k !== c).slice(0, 10);
+      const cp = { path: `/mortgage-rates/${ss}/${cs}`, crumbs, mod, cta,
         title: `${cname}, ${st} mortgage rates: what buyers paid in ${Y} | loanrates.fyi`,
-        desc: `Home buyers in ${cname}, ${name} paid a median ${pct(x.rate[2])} on 30-year fixed loans in ${Y} (middle half ${range(x.rate)}). Median home price ${usdK(x.pv)}, closing costs and loan types, from HMDA data.`,
-        main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · ${name}</div><h1>Mortgage rates in ${esc(cname)}, ${name}</h1><p class="dek">${num(x.n)} buyers in ${esc(cname)} took a 30-year fixed conventional loan in ${Y}. Half paid ${pct(x.rate[2])} or less, ${Math.abs(d) < 0.0005 ? 'the same as the state median' : pct(Math.abs(d)) + (d > 0 ? ' above' : ' below') + ` the ${name} median`}.</p>
-${statsFor(x, cname)}</div>
-${sec('Same county, different rates', `<div class="two"><div class="card"><div class="eyebrow">Monthly payment on the median loan (${usd(x.amt)})</div><div style="margin-top:18px">${bars([['Lower quarter', cl, x.rate[1]], ['Median', pmt(x.rate[2], 360, x.amt), x.rate[2]], ['Upper quarter', ch, x.rate[3]]], ch, (r) => usd(r[1]), (r, i) => i === 0)}</div><p class="note">Principal and interest at the 25th, 50th and 75th percentile rates. Our calculation.</p></div>${ltvCard(x) || typeCard(x)}</div>`)}
-${ltvCard(x) ? sec('Loan types', `<div class="two">${typeCard(x)}<div class="card"><div class="eyebrow">${esc(cname)} vs ${name}</div><div class="kv"><span>Median rate</span><b>${pct(x.rate[2])} vs ${pct(s.rate[2])}</b></div><div class="kv"><span>Median home price</span><b>${usdK(x.pv)} vs ${usdK(s.pv)}</b></div><div class="kv"><span>Median closing costs</span><b>${x.cost != null ? usd(x.cost) : '—'} vs ${s.cost != null ? usd(s.cost) : '—'}</b></div><div class="kv"><span>Median income</span><b>${x.inc ? usdK(x.inc * 1000) : '—'} vs ${s.inc ? usdK(s.inc * 1000) : '—'}</b></div></div></div>`) : ''}
-${sec('Today', today)}
-${top.length ? sec(`Biggest lenders in ${name}`, lenderTable(top.slice(0, 8), st), `Statewide figures; most of these lenders also work in ${esc(cname)}.`) : ''}
-${callout(`Did you get a good rate in ${esc(cname)}?`, 'Add your mortgage and see how it compares. Free, about a minute.', cta, 'Check my mortgage')}
-${sec('Questions', faqHtml(faq))}
-${near.length ? sec(`Other ${name} counties`, `<div class="links">${near.map(([k]) => `<a href="/mortgage-rates/${ss}/${slug(countyName(CN[k]))}">${esc(countyName(CN[k]))}</a>`).join('')}<a href="/mortgage-rates/${ss}">All of ${name}</a></div>`) : ''}
-${sec('Method and sources', `<p class="lede">${what}</p>` + srcList(SRCS))}` };
+        desc: `Half of home buyers in ${cname}, ${name} paid ${pct(x.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(x.rate)}. See where your rate falls, typical home prices and closing costs.`,
+        main: hero(`${Y} home loans · ${name}`, `Mortgage rates in ${esc(cname)}, ${name}`, `Half of buyers here paid <b>${pct(x.rate[2])}</b> or less on a 30-year fixed loan in ${Y}${Math.abs(d) < 0.0005 ? ', the same as the state' : `, ${pct(Math.abs(d))} ${d > 0 ? 'above' : 'below'} ${name} overall`}.`,
+          `<div style="margin-top:28px">${rateRange([[25, x.rate[1]], [50, x.rate[2]], [75, x.rate[3]]], `${cname} buyers`, { today: todayNote })}</div>`)
+          + sec('About buyers here', moreTabs(x, cname, cmp))
+          + (lenders.length ? sec(`Biggest lenders in ${name}`, lenderTable(lenders.slice(0, 10), st, { collapse: 4 }), `Statewide; most also lend in ${esc(cname)}.`) : '')
+          + callout('Did you get a good rate?', `See how your mortgage compares. Free, about a minute.`, cta, 'Check my mortgage')
+          + faqBlock(faq)
+          + (near.length ? sec(`Nearby in ${name}`, `<div class="chips" style="flex-wrap:wrap">${near.map(([k]) => `<a class="chip" href="/mortgage-rates/${ss}/${slug(countyName(CN[k]))}">${esc(countyName(CN[k]))}</a>`).join('')}<a class="chip" href="/mortgage-rates/${ss}">All of ${name}</a></div>`) : '')
+          + sources(SRCS, METHOD) };
       cp.ld = [pageLd(cp), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, cp);
     }
@@ -417,60 +516,57 @@ ${sec('Method and sources', `<p class="lede">${what}</p>` + srcList(SRCS))}` };
   const lenderKeys = Object.keys(LEND).sort((a, b) => LEND[b].reduce((t, [, s]) => t + s.n, 0) - LEND[a].reduce((t, [, s]) => t + s.n, 0));
   {
     const crumbs = [['Home', '/'], ['Mortgage lenders', '/mortgage-lenders']];
-    const p = { path: '/mortgage-lenders', crumbs, mod, cta: '/check/mortgage', og: 'rates',
-      title: `Mortgage lenders compared: rates borrowers actually paid in ${Y} | loanrates.fyi`,
-      desc: `${lenderKeys.length} US mortgage lenders compared by the median rate their borrowers paid in ${Y}, state by state, from public HMDA data.`,
-      main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · Lenders</div><h1>Mortgage lenders compared</h1><p class="dek">What each lender's borrowers actually paid on 30-year fixed home-purchase loans in ${Y}, state by state. Lenders listed by number of loans.</p></div>
-${sec('Lenders', `<div class="card grid3">${lenderKeys.map((l) => `<a href="/mortgage-lenders/${LSLUG[l]}">${esc(lname(l))}<span>${num(LEND[l].reduce((t, [, s]) => t + s.n, 0))} loans</span></a>`).join('')}</div>`, `Lenders with at least ${MIN_LP} 30-year fixed conventional purchase loans in a state where they rank among the 15 biggest.`)}
-${callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares. Free, about a minute.', '/check/mortgage', 'Check my mortgage')}
-${sec('Method and sources', `<p class="lede">${what}</p>` + srcList(SRCS))}` };
+    const p = { path: '/mortgage-lenders', crumbs, mod, cta: '/check/mortgage',
+      title: `Mortgage lenders compared: what their buyers paid in ${Y} | loanrates.fyi`,
+      desc: `${lenderKeys.length} US mortgage lenders compared by the rates their buyers actually paid in ${Y}, state by state.`,
+      main: hero(`${Y} home loans · Lenders`, 'Mortgage lenders compared', `What each lender’s buyers actually paid on 30-year fixed home loans in ${Y}, compared with other lenders in the same state.`)
+        + sec('Find a lender', `<div class="card"><input class="filter" type="search" placeholder="Search ${lenderKeys.length} lenders" data-filter="lenders" aria-label="Search lenders"><div class="rows" id="lenders" data-collapse="12">${lenderKeys.map((l) => `<a class="row" href="/mortgage-lenders/${LSLUG[l]}"><div><div class="n">${esc(lname(l))}</div><div class="m">${LEND[l].length} state${LEND[l].length > 1 ? 's' : ''}${isB(l) ? ' · builder-owned' : ''}</div></div><span class="go" style="margin:0"></span></a>`).join('')}</div></div>`, 'Biggest first. Search by name.')
+        + callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
+        + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs)];
     emit(out, head, body, p);
   }
   for (const lei of lenderKeys) {
     const L = LEND[lei].sort((a, b) => b[1].n - a[1].n), ln = lname(lei), ls = LSLUG[lei];
-    const tot = L.reduce((t, [, s]) => t + s.n, 0);
     const vs = L.map(([st, s]) => [st, s, s.rate[2] - H.states[st].state.rate[2]]);
     const below = vs.filter((v) => v[2] < -0.0005).length;
+    const bnote = isB(lei) ? ' It is owned by a home builder, and builders often pay to buy rates down on the new homes they sell.' : '';
     {
       const crumbs = [['Home', '/'], ['Mortgage lenders', '/mortgage-lenders'], [ln, '/mortgage-lenders/' + ls]];
       const faq = [
-        [`What mortgage rates did ${ln} borrowers get in ${Y}?`, `Across the ${L.length} state${L.length > 1 ? 's' : ''} where it made at least ${MIN_L} 30-year fixed conventional purchase loans, ${ln}'s median rate ranged from ${pct(Math.min(...L.map(([, s]) => s.rate[2])))} to ${pct(Math.max(...L.map(([, s]) => s.rate[2])))} (${num(tot)} loans, HMDA).`],
-        [`Is ${ln} cheaper than other lenders?`, `Its borrowers' median rate was below the state median in ${below} of ${L.length} state${L.length > 1 ? 's' : ''}. Borrowers differ between lenders (credit, down payment, points paid), so compare quotes for your own loan.`],
+        [`What mortgage rates did ${ln} buyers get in ${Y}?`, `Across the ${L.length} state${L.length > 1 ? 's' : ''} we cover, the typical rate its buyers paid ranged from ${pct(Math.min(...L.map(([, s]) => s.rate[2])))} to ${pct(Math.max(...L.map(([, s]) => s.rate[2])))} (30-year fixed, HMDA).`],
+        [`Is ${ln} cheaper than other lenders?`, `Its buyers’ typical rate was below the state’s in ${below} of ${L.length} state${L.length > 1 ? 's' : ''}. Buyers differ between lenders (credit, down payment, points paid), so compare quotes for your own loan.${bnote}`],
       ];
-      const p = { path: '/mortgage-lenders/' + ls, crumbs, mod, cta: '/check/mortgage', og: 'rates',
-        title: `${ln} mortgage rates: what borrowers paid in ${Y} | loanrates.fyi`,
-        desc: `${ln} mortgage rates by state from HMDA ${Y}: median rate its borrowers paid, the middle half, closing costs and how it compares with each state's median.`,
-        main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · Lender</div><h1>${esc(ln)} mortgage rates</h1><p class="dek">What ${esc(ln)} borrowers actually paid on ${num(tot)} 30-year fixed home-purchase loans in ${Y}, compared with every other lender in the same state.${BUILDER.test(NAMES[lei] || '') ? ' This lender is owned by a home builder; builders often pay to buy rates down on the new homes they sell, which lowers these medians.' : ''}</p></div>
-${sec('By state', `<div class="card tw"><table class="t"><tr><th>State</th><th>Loans</th><th>Median rate</th><th>State median</th><th>Closing costs</th></tr>${vs.map(([st, s, d]) => `<tr><td><a href="/mortgage-lenders/${ls}/${stSlug(st)}">${STATES[st]}</a></td><td>${num(s.n)}</td><td><b>${pct(s.rate[2])}</b></td><td>${pct(H.states[st].state.rate[2])}<small>${Math.abs(d) < 0.0005 ? 'same' : (d > 0 ? '+' : '−') + pct(Math.abs(d))}</small></td><td>${s.cost != null ? usd(s.cost) : '—'}</td></tr>`).join('')}</table><p class="note">${what}</p></div>`)}
-${callout('Got a quote or a loan already?', 'Add it and see how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')}
-${sec('Questions', faqHtml(faq))}
-${sec('Method and sources', `<p class="lede">Figures are for the legal entity ${esc(fullName(lei))} as named in HMDA (LEI ${lei}).</p>` + srcList(SRCS))}` };
+      const p = { path: '/mortgage-lenders/' + ls, crumbs, mod, cta: '/check/mortgage',
+        title: `${ln} mortgage rates: what buyers paid in ${Y} | loanrates.fyi`,
+        desc: `${ln} mortgage rates by state: the typical rate its buyers paid in ${Y}, compared with each state, plus closing costs.`,
+        main: hero(`${Y} home loans · Lender`, `${esc(ln)} mortgage rates`, `What ${esc(ln)}’s buyers actually paid on 30-year fixed home loans in ${Y}, against every lender in the same state. Lower than the state in <b>${below} of ${L.length}</b> state${L.length > 1 ? 's' : ''}.${bnote}`)
+          + sec('By state', `<div class="card tw">${table([['State'], ['Its typical rate'], ['State typical rate', { hideS: 1 }], ['vs. the state']], vs.map(([st, s, d]) => [[`<a href="/mortgage-lenders/${ls}/${stSlug(st)}">${STATES[st]}</a>`], [`<b>${pct(s.rate[2])}</b>`, s.rate[2]], [pct(H.states[st].state.rate[2]), H.states[st].state.rate[2]], [Math.abs(d) < 0.0005 ? 'Same' : `<span style="color:${d > 0 ? '#A5512B' : '#3D7A55'}">${d > 0 ? '+' : '−'}${pct(Math.abs(d))}</span>`, d]]), { collapse: 8, note: 'Typical rate = half of buyers paid less. Green: lower than the state.' })}</div>`)
+          + callout('Got a quote or a loan already?', 'See how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
+          + faqBlock(faq) + sources(SRCS, METHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
     for (const [st, s, d] of vs) {
       const name = STATES[st], ss = stSlug(st), S0 = H.states[st].state, cta = `/check/mortgage?st=${st}`;
       const peers = Object.entries(H.states[st].lenders).filter(([, x]) => x.rate && x.n >= MIN_L).sort((a, b) => b[1].n - a[1].n);
-      const rank = peers.findIndex(([l]) => l === lei) + 1;
-      const pay = (r) => pmt(r, 360, s.amt);
+      const yr = (pmt(s.rate[2], 360, s.amt) - pmt(S0.rate[2], 360, s.amt)) * 12;
       const crumbs = [['Home', '/'], ['Mortgage lenders', '/mortgage-lenders'], [ln, '/mortgage-lenders/' + ls], [name, `/mortgage-lenders/${ls}/${ss}`]];
       const faq = [
-        [`What rate did ${ln} give borrowers in ${name}?`, `A median ${pct(s.rate[2])} on 30-year fixed conventional purchase loans closed in ${Y} (${num(s.n)} loans, HMDA); the middle half paid ${range(s.rate)}. The ${name} median across all lenders was ${pct(S0.rate[2])}.`],
-        [`How big is ${ln} in ${name}?`, `${ord(rank)} by number of these loans in ${name} in ${Y}, with ${num(s.n)} of the ${num(S0.n)} made statewide (${(s.n / S0.n * 100).toFixed(1)}%).`],
-        [`What were ${ln}'s closing costs in ${name}?`, s.cost != null ? `The median total loan costs its ${name} borrowers paid were ${usd(s.cost)}, against ${usd(S0.cost)} for all ${name} lenders.` : 'Not reported.'],
+        [`What rate did ${ln} give buyers in ${name}?`, `Half of its ${name} buyers paid ${pct(s.rate[2])} or less on 30-year fixed loans closed in ${Y}; most paid ${range(s.rate)}. Across all ${name} lenders: ${pct(S0.rate[2])}.`],
+        [`How big is ${ln} in ${name}?`, `It made ${num(s.n)} of the ${num(S0.n)} 30-year fixed home loans in ${name} in ${Y} (${(s.n / S0.n * 100).toFixed(1)}%).`],
+        [`What were ${ln}’s closing costs in ${name}?`, s.cost != null ? `Typically ${usd(s.cost)}, against ${usd(S0.cost)} across ${name}.` : 'Not reported.'],
       ];
-      const p = { path: `/mortgage-lenders/${ls}/${ss}`, crumbs, mod, cta, og: 'rates',
-        title: `${ln} mortgage rates in ${name} (${Y} data) | loanrates.fyi`,
-        desc: `${ln} borrowers in ${name} paid a median ${pct(s.rate[2])} on 30-year fixed loans in ${Y} vs ${pct(S0.rate[2])} for all ${name} lenders. Closing costs, loan sizes and the rate spread, from HMDA.`,
-        main: `<div class="hero"><div class="eyebrow">HMDA ${Y} · ${name}</div><h1>${esc(ln)} mortgage rates in ${name}</h1><p class="dek">${num(s.n)} ${name} buyers took a 30-year fixed conventional loan from ${esc(ln)} in ${Y}. Their median rate was ${pct(s.rate[2])}, ${Math.abs(d) < 0.0005 ? 'the same as' : pct(Math.abs(d)) + (d > 0 ? ' above' : ' below')} the median for all ${name} lenders.${BUILDER.test(NAMES[lei] || '') ? ' It is owned by a home builder, and builders often pay to buy rates down on the new homes they sell.' : ''}</p>
-${statCards([[pct(s.rate[2]), `Median rate, ${ln} in ${name}`, `${num(s.n)} loans`], [pct(S0.rate[2]), `All ${name} lenders`, `${num(S0.n)} loans`], [range(s.rate), 'Middle half of its borrowers', ''], [s.cost != null ? usd(s.cost) : '—', 'Median closing costs', s.cost != null && S0.cost != null ? `State: ${usd(S0.cost)}` : '']])}</div>
-${sec('What the difference costs', `<div class="card">${bars([[ln.length > 28 ? ln.slice(0, 26) + '…' : ln, pay(s.rate[2]), s.rate[2]], [`All ${name} lenders`, pay(S0.rate[2]), S0.rate[2]]], Math.max(pay(s.rate[2]), pay(S0.rate[2])), (r) => usd(r[1]) + '/mo', (r, i) => i === 0)}<p class="note">Principal and interest on ${esc(ln)}'s median ${name} loan (${usd(s.amt)}) at each median rate. Our calculation. Borrowers differ between lenders, so this is a comparison of outcomes, not a quote.</p></div>`)}
-${sec(`Other lenders in ${name}`, lenderTable(peers.slice(0, 12), st))}
-${callout(`Got a quote from ${esc(ln)}?`, 'Add it and see how it compares with other borrowers. Free, about a minute.', cta, 'Check my mortgage')}
-${sec('Questions', faqHtml(faq))}
-${sec('More', `<div class="links"><a href="/mortgage-lenders/${ls}">${esc(ln)} in all states</a><a href="/mortgage-rates/${ss}">${name} mortgage rates</a><a href="/mortgage-lenders">All lenders</a></div>`)}
-${sec('Method and sources', `<p class="lede">${what} Lender: ${esc(fullName(lei))}, as named in HMDA (LEI ${lei}).</p>` + srcList(SRCS))}` };
+      const p = { path: `/mortgage-lenders/${ls}/${ss}`, crumbs, mod, cta,
+        title: `${ln} mortgage rates in ${name} (${Y}) | loanrates.fyi`,
+        desc: `Half of ${ln}’s ${name} buyers paid ${pct(s.rate[2])} or less on a 30-year fixed mortgage in ${Y}, against ${pct(S0.rate[2])} for all ${name} lenders. Closing costs and other lenders compared.`,
+        main: hero(`${Y} home loans · ${name}`, `${esc(ln)} mortgage rates in ${name}`, `${Math.abs(d) < 0.0005 ? 'The same as' : `<b>${pct(Math.abs(d))} ${d > 0 ? 'higher' : 'lower'}</b> than`} the typical ${name} rate${Math.abs(yr) >= 1 ? `, about ${usd(Math.abs(yr))} a year ${d > 0 ? 'more' : 'less'} on a typical loan` : ''}.${bnote}`,
+          kpis(null, [[pct(s.rate[2]), `Typical rate, ${esc(ln)}`], [pct(S0.rate[2]), `Typical rate, all ${name} lenders`], [s.cost != null ? usd(s.cost) : '—', `Typical closing costs (state: ${usd(S0.cost)})`]]))
+          + sec(`Other lenders in ${name}`, lenderTable(peers.slice(0, 15), st, { collapse: 5 }))
+          + callout(`Got a quote from ${esc(ln)}?`, 'See how it compares with other buyers. Free, about a minute.', cta, 'Check my mortgage')
+          + faqBlock(faq)
+          + sec('More', `<div class="chips wrap"><a class="chip" href="/mortgage-lenders/${ls}">${esc(ln)} in all states</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/mortgage-lenders">All lenders</a></div>`)
+          + sources(SRCS, METHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
@@ -480,8 +576,12 @@ ${sec('Method and sources', `<p class="lede">${what} Lender: ${esc(fullName(lei)
 export function buildProgrammatic(out, head = '', body = '') {
   pages.length = 0;
   const reportCss = fs.readFileSync(path.join(root, 'source/report/report.css'), 'utf8');
+  const js = fs.readFileSync(path.join(SRC, 'data-pages.js'), 'utf8');
+  VER = crypto.createHash('md5').update(reportCss + CSS + js).digest('hex').slice(0, 8);
   fs.mkdirSync(path.join(out, 'css'), { recursive: true });
+  fs.mkdirSync(path.join(out, 'js'), { recursive: true });
   fs.writeFileSync(path.join(out, 'css/data-pages.css'), reportCss + CSS);
+  fs.writeFileSync(path.join(out, 'js/data-pages.js'), js);
   buildAuto(out, head, body);
   buildMortgage(out, head, body);
   const sm = path.join(out, 'sitemap.xml');
