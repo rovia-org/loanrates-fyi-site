@@ -79,6 +79,16 @@
       this.__routed = true; var self = this;
       var init = R ? R.fromPath(location.pathname) : (pageFromPath(location.pathname) ? { page: pageFromPath(location.pathname) } : null);
       if (init && this.state) Object.assign(this.state, init);
+      // Hand-off from the /report calculator: /check/<type>?st=CA&fico=720%E2%80%93779 fills in state and credit score.
+      if (this.state && /^\/check\//.test(location.pathname) && location.search) {
+        try {
+          var q = new URLSearchParams(location.search), pre = { 'mortgage': 'm', 'heloc': 'h', 'auto-loan': 'a', 'personal-loan': 'p', 'student-loan': 's', 'credit-card': 'cc' }[location.pathname.split('/')[2]];
+          var v = Object.assign({}, this.state.ckV || {});
+          if (/^[A-Z]{2}$/.test(q.get('st') || '')) v.st = q.get('st');
+          if (pre && q.get('fico')) v[pre + '_fico'] = q.get('fico');
+          this.state.ckV = v;
+        } catch (e) {}
+      }
       window.addEventListener('popstate', function () {
         var o = R ? R.fromPath(location.pathname) : { page: pageFromPath(location.pathname) || 'home' };
         self.__fromPop = true;

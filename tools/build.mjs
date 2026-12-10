@@ -169,3 +169,7 @@ function intercomTag() {
   return `<script>window.intercomSettings={api_base:"https://api-iam.intercom.io",app_id:"${INTERCOM_APP_ID}"};(function(){var w=window,ic=w.Intercom;if(typeof ic==="function"){ic("reattach_activator");ic("update",w.intercomSettings);}else{var d=document,i=function(){i.c(arguments);};i.q=[];i.c=function(a){i.q.push(a);};w.Intercom=i;var l=function(){var s=d.createElement("script");s.type="text/javascript";s.async=true;s.src="https://widget.intercom.io/widget/${INTERCOM_APP_ID}";var x=d.getElementsByTagName("script")[0];x.parentNode.insertBefore(s,x);};if(d.readyState==="complete")l();else w.addEventListener("load",l,false);}})();</script>
 `;
 }
+
+// Monthly report page (/report), built from source/report/.
+import { buildReport } from './report.mjs';
+buildReport(out, gtmHead(), gtmBody());
