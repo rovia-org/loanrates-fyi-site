@@ -5,7 +5,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!api/|js/|ds/|og/|favicon|sitemap|robots).*)",
+      "source": "/((?!api/|js/|ds/|og/|favicon|apple-touch-icon|icon-|site\\.webmanifest|sitemap|robots).*)",
       "destination": "/"
     }
   ],

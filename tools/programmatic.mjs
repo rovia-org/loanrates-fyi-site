@@ -119,7 +119,10 @@ ${head}
 <meta property="og:image" content="${SITE}/og/${p.og || 'rates'}.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
 <link rel="stylesheet" href="/css/data-pages.css?v=${VER}">
@@ -128,7 +131,7 @@ ${head}
 <body>
 ${body}
 <header class="hd"><div class="wrap">
- <a href="/" class="logo">loanrates<span>.fyi</span></a>
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
  <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
  <a href="${p.cta}" class="btn-gold">Check my rate</a>
 </div></header>
