@@ -25,7 +25,9 @@ caps, cur = [], []
 for k, w in enumerate(words):
     cur.append(w)
     if len(cur) >= 4 or re.search(r'[.,?!]$', w['w']) or k == len(words) - 1:
-        txt = ' '.join(x['w'] for x in cur)
+        txt = ''
+        for x in cur:
+            txt += x['w'] if (not txt or re.match(r'^[.,%\-]', x['w']) or txt.endswith('-')) else ' ' + x['w']
         for a, b in fix.items(): txt = txt.replace(a, b)
         caps.append(dict(text=txt, s=cur[0]['s'], e=cur[-1]['e'])); cur = []
 json.dump(caps, open(f'{W}/caps.json', 'w'))
