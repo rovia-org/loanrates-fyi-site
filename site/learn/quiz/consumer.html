@@ -253,6 +253,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 760px; margin: 0px auto; background: rgb(255, 255, 255); border: 1px solid rgb(230, 234, 240); border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px;">
 <button style="align-self: flex-start; background: none; border: 0px; padding: 0px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 15px; font-weight: 500; color: rgb(92, 104, 121); cursor: pointer;">← Borrowing 101</button>
 <h1 class="serif" style="margin: 0px; font-size: 36px; line-height: 1.15; color: rgb(38, 51, 75);">Module 5 quiz: Auto, personal and student loans</h1>
+<p style="margin: 0px; font-size: 16px; line-height: 1.6; color: rgb(92, 104, 121);">Three questions on Auto, personal and student loans: Shopping everyday loans without overpaying.</p>
 
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgb(236, 234, 227);">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: rgb(38, 51, 75);"><span class="num" style="color: rgb(157, 122, 51);">1.</span> Before visiting a car dealer, it helps to:</div>
@@ -284,6 +285,30 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 
 <button class="btn-gold" style="font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px;">Next: Module 6, Borrowing against investments →</button>
 </span>
+</div>
+<details style="padding-top: 16px; border-top: 1px solid rgb(236, 234, 227);">
+<summary style="cursor: pointer; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Answers explained</summary>
+
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: rgb(35, 32, 29);"><div style="font-weight: 500; color: rgb(38, 51, 75);">1. Before visiting a car dealer, it helps to:</div><div><span style="color: rgb(47, 110, 73); font-weight: 500;">Get pre-approved by a bank or credit union.</span> A pre-approval gives you a rate to compare against the dealer.</div></div>
+
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: rgb(35, 32, 29);"><div style="font-weight: 500; color: rgb(38, 51, 75);">2. Refinancing federal student loans into a private loan:</div><div><span style="color: rgb(47, 110, 73); font-weight: 500;">Ends access to income-driven repayment and PSLF.</span> Private loans do not carry federal protections.</div></div>
+
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: rgb(35, 32, 29);"><div style="font-weight: 500; color: rgb(38, 51, 75);">3. Carrying a credit card balance costs on average about:</div><div><span style="color: rgb(47, 110, 73); font-weight: 500;">22%.</span> Accounts charged interest averaged 22.36% in the latest G.19 data.</div></div>
+
+</details>
+<div style="padding-top: 16px; border-top: 1px solid rgb(236, 234, 227);">
+<h2 style="margin: 0px 0px 10px; font-size: 16px; font-weight: 500; color: rgb(38, 51, 75);">Lessons in this module</h2>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+
+<a href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union" style="font-size: 15px; font-weight: 500;">How to get the best auto loan rate: dealer vs. credit union →</a>
+
+<a href="/learn/what-do-lenders-look-at-for-a-personal-loan" style="font-size: 15px; font-weight: 500;">What do lenders look at for a personal loan? →</a>
+
+<a href="/learn/personal-loan-vs-credit-card-which-is-cheaper" style="font-size: 15px; font-weight: 500;">Personal loan vs. credit card: which is cheaper? →</a>
+
+<a href="/learn/should-you-refinance-your-student-loans" style="font-size: 15px; font-weight: 500;">Should you refinance your student loans? →</a>
+
+</div>
 </div>
 </div>
 
@@ -810,6 +835,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C6879">{{quiz.intro}}</p>
 <template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -825,6 +851,20 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <template data-sc="if" value="{{quiz.answeredAll}}" hint-placeholder-val="{{ false }}"><button onClick="{{quiz.retry}}" style="font: inherit; font-size: 15px; font-weight: 500; color: #26334B; background: #FFFFFF; border: 1px solid #DCE4EF; border-radius: 999px; padding: 10px 18px; cursor: pointer">Try again</button></template>
 <button onClick="{{quiz.next}}" class="btn-gold" style="font: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px">{{quiz.nextLabel}}</button>
 </span>
+</div>
+<details style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<summary style="cursor: pointer; font-size: 16px; font-weight: 500; color: #26334B">Answers explained</summary>
+<template data-sc="for" list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #23201D"><div style="font-weight: 500; color: #26334B">{{q.n}}. {{q.q}}</div><div><span style="color: #2F6E49; font-weight: 500">{{q.ans}}.</span> {{q.why}}</div></div>
+</template>
+</details>
+<div style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 500; color: #26334B">Lessons in this module</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-sc="for" list="{{quiz.lessons}}" as="l" hint-placeholder-count="3">
+<a href="#top" data-href="{{l.href}}" onClick="{{l.open}}" style="font-size: 15px; font-weight: 500">{{l.title}} →</a>
+</template>
+</div>
 </div>
 </div>
 </template>

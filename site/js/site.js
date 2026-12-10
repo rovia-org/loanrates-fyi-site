@@ -1299,13 +1299,13 @@ class Component extends DCLogic {
   } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
   if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
-   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
+   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], intro:'Three questions on '+MODULES[qmi][1]+': '+MODULES[qmi][2], lessons: LES.filter(function(l){ return l.mod===qm; }).map(function(l){ return lkLesson(l.id); }).filter(Boolean), score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
     retry:function(){ var q=Object.assign({},qa); delete q[qm]; saveLP(done,q); self.setState({qa:q}); },
     nextLabel: nm ? 'Next: Module '+(qmi+2)+', '+nm[1]+' →' : 'Back to the course →', next: nm ? openPost(LES.find(function(l){ return l.mod===nm[0]; }).id) : function(){ nav('blog',{post:null, quiz:null}); },
     qs: Q.map(function(q,qi){ var pick=a[qi]; var answered=pick!=null;
      function opt(oi){ var isPick=pick===oi, isRight=q[2]===oi; return {t:q[1][oi], bg: answered ? (isRight?'#E7F1EA':(isPick?'#F6E4DF':'#FFFFFF')) : '#FFFFFF', border: answered ? (isRight?'#2F6E49':(isPick?'#9D4A3A':'#E6EAF0')) : '#DCE4EF',
       pick:function(){ if(answered) return; var q2=Object.assign({},qa); var arr=(q2[qm]||[]).slice(); arr[qi]=oi; q2[qm]=arr; saveLP(done,q2); self.setState({qa:q2}); }}; }
-     return {n:qi+1, q:q[0], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
+     return {n:qi+1, q:q[0], ans:q[1][q[2]], why:q[3], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
   }
   var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans','Credit cards','Investments'];
   var SC_PROD = {'Mortgage':'mortgage','HELOC':'heloc','Auto':'auto','Personal':'personal','Student loans':'student','Credit cards':'card','Investments':'margin'};

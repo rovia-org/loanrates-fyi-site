@@ -671,6 +671,7 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <div style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 20px">
 <button onClick="{{closePost}}" style="align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: #5C6879; cursor: pointer">← Borrowing 101</button>
 <h1 class="serif" style="margin: 0; font-size: 36px; line-height: 1.15; color: #26334B">{{quiz.title}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C6879">{{quiz.intro}}</p>
 <sc-for list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #ECEAE3">
 <div style="font-size: 18px; font-weight: 500; line-height: 1.45; color: #26334B"><span class="num" style="color: #9D7A33">{{q.n}}.</span> {{q.q}}</div>
@@ -686,6 +687,20 @@ html.lr-down .hd>div>a.btn-gold{visibility:hidden}
 <sc-if value="{{quiz.answeredAll}}" hint-placeholder-val="{{ false }}"><button onClick="{{quiz.retry}}" style="font: inherit; font-size: 15px; font-weight: 500; color: #26334B; background: #FFFFFF; border: 1px solid #DCE4EF; border-radius: 999px; padding: 10px 18px; cursor: pointer">Try again</button></sc-if>
 <button onClick="{{quiz.next}}" class="btn-gold" style="font: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px">{{quiz.nextLabel}}</button>
 </span>
+</div>
+<details style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<summary style="cursor: pointer; font-size: 16px; font-weight: 500; color: #26334B">Answers explained</summary>
+<sc-for list="{{quiz.qs}}" as="q" hint-placeholder-count="3">
+<div style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #23201D"><div style="font-weight: 500; color: #26334B">{{q.n}}. {{q.q}}</div><div><span style="color: #2F6E49; font-weight: 500">{{q.ans}}.</span> {{q.why}}</div></div>
+</sc-for>
+</details>
+<div style="padding-top: 16px; border-top: 1px solid #ECEAE3">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 500; color: #26334B">Lessons in this module</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{quiz.lessons}}" as="l" hint-placeholder-count="3">
+<a href="#top" data-href="{{l.href}}" onClick="{{l.open}}" style="font-size: 15px; font-weight: 500">{{l.title}} →</a>
+</sc-for>
+</div>
 </div>
 </div>
 </sc-if>
@@ -2215,13 +2230,13 @@ class Component extends DCLogic {
   } else post = {id:'',title:'',short:'',n:'',modNum:'',modTitle:'',pub:'',upd:'',mins:'',keys:[],src:[],blocks:[],secs:[],calc:calcVals(''),info:infoVals(''),script:'',showScript:false,toggleScript:null,scriptLabel:'',isDone:false,doneLabel:'',doneBg:'',doneFg:'',toggleDone:null,lastInMod:false,quizLabel:'',openQuiz:null,hasPrev:false,hasNext:false,prev:{title:'',open:null},next:{title:'',open:null},related:[]};
   var quiz = {show:false, title:'', qs:[], score:'', passed:false, answeredAll:false, retry:null, nextLabel:'', next:null};
   if (s.page==='blog' && s.quiz && QUIZ[s.quiz]){ var qm=s.quiz, Q=QUIZ[qm], a=qa[qm]||[], qsx=quizState(qm), qmi=MI[qm], nm=MODULES[qmi+1];
-   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
+   quiz = {show:true, title:'Module '+(qmi+1)+' quiz: '+MODULES[qmi][1], intro:'Three questions on '+MODULES[qmi][1]+': '+MODULES[qmi][2], lessons: LES.filter(function(l){ return l.mod===qm; }).map(function(l){ return lkLesson(l.id); }).filter(Boolean), score: qsx.ans===qsx.n ? ('You got '+qsx.ok+' of '+qsx.n+(qsx.passed?'. Module passed.':'. Get 2 right to pass; review the lessons and try again.')) : (qsx.ans+' of '+qsx.n+' answered'), passed:qsx.passed, answeredAll: qsx.ans===qsx.n,
     retry:function(){ var q=Object.assign({},qa); delete q[qm]; saveLP(done,q); self.setState({qa:q}); },
     nextLabel: nm ? 'Next: Module '+(qmi+2)+', '+nm[1]+' →' : 'Back to the course →', next: nm ? openPost(LES.find(function(l){ return l.mod===nm[0]; }).id) : function(){ nav('blog',{post:null, quiz:null}); },
     qs: Q.map(function(q,qi){ var pick=a[qi]; var answered=pick!=null;
      function opt(oi){ var isPick=pick===oi, isRight=q[2]===oi; return {t:q[1][oi], bg: answered ? (isRight?'#E7F1EA':(isPick?'#F6E4DF':'#FFFFFF')) : '#FFFFFF', border: answered ? (isRight?'#2F6E49':(isPick?'#9D4A3A':'#E6EAF0')) : '#DCE4EF',
       pick:function(){ if(answered) return; var q2=Object.assign({},qa); var arr=(q2[qm]||[]).slice(); arr[qi]=oi; q2[qm]=arr; saveLP(done,q2); self.setState({qa:q2}); }}; }
-     return {n:qi+1, q:q[0], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
+     return {n:qi+1, q:q[0], ans:q[1][q[2]], why:q[3], o1:opt(0), o2:opt(1), o3:opt(2), answered:answered, fb: answered ? ((pick===q[2]?'Correct. ':'Not quite. ')+q[3]) : '', fbFg: pick===q[2]?'#2F6E49':'#9D4A3A'}; })};
   }
   var SCATS = ['All','Mortgage','HELOC','Auto','Personal','Student loans','Credit cards','Investments'];
   var SC_PROD = {'Mortgage':'mortgage','HELOC':'heloc','Auto':'auto','Personal':'personal','Student loans':'student','Credit cards':'card','Investments':'margin'};
