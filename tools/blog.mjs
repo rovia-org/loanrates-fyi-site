@@ -20,6 +20,13 @@ const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&
 const slugify = (t) => strip(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+// Explainer videos per guide (source/blog/videos.json): { slug: { src, poster, secs, social } }.
+function loadVideos() {
+  const f = path.join(root, 'source/blog/videos.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+const isoDur = (s) => `PT${Math.floor(s / 60)}M${Math.round(s % 60)}S`;
+
 export function loadPosts() {
   const dir = path.join(root, 'source/blog/posts');
   if (!fs.existsSync(dir)) return [];
@@ -34,7 +41,8 @@ export function loadPosts() {
     body = body.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, t) => `<h3 id="${slugify(t)}">${t}</h3>`);
     body = body.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
     const words = strip(body).split(' ').length;
-    return { slug: f.replace(/\.html$/, ''), ...meta, body, toc, words, mins: Math.max(1, Math.round(words / 230)) };
+    const slug = f.replace(/\.html$/, '');
+    return { slug, ...meta, body, toc, words, mins: Math.max(1, Math.round(words / 230)), video: loadVideos()[slug] };
   }).sort((a, b) => (a.order || 99) - (b.order || 99));
 }
 
@@ -100,7 +108,9 @@ function postPage(p, posts, gtm) {
     { '@type': 'Article', headline: p.title, description: p.desc, url, mainEntityOfPage: url, author: AUTHOR, publisher: ORG, datePublished: p.pub, dateModified: p.upd || p.pub, image: SITE + '/og/blog.png', articleSection: cat[1], wordCount: p.words, inLanguage: 'en-US' },
     ...(p.faq && p.faq.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }] : []),
     crumbs([['Home', '/'], ['Blog', '/blog'], [p.short || p.title, '/blog/' + p.slug]]),
+    ...(p.video ? [{ '@type': 'VideoObject', name: `${p.short || p.title}: the video explainer`, description: p.desc, thumbnailUrl: p.video.poster, uploadDate: p.video.date || p.upd || p.pub, duration: isoDur(p.video.secs), contentUrl: p.video.src, publisher: ORG, inLanguage: 'en-US' }] : []),
   ] };
+  const vmins = p.video ? Math.max(1, Math.round(p.video.secs / 60)) : 0;
   const related = (p.related || []).map((s) => posts.find((x) => x.slug === s)).filter(Boolean);
   const tocList = p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('');
   const lessons = p.lessons || [], tools = p.tools || [];
@@ -122,6 +132,7 @@ ${header()}
  </div>
  <div class="post-grid">
   <article class="prose">
+   ${p.video ? `<figure class="pvid"><video controls playsinline preload="none" poster="${esc(p.video.poster)}" src="${esc(p.video.src)}" aria-label="Video explainer: ${esc(p.short || p.title)}"></video><figcaption><b>Watch the ${vmins}-minute explainer.</b> Every section of this guide, with the numbers worked through. Prefer reading? Everything in the video is below.</figcaption></figure>` : ''}
    <div class="takeaways"><div class="eyebrow">Key takeaways</div><ul>${p.takeaways.map((t) => `<li>${t}</li>`).join('')}</ul></div>
    <details class="toc-m"><summary>In this guide</summary><ol>${tocList}</ol></details>
    ${body}
