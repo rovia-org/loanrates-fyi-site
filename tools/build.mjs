@@ -177,3 +177,7 @@ buildReport(out, gtmHead(), gtmBody());
 // Blog (/blog and /blog/<slug>), built from source/blog/.
 import { buildBlog } from './blog.mjs';
 buildBlog(out, gtmHead(), gtmBody());
+
+// Programmatic data pages (/auto-loans, /mortgage-rates, /mortgage-lenders), built from source/programmatic/.
+import { buildProgrammatic } from './programmatic.mjs';
+buildProgrammatic(out, gtmHead(), gtmBody());

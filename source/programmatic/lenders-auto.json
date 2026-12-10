@@ -1,0 +1,34 @@
+{
+ "_note": "Who can join each credit union whose auto rates are in data/rates.json. 'states' = where membership is open by where you live or work; 'all' = open nationwide (directly or through a partner group). Checked 2026-12-10 on each credit union's own membership page.",
+ "secu": {
+  "name": "State Employees' Credit Union (NC)",
+  "states": ["NC"],
+  "who": "North Carolina state and public-school employees, retirees, National Guard members and their families.",
+  "url": "https://www.ncsecu.org/aboutsecu/MembershipEligibility.html"
+ },
+ "nfcu": {
+  "name": "Navy Federal Credit Union",
+  "all": true,
+  "who": "Service members, veterans, Department of Defense civilians and their families, in any state.",
+  "url": "https://www.navyfederal.org/membership/eligibility"
+ },
+ "golden1": {
+  "name": "Golden 1 Credit Union",
+  "states": ["CA"],
+  "who": "People who live or work in California.",
+  "url": "https://www.golden1.com/eshots-membership-and-benefits"
+ },
+ "americafirst": {
+  "name": "America First Credit Union",
+  "states": ["UT", "NV", "AZ", "ID", "NM", "OR", "CA"],
+  "partial": ["ID", "NM", "OR", "CA"],
+  "who": "People who live, work, worship or study in eligible counties of Utah, Nevada, Arizona, Idaho, New Mexico, Oregon (Malheur County) and California (San Bernardino County).",
+  "url": "https://www.americafirst.com/about/membership/become-member.html"
+ },
+ "firsttech": {
+  "name": "First Tech Federal Credit Union",
+  "all": true,
+  "who": "Employees of partner companies, Oregon residents, or anyone who joins the Computer History Museum or the Financial Fitness Association.",
+  "url": "https://www.firsttechfed.com/help/faqs/membership-faqs"
+ }
+}
