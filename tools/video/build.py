@@ -24,7 +24,9 @@ fix = spec.get('capfix', {})
 caps, cur = [], []
 for k, w in enumerate(words):
     cur.append(w)
-    if len(cur) >= 4 or re.search(r'[.,?!]$', w['w']) or k == len(words) - 1:
+    nx = words[k + 1]['w'] if k + 1 < len(words) else ''
+    glued = bool(re.match(r'^[.,%\-]', nx)) or w['w'].endswith('-')
+    if k == len(words) - 1 or (not glued and (len(cur) >= 4 or re.search(r'[.,?!]$', w['w']))):
         txt = ''
         for x in cur:
             txt += x['w'] if (not txt or re.match(r'^[.,%\-]', x['w']) or txt.endswith('-')) else ' ' + x['w']
