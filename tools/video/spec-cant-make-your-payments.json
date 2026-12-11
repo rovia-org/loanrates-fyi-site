@@ -1,0 +1,84 @@
+{
+ "tag": "TLDR · Can't make your payments",
+ "narration": "Can't make a loan payment? Here's what to do, fast. Call your lender before you miss a payment, or as soon as you do. Most have hardship programs, and late payments usually aren't reported until you're thirty days behind. Pay essentials first: housing, utilities, food and transport to work. Then secured debts like your mortgage and car loan. Credit cards come after. Mortgage servicers generally can't start foreclosure until you're more than a hundred twenty days behind. Debt collectors can't harass, lie or threaten. More than seven calls in seven days is presumed to break the rules, and you can ask them to verify the debt. Wage garnishment for most debts is capped at twenty-five percent of disposable pay. And bankruptcy is a legal tool, not a moral failing. Chapter 7 wipes out most unsecured debts. Chapter 13 can save a home. Read the full guide at loanrates dot f-y-i.",
+ "scenes": [
+  {
+   "at": "Can't make",
+   "kick": "Can't make your payments",
+   "head": "What to do,<br><em style=\"font-style:normal;color:#9D7A33\">step by step</em>"
+  },
+  {
+   "at": "Call your",
+   "kick": "Step one",
+   "big": "30 <em>days</em>",
+   "sub": "Late payments usually aren't reported until then. Call your lender now."
+  },
+  {
+   "at": "Pay essentials",
+   "kick": "Pay in this order",
+   "rows": [
+    {
+     "l": "Housing, utilities, food, transport",
+     "v": "1"
+    },
+    {
+     "l": "Mortgage and car loan",
+     "v": "2"
+    },
+    {
+     "l": "Credit cards and other unsecured",
+     "v": "3"
+    }
+   ]
+  },
+  {
+   "at": "Mortgage servicers",
+   "kick": "Foreclosure",
+   "big": "120+ <em>days</em>",
+   "sub": "behind before a servicer can generally start",
+   "src": "Source: CFPB, Regulation X"
+  },
+  {
+   "at": "Debt collectors",
+   "kick": "Your rights with collectors",
+   "big": "7 <em>in</em> 7",
+   "sub": "More than seven calls in seven days is presumed to break the rules.",
+   "src": "Source: CFPB Regulation F"
+  },
+  {
+   "at": "Wage garnishment",
+   "kick": "Wage garnishment, most debts",
+   "big": "25<em>%</em>",
+   "sub": "of disposable pay, at most"
+  },
+  {
+   "at": "And bankruptcy",
+   "kick": "Bankruptcy is a legal tool",
+   "cmp": [
+    {
+     "l": "Chapter 7",
+     "v": "Months",
+     "s": "Wipes out most unsecured debts"
+    },
+    {
+     "hi": 1,
+     "l": "Chapter 13",
+     "v": "3–5 years",
+     "s": "A repayment plan that can save a home"
+    }
+   ]
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "slug": "cant-make-your-payments",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

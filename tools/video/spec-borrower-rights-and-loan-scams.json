@@ -1,0 +1,71 @@
+{
+ "tag": "TLDR · Borrower rights and scams",
+ "narration": "You have more rights as a borrower than you might think. Here are the big ones. Before you sign, lenders must show you the APR, finance charge and total of payments. If you're denied credit, you're entitled to know why, and to a free copy of the report they used. You can cancel a refinance, home equity loan or HELOC on your main home within three business days of closing. Active-duty servicemembers can cap rates at six percent on debts from before service. And watch for scams. Americans reported losing a record fifteen point nine billion dollars to fraud in 2025. Red flags: upfront fees, guaranteed approval, pressure, and requests for wire transfers, gift cards or crypto. Read the full guide at loanrates dot f-y-i.",
+ "scenes": [
+  {
+   "at": "You have",
+   "kick": "Borrower rights",
+   "head": "More rights than<br>you <em style=\"font-style:normal;color:#9D7A33\">might think</em>"
+  },
+  {
+   "at": "Before you",
+   "kick": "Before you sign, you must see",
+   "rows": [
+    {
+     "l": "APR",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "Finance charge",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "Total of payments",
+     "v": "✓",
+     "g": 1
+    }
+   ],
+   "src": "Truth in Lending Act"
+  },
+  {
+   "at": "If you're",
+   "kick": "Denied credit?",
+   "head": "You're owed<br>the reason",
+   "sub": "And a free copy of the credit report they used."
+  },
+  {
+   "at": "You can",
+   "kick": "Right to cancel, main home",
+   "big": "3 <em>days</em>",
+   "sub": "to cancel a refinance, home equity loan or HELOC after closing"
+  },
+  {
+   "at": "Active",
+   "kick": "Servicemembers",
+   "big": "6<em>%</em>",
+   "sub": "rate cap on debts taken out before active duty",
+   "src": "Servicemembers Civil Relief Act"
+  },
+  {
+   "at": "And watch",
+   "kick": "Reported fraud losses, 2025",
+   "big": "$15.9B",
+   "sub": "Red flags: upfront fees, guaranteed approval, pressure, gift cards or crypto.",
+   "src": "Source: FTC"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "slug": "borrower-rights-and-loan-scams",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

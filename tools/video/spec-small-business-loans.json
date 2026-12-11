@@ -1,0 +1,55 @@
+{
+ "tag": "TLDR · Small business loans",
+ "narration": "Small business loans, the short version. SBA-guaranteed loans usually offer the longest terms and lowest rates. After the Fed's December increase, the most a lender can charge on a variable seven-A loan over three hundred fifty thousand dollars is prime plus three, or ten point two five percent. Since March 2026, SBA borrowers must be one hundred percent owned by US citizens or nationals living in the US. Lenders look at cash flow first. Most want revenue covering loan payments at least one point two five times, plus good personal credit. Merchant cash advances aren't loans, and can cost the equivalent of over one hundred percent APR. And only forty-two percent of applicants in the Fed's latest survey got the full amount they asked for. Small banks approved the most. Read the full guide at loanrates dot f-y-i.",
+ "scenes": [
+  {
+   "at": "Small business",
+   "kick": "Small business loans",
+   "head": "The short<br><em style=\"font-style:normal;color:#9D7A33\">version</em>"
+  },
+  {
+   "at": "SBA",
+   "kick": "Max variable rate, SBA 7(a) over $350,000",
+   "big": "10.25<em>%</em>",
+   "sub": "prime plus 3, after the Fed's Dec 2026 increase",
+   "src": "Source: SBA"
+  },
+  {
+   "at": "Since March",
+   "kick": "New SBA rule, March 1, 2026",
+   "big": "100<em>%</em>",
+   "sub": "US citizen or national ownership required for 7(a) and 504"
+  },
+  {
+   "at": "Lenders look",
+   "kick": "What lenders check first",
+   "big": "1.25<em>×</em>",
+   "sub": "revenue covering loan payments, plus good personal credit"
+  },
+  {
+   "at": "Merchant cash",
+   "kick": "Merchant cash advances",
+   "big": "100<em>%+</em>",
+   "sub": "APR equivalent. Not a loan, so fewer protections."
+  },
+  {
+   "at": "And only",
+   "kick": "Got the full amount they asked for",
+   "big": "42<em>%</em>",
+   "sub": "of applicants. Small banks approved the most.",
+   "src": "Source: Federal Reserve Small Business Credit Survey"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "slug": "small-business-loans",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

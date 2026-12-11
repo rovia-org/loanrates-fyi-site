@@ -1,0 +1,223 @@
+{
+ "slug": "debt-consolidation",
+ "tag": "Debt consolidation",
+ "scenes": [
+  {
+   "say": "Juggling several debts? Consolidation rolls them into one, ideally at a lower rate. Done right, it saves thousands. Done wrong, you end up with the new loan and the old balances.",
+   "kick": "Debt consolidation",
+   "head": "One payment,<br><em style=\"font-style:normal;color:#9D7A33\">lower rate</em>"
+  },
+  {
+   "say": "Take eighteen thousand dollars across three credit cards, paying six hundred fifty dollars a month. Keep the cards, and you pay about seventy-five hundred dollars in interest over forty months.",
+   "kick": "$18,000 on three cards, $650 a month",
+   "big": "$7,520",
+   "sub": "interest over 40 months if nothing changes"
+  },
+  {
+   "say": "Now compare the options, at the same six fifty a month. A personal loan at twelve point four percent with a five percent fee: about forty-eight hundred in interest. A debt management plan at eight percent: about thirty-four hundred. A HELOC: about twenty-two hundred, plus costs. A zero percent balance transfer: about a thousand, in fees.",
+   "kick": "Interest and fees, $650 a month",
+   "rows": [
+    {
+     "l": "Keep the cards",
+     "v": "$7,520",
+     "g": 1,
+     "at": "Now"
+    },
+    {
+     "l": "Personal loan, 12.41% + 5% fee",
+     "v": "$4,789",
+     "at": "personal"
+    },
+    {
+     "l": "Debt management plan, 8%",
+     "v": "$3,430",
+     "at": "management"
+    },
+    {
+     "l": "HELOC, 7.48%",
+     "v": "$2,151",
+     "at": "HELOC"
+    },
+    {
+     "l": "0% transfer, 3% fee",
+     "v": "$1,025",
+     "at": "zero"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "The balance transfer wins only if you clear it before the promo ends. To pay off eighteen thousand five hundred forty dollars in twenty-one months, you need about eight hundred eighty-three dollars a month, not six fifty.",
+   "kick": "To clear a 21-month 0% transfer",
+   "big": "$883<em>/mo</em>",
+   "sub": "on $18,540, including the 3% fee"
+  },
+  {
+   "say": "A personal loan gives you a fixed rate and a fixed end date. Watch the origination fee, and check credit unions, where federal rules cap rates at eighteen percent.",
+   "kick": "Personal loans",
+   "rows": [
+    {
+     "l": "Fixed rate, fixed end date",
+     "v": "✓",
+     "at": "fixed"
+    },
+    {
+     "l": "Origination fee",
+     "v": "Watch it",
+     "g": 1,
+     "at": "origination"
+    },
+    {
+     "l": "Credit union cap",
+     "v": "18%",
+     "at": "credit unions"
+    }
+   ]
+  },
+  {
+   "say": "A debt management plan runs through a nonprofit credit counselor. Setup is zero to seventy-five dollars, then twenty-five to fifty a month. Card rates usually drop to about eight to ten percent, you pay over three to five years, and any credit score qualifies.",
+   "kick": "Debt management plans",
+   "rows": [
+    {
+     "l": "Setup",
+     "v": "$0–75",
+     "at": "Setup"
+    },
+    {
+     "l": "Monthly fee",
+     "v": "$25–50",
+     "at": "twenty"
+    },
+    {
+     "l": "Card rates",
+     "v": "~8–10%",
+     "at": "Card"
+    },
+    {
+     "l": "Length",
+     "v": "3–5 years",
+     "g": 1,
+     "at": "three"
+    }
+   ]
+  },
+  {
+   "say": "Home equity is cheaper, but it turns card debt into debt secured by your house. A four-oh-one-k loan, up to fifty thousand dollars or half your balance, costs you growth, and can be taxed if you leave your job.",
+   "kick": "Riskier options",
+   "cmp": [
+    {
+     "l": "HELOC",
+     "v": "Cheaper",
+     "s": "but your home is collateral",
+     "at": "Home"
+    },
+    {
+     "hi": 1,
+     "l": "401(k) loan",
+     "v": "$50,000",
+     "s": "or 50%; lost growth, tax risk",
+     "at": "four"
+    }
+   ]
+  },
+  {
+   "say": "Debt settlement is different. You stop paying and a company negotiates. Fees run fifteen to twenty-five percent, your credit takes serious damage, and forgiven amounts of six hundred dollars or more are reported as income. Upfront fees are illegal for telemarketed debt relief.",
+   "kick": "Debt settlement",
+   "rows": [
+    {
+     "l": "Fees",
+     "v": "15–25%",
+     "at": "Fees"
+    },
+    {
+     "l": "Credit",
+     "v": "Serious damage",
+     "g": 1,
+     "at": "credit"
+    },
+    {
+     "l": "Forgiven $600+",
+     "v": "Taxable",
+     "at": "forgiven"
+    },
+    {
+     "l": "Upfront fees",
+     "v": "Illegal",
+     "g": 1,
+     "at": "Upfront"
+    }
+   ]
+  },
+  {
+   "say": "Federal student loans have their own Direct Consolidation Loan. It uses the weighted average of your rates, so it doesn't lower them. It simplifies payments.",
+   "kick": "Federal student loans",
+   "head": "Consolidation <em style=\"font-style:normal;color:#9D7A33\">doesn't lower</em><br>the rate",
+   "sub": "Direct Consolidation uses the weighted average"
+  },
+  {
+   "say": "No consolidation? Use a payoff method. Avalanche pays the highest rate first and saves the most. Snowball pays the smallest balance first and builds momentum.",
+   "kick": "Do it yourself",
+   "cmp": [
+    {
+     "l": "Avalanche",
+     "v": "Highest rate",
+     "s": "first, saves the most",
+     "at": "Avalanche"
+    },
+    {
+     "hi": 1,
+     "l": "Snowball",
+     "v": "Smallest balance",
+     "s": "first, quick wins",
+     "at": "Snowball"
+    }
+   ]
+  },
+  {
+   "say": "The plan: list every debt, check your credit, price each option, compare total cost, not the monthly payment, and then close or freeze the cards you paid off, so the balances don't come back.",
+   "kick": "Your plan",
+   "rows": [
+    {
+     "l": "List every debt",
+     "v": "1",
+     "at": "list"
+    },
+    {
+     "l": "Check your credit",
+     "v": "2",
+     "at": "check"
+    },
+    {
+     "l": "Compare total cost",
+     "v": "3",
+     "at": "compare"
+    },
+    {
+     "l": "Don't rebuild the balances",
+     "v": "4",
+     "g": 1,
+     "at": "close"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  2,
+  3,
+  7,
+  11
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

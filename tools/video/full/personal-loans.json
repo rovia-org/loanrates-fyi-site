@@ -1,0 +1,244 @@
+{
+ "slug": "personal-loans",
+ "tag": "Personal loans",
+ "scenes": [
+  {
+   "say": "A personal loan is a lump sum you repay in fixed monthly payments, usually over two to seven years. Most are unsecured, so the lender relies on your credit and income. Here's how to get a good one.",
+   "kick": "Personal loans",
+   "head": "Fixed payments,<br><em style=\"font-style:normal;color:#9D7A33\">fixed end date</em>",
+   "sub": "Usually unsecured, over 2 to 7 years."
+  },
+  {
+   "say": "What do they cost? On a ten thousand dollar, three-year loan, excellent credit at about six percent costs about nine hundred forty-five dollars in interest. The twelve point four one percent average costs about two thousand. At thirty-six percent, it's six thousand four hundred and eighty-seven.",
+   "kick": "Interest on $10,000 over 3 years",
+   "rows": [
+    {
+     "l": "5.96%, excellent credit",
+     "v": "$945",
+     "at": "excellent"
+    },
+    {
+     "l": "12.41%, national average",
+     "v": "$2,028",
+     "at": "The twelve"
+    },
+    {
+     "l": "35.99%, poor credit",
+     "v": "$6,487",
+     "g": 1,
+     "at": "At thirty"
+    }
+   ],
+   "src": "Our calculation. Rates: Bankrate, Dec 9, 2026"
+  },
+  {
+   "say": "And advertised rates aren't what most people get. On LendingTree in the third quarter, the average APR across all offers was twenty-three point three two percent.",
+   "kick": "Offers people actually get, Q3 2026",
+   "big": "23.32<em>%</em>",
+   "sub": "average APR across all offers",
+   "src": "Source: LendingTree marketplace data"
+  },
+  {
+   "say": "Lenders look at your credit score, ideally six seventy or more, and seven forty plus for the best rates; your debt-to-income ratio, ideally under thirty-five to forty percent; steady income; and your credit history.",
+   "kick": "What lenders look for",
+   "rows": [
+    {
+     "l": "Credit score",
+     "v": "670+ / 740+",
+     "at": "credit"
+    },
+    {
+     "l": "Debt-to-income",
+     "v": "&lt;35–40%",
+     "at": "debt"
+    },
+    {
+     "l": "Income",
+     "v": "Steady",
+     "at": "steady"
+    },
+    {
+     "l": "History",
+     "v": "On time",
+     "at": "history"
+    }
+   ]
+  },
+  {
+   "say": "Where to borrow? Credit unions often have the lowest rates, and federal credit unions can't charge more than eighteen percent. Banks reward existing customers. Online lenders are fast, but check the fees. And avoid anyone who guarantees approval or wants a fee upfront.",
+   "kick": "Where to get one",
+   "rows": [
+    {
+     "l": "Credit unions",
+     "v": "≤18%",
+     "g": 1,
+     "at": "Credit unions"
+    },
+    {
+     "l": "Banks",
+     "v": "Existing customers",
+     "at": "Banks"
+    },
+    {
+     "l": "Online lenders",
+     "v": "Fast, check fees",
+     "at": "Online"
+    },
+    {
+     "l": "Guaranteed approval, upfront fee",
+     "v": "Scam",
+     "at": "avoid"
+    }
+   ]
+  },
+  {
+   "say": "They make sense for consolidating card debt. Fifteen thousand dollars on cards at twenty-two point three six percent, at five hundred twenty a month, costs about six thousand seven hundred dollars in interest. A three-year personal loan at the average costs about three thousand. That's roughly thirty-seven hundred dollars less.",
+   "kick": "Consolidating $15,000 of card debt",
+   "cmp": [
+    {
+     "l": "Cards at 22.36%, $520/mo",
+     "v": "$6,720",
+     "s": "interest, ~42 months",
+     "n": 6720,
+     "at": "Fifteen"
+    },
+    {
+     "hi": 1,
+     "l": "Personal loan at 12.41%",
+     "v": "$3,042",
+     "s": "interest, 36 months",
+     "n": 3042,
+     "at": "A three"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "Compare the alternatives: a zero percent balance transfer if you can repay within the promotion, a home equity line for large amounts, around seven and a half to eight and a half percent, though your home is the collateral, or a four-oh-one-k loan, which costs you investment growth.",
+   "kick": "Personal loan vs the alternatives",
+   "rows": [
+    {
+     "l": "Personal loan",
+     "v": "6–36%",
+     "at": "Compare"
+    },
+    {
+     "l": "0% balance transfer",
+     "v": "3–5% fee",
+     "at": "zero"
+    },
+    {
+     "l": "HELOC, Dec 2026",
+     "v": "7.5–8.5%",
+     "at": "home equity"
+    },
+    {
+     "l": "401(k) loan",
+     "v": "Lost growth",
+     "at": "four"
+    }
+   ]
+  },
+  {
+   "say": "To get one: decide the amount and the shortest term you can afford. Check your credit. Pre-qualify with three to five lenders using soft checks, which don't affect your score. Compare APRs, not rates, because origination fees of up to about ten percent come out of the loan. Then apply once.",
+   "kick": "Step by step",
+   "rows": [
+    {
+     "l": "Amount and term",
+     "v": "1",
+     "at": "decide"
+    },
+    {
+     "l": "Check your credit",
+     "v": "2",
+     "at": "Check"
+    },
+    {
+     "l": "Pre-qualify, soft checks",
+     "v": "3",
+     "at": "Pre"
+    },
+    {
+     "l": "Compare APRs, then apply",
+     "v": "4",
+     "g": 1,
+     "at": "Compare"
+    }
+   ]
+  },
+  {
+   "say": "Turned down? The lender must tell you why, within thirty days. Fix report errors, pay down debt, try a smaller amount, a co-signer, or a credit union.",
+   "kick": "If you're turned down",
+   "big": "30 <em>days</em>",
+   "sub": "for the lender to tell you why",
+   "src": "Equal Credit Opportunity Act"
+  },
+  {
+   "say": "On your credit, pre-qualifying has no effect, and paying off cards with a loan often raises your score. On taxes, the money isn't income, and the interest usually isn't deductible.",
+   "kick": "Your credit and taxes",
+   "rows": [
+    {
+     "l": "Pre-qualifying",
+     "v": "No effect",
+     "at": "pre"
+    },
+    {
+     "l": "Paying off cards with it",
+     "v": "Score often rises",
+     "g": 1,
+     "at": "paying"
+    },
+    {
+     "l": "Loan money",
+     "v": "Not income",
+     "at": "money"
+    }
+   ]
+  },
+  {
+   "say": "The common mistakes: comparing rates instead of APRs, forgetting the fee comes out of your loan, choosing a long term just to lower the payment, and running your cards back up after consolidating.",
+   "kick": "Mistakes to avoid",
+   "rows": [
+    {
+     "l": "Rates instead of APRs",
+     "v": "✗",
+     "at": "comparing"
+    },
+    {
+     "l": "Forgetting the fee",
+     "v": "✗",
+     "at": "forgetting"
+    },
+    {
+     "l": "Long term for a low payment",
+     "v": "✗",
+     "at": "choosing"
+    },
+    {
+     "l": "Running cards back up",
+     "v": "✗",
+     "at": "running"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  1,
+  5,
+  7,
+  11
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

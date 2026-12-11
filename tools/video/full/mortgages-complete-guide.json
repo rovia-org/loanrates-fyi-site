@@ -1,0 +1,317 @@
+{
+ "slug": "mortgages-complete-guide",
+ "tag": "Mortgages",
+ "scenes": [
+  {
+   "say": "A mortgage is the biggest loan most people ever take. The rate, the loan type, your down payment and how many lenders you ask can add up to tens of thousands of dollars. Here's the whole guide, step by step.",
+   "kick": "Mortgages, the complete guide",
+   "head": "The biggest loan<br>most people <em style=\"font-style:normal;color:#9D7A33\">ever take</em>"
+  },
+  {
+   "say": "A mortgage is a loan secured by the home itself. It has four parts: the principal you borrow, the interest rate, the term, usually thirty or fifteen years, and whether the rate is fixed or adjustable.",
+   "kick": "What a mortgage is",
+   "rows": [
+    {
+     "l": "Principal",
+     "v": "Price − down",
+     "at": "principal"
+    },
+    {
+     "l": "Interest rate",
+     "v": "% a year",
+     "at": "interest"
+    },
+    {
+     "l": "Term",
+     "v": "30 or 15 yrs",
+     "at": "term"
+    },
+    {
+     "l": "Rate type",
+     "v": "Fixed or ARM",
+     "at": "whether"
+    }
+   ]
+  },
+  {
+   "say": "Most buyers choose from five types. Conventional loans, up to eight hundred fifty-five thousand, four hundred dollars in most counties in twenty twenty-seven. FHA, with three and a half percent down. VA and USDA, with zero down. And jumbo loans, above the conforming limit.",
+   "kick": "The five main types",
+   "rows": [
+    {
+     "l": "Conventional, 2027 limit",
+     "v": "$855,400",
+     "at": "Conventional"
+    },
+    {
+     "l": "FHA, with a 580+ score",
+     "v": "3.5% down",
+     "at": "FHA"
+    },
+    {
+     "l": "VA and USDA",
+     "v": "0% down",
+     "g": 1,
+     "at": "VA"
+    },
+    {
+     "l": "Jumbo",
+     "v": "Above limit",
+     "at": "jumbo"
+    }
+   ],
+   "src": "FHFA, HUD, VA, USDA, as of Dec 2026"
+  },
+  {
+   "say": "You may also meet renovation loans, which fund the purchase and the repairs together; construction loans; and assumable FHA, VA and USDA loans, where you can take over the seller's lower rate.",
+   "kick": "Other mortgages",
+   "rows": [
+    {
+     "l": "Renovation, like FHA 203(k)",
+     "v": "Buy + fix",
+     "at": "renovation"
+    },
+    {
+     "l": "Construction",
+     "v": "Build",
+     "at": "construction"
+    },
+    {
+     "l": "Assumable FHA, VA, USDA",
+     "v": "Seller's rate",
+     "g": 1,
+     "at": "assumable"
+    }
+   ]
+  },
+  {
+   "say": "Twenty percent down isn't required. On a four hundred thousand dollar home at seven point two one percent, five percent down means about two thousand seven hundred seventy-two dollars a month, including mortgage insurance. Twenty percent down means two thousand one hundred seventy-four, with none.",
+   "kick": "$400,000 home, 30-year fixed at 7.21%",
+   "cmp": [
+    {
+     "l": "5% down",
+     "v": "~$2,772",
+     "s": "a month, with PMI",
+     "n": 2772,
+     "at": "five"
+    },
+    {
+     "hi": 1,
+     "l": "20% down",
+     "v": "$2,174",
+     "s": "a month, no PMI",
+     "n": 2174,
+     "at": "Twenty percent down means"
+    }
+   ],
+   "src": "Principal, interest and PMI, before tax and insurance. Our calculation"
+  },
+  {
+   "say": "What sets your rate? Thirty-year mortgage rates track the ten-year Treasury yield more closely than the Fed. On top of that, lenders price you: your credit score, your down payment, the loan type, and how many lenders you ask.",
+   "kick": "What sets mortgage rates",
+   "cmp": [
+    {
+     "l": "The market",
+     "v": "10-yr Treasury",
+     "s": "more than the Fed",
+     "at": "Thirty"
+    },
+    {
+     "hi": 1,
+     "l": "You and the loan",
+     "v": "Score, down, type",
+     "s": "and how many lenders you ask",
+     "at": "On top"
+    }
+   ]
+  },
+  {
+   "say": "A fixed rate never changes. An adjustable-rate mortgage, like a five-six ARM, is fixed for five years, then adjusts every six months, within caps.",
+   "kick": "Fixed vs adjustable",
+   "cmp": [
+    {
+     "l": "Fixed rate",
+     "v": "Same rate",
+     "s": "for the whole term",
+     "at": "fixed"
+    },
+    {
+     "hi": 1,
+     "l": "5/6 ARM",
+     "v": "5 yrs fixed",
+     "s": "then adjusts every 6 months",
+     "at": "adjustable"
+    }
+   ]
+  },
+  {
+   "say": "Your credit score matters most. In November, on a three hundred fifty thousand dollar loan, a 760 score was quoted seven point two one percent, and a 620 score, eight point oh one. That's about a hundred and ninety-two dollars a month, or sixty-nine thousand dollars over thirty years.",
+   "kick": "$350,000 loan, Nov 2026",
+   "cmp": [
+    {
+     "l": "760 score",
+     "v": "7.21%",
+     "s": "",
+     "n": 7.21,
+     "at": "760"
+    },
+    {
+     "hi": 1,
+     "l": "620 score",
+     "v": "8.01%",
+     "s": "+$192 a month, ~$69,000 over 30 years",
+     "n": 8.01,
+     "at": "620"
+    }
+   ],
+   "src": "Source: Curinos data via Experian"
+  },
+  {
+   "say": "Your monthly payment is PITI: principal and interest, property taxes, and insurance, plus mortgage insurance and HOA dues if they apply. And at closing, expect costs of two to five percent of the loan.",
+   "kick": "What a mortgage really costs",
+   "rows": [
+    {
+     "l": "Principal and interest",
+     "v": "P + I",
+     "at": "principal"
+    },
+    {
+     "l": "Property taxes",
+     "v": "T",
+     "at": "taxes"
+    },
+    {
+     "l": "Insurance (and PMI, HOA)",
+     "v": "I",
+     "at": "insurance"
+    },
+    {
+     "l": "Closing costs",
+     "v": "2–5%",
+     "g": 1,
+     "at": "closing"
+    }
+   ]
+  },
+  {
+   "say": "Approval isn't affordability. A common rule is twenty-eight thirty-six: housing under twenty-eight percent of your gross income, and all debts under thirty-six.",
+   "kick": "How much house can you afford?",
+   "cmp": [
+    {
+     "l": "Housing costs",
+     "v": "&lt;28%",
+     "s": "of gross income",
+     "at": "housing"
+    },
+    {
+     "hi": 1,
+     "l": "All debt payments",
+     "v": "&lt;36%",
+     "s": "of gross income",
+     "at": "all debts"
+    }
+   ]
+  },
+  {
+   "say": "The process: check your credit, get pre-approved, shop three or more lenders within two weeks, make an offer, lock your rate, go through underwriting, review your Closing Disclosure three days before, then close. Usually thirty to forty-five days.",
+   "kick": "Step by step, 30 to 45 days",
+   "rows": [
+    {
+     "l": "Check credit, get pre-approved",
+     "v": "1",
+     "at": "check"
+    },
+    {
+     "l": "Shop 3+ lenders in two weeks",
+     "v": "2",
+     "at": "shop"
+    },
+    {
+     "l": "Offer, lock, underwrite",
+     "v": "3",
+     "at": "make"
+    },
+    {
+     "l": "Closing Disclosure, then close",
+     "v": "4",
+     "g": 1,
+     "at": "review"
+    }
+   ]
+  },
+  {
+   "say": "Every lender uses the same Loan Estimate form, so put two or three side by side. Compare section A, the lender's own charges, and the APR. Freddie Mac found borrowers with four or more quotes saved about twelve hundred dollars a year.",
+   "kick": "Compare Loan Estimates",
+   "big": "~$1,200<em>/yr</em>",
+   "sub": "saved with four or more quotes. Compare Section A and the APR.",
+   "src": "Source: Freddie Mac"
+  },
+  {
+   "say": "Special situations. Self-employed? Lenders average two years of tax returns, after expenses. Buying with someone else? Lenders usually price on the lower of your two middle credit scores. Had a bankruptcy? Waiting periods apply, often two years for FHA.",
+   "kick": "Special situations",
+   "rows": [
+    {
+     "l": "Self-employed",
+     "v": "2 yrs of returns",
+     "at": "Self"
+    },
+    {
+     "l": "Buying with someone",
+     "v": "Lower score",
+     "at": "Buying"
+    },
+    {
+     "l": "After Chapter 7, FHA",
+     "v": "~2 yrs",
+     "at": "bankruptcy"
+    }
+   ]
+  },
+  {
+   "say": "Avoid the common mistakes: taking the first offer, comparing rates without fees, borrowing the maximum, draining your savings, and opening new credit before closing. And after you close, remove mortgage insurance once you reach eighty percent of the original value.",
+   "kick": "Mistakes to avoid",
+   "rows": [
+    {
+     "l": "Taking the first offer",
+     "v": "✗",
+     "at": "taking"
+    },
+    {
+     "l": "Rates without fees",
+     "v": "✗",
+     "at": "comparing"
+    },
+    {
+     "l": "Borrowing the maximum",
+     "v": "✗",
+     "at": "borrowing"
+    },
+    {
+     "l": "New credit before closing",
+     "v": "✗",
+     "at": "opening"
+    }
+   ],
+   "sub": "After closing: drop PMI at 80% of the original value.",
+   "subAt": "after you"
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  2,
+  7,
+  11,
+  14
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

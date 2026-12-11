@@ -1,0 +1,81 @@
+{
+ "tag": "TLDR · Debt consolidation",
+ "narration": "Debt consolidation can save you thousands, but only if it's cheaper than what you pay now, and you stop adding new debt. Say you owe eighteen thousand dollars on cards at twenty to twenty-seven percent. Paying six hundred fifty a month takes about forty months and costs about seventy-five hundred dollars in interest. A zero percent balance transfer, a nonprofit debt management plan or a personal loan can cut that to roughly one thousand to forty-eight hundred dollars. Balance transfers are cheapest with good credit. Personal loans give a fixed end date. Debt management plans work even with damaged credit. Be careful with home equity or a four-oh-one-k. They put your house or retirement on the line. Debt settlement hurts your credit and usually costs fifteen to twenty-five percent in fees. And it's illegal for phone sellers to charge you before they settle. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Debt consolidation",
+   "kick": "Debt consolidation",
+   "head": "Only worth it<br>if it's <em style=\"font-style:normal;color:#9D7A33\">cheaper</em>",
+   "sub": "and you stop adding new debt"
+  },
+  {
+   "at": "Say you",
+   "kick": "$18,000 of card debt at 20% to 27%, $650 a month",
+   "cmp": [
+    {
+     "l": "Time to pay off",
+     "v": "~40 mo",
+     "s": "as it stands"
+    },
+    {
+     "hi": 1,
+     "l": "Interest",
+     "v": "~$7,500",
+     "s": "as it stands"
+    }
+   ],
+   "src": "Our calculation, from the guide"
+  },
+  {
+   "at": "A 0",
+   "kick": "With consolidation",
+   "big": "$1,000 <em>to</em> $4,800",
+   "sub": "in interest, roughly, depending on the option"
+  },
+  {
+   "at": "Balance transfers",
+   "kick": "Which option fits",
+   "rows": [
+    {
+     "l": "0% balance transfer",
+     "v": "Good credit"
+    },
+    {
+     "l": "Personal loan",
+     "v": "Fixed end date"
+    },
+    {
+     "l": "Debt management plan",
+     "v": "Damaged credit OK",
+     "g": 1
+    }
+   ]
+  },
+  {
+   "at": "Be careful",
+   "kick": "Last resort",
+   "head": "Home equity<br>or your 401(k)",
+   "sub": "They put your house or retirement on the line."
+  },
+  {
+   "at": "Debt settlement",
+   "kick": "Debt settlement",
+   "big": "15–25<em>%</em>",
+   "sub": "of enrolled debt in fees, plus damage to your credit",
+   "src": "Upfront fees are illegal for telemarketed debt relief (FTC)"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "debt-consolidation",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

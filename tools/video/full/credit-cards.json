@@ -1,0 +1,276 @@
+{
+ "slug": "credit-cards",
+ "tag": "Credit card debt",
+ "scenes": [
+  {
+   "say": "Credit cards are the easiest loan in America to take out, and one of the most expensive to keep. Americans owe one point two nine trillion dollars on them. Here's how card debt really works, and how to pay less.",
+   "kick": "Credit cards as borrowing",
+   "big": "$1.29 <em>trillion</em>",
+   "sub": "owed on US credit cards",
+   "src": "Source: New York Fed, Household Debt and Credit, Q3 2026"
+  },
+  {
+   "say": "Start with how interest works. Pay your full statement balance by the due date, and you pay no interest at all. That's the grace period, at least twenty-one days. Carry a balance, and interest is charged every day, at your APR divided by three hundred sixty-five. At twenty-two point three six percent, a six thousand dollar balance costs about a hundred and ten dollars a month.",
+   "kick": "How card interest works",
+   "rows": [
+    {
+     "l": "Grace period",
+     "v": "21+ days",
+     "at": "grace"
+    },
+    {
+     "l": "Daily rate at 22.36% APR",
+     "v": "0.061%",
+     "at": "charged every"
+    },
+    {
+     "l": "Interest on $6,000",
+     "v": "~$110/mo",
+     "g": 1,
+     "at": "six thousand"
+    }
+   ],
+   "src": "Federal Reserve G.19, Sep 2026"
+  },
+  {
+   "say": "Then there's the minimum payment trap. Pay only the minimum on six thousand dollars, and it can take about eighteen years, and cost nine thousand six hundred and seventy-four dollars in interest. A fixed two hundred and fifty dollars a month clears it in thirty-three months, for about two thousand.",
+   "kick": "Paying off $6,000 at 22.36%",
+   "cmp": [
+    {
+     "l": "Minimum payments only",
+     "v": "18 years",
+     "s": "$9,674 in interest",
+     "n": 9674,
+     "at": "Pay only"
+    },
+    {
+     "hi": 1,
+     "l": "A fixed $250 a month",
+     "v": "33 months",
+     "s": "$2,027 in interest",
+     "n": 2027,
+     "at": "A fixed"
+    }
+   ],
+   "src": "Our calculation. Minimum = 1% of balance plus interest, or $35"
+  },
+  {
+   "say": "The CARD Act protects you. Issuers must give forty-five days' notice before most big changes. They can't raise the rate on your existing balance unless a promotion ends or you're sixty days late. And anything you pay above the minimum goes to your highest-rate balance first.",
+   "kick": "Your rights under the CARD Act",
+   "rows": [
+    {
+     "l": "Notice before big changes",
+     "v": "45 days",
+     "at": "forty"
+    },
+    {
+     "l": "Rate rise on existing balance",
+     "v": "Limited",
+     "at": "They can't"
+    },
+    {
+     "l": "Extra payments go to",
+     "v": "Highest rate",
+     "g": 1,
+     "at": "anything you"
+    }
+   ]
+  },
+  {
+   "say": "Four ways to pay less. One: call your issuer and ask for a lower rate. Two: a zero percent balance transfer. Move six thousand dollars for eighteen months with a three percent fee, pay three hundred and forty-four a month, and pay no interest. Three: consolidate with a personal loan, averaging about twelve percent. Four: pick a payoff method. Avalanche saves the most. Snowball gives quick wins.",
+   "kick": "Four ways to cut what you pay",
+   "rows": [
+    {
+     "l": "Ask for a lower rate",
+     "v": "1",
+     "at": "One"
+    },
+    {
+     "l": "0% transfer: $6,000, 3% fee, $344/mo",
+     "v": "$0",
+     "g": 1,
+     "at": "Two"
+    },
+    {
+     "l": "Personal loan average",
+     "v": "12.41%",
+     "at": "Three"
+    },
+    {
+     "l": "Avalanche or snowball",
+     "v": "4",
+     "at": "Four"
+    }
+   ]
+  },
+  {
+   "say": "So what do cards charge right now? Advertised rates on new cards averaged nineteen point seven seven percent in early December. Accounts actually paying interest averaged twenty-two point three six. And federal credit unions are capped at eighteen.",
+   "kick": "What cards charge, late 2026",
+   "cmp": [
+    {
+     "l": "Advertised, new cards",
+     "v": "19.77%",
+     "s": "Bankrate, Dec 2, 2026",
+     "n": 19.77,
+     "at": "Advertised"
+    },
+    {
+     "hi": 1,
+     "l": "Accounts paying interest",
+     "v": "22.36%",
+     "s": "Federal Reserve, Sep 2026",
+     "n": 22.36,
+     "at": "Accounts"
+    }
+   ],
+   "sub": "Federal credit unions: capped at 18% on most loans.",
+   "subAt": "federal credit"
+  },
+  {
+   "say": "Pick the right card for how you use it. Rewards cards suit people who pay in full every month. Low-interest cards suit people who sometimes carry a balance. Secured cards help you build credit. And be careful with store cards: high rates, and often deferred interest.",
+   "kick": "Types of credit cards",
+   "rows": [
+    {
+     "l": "Rewards",
+     "v": "Pay in full",
+     "at": "Rewards"
+    },
+    {
+     "l": "Low interest",
+     "v": "Carry a balance",
+     "at": "Low"
+    },
+    {
+     "l": "Secured",
+     "v": "Build credit",
+     "at": "Secured"
+    },
+    {
+     "l": "Store cards",
+     "v": "Watch out",
+     "g": 1,
+     "at": "store"
+    }
+   ]
+  },
+  {
+   "say": "Watch the fees beyond interest: annual fees, late fees, a penalty APR near thirty percent, balance transfer fees of three to five percent, cash advance fees, and foreign transaction fees of about three percent.",
+   "kick": "Fees beyond interest",
+   "rows": [
+    {
+     "l": "Penalty APR, 60 days late",
+     "v": "~30%",
+     "at": "penalty"
+    },
+    {
+     "l": "Balance transfer fee",
+     "v": "3–5%",
+     "at": "balance"
+    },
+    {
+     "l": "Cash advance fee",
+     "v": "~5%",
+     "at": "cash"
+    },
+    {
+     "l": "Foreign transaction fee",
+     "v": "~3%",
+     "at": "foreign"
+    }
+   ]
+  },
+  {
+   "say": "And rewards rarely beat interest. Two percent cash back on a thousand dollars a month earns two hundred and forty dollars a year. Carrying a three thousand dollar balance at twenty-two point three six percent costs about six hundred and seventy.",
+   "kick": "Rewards vs interest, per year",
+   "cmp": [
+    {
+     "l": "2% back on $1,000 a month",
+     "v": "+$240",
+     "s": "earned",
+     "n": 240,
+     "at": "Two percent"
+    },
+    {
+     "hi": 1,
+     "l": "$3,000 balance at 22.36%",
+     "v": "−$670",
+     "s": "paid in interest",
+     "n": 670,
+     "at": "Carrying"
+    }
+   ]
+  },
+  {
+   "say": "You're protected, too. Dispute a billing error in writing within sixty days. And your liability for unauthorized charges is capped at fifty dollars. Most issuers offer zero.",
+   "kick": "Billing errors and fraud",
+   "rows": [
+    {
+     "l": "Dispute a billing error",
+     "v": "60 days",
+     "at": "Dispute"
+    },
+    {
+     "l": "Liability for fraud, by law",
+     "v": "$50 max",
+     "at": "liability"
+    },
+    {
+     "l": "Most issuers",
+     "v": "$0",
+     "g": 1,
+     "at": "Most"
+    }
+   ],
+   "src": "Fair Credit Billing Act"
+  },
+  {
+   "say": "Cards move your credit score more than any other debt, mostly through utilization: your balances divided by your limits. Many people with top scores use less than ten percent. Pay down before the statement closes, and your score can rise within a month.",
+   "kick": "Cards and your credit score",
+   "big": "&lt;10<em>%</em>",
+   "sub": "utilization, typical of people with top scores. Pay down before the statement closes.",
+   "subAt": "Pay down"
+  },
+  {
+   "say": "Cards are the wrong tool for cash advances, big purchases you can't repay quickly, or a regular budget gap. If you need short-term credit, compare a credit union card, a small personal loan, or a payday alternative loan.",
+   "kick": "When cards are the wrong tool",
+   "rows": [
+    {
+     "l": "Cash advances",
+     "v": "✗",
+     "at": "cash"
+    },
+    {
+     "l": "Big purchases, slow payoff",
+     "v": "✗",
+     "at": "big"
+    },
+    {
+     "l": "A regular budget gap",
+     "v": "✗",
+     "at": "regular"
+    }
+   ],
+   "sub": "Compare a credit union card, a small personal loan or a payday alternative loan.",
+   "subAt": "compare"
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  2,
+  4,
+  8,
+  12
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

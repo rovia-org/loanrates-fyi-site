@@ -1,0 +1,76 @@
+{
+ "tag": "TLDR · True cost of a loan",
+ "narration": "The interest rate isn't what a loan really costs. Here's how to see the true number. Compare APR and total cost, not the rate or the monthly payment. APR folds most upfront fees into one yearly rate. A five percent fee on a fifteen thousand dollar, five-year personal loan at fourteen percent turns the APR into about sixteen point three. On a three hundred thousand dollar, thirty-year mortgage at seven point two one percent, you'd pay about four hundred thirty-four thousand dollars in interest. More than you borrowed. Longer terms cost more. A thirty thousand dollar car loan at seven percent costs about thirty-three hundred dollars in interest over thirty-six months, and eight thousand over eighty-four. And extra payments go straight to principal. An extra two hundred a month on that mortgage saves about a hundred twenty-two thousand dollars. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "The interest",
+   "kick": "The true cost of a loan",
+   "head": "The rate isn't<br>the <em style=\"font-style:normal;color:#9D7A33\">real cost</em>"
+  },
+  {
+   "at": "Compare APR",
+   "kick": "Compare this",
+   "cmp": [
+    {
+     "l": "Look at",
+     "v": "APR",
+     "s": "and total cost"
+    },
+    {
+     "hi": 1,
+     "l": "Not just",
+     "v": "Rate",
+     "s": "or the monthly payment"
+    }
+   ]
+  },
+  {
+   "at": "A 5",
+   "kick": "$15,000, 5 years, 14% rate, 5% fee",
+   "big": "16.3<em>% APR</em>",
+   "sub": "once the fee is counted"
+  },
+  {
+   "at": "On a",
+   "kick": "$300,000, 30-year mortgage at 7.21%",
+   "big": "$433,800",
+   "sub": "in interest over the full term. More than you borrowed."
+  },
+  {
+   "at": "Longer terms",
+   "kick": "$30,000 car loan at 7%",
+   "cmp": [
+    {
+     "l": "36 months",
+     "v": "$3,347",
+     "s": "interest"
+    },
+    {
+     "hi": 1,
+     "l": "84 months",
+     "v": "$8,034",
+     "s": "interest"
+    }
+   ]
+  },
+  {
+   "at": "And extra",
+   "kick": "Extra $200 a month on that mortgage",
+   "big": "~$122,000",
+   "sub": "saved, and nearly 7 years sooner"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "true-cost-of-a-loan",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "tag": "TLDR · Student loans",
+ "narration": "Student loans changed a lot in 2026. Here's what to know. Federal loans for the 2026 to 27 school year carry fixed rates of six point five two percent for undergraduates, eight point oh seven for graduate students, and nine point oh seven for PLUS loans. Always use federal loans before private ones. They come with income-based repayment, forgiveness and hardship options. From July 2026, Grad PLUS loans ended for new borrowers. Graduate borrowing is capped at a hundred thousand dollars, or two hundred thousand for professional degrees. New loans have two repayment choices: a tiered standard plan, and the income-based Repayment Assistance Plan. Forgiveness under income-driven plans is taxable again, but PSLF stays tax-free. Refinancing privately can cut your rate, but you give up federal protections for good. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Student loans",
+   "kick": "Student loans",
+   "head": "What changed<br>in <em style=\"font-style:normal;color:#9D7A33\">2026</em>"
+  },
+  {
+   "at": "Federal loans",
+   "kick": "Federal rates, 2026–27, fixed",
+   "rows": [
+    {
+     "l": "Undergraduate",
+     "v": "6.52%"
+    },
+    {
+     "l": "Graduate",
+     "v": "8.07%"
+    },
+    {
+     "l": "PLUS",
+     "v": "9.07%"
+    }
+   ],
+   "src": "Source: Federal Student Aid"
+  },
+  {
+   "at": "Always use",
+   "kick": "Rule one",
+   "head": "Federal before<br>private",
+   "sub": "Income-based repayment, forgiveness and hardship options."
+  },
+  {
+   "at": "From July",
+   "kick": "New limits from July 1, 2026",
+   "rows": [
+    {
+     "l": "Grad PLUS, new borrowers",
+     "v": "Ended"
+    },
+    {
+     "l": "Graduate cap",
+     "v": "$100,000"
+    },
+    {
+     "l": "Professional degree cap",
+     "v": "$200,000"
+    }
+   ]
+  },
+  {
+   "at": "New loans",
+   "kick": "Two repayment choices for new loans",
+   "cmp": [
+    {
+     "l": "Tiered Standard",
+     "v": "Fixed",
+     "s": "Set payments"
+    },
+    {
+     "hi": 1,
+     "l": "RAP",
+     "v": "Income",
+     "s": "Forgiveness after 30 years"
+    }
+   ]
+  },
+  {
+   "at": "Forgiveness under",
+   "kick": "Taxes on forgiveness",
+   "cmp": [
+    {
+     "l": "Income-driven plans",
+     "v": "Taxable",
+     "s": "again from 2026"
+    },
+    {
+     "hi": 1,
+     "l": "PSLF",
+     "v": "Tax-free",
+     "s": "still"
+    }
+   ]
+  },
+  {
+   "at": "Refinancing privately",
+   "kick": "Refinancing with a private lender",
+   "head": "Lower rate,<br>no way back",
+   "sub": "You permanently give up federal protections."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "student-loans",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

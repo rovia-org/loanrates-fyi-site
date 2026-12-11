@@ -1,0 +1,275 @@
+{
+ "slug": "auto-loans",
+ "tag": "Auto loans",
+ "scenes": [
+  {
+   "say": "The average new-car loan is now nearly forty-four thousand dollars, at six point three six percent, with a payment of seven hundred and seventy-three dollars a month. Here's how to pay less for yours.",
+   "kick": "Average new-car loan, Q3 2026",
+   "rows": [
+    {
+     "l": "Amount",
+     "v": "$43,898"
+    },
+    {
+     "l": "Rate",
+     "v": "6.36%"
+    },
+    {
+     "l": "Monthly payment",
+     "v": "$773",
+     "g": 1
+    }
+   ],
+   "src": "Source: Experian, Q3 2026"
+  },
+  {
+   "say": "An auto loan is secured by the car. Stop paying, and the lender can repossess it, often without going to court. Most car loans use simple interest, so paying extra or paying early cuts what you pay.",
+   "kick": "How a car loan works",
+   "cmp": [
+    {
+     "l": "The car is the collateral",
+     "v": "Secured",
+     "s": "Miss payments and it can be repossessed",
+     "at": "secured"
+    },
+    {
+     "hi": 1,
+     "l": "Most loans",
+     "v": "Simple interest",
+     "s": "Paying early saves money",
+     "at": "simple"
+    }
+   ]
+  },
+  {
+   "say": "Your credit score is the biggest factor. On the average new-car loan over six years, super prime borrowers pay about six thousand dollars in interest. Deep subprime borrowers pay over twenty-five thousand.",
+   "kick": "Interest on $43,898 over 72 months",
+   "cmp": [
+    {
+     "l": "Super prime, 781+",
+     "v": "$6,086",
+     "s": "at 4.37%",
+     "n": 6086,
+     "at": "super"
+    },
+    {
+     "hi": 1,
+     "l": "Deep subprime, 300–500",
+     "v": "$25,203",
+     "s": "at 16.31%",
+     "n": 25203,
+     "at": "Deep"
+    }
+   ],
+   "src": "Experian rates, Q3 2026. Our calculation"
+  },
+  {
+   "say": "Where to borrow? Credit unions often have the lowest rates and now make twenty-two percent of all auto loans. Banks reward existing customers. Online lenders let you compare fast. And automakers sometimes offer zero to three point nine percent on new cars.",
+   "kick": "Where to get a car loan",
+   "rows": [
+    {
+     "l": "Credit unions",
+     "v": "Often lowest",
+     "g": 1,
+     "at": "Credit"
+    },
+    {
+     "l": "Banks",
+     "v": "Relationship discounts",
+     "at": "Banks"
+    },
+    {
+     "l": "Online lenders",
+     "v": "Fast to compare",
+     "at": "Online"
+    },
+    {
+     "l": "Automaker finance arms",
+     "v": "0–3.9% deals",
+     "at": "automakers"
+    }
+   ]
+  },
+  {
+   "say": "Know the dealer playbook. Dealers can mark up the lender's rate, often by up to two or two and a half points. On a forty thousand dollar, six-year loan, a two-point markup costs about twenty-seven hundred dollars. The defense: walk in with a pre-approval.",
+   "kick": "Dealer markup, $40,000 over 72 months",
+   "cmp": [
+    {
+     "l": "Lender's buy rate, 6%",
+     "v": "$663",
+     "s": "a month",
+     "n": 663,
+     "at": "Dealers"
+    },
+    {
+     "hi": 1,
+     "l": "Marked up to 8%",
+     "v": "$701",
+     "s": "a month, $2,766 more in total",
+     "n": 701,
+     "at": "two-point"
+    }
+   ]
+  },
+  {
+   "say": "Watch the term. A quarter of new-car loans now run eighty-four months or more. On forty thousand dollars at seven percent, a four-year loan costs about six thousand in interest. Seven years costs over ten thousand.",
+   "kick": "$40,000 at 7%",
+   "cmp": [
+    {
+     "l": "48 months",
+     "v": "$5,977",
+     "s": "interest, $958/mo",
+     "n": 5977,
+     "at": "four"
+    },
+    {
+     "hi": 1,
+     "l": "84 months",
+     "v": "$10,711",
+     "s": "interest, $604/mo",
+     "n": 10711,
+     "at": "Seven"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "Long loans also leave you upside down: owing more than the car is worth. Edmunds found twenty-nine percent of financed trade-ins had negative equity, averaging over seven thousand dollars. Don't roll it into your next loan.",
+   "kick": "Negative equity, Q3 2026",
+   "big": "29.1<em>%</em>",
+   "sub": "of financed trade-ins were upside down, by $7,107 on average",
+   "src": "Source: Edmunds"
+  },
+  {
+   "say": "Zero percent or a cash rebate? Compare the total. On a forty thousand dollar car, zero percent for five years beat a three thousand dollar rebate with a six percent credit union loan, by about twenty-nine hundred dollars. A bigger rebate can flip the answer.",
+   "kick": "$40,000 car, 60 months",
+   "cmp": [
+    {
+     "l": "0% financing",
+     "v": "$40,000",
+     "s": "total paid",
+     "n": 40000,
+     "at": "zero"
+    },
+    {
+     "hi": 1,
+     "l": "$3,000 rebate + 6% loan",
+     "v": "$42,919",
+     "s": "total paid",
+     "n": 42919,
+     "at": "rebate"
+    }
+   ],
+   "src": "Worked example from the guide"
+  },
+  {
+   "say": "New, used or lease? A two- or three-year-old used car often offers the best value. Most of the depreciation is gone, though used-car loans average eleven point one six percent.",
+   "kick": "New, used or lease",
+   "rows": [
+    {
+     "l": "New",
+     "v": "Lowest rates",
+     "at": "New"
+    },
+    {
+     "l": "Used, 2–3 years old",
+     "v": "Best value",
+     "g": 1,
+     "at": "two"
+    },
+    {
+     "l": "Used-car loan average",
+     "v": "11.16%",
+     "at": "average"
+    }
+   ]
+  },
+  {
+   "say": "Six steps to a cheaper loan. Budget on the total cost. Check your credit. Get pre-approved. Negotiate the out-the-door price first. Let the dealer try to beat your rate. And read every line before you sign.",
+   "kick": "Six steps",
+   "rows": [
+    {
+     "l": "Budget on total cost",
+     "v": "1",
+     "at": "Budget"
+    },
+    {
+     "l": "Check credit, pre-approve",
+     "v": "2",
+     "at": "Check"
+    },
+    {
+     "l": "Negotiate the price first",
+     "v": "3",
+     "at": "Negotiate"
+    },
+    {
+     "l": "Let the dealer beat your rate",
+     "v": "4",
+     "g": 1,
+     "at": "Let"
+    }
+   ]
+  },
+  {
+   "say": "Already have a high rate? Refinancing can help. Experian estimated credit union refinancers saved about a hundred and two dollars a month. It works best in the first half of the loan.",
+   "kick": "Refinancing a car loan",
+   "big": "$102<em>/mo</em>",
+   "sub": "average saving refinancing through credit unions",
+   "src": "Source: Experian, Q3 2026"
+  },
+  {
+   "say": "And there's a new tax break. Through twenty twenty-eight, you can deduct up to ten thousand dollars a year of interest on a loan for a new, US-assembled car bought for personal use, whether or not you itemize.",
+   "kick": "Car loan interest deduction, 2025–2028",
+   "big": "$10,000<em>/yr</em>",
+   "sub": "New, US-assembled, personal use. Phases out above $100,000 income, single.",
+   "src": "Source: IRS"
+  },
+  {
+   "say": "If you fall behind, call your lender before you miss a payment. Many will defer a payment or two. And avoid the classic mistakes: shopping by monthly payment, skipping pre-approval, stretching to eighty-four months, and buying add-ons you didn't ask for.",
+   "kick": "Falling behind, and mistakes",
+   "rows": [
+    {
+     "l": "Call before you miss a payment",
+     "v": "✓",
+     "g": 1,
+     "at": "call"
+    },
+    {
+     "l": "Shopping by monthly payment",
+     "v": "✗",
+     "at": "shopping"
+    },
+    {
+     "l": "No pre-approval",
+     "v": "✗",
+     "at": "skipping"
+    },
+    {
+     "l": "Dealer add-ons",
+     "v": "✗",
+     "at": "add"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  2,
+  4,
+  5,
+  13
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

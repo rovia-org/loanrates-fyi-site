@@ -1,0 +1,77 @@
+{
+ "tag": "TLDR · Personal loans",
+ "narration": "Personal loan rates run from about six percent for excellent credit to thirty-six percent for poor credit. The average was twelve point four one percent in early December. Watch the origination fee. It can be up to about ten percent, and it comes out of your loan before you get it. So compare APRs, which include fees, not just interest rates. Pre-qualify with several lenders. Soft credit checks don't affect your score. Check credit unions. They often have the lowest rates, and federal credit unions can't charge more than eighteen percent on most loans. Personal loans work best for consolidating higher-rate debt, or a one-off cost you can repay in two to five years. Not for ongoing spending. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Personal loan",
+   "kick": "Personal loan rates",
+   "cmp": [
+    {
+     "l": "Excellent credit",
+     "v": "~6%",
+     "s": "APR"
+    },
+    {
+     "hi": 1,
+     "l": "Poor credit",
+     "v": "36%",
+     "s": "APR"
+    }
+   ],
+   "sub": "Average: 12.41% in early December 2026.",
+   "src": "Source: Bankrate"
+  },
+  {
+   "at": "Watch the",
+   "kick": "Origination fees",
+   "big": "up to ~10<em>%</em>",
+   "sub": "taken out before you get the money. Compare APRs, not rates."
+  },
+  {
+   "at": "Pre",
+   "kick": "Shop around",
+   "head": "Soft checks<br>don't hurt",
+   "sub": "Pre-qualify with several lenders before you apply."
+  },
+  {
+   "at": "Check credit",
+   "kick": "Federal credit union cap, most loans",
+   "big": "18<em>%</em>",
+   "sub": "Credit unions often have the lowest rates.",
+   "src": "Source: NCUA"
+  },
+  {
+   "at": "Personal loans",
+   "kick": "Best for",
+   "rows": [
+    {
+     "l": "Consolidating higher-rate debt",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "A one-off cost, 2 to 5 years",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "Ongoing spending",
+     "v": "✗"
+    }
+   ]
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "personal-loans",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

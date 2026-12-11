@@ -1,0 +1,86 @@
+{
+ "tag": "TLDR · Mortgage refinancing",
+ "narration": "Thinking about refinancing your mortgage? Here's the math that matters. A refinance replaces your mortgage with a new loan, and you pay closing costs again, typically two to five percent of the loan. The key test is break-even: closing costs divided by monthly savings. On a three hundred thousand dollar loan with six thousand in costs, a one-point rate drop saves about two hundred dollars a month, so you break even in about thirty months. Stay longer than that, and it can pay off. But watch the term. Restarting a thirty-year clock lowers the payment, but can wipe out most of the interest savings. Cash-out refinancing replaces your whole mortgage at today's rate. If your current rate is low, a HELOC is often cheaper. FHA, VA and USDA borrowers have streamlined options, often with no appraisal. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "Thinking about",
+   "kick": "Mortgage refinancing",
+   "head": "The math<br>that <em style=\"font-style:normal;color:#9D7A33\">matters</em>"
+  },
+  {
+   "at": "A refinance",
+   "kick": "Closing costs, again",
+   "big": "2–5<em>%</em>",
+   "sub": "of the new loan, typically"
+  },
+  {
+   "at": "The key",
+   "kick": "$300,000 loan, $6,000 costs, rate down 1 point",
+   "rows": [
+    {
+     "l": "Monthly saving",
+     "v": "$201"
+    },
+    {
+     "l": "Break-even",
+     "v": "30 months",
+     "g": 1
+    }
+   ],
+   "src": "Our calculation: closing costs ÷ monthly saving"
+  },
+  {
+   "at": "Stay longer",
+   "kick": "The rule",
+   "head": "Staying past<br>break-even? It can pay.",
+   "sub": "Moving sooner? It costs you."
+  },
+  {
+   "at": "But watch",
+   "kick": "Watch the term",
+   "head": "A new 30-year<br>clock",
+   "sub": "Lowers the payment, but can wipe out most of the interest savings."
+  },
+  {
+   "at": "Cash",
+   "kick": "Cash-out refinance",
+   "head": "Low rate now?<br>Look at a HELOC",
+   "sub": "Cash-out replaces your whole mortgage at today's rate."
+  },
+  {
+   "at": "FHA",
+   "kick": "Streamline refinances",
+   "rows": [
+    {
+     "l": "FHA",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "VA",
+     "v": "✓",
+     "g": 1
+    },
+    {
+     "l": "USDA",
+     "v": "✓",
+     "g": 1
+    }
+   ],
+   "sub": "Less paperwork, often no appraisal."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "refinancing-your-mortgage",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

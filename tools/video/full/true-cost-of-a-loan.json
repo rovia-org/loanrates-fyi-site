@@ -1,0 +1,253 @@
+{
+ "slug": "true-cost-of-a-loan",
+ "tag": "The true cost of a loan",
+ "scenes": [
+  {
+   "say": "The rate on a loan isn't its price. Fees, term length and how interest is calculated can add thousands. Here's how to see what a loan really costs.",
+   "kick": "The true cost of a loan",
+   "head": "The rate isn't<br><em style=\"font-style:normal;color:#9D7A33\">the price</em>"
+  },
+  {
+   "say": "Federal law makes lenders show four numbers together: the APR, the finance charge, the amount financed, and the total of payments. Together, they tell you the real cost.",
+   "kick": "The Truth in Lending box",
+   "rows": [
+    {
+     "l": "APR",
+     "v": "Yearly cost",
+     "at": "APR"
+    },
+    {
+     "l": "Finance charge",
+     "v": "Dollar cost",
+     "at": "finance"
+    },
+    {
+     "l": "Amount financed",
+     "v": "What you get",
+     "at": "amount"
+    },
+    {
+     "l": "Total of payments",
+     "v": "Everything",
+     "g": 1,
+     "at": "total"
+    }
+   ]
+  },
+  {
+   "say": "The interest rate is the price of the money. The APR adds required fees. Borrow fifteen thousand dollars over five years at fourteen percent with a five percent fee, and only fourteen thousand two hundred fifty reaches your account. The APR is about sixteen point three percent, not fourteen.",
+   "kick": "$15,000 for 5 years, 5% fee",
+   "cmp": [
+    {
+     "l": "Interest rate",
+     "v": "14%",
+     "n": 14,
+     "at": "fourteen percent"
+    },
+    {
+     "hi": 1,
+     "l": "APR",
+     "v": "16.3%",
+     "s": "$14,250 reaches you",
+     "n": 16.3,
+     "at": "sixteen"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "Watch the fees: origination fees up to twelve percent on personal loans, discount points and closing costs on mortgages, and mortgage insurance with less than twenty percent down. Many can be cut or avoided by shopping around.",
+   "kick": "Fees to watch",
+   "rows": [
+    {
+     "l": "Origination fee",
+     "v": "0–12%",
+     "at": "origination"
+    },
+    {
+     "l": "Discount points",
+     "v": "1% each",
+     "at": "points"
+    },
+    {
+     "l": "Closing costs",
+     "v": "Shop them",
+     "at": "closing"
+    },
+    {
+     "l": "Mortgage insurance",
+     "v": "<20% down",
+     "g": 1,
+     "at": "insurance"
+    }
+   ]
+  },
+  {
+   "say": "Interest is front-loaded. On a three hundred thousand dollar mortgage at seven point two one percent, eighty-eight percent of your first year's payments go to interest. You pay twenty-one thousand five hundred dollars of interest, and cut the balance by just twenty-nine hundred.",
+   "kick": "Year 1 of a $300,000 mortgage at 7.21%",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Interest",
+     "v": "$21,535",
+     "n": 21535,
+     "at": "twenty-one"
+    },
+    {
+     "l": "Principal",
+     "v": "$2,926",
+     "n": 2926,
+     "at": "twenty-nine"
+    }
+   ],
+   "src": "Our calculation, 30-year fixed"
+  },
+  {
+   "say": "Longer terms look cheaper, but aren't. A thirty thousand dollar car loan at seven percent costs about thirty-three hundred dollars in interest over thirty-six months, and over eight thousand over eighty-four.",
+   "kick": "$30,000 auto loan at 7%",
+   "cmp": [
+    {
+     "l": "36 months",
+     "v": "$3,347",
+     "s": "$926 a month",
+     "n": 3347,
+     "at": "thirty-six"
+    },
+    {
+     "hi": 1,
+     "l": "84 months",
+     "v": "$8,034",
+     "s": "$453 a month",
+     "n": 8034,
+     "at": "eighty-four"
+    }
+   ],
+   "src": "Our calculation. Longer loans usually cost more too"
+  },
+  {
+   "say": "Mortgage points trade cash now for a lower rate. One point on three hundred thousand dollars costs three thousand and saves about fifty dollars a month. Break-even is about fifty-nine months, so it only pays if you keep the loan five years or more.",
+   "kick": "One point on $300,000",
+   "big": "59 <em>months</em>",
+   "sub": "to break even: $3,000 to save $50.54 a month"
+  },
+  {
+   "say": "How interest is charged matters too. Most loans use simple interest, so paying early saves money. Credit cards compound daily: a twenty-four percent APR is really about twenty-seven percent a year. And some loans are precomputed, which limits what you save by paying early.",
+   "kick": "How interest is charged",
+   "rows": [
+    {
+     "l": "Simple interest",
+     "v": "Pay early, save",
+     "at": "simple"
+    },
+    {
+     "l": "Card at 24% APR, daily",
+     "v": "~27.1%",
+     "at": "compound"
+    },
+    {
+     "l": "Precomputed",
+     "v": "Less saving",
+     "g": 1,
+     "at": "precomputed"
+    }
+   ]
+  },
+  {
+   "say": "Variable rates are a cost you can't see yet. Check the index, the margin, and the caps, and make sure you could afford the payment at the worst case.",
+   "kick": "Variable rates",
+   "head": "Price the<br><em style=\"font-style:normal;color:#9D7A33\">worst case</em>",
+   "sub": "Index, margin, caps"
+  },
+  {
+   "say": "Watch costs hiding outside the loan: deferred interest offers that charge everything if even a dollar is left at the end, and add-ons like GAP or credit insurance financed into the loan.",
+   "kick": "Hidden costs",
+   "cmp": [
+    {
+     "l": "Deferred interest",
+     "v": "All of it",
+     "s": "if $1 remains at the end",
+     "at": "deferred"
+    },
+    {
+     "hi": 1,
+     "l": "Add-ons",
+     "v": "Financed",
+     "s": "You pay interest on them",
+     "at": "add-ons"
+    }
+   ]
+  },
+  {
+   "say": "Compare two offers for twenty thousand dollars over four years. Offer A: eleven percent, with a six percent fee. Offer B: twelve and a half percent, no fee. A looks cheaper, but its APR is about fourteen point three percent. B is the better deal.",
+   "kick": "$20,000 for four years",
+   "cmp": [
+    {
+     "l": "Offer A, 11% + 6% fee",
+     "v": "14.3% APR",
+     "n": 14.3,
+     "at": "Offer A"
+    },
+    {
+     "hi": 1,
+     "l": "Offer B, 12.5%, no fee",
+     "v": "12.5% APR",
+     "s": "The cheaper loan",
+     "n": 12.5,
+     "at": "Offer B"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "Before you sign, ask: what's the APR and total of payments, how much cash will I get, is it fixed or variable, is there a prepayment penalty, what's financed in, and can I afford the worst case?",
+   "kick": "Ask before you sign",
+   "rows": [
+    {
+     "l": "APR and total of payments",
+     "v": "1",
+     "at": "APR"
+    },
+    {
+     "l": "Cash you actually get",
+     "v": "2",
+     "at": "cash"
+    },
+    {
+     "l": "Fixed or variable",
+     "v": "3",
+     "at": "fixed"
+    },
+    {
+     "l": "Prepayment penalty, add-ons",
+     "v": "4",
+     "at": "prepayment"
+    },
+    {
+     "l": "The worst case",
+     "v": "5",
+     "g": 1,
+     "at": "worst"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  2,
+  4,
+  5,
+  12
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

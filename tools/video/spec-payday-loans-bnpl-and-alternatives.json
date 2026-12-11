@@ -1,0 +1,63 @@
+{
+ "tag": "TLDR · Payday loans and BNPL",
+ "narration": "A typical payday loan charges about fifteen dollars per hundred for two weeks. That's an APR of nearly four hundred percent. Roll it over a few times, and it can cost more than you borrowed. Twenty states and Washington DC cap payday rates at around thirty-six percent, or have similar protections. Car title loans can cost as much, and put your car at risk. CFPB research found one in five single-payment title loans ended in repossession. Buy now, pay later is free if you pay on time. But forty-seven percent of users told LendingTree they'd paid late in the past year. Better options: credit union payday alternative loans cap the APR at twenty-eight percent. And ask your bank, employer, utility or landlord before borrowing at triple digits. Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+ "scenes": [
+  {
+   "at": "A typical",
+   "kick": "Typical payday loan: $15 per $100 for two weeks",
+   "big": "~400<em>%</em>",
+   "sub": "APR. Roll it over and it can cost more than you borrowed."
+  },
+  {
+   "at": "Twenty states",
+   "kick": "Payday rate caps",
+   "big": "20 <em>+ DC</em>",
+   "sub": "cap rates at around 36% or have similar protections"
+  },
+  {
+   "at": "Car title",
+   "kick": "Single-payment car title loans",
+   "big": "1 <em>in</em> 5",
+   "sub": "ended in repossession",
+   "src": "Source: CFPB research"
+  },
+  {
+   "at": "Buy now",
+   "kick": "Buy now, pay later",
+   "big": "47<em>%</em>",
+   "sub": "of users paid late in the past year",
+   "src": "Source: LendingTree survey, 2026"
+  },
+  {
+   "at": "Better options",
+   "kick": "Better options",
+   "cmp": [
+    {
+     "l": "Payday loan",
+     "v": "~400%",
+     "s": "APR"
+    },
+    {
+     "hi": 1,
+     "l": "Credit union PAL",
+     "v": "28%",
+     "s": "APR cap"
+    }
+   ],
+   "sub": "Or ask your bank, employer, utility or landlord first."
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "slug": "payday-loans-bnpl-and-alternatives",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}

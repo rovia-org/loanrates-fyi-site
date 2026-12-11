@@ -1,0 +1,168 @@
+{
+ "slug": "refinancing-your-mortgage",
+ "tag": "Mortgage refinancing",
+ "scenes": [
+  {
+   "say": "Thinking about refinancing your mortgage? It can cut your payment, but you pay closing costs again. Here's how to tell whether it's worth it.",
+   "kick": "Mortgage refinancing",
+   "head": "Is it <em style=\"font-style:normal;color:#9D7A33\">worth it?</em>"
+  },
+  {
+   "say": "There are several kinds. Rate-and-term changes your rate or term. Cash-out gives you a bigger loan and the difference in cash. Cash-in pays the balance down. And FHA, VA and USDA loans have streamlined options with less paperwork.",
+   "kick": "Types of refinance",
+   "rows": [
+    {
+     "l": "Rate-and-term",
+     "v": "New rate",
+     "at": "Rate"
+    },
+    {
+     "l": "Cash-out",
+     "v": "Bigger loan",
+     "at": "Cash-out"
+    },
+    {
+     "l": "Cash-in",
+     "v": "Smaller loan",
+     "at": "Cash-in"
+    },
+    {
+     "l": "FHA, VA, USDA streamline",
+     "v": "Less paperwork",
+     "g": 1,
+     "at": "streamlined"
+    }
+   ]
+  },
+  {
+   "say": "Expect closing costs of two to five percent. On a three hundred twenty thousand dollar loan, two percent is sixty-four hundred dollars. Pay in cash if you can. Rolling costs into the loan means paying interest on them for years.",
+   "kick": "What refinancing costs",
+   "big": "2–5<em>%</em>",
+   "sub": "of the loan. On $320,000, 2% is $6,400."
+  },
+  {
+   "say": "The key test is break-even: closing costs divided by monthly savings. On a three hundred thousand dollar loan at seven and a half percent, with six thousand dollars in costs, a quarter-point drop takes a hundred and seventeen months to pay off. A full point takes thirty.",
+   "kick": "Months to break even, $6,000 in costs",
+   "cmp": [
+    {
+     "l": "Rate down 0.25 pt",
+     "v": "117 mo",
+     "s": "saves $51 a month",
+     "n": 117,
+     "at": "quarter"
+    },
+    {
+     "hi": 1,
+     "l": "Rate down 1 pt",
+     "v": "30 mo",
+     "s": "saves $201 a month",
+     "n": 30,
+     "at": "full"
+    }
+   ],
+   "src": "Our calculation, $300,000 30-year loan at 7.50%"
+  },
+  {
+   "say": "Then the second test: total interest. Restarting a thirty-year clock lowers the payment, but most of the saving can come from stretching the loan. Choose a shorter term, or keep paying your old payment.",
+   "kick": "The second test",
+   "head": "Watch the<br><em style=\"font-style:normal;color:#9D7A33\">new 30-year clock</em>",
+   "sub": "Pick a shorter term, or keep paying your old payment."
+  },
+  {
+   "say": "Special cases. With an FHA loan and less than ten percent down, mortgage insurance lasts for life. Refinancing into a conventional loan at eighty percent of value removes it. On a three hundred thirty thousand dollar balance, that's about a hundred fifty dollars a month.",
+   "kick": "Dropping FHA mortgage insurance",
+   "big": "~$151<em>/mo</em>",
+   "sub": "FHA insurance at 0.55% on $330,000, gone with a conventional refinance"
+  },
+  {
+   "say": "Refinancing makes sense when you'll pass break-even before you move, your credit has improved a lot, an ARM is about to reset, or you want a shorter term. It doesn't when you'll move soon, you're far into your loan, or you'd cash out at a much higher rate.",
+   "kick": "When it makes sense",
+   "cmp": [
+    {
+     "l": "Makes sense",
+     "v": "✓",
+     "s": "Past break-even, better credit, ARM reset",
+     "at": "Refinancing"
+    },
+    {
+     "hi": 1,
+     "l": "Doesn't",
+     "v": "✗",
+     "s": "Moving soon, far into loan, higher rate",
+     "at": "doesn't"
+    }
+   ]
+  },
+  {
+   "say": "The steps: set your goal, check your numbers, get three or more quotes on the same day, compare rate, APR and lender fees, lock, and close. Most take thirty to forty-five days, with three days to cancel on your home.",
+   "kick": "Step by step, 30 to 45 days",
+   "rows": [
+    {
+     "l": "Set your goal",
+     "v": "1",
+     "at": "set"
+    },
+    {
+     "l": "Three quotes, same day",
+     "v": "2",
+     "at": "three"
+    },
+    {
+     "l": "Compare rate, APR, fees",
+     "v": "3",
+     "at": "compare"
+    },
+    {
+     "l": "Lock and close",
+     "v": "4",
+     "g": 1,
+     "at": "lock"
+    }
+   ]
+  },
+  {
+   "say": "And avoid the mistakes: looking only at the payment, rolling high costs in without noticing, refinancing too often, and answering refinance offers that just look official.",
+   "kick": "Mistakes to avoid",
+   "rows": [
+    {
+     "l": "Payment-only thinking",
+     "v": "✗",
+     "at": "looking"
+    },
+    {
+     "l": "Hidden rolled-in costs",
+     "v": "✗",
+     "at": "rolling"
+    },
+    {
+     "l": "Refinancing too often",
+     "v": "✗",
+     "at": "too often"
+    },
+    {
+     "l": "Official-looking offers",
+     "v": "✗",
+     "at": "answering"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  3,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

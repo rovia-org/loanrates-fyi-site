@@ -1,0 +1,117 @@
+{
+ "slug": "credit-cards",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ },
+ "tag": "TLDR · Credit card debt",
+ "scenes": [
+  {
+   "at": "Americans",
+   "kick": "Credit card debt, the short version",
+   "big": "$1.29 <em>trillion</em>",
+   "sub": "owed on US credit cards. Here's how to stop paying 22% on yours.",
+   "src": "Source: New York Fed, Household Debt and Credit, Q3 2026"
+  },
+  {
+   "at": "If you pay",
+   "kick": "The average card rate",
+   "big": "22.36<em>%</em>",
+   "sub": "APR on accounts that pay interest",
+   "src": "Source: Federal Reserve G.19, September 2026"
+  },
+  {
+   "at": "Pay the full",
+   "kick": "The grace period",
+   "big": "$0 <em>interest</em>",
+   "sub": "when you pay the full statement balance by the due date"
+  },
+  {
+   "at": "Pay only",
+   "kick": "Paying off $6,000 at 22.36%",
+   "cmp": [
+    {
+     "l": "Minimum payments only",
+     "v": "18 years",
+     "s": "$9,674 in interest",
+     "at": "Pay only",
+     "n": 9674
+    },
+    {
+     "hi": 1,
+     "l": "A fixed $250 a month",
+     "v": "33 months",
+     "s": "$2,027 in interest",
+     "at": "A fixed",
+     "n": 2027
+    }
+   ],
+   "src": "Our calculation. Minimum = 1% of balance plus interest, or $35"
+  },
+  {
+   "at": "A 0",
+   "kick": "0% balance transfer, 18 months",
+   "rows": [
+    {
+     "l": "Balance moved",
+     "v": "$6,000",
+     "at": "Move"
+    },
+    {
+     "l": "3% transfer fee",
+     "v": "$180",
+     "at": "3"
+    },
+    {
+     "l": "Pay each month",
+     "v": "$344",
+     "at": "Pay"
+    },
+    {
+     "l": "Interest",
+     "v": "$0",
+     "g": 1,
+     "at": "no interest"
+    }
+   ],
+   "src": "Worked example from the guide. Fees are usually 3% to 5%"
+  },
+  {
+   "at": "Call your",
+   "kick": "Free, and it often works",
+   "head": "“Can you lower<br>my APR?”",
+   "sub": "Call your issuer. A good payment record helps."
+  },
+  {
+   "at": "Too big",
+   "kick": "Too big to clear in a few years?",
+   "cmp": [
+    {
+     "l": "Average card APR",
+     "v": "22.36%",
+     "s": "Federal Reserve, Sep 2026",
+     "at": "Too big",
+     "n": 22.36
+    },
+    {
+     "hi": 1,
+     "l": "Average personal loan",
+     "v": "12.41%",
+     "s": "Bankrate, early Dec 2026",
+     "at": "Look",
+     "n": 12.41
+    }
+   ],
+   "sub": "Or a nonprofit debt management plan.",
+   "vert": {},
+   "subAt": "or a"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ]
+}

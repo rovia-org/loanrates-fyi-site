@@ -1,0 +1,260 @@
+{
+ "slug": "borrowing-against-investments",
+ "tag": "Borrowing against investments",
+ "scenes": [
+  {
+   "say": "Need cash, but don't want to sell your investments? You can borrow against them. Done carefully, it's one of the cheapest kinds of credit. Done carelessly, it can force you to sell at the bottom of a crash.",
+   "kick": "Borrowing against investments",
+   "head": "Borrow against<br>your stocks, <em style=\"font-style:normal;color:#9D7A33\">don't sell</em>"
+  },
+  {
+   "say": "Why borrow instead of selling? No capital gains tax now, your money stays invested, and rates can be well below personal loans and cards. The catch: a market fall can trigger forced selling, and variable rates can rise.",
+   "kick": "Borrow or sell?",
+   "cmp": [
+    {
+     "l": "Reasons to borrow",
+     "v": "No tax now",
+     "s": "Stay invested, lower rates",
+     "at": "No capital"
+    },
+    {
+     "hi": 1,
+     "l": "Reasons to be careful",
+     "v": "Forced sales",
+     "s": "Falls trigger calls; rates can rise",
+     "at": "catch"
+    }
+   ]
+  },
+  {
+   "say": "There are four main options: a margin loan from your broker, a securities-based line of credit from a bank, a box spread, and a four-oh-one-k loan.",
+   "kick": "Your options",
+   "rows": [
+    {
+     "l": "Margin loan",
+     "v": "Broker",
+     "at": "margin"
+    },
+    {
+     "l": "Securities-based line",
+     "v": "Bank",
+     "at": "securities"
+    },
+    {
+     "l": "Box spread",
+     "v": "Options market",
+     "at": "box"
+    },
+    {
+     "l": "401(k) loan",
+     "v": "Your plan",
+     "at": "four"
+    }
+   ]
+  },
+  {
+   "say": "Margin rates vary hugely by broker. On a hundred thousand dollars, five big brokers charged from four point seven five percent to ten point seven five percent in December. That's six thousand dollars a year of difference. Ask for a lower rate, or move.",
+   "kick": "Margin rate on $100,000, five large brokers",
+   "cmp": [
+    {
+     "l": "Cheapest",
+     "v": "4.75%",
+     "s": "$4,750 a year",
+     "n": 4750,
+     "at": "four"
+    },
+    {
+     "hi": 1,
+     "l": "Most expensive",
+     "v": "10.75%",
+     "s": "$10,750 a year",
+     "n": 10750,
+     "at": "ten"
+    }
+   ],
+   "src": "Published rates, Dec 8 to 9, 2026. Variable"
+  },
+  {
+   "say": "Under Federal Reserve rules, you can borrow up to fifty percent of a stock's price. After that, your equity must stay above a maintenance level, twenty-five percent at minimum, often thirty to forty. Fall below it, and you get a margin call: add cash, or the broker sells.",
+   "kick": "How much you can borrow",
+   "rows": [
+    {
+     "l": "Initial, Regulation T",
+     "v": "50%",
+     "at": "fifty"
+    },
+    {
+     "l": "Maintenance floor, FINRA",
+     "v": "25%",
+     "at": "maintenance"
+    },
+    {
+     "l": "Many brokers",
+     "v": "30–40%",
+     "g": 1,
+     "at": "often"
+    }
+   ]
+  },
+  {
+   "say": "So borrow well below the maximum. With a thirty percent maintenance level, borrow twenty percent of your portfolio and it takes a seventy-one percent fall to trigger a call. Borrow fifty percent, and a twenty-nine percent fall does it.",
+   "kick": "Market drop that triggers a margin call",
+   "cmp": [
+    {
+     "l": "Borrow 20%",
+     "v": "−71%",
+     "s": "fall before a call",
+     "n": 71,
+     "at": "twenty"
+    },
+    {
+     "hi": 1,
+     "l": "Borrow 50%",
+     "v": "−29%",
+     "s": "fall before a call",
+     "n": 29,
+     "at": "fifty"
+    }
+   ],
+   "src": "Our calculation, 30% maintenance requirement"
+  },
+  {
+   "say": "Securities-based lines of credit come from banks and wealth managers. Rates are usually SOFR plus a spread, so big lines can beat margin. But you can't use the money to buy more securities.",
+   "kick": "Securities-based lines of credit",
+   "rows": [
+    {
+     "l": "Rate",
+     "v": "SOFR + spread",
+     "at": "SOFR"
+    },
+    {
+     "l": "Advance",
+     "v": "50–70%",
+     "at": "lines"
+    },
+    {
+     "l": "Buying securities with it",
+     "v": "Not allowed",
+     "g": 1,
+     "at": "can't"
+    }
+   ]
+  },
+  {
+   "say": "A box spread combines four S and P 500 options so the payoff is fixed. Sell one, and you get cash now and owe a set amount later. It's effectively a loan, at rates close to Treasury yields, about four point eight to five point two percent in early December. It's cheap, but technical.",
+   "kick": "Box spreads",
+   "big": "4.8–5.2<em>%</em>",
+   "sub": "implied rates, 3-month to 2-year SPX boxes, early December 2026"
+  },
+  {
+   "say": "A four-oh-one-k loan lets you borrow up to fifty thousand dollars, or half your vested balance, and repay yourself within five years. But you lose growth, and if you leave your job, it can become taxable.",
+   "kick": "401(k) loans",
+   "rows": [
+    {
+     "l": "Maximum",
+     "v": "$50,000 or 50%",
+     "at": "borrow"
+    },
+    {
+     "l": "Repay within",
+     "v": "5 years",
+     "at": "five"
+    },
+    {
+     "l": "Leave your job",
+     "v": "Can be taxed",
+     "g": 1,
+     "at": "leave"
+    }
+   ],
+   "src": "IRS rules"
+  },
+  {
+   "say": "Other options include pledged-asset mortgages, life insurance policy loans, and loans against company stock, which carry extra risk because the collateral is concentrated.",
+   "kick": "Other options",
+   "rows": [
+    {
+     "l": "Pledged-asset mortgages",
+     "v": "Home",
+     "at": "pledged"
+    },
+    {
+     "l": "Life insurance loans",
+     "v": "Cash value",
+     "at": "life"
+    },
+    {
+     "l": "Company stock, RSUs",
+     "v": "Concentrated",
+     "g": 1,
+     "at": "company"
+    }
+   ]
+  },
+  {
+   "say": "On taxes: not selling means no capital gain now. And interest on money used to buy taxable investments can be deductible, if you itemize.",
+   "kick": "Taxes",
+   "cmp": [
+    {
+     "l": "No sale",
+     "v": "No gain",
+     "s": "Capital gains tax deferred",
+     "at": "not selling"
+    },
+    {
+     "hi": 1,
+     "l": "Investment interest",
+     "v": "Deductible",
+     "s": "If you itemize",
+     "at": "interest"
+    }
+   ]
+  },
+  {
+   "say": "Five rules for borrowing safely: keep the loan to twenty or thirty percent of the portfolio, diversify, shop the rate, keep a cash buffer, and plan how you'll repay. And avoid the classic mistake: borrowing against one volatile stock.",
+   "kick": "Five rules",
+   "rows": [
+    {
+     "l": "Borrow 20–30% at most",
+     "v": "1",
+     "at": "keep"
+    },
+    {
+     "l": "Diversify",
+     "v": "2",
+     "at": "diversify"
+    },
+    {
+     "l": "Shop the rate",
+     "v": "3",
+     "at": "shop"
+    },
+    {
+     "l": "Buffer and exit plan",
+     "v": "4",
+     "g": 1,
+     "at": "buffer"
+    }
+   ]
+  },
+  {
+   "say": "Read the full guide at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated.",
+   "btn": "Check my rate"
+  }
+ ],
+ "social": [
+  0,
+  3,
+  5,
+  7,
+  12
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi",
+  "non-profit": "nonprofit"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "tag": "TLDR · Credit scores",
+ "narration": "Your credit score decides what every loan costs you. Here's what matters. Most lenders use FICO scores, from three hundred to eight fifty. The average US score was seven fourteen in April 2026. Two things make up about two-thirds of it: payment history, at thirty-five percent, and amounts owed, at thirty. And it changes what you pay. On a three hundred fifty thousand dollar mortgage, a 620 score costs about a hundred ninety-two dollars a month more than a 760. Quick win: pay down card balances before your statement closes. Your score can rise within one billing cycle. You can see all three credit reports free every week at AnnualCreditReport dot com, and freezing your credit is free. Most negative items drop off after seven years. Read the full guide at loanrates dot f-y-i.",
+ "scenes": [
+  {
+   "at": "Your credit",
+   "kick": "Credit scores, the short version",
+   "head": "Your score sets<br>what loans <em style=\"font-style:normal;color:#9D7A33\">cost you</em>"
+  },
+  {
+   "at": "Most lenders",
+   "kick": "Average US FICO score, April 2026",
+   "big": "714",
+   "sub": "on a scale of 300 to 850",
+   "src": "Source: FICO"
+  },
+  {
+   "at": "Two things",
+   "kick": "What makes up a FICO score",
+   "rows": [
+    {
+     "l": "Payment history",
+     "v": "35%",
+     "g": 1
+    },
+    {
+     "l": "Amounts owed",
+     "v": "30%",
+     "g": 1
+    },
+    {
+     "l": "Length of history",
+     "v": "15%"
+    },
+    {
+     "l": "New credit and mix",
+     "v": "20%"
+    }
+   ],
+   "src": "Source: myFICO"
+  },
+  {
+   "at": "And it",
+   "kick": "$350,000 mortgage: 620 vs 760 score",
+   "big": "+$192<em>/mo</em>",
+   "sub": "what a 620 score costs over a 760"
+  },
+  {
+   "at": "Quick win",
+   "kick": "Quick win",
+   "head": "Pay cards down<br>before the statement",
+   "sub": "Your score can rise within one billing cycle."
+  },
+  {
+   "at": "You can",
+   "kick": "Free, every week",
+   "head": "AnnualCredit<br>Report.com",
+   "sub": "All three reports. Freezing your credit is free too."
+  },
+  {
+   "at": "Most negative",
+   "kick": "How long bad marks last",
+   "big": "7 <em>years</em>",
+   "sub": "for most negative items"
+  },
+  {
+   "at": "Read the full",
+   "kick": "The full guide",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Every number sourced and dated."
+  }
+ ],
+ "slug": "credit-scores-for-borrowers",
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "non-profit": "nonprofit",
+  "loanrates .fy": "loanrates.fyi"
+ }
+}
