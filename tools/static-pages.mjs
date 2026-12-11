@@ -1,4 +1,4 @@
-// Plain static pages outside the app: 404, methodology (how every number is made) and the author page.
+// Plain static pages outside the app: 404, methodology (how every number is made), the author page, Privacy Policy and Terms of Use.
 // Trust pages matter on a money site: they tell readers and search engines where figures come from and who writes.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ const SITE = 'https://loanrates.fyi';
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/' };
 const PERSON_ID = SITE + '/authors/shivang-badaya#person';
-const CSS = `.sp{padding:40px 0 72px;max-width:760px}.sp h1{margin:0 0 14px}.sp .dek{font-size:19px;line-height:1.55;color:#5C6879;margin:0 0 28px}
+const CSS = `.sp{padding-top:40px;padding-bottom:72px;max-width:760px}.sp h1{margin:0 0 14px}.sp .dek{font-size:19px;line-height:1.55;color:#5C6879;margin:0 0 28px}
 .sp h2{font-family:'Canela Deck',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;color:#26334B;margin:36px 0 10px}
 .sp p,.sp li{font-size:17px;line-height:1.65;color:#3D4A61}.sp p{margin:0 0 14px}.sp ul{padding-left:20px;margin:0 0 14px}.sp li{margin-bottom:6px}
 .sp .links{display:flex;flex-wrap:wrap;gap:8px}.sp .links a{border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px}.sp .links a:hover{border-color:#D7C397}
@@ -62,7 +62,7 @@ ${main}
  <div><b>Rates</b><a href="/rates">Today's lender rates</a><a href="/mortgage-rates">Mortgage rates by state</a><a href="/auto-loans">Car loan rates by state</a></div>
  <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
  <div><b>Tools</b><a href="/calculators">Calculators</a><a href="/report">Borrowing cost report</a><a href="/check">Check my rate</a></div>
- <div><b>About</b><a href="/methodology">How we get our numbers</a><a href="/authors/shivang-badaya">Our author</a></div>
+ <div><b>About</b><a href="/methodology">How we get our numbers</a><a href="/authors/shivang-badaya">Our author</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 </div>
 loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers.</div></footer>
 </body>
@@ -132,11 +132,107 @@ function author(posts, lessons, today) {
 <div class="links">${lessons.map((l) => `<a href="${l.path}">${esc(l.name)}</a>`).join('')}</div>` };
 }
 
+// Privacy Policy and Terms of Use. Written from what the site really does (forms, uploads, analytics);
+// CONTACT: set it to a working inbox once there is one; until then the pages point to the reply and note routes that reach the team today.
+// Have a lawyer review both before relying on them.
+const CONTACT = '';
+const LEGAL_DATE = 'December 11, 2026';
+const mail = CONTACT ? `email <a href="mailto:${CONTACT}">${CONTACT}</a>` : 'reply to any email we have sent you, or write to us in the "Anything else" note at the end of <a href="/check">Check my rate</a>';
+function legalPage(url, name, title, desc, today, body) {
+  return { url, title, desc, mod: today,
+    ld: [{ '@type': 'WebPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'en-US', dateModified: today, publisher: ORG, isPartOf: { '@id': SITE + '/#site' } }, crumbs([['Home', '/'], [name, url]])],
+    main: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>${name}</span></nav>
+<h1>${name}</h1>
+${body}
+<p class="muted">Effective ${LEGAL_DATE}.</p>` };
+}
+
+function privacy(today) {
+  return legalPage('/privacy', 'Privacy Policy', 'Privacy Policy | loanrates.fyi',
+    'What loanrates.fyi collects when you browse or check your rate, why, who helps us handle it, and how to ask us to see or delete it.', today, `
+<p class="dek">This policy explains what loanrates.fyi collects, why, who helps us handle it, and the choices you have. In this policy, "we" and "us" mean the team that runs loanrates.fyi.</p>
+<h2>What you can do without telling us anything</h2>
+<p>You can read the rates, data pages, guides, lessons and stories, and use every calculator, without giving us your name, email or any other details. Calculator inputs stay in your browser. Your Borrowing 101 progress and quiz answers are saved in your own browser's storage, not sent to us.</p>
+<h2>What we collect when you check your rate</h2>
+<p>If you use <a href="/check">Check my rate</a>, we collect what you choose to enter:</p>
+<ul>
+<li>Your loan details, such as loan type, rate, balance, term and payment.</li>
+<li>Details about you that affect pricing: your state, household income range, citizenship or visa status, net worth range and age range.</li>
+<li>Your email address, and any note you add.</li>
+<li>A loan document, if you upload one (for example a Loan Estimate, loan contract or statement). Your browser reads the numbers from a PDF to fill in the form. When you add a document, a copy is saved straight away to a private cloud folder that only our team can open, even if you don't finish the form. Loan documents can contain your name, address, account numbers and other personal details, so only upload one if you're comfortable sharing it.</li>
+</ul>
+<h2>What we collect automatically</h2>
+<p>We use Google Analytics and Google Tag Manager to understand how the site is used: pages viewed, how visitors arrive, device and browser type, and approximate location. Google sets cookies to do this. Our hosting provider also keeps standard server logs, such as IP addresses and the pages requested, to run and protect the site.</p>
+<h2>How we use it</h2>
+<ul>
+<li>To review your rate against published rates and averages, and to email you what we find.</li>
+<li>To contact you about ways you might lower your rate, which can include loan options offered by other companies or by the company that runs this site. You decide whether to take any of them, and there's no obligation.</li>
+<li>To include your rate, without your name or email, in the averages and figures we publish, as you agree when you submit.</li>
+<li>To run, fix, protect and improve the site.</li>
+</ul>
+<h2>Who we share it with</h2>
+<p>We don't sell your personal information, and lenders don't pay us for it. We share it only:</p>
+<ul>
+<li>With service providers that run parts of the site for us: Vercel (hosting), EmailJS (sending form submissions to our inbox), Google (document storage in Google Drive, and Google Analytics and Tag Manager). They handle the information under their own terms and privacy policies.</li>
+<li>If the law requires it, or to protect the rights and safety of our users, the public or us.</li>
+<li>If the site or the business behind it is sold or reorganized, with the new owner, who would have to keep this policy's promises for information already collected.</li>
+</ul>
+<h2>How long we keep it</h2>
+<p>We keep your submission and any document for as long as we need it for the purposes above, and delete it sooner if you ask us to. Figures already published in anonymous averages can't be taken back out.</p>
+<h2>Your choices</h2>
+<ul>
+<li>To ask what we hold about you, to correct it, or to delete it, ${mail}. We'll reply within 30 days.</li>
+<li>Every email we send you can be stopped by replying "stop".</li>
+<li>You can block or delete cookies in your browser settings, or use Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</li>
+</ul>
+<p>Depending on your state, you may have further rights under its privacy law. Contact us and we'll honor them as the law requires.</p>
+<h2>Security</h2>
+<p>We use services with industry-standard security, keep uploaded documents in a private folder, and limit access to the people who need it. No website or email system is completely secure, so we can't guarantee that information you send us will never be accessed without permission.</p>
+<h2>Children</h2>
+<p>loanrates.fyi is for adults in the United States. We don't knowingly collect information from anyone under 18.</p>
+<h2>Changes</h2>
+<p>If we change this policy, we'll post the new version here with a new effective date.</p>
+<h2>Contact</h2>
+<p>For questions about this policy or your information, ${mail}.</p>`);
+}
+
+function terms(today) {
+  return legalPage('/terms', 'Terms of Use', 'Terms of Use | loanrates.fyi',
+    'The terms for using loanrates.fyi: information only, not a lender, no guarantee of accuracy, and what you agree to when you share your rate.', today, `
+<p class="dek">These terms apply when you use loanrates.fyi. By using the site, you agree to them. If you don't agree, please don't use the site.</p>
+<h2>Information only</h2>
+<p>loanrates.fyi is built on public data and on rates borrowers have shared with us. Everything on it, including rates, averages, rankings, calculators, guides, lessons and stories, is general information. It is not financial, tax, legal or investment advice, and it is not an offer of credit or a recommendation of any loan or lender.</p>
+<h2>No guarantee of accuracy</h2>
+<p>We work to keep figures correct and dated, and our <a href="/methodology">methodology</a> explains where they come from. But rates change daily, sources can be wrong or late, and your own rate depends on your credit, income, the loan and the property or car. We don't guarantee that anything on the site is accurate, complete or current. Always check your own rate with the lender or platform before you decide.</p>
+<h2>We are not a lender</h2>
+<p>loanrates.fyi does not make loans or decide who gets one. No lender pays to be listed or ranked. Any loan you take is between you and the lender, on that lender's terms.</p>
+<h2>Calculators and stories</h2>
+<p>Calculator results are estimates from the inputs you give and standard formulas, usually before taxes, insurance and fees. Borrower stories are composite examples, not real people, built to show how the numbers work.</p>
+<h2>When you share your rate</h2>
+<ul>
+<li>You confirm that what you enter is accurate to the best of your knowledge, and that any document you upload is yours or you have the right to share it.</li>
+<li>You allow us to use your rate and loan details, without your name or email, in the averages and figures we publish.</li>
+<li>Our <a href="/privacy">Privacy Policy</a> explains how we handle what you share, including that we may contact you about ways to lower your rate.</li>
+</ul>
+<h2>Using the site fairly</h2>
+<p>Please don't misuse the site: don't try to break or overload it, submit false information or someone else's documents, or copy large parts of it for commercial use without asking. You're welcome to quote and link to our figures with credit to loanrates.fyi.</p>
+<h2>Links to other sites</h2>
+<p>We link to lenders, government agencies and other sources. We don't control those sites and aren't responsible for their content, rates or practices.</p>
+<h2>Ownership</h2>
+<p>The site's design, text, graphics and compilations are owned by the people behind loanrates.fyi or used with permission. Public data we use stays under its source's terms.</p>
+<h2>Disclaimer and limit of liability</h2>
+<p>The site is provided "as is" and "as available", without warranties of any kind, to the fullest extent the law allows. To the fullest extent the law allows, we are not liable for any loss or damage that comes from using the site or relying on its information, including any decision to take, keep or refinance a loan.</p>
+<h2>Changes</h2>
+<p>We may update these terms. The version posted here, with its effective date, is the one that applies.</p>
+<h2>Contact</h2>
+<p>For questions about these terms, ${mail}.</p>`);
+}
+
 export function buildStaticPages(out, head, body, lessons) {
   const today = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(out, '404.html'), shell(notFound(), head, body));
   const posts = loadPosts().filter((p) => !p.draft);
-  const pages = [methodology(today), author(posts, lessons, today)];
+  const pages = [methodology(today), author(posts, lessons, today), privacy(today), terms(today)];
   for (const p of pages) {
     const f = path.join(out, p.url.slice(1) + '.html');
     fs.mkdirSync(path.dirname(f), { recursive: true });

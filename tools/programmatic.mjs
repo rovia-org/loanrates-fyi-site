@@ -94,7 +94,7 @@ a.row:hover .n{color:#9D7A33}
 details.srcs{margin-top:56px;border-top:1px solid #ECEAE3;padding-top:18px}details.srcs summary{cursor:pointer;font-size:14px;color:#5C6879;list-style:none}details.srcs summary::-webkit-details-marker{display:none}details.srcs summary:after{content:' +';color:#9D7A33}details.srcs[open] summary:after{content:' –'}details.srcs p{font-size:14px;line-height:1.6;color:#5C6879;max-width:760px}
 .note{margin-top:12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}.foot-links b{display:block;color:#26334B;font-weight:600;margin-bottom:6px}.foot-links a{display:block;color:#5C6879;line-height:1.9}
+.foot-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}.foot-links b{display:block;color:#26334B;font-weight:600;margin-bottom:6px}.foot-links a{display:block;color:#5C6879;line-height:1.9}
 .callout{margin-top:64px}
 @media (max-width:900px){.mapwrap,.cols{grid-template-columns:minmax(0,1fr)}.kpis,.tier{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.main{grid-column:span 2}.tier .kpi:first-child{grid-column:span 2}}
 @media (max-width:560px){section{padding-top:44px}.kpi.main b{font-size:44px}.kpi b{font-size:24px}.tier .kpi b{font-size:28px}.ac{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ac label:first-child{grid-column:span 2}.ac-out{gap:18px}.ac-out b{font-size:22px}.hide-s{display:none}.foot-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .r{font-size:19px}.faq summary{font-size:16px}.rc-out{font-size:15px}}
@@ -144,6 +144,7 @@ ${p.main}
  <div><b>Rates by state</b><a href="/auto-loans">Car loans</a><a href="/mortgage-rates">Mortgages</a><a href="/mortgage-lenders">Mortgage lenders</a></div>
  <div><b>Data</b><a href="/rates">Today's lender rates</a><a href="/report">Borrowing cost report</a><a href="/calculators">Calculators</a></div>
  <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
+ <div><b>About</b><a href="/methodology">How we get our numbers</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 </div>
 loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers.</div></footer>
 <script src="/js/data-pages.js?v=${VER}" defer></script>
