@@ -18,3 +18,8 @@ Live rates
 - A row that can't be read or fails a check (out of range, moved too far, layout changed) keeps its last good value and date. Nothing is filled in.
 - `.github/workflows/refresh-rates.yml` would also commit fresh data 4 times a day, but GitHub Actions is turned off for the rovia-org organization, so it does not run. `node tools/rates/fetch.mjs data` does the same by hand.
 - To add a lender: add an entry in `tools/rates/sources.mjs`, and a small sample page to `tools/rates/test.mjs`.
+
+Share images (Open Graph)
+- `tools/og.mjs` renders every share image (1200x630 JPEG) into `source/og/` from the template in `tools/og-card.mjs`: one per kind of page, plus one each for guides, lessons, calculators and state mortgage pages. Readable text stays in the centre so Slack, WhatsApp and iMessage square thumbnails keep it.
+- `tools/og-pages.mjs` (run at the end of `build.mjs`) points every page at its image, with og/twitter tags, alt text, the same image in structured data, and image entries in the sitemap.
+- After changing titles or data: build, `node tools/og.mjs`, build again.

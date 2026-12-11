@@ -191,3 +191,9 @@ buildStaticPages(out, gtmHead(), gtmBody(), SUB.filter((p) => p.kind === 'lesson
 // Write each app page's rendered HTML into the file, for crawlers that don't run JavaScript.
 import { prerender } from './prerender.mjs';
 console.log('prerendered', await prerender(out, [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file)]), 'app pages');
+
+// Share images: point every page at its own image (source/og/p/<path>.jpg) or its section's (source/og/<section>.jpg),
+// with the full set of Open Graph / Twitter tags, the same image in the page's structured data, and in the sitemap.
+// The images are made by tools/og.mjs.
+import { ogPages } from './og-pages.mjs';
+console.log('share images set on', ogPages(out, SITE), 'pages');
