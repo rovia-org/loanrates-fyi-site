@@ -62,7 +62,7 @@ ${main}
  <div><b>Rates</b><a href="/rates">Today's lender rates</a><a href="/mortgage-rates">Mortgage rates by state</a><a href="/auto-loans">Car loan rates by state</a></div>
  <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
  <div><b>Tools</b><a href="/calculators">Calculators</a><a href="/report">Borrowing cost report</a><a href="/check">Check my rate</a></div>
- <div><b>About</b><a href="/methodology">How we get our numbers</a><a href="/authors/shivang-badaya">Our author</a></div>
+ <div><b>About</b><a href="/about">About us</a><a href="/methodology">How we get our numbers</a><a href="/authors/shivang-badaya">Our author</a></div>
 </div>
 loanrates.fyi shows published rates and official data for information only. It is not a lender and does not make loans.</div></footer>
 </body>
@@ -132,11 +132,34 @@ function author(posts, lessons, today) {
 <div class="links">${lessons.map((l) => `<a href="${l.path}">${esc(l.name)}</a>`).join('')}</div>` };
 }
 
+function about(today) {
+  const url = '/about';
+  const title = 'About loanrates.fyi';
+  const desc = 'loanrates.fyi shows what US borrowers really pay: published lender rates, public loan data and plain-English guides. It is free and it is not a lender.';
+  return { url, title, desc, mod: today,
+    ld: [{ '@type': 'AboutPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'en-US', dateModified: today, about: ORG, publisher: ORG }, crumbs([['Home', '/'], ['About', url]])],
+    main: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>About</span></nav>
+<h1>About loanrates.fyi</h1>
+<p class="dek">loanrates.fyi helps people in the US see what borrowing really costs, so they can tell whether the rate they were offered is a good one.</p>
+<h2>What you'll find here</h2>
+<ul>
+<li><b>Today's lender rates.</b> Rates that banks, credit unions and brokerages publish on their own sites, next to official national averages, on <a href="/rates">Rates</a>.</li>
+<li><b>What borrowers actually paid.</b> Mortgage rates from millions of real home loans reported under the Home Mortgage Disclosure Act, by <a href="/mortgage-rates">state and county</a> and by <a href="/mortgage-lenders">lender</a>, and car loan rates by <a href="/auto-loans">credit score and state</a>.</li>
+<li><b>Check my rate.</b> A free form that compares your own loan with borrowers like you: <a href="/check">Check my rate</a>.</li>
+<li><b>Guides and lessons.</b> Long-form <a href="/blog">guides</a> to every kind of US loan, the <a href="/learn">Borrowing 101</a> course, <a href="/calculators">calculators</a> and worked <a href="/stories">borrower stories</a>.</li>
+</ul>
+<h2>How we work</h2>
+<p>Every rate and figure comes from a public source and shows its date. <a href="/methodology">How we get our numbers</a> lists each source and how we process it. We don't invent rates: where we show an example, the numbers come from standard loan math on published rates, and the borrower stories are marked as composite examples.</p>
+<p>Guides and lessons are written by <a href="/authors/shivang-badaya">Shivang Badaya</a>, list their sources, and carry the date they were last updated.</p>
+<h2>What we are not</h2>
+<p>loanrates.fyi is not a lender, broker or financial adviser, and it does not make loans. Nothing here is a loan offer or personal advice. Rates change daily, so check the current rate and terms with a lender before you apply.</p>` };
+}
+
 export function buildStaticPages(out, head, body, lessons) {
   const today = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(out, '404.html'), shell(notFound(), head, body));
   const posts = loadPosts().filter((p) => !p.draft);
-  const pages = [methodology(today), author(posts, lessons, today)];
+  const pages = [about(today), methodology(today), author(posts, lessons, today)];
   for (const p of pages) {
     const f = path.join(out, p.url.slice(1) + '.html');
     fs.mkdirSync(path.dirname(f), { recursive: true });
