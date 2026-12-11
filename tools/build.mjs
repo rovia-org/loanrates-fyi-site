@@ -154,13 +154,18 @@ for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/sit
 // Empty keeps the chat off. Set to 'l6sbuvo5' once the messenger shows the loanrates.fyi brand, not Rovia.
 // Google Tag Manager (Rovia's container for loanrates.fyi). GA4 is set up inside the container.
 
+// Channel attribution script, inlined in every page's head (leading comment dropped).
+function attrJs() { return fs.readFileSync(new URL('./attribution.js', import.meta.url), 'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '')
+  .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n'); }
 function gtmHead() { const GTM_ID = 'GTM-NMJW7SQW';
   return GTM_ID ? `<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>
 <!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>${attrJs()}</script>
 <!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7');</script>` : '';
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>` : '';
 }
 function gtmBody() { const GTM_ID = 'GTM-NMJW7SQW';
   return GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : '';

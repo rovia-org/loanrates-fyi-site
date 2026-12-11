@@ -19,7 +19,9 @@ function doPost(e) {
     var stamp = Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd HHmm');
     var name = stamp + ' ' + product + ' ' + Utilities.getUuid().slice(0, 6) + '.' + kind.ext;
     var file = DriveApp.getFolderById(FOLDER_ID).createFile(Utilities.newBlob(bytes, kind.mime, name));
-    file.setDescription('From loanrates.fyi Check my rate. ' + (email ? 'Email: ' + email : 'No email given.'));
+    var channel = String(body.channel || '').slice(0, 200), referrer = String(body.referrer || '').slice(0, 100);
+    file.setDescription('From loanrates.fyi Check my rate. ' + (email ? 'Email: ' + email : 'No email given.') +
+      (channel ? ' Channel: ' + channel + '.' : '') + (referrer ? ' Came from: ' + referrer + '.' : ''));
     return out_({ ok: true, url: file.getUrl() });
   } catch (err) {
     return out_({ ok: false, error: 'could not save' });
