@@ -332,6 +332,7 @@ const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['Ne
           + sec('Rates by credit score', tierTable(1), `Lenders don’t publish car loan rates by state, so these are national averages for each credit tier. Your score moves your rate far more than your state does.`)
           + sec('How to move up a tier', tierTips)
           + (tx ? sec(`Car tax in ${name}`, tx.html, tx.lede) : '')
+          + sec(`Buying a $30,000 car in ${name}`, (() => { const price = 30000, tax = tx && tx.amt ? tx.amt : 0, fin = price + tax; const rows = tiers.map((t, i) => { const m = pmt(t.nw, 60, fin), m72 = pmt(t.nw, 72, fin); return [[`<a href="/auto-loans/${t.key}">${t.band}</a><small>${t.short}</small>`, t.lo], [pct(t.nw, 2), t.nw], [usd(m), m], [usd(m * 60 - fin), m * 60 - fin], [usd(m72 * 72 - fin), m72 * 72 - fin]]; }); return `<div class="card tw">${table([['Credit score'], ['New car APR', { num: 1 }], ['60-month payment', { num: 1 }], ['Interest, 60 months', { num: 1, hideS: 1 }], ['Interest, 72 months', { num: 1, hideS: 1 }]], rows, { sort: false })}<p class="note">Financing ${usd(fin)}: a $30,000 car${tax ? ` plus about ${usd(tax)} of ${name} tax` : ''}, nothing down, at each tier’s national average new-car APR (Experian, ${Q}). Dealer fees, registration and any local tax are extra.</p></div>`; })(), `What the same car costs by credit score${tx && tx.amt ? ', with the state tax rolled into the loan' : ''}. The gap between the top and bottom rows is the price of a weaker score.`)
           + sec(`Car debt in ${name}`, debtCard)
           + callout(`Paying too much on your car?`, `See how your rate compares with ${name} borrowers. Free, about a minute.`, cta, 'Check my car loan')
           + faqBlock(faq)
@@ -479,6 +480,28 @@ function buildMortgage(out, head, body) {
     return `<div data-tabs><div class="tabsrow">${panes.map(([n], i) => `<button type="button" class="chip" data-tab aria-pressed="${i === 0}">${n}</button>`).join('')}</div><div class="card">${panes.map(([, h], i) => `<div data-pane${i ? ' hidden' : ''}>${h}</div>`).join('')}</div></div>`;
   };
 
+  // ---- Dollar sections built only from each place's own HMDA numbers (no invented figures) ----
+  const kv2 = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+  const rankTxt = (i, n) => i === 1 ? `lowest of ${n}` : i === n ? `highest of ${n}` : i <= n / 2 ? `${ord(i)} lowest of ${n}` : `${ord(n - i + 1)} highest of ${n}`;
+  // Monthly payment, interest, cash to close and income needed on the place's typical loan.
+  const costSec = (x, where) => {
+    const pay = pmt(x.rate[2], 360, x.amt), int30 = pay * 360 - x.amt, down = x.pv - x.amt, close = x.cost != null ? x.cost : null;
+    const today = pmt(P.m30, 360, x.amt), dt = today - pay, incM = x.inc ? x.inc * 1000 / 12 : null;
+    const rows = [-0.5, -0.25, 0, 0.25, 0.5].map((o) => { const r = x.rate[2] + o, m = pmt(r, 360, x.amt), d = m - pay; const row = [[`${pct(r)}${o === 0 ? ' <small>typical here</small>' : ''}`, r], [usd(m), m], [usd(m * 360 - x.amt), m * 360 - x.amt], [o === 0 ? '—' : `${d > 0 ? '+' : '−'}${usd(Math.abs(d))}/mo`, d]]; if (o === 0) row.cls = 'hl'; return row; });
+    const card = `<div class="card">${kv2('Monthly payment (principal and interest)', usd(pay))}${kv2('Interest over 30 years', usd(int30))}${kv2('Down payment', `${usd(down)}${x.ltv ? ` (${pct(100 - x.ltv, 0)})` : ''}`)}${close != null ? kv2('Closing costs', usd(close)) : ''}${close != null ? kv2('Cash needed to close', usd(down + close)) : ''}${incM ? kv2('Payment as a share of typical income', pct(pay / incM * 100, 0)) : ''}${kv2('Income to keep this payment at 28%', usd(pay / 0.28 * 12) + ' a year')}
+<p class="note">On the typical ${esc(where)} loan: ${usd(x.amt)} on a ${usd(x.pv)} home at ${pct(x.rate[2])}, 30-year fixed. Property tax, insurance and any mortgage insurance come on top.</p></div>`;
+    const tbl = `<div class="card tw" style="margin-top:14px">${table([['Rate'], ['Monthly payment', { num: 1 }], ['Interest over 30 years', { num: 1, hideS: 1 }], ['vs. typical', { num: 1 }]], rows, { sort: false })}<p class="note">Same ${usd(x.amt)} loan. Each quarter point moves the payment by about ${usd(pmt(x.rate[2] + 0.25, 360, x.amt) - pay)} a month here.</p></div>`;
+    const pmi = x.ltv && x.ltv > 80 ? `<p class="lede" style="margin:14px 0 0">The typical buyer here put down ${pct(100 - x.ltv, 0)}, under 20%, so on a conventional loan they pay private mortgage insurance until the balance falls to 80% of the home’s value. Reaching 20% down on this home would take about ${usd(x.pv * 0.2 - down)} more.</p>` : '';
+    const lede = `At today’s national average of ${pct(P.m30, 2)} the same loan would cost ${usd(today)} a month, ${Math.abs(dt) < 1 ? 'about the same' : `${usd(Math.abs(dt))} ${dt > 0 ? 'more' : 'less'}`}.`;
+    return { html: card + tbl + pmi, lede, pay, int30, down, close, incNeed: pay / 0.28 * 12 };
+  };
+  // Rank of a place among its peers on rate, home price and closing costs.
+  const rankSec = (x, peers, label, extra = '') => {
+    const n = peers.length, rk = (f) => { const v = peers.map(f).filter((a) => a != null).sort((a, b) => a - b); const me = f(x); return me == null ? null : [v.indexOf(me) + 1, v.length]; };
+    const r = rk((y) => y.rate[2]), pr = rk((y) => y.pv), c = rk((y) => y.cost);
+    return `<div class="card">${r ? kv2('Typical rate', `${pct(x.rate[2])} · ${rankTxt(...r)}`) : ''}${pr ? kv2('Typical home price', `${usd(x.pv)} · ${rankTxt(...pr)}`) : ''}${c && x.cost != null ? kv2('Typical closing costs', `${usd(x.cost)} · ${rankTxt(...c)}`) : ''}${x.inc ? kv2('Typical household income', usd(x.inc * 1000)) : ''}${kv2('Home loans in the data', num(x.n))}${extra}<p class="note">Ranked against ${n} ${label}. Ties share a rank.</p></div>`;
+  };
+
   // Hub
   {
     const crumbs = [['Home', '/'], ['Mortgage rates', '/mortgage-rates']];
@@ -517,7 +540,9 @@ function buildMortgage(out, head, body) {
     const diffUS = s.rate[2] - N.rate[2];
     const loan = s.amt, payLo = pmt(s.rate[1], 360, loan), payHi = pmt(s.rate[3], 360, loan);
     const crumbs = [['Home', '/'], ['Mortgage rates', '/mortgage-rates'], [name, '/mortgage-rates/' + ss]];
+    const sc = costSec(s, name);
     const faq = [
+      [`What is the typical mortgage payment in ${name}?`, `About ${usd(sc.pay)} a month in principal and interest on the typical ${usd(s.amt)} loan at ${pct(s.rate[2])}, before property tax and insurance. About ${usd(sc.incNeed)} a year of income keeps that at 28% of gross pay.`],
       [`What is the average mortgage rate in ${name}?`, `Half of ${name} home buyers paid ${pct(s.rate[2])} or less on 30-year fixed loans closed in ${Y} (${num(s.n)} loans, HMDA), ${Math.abs(diffUS) < 0.0005 ? 'the same as' : pct(Math.abs(diffUS)) + (diffUS > 0 ? ' above' : ' below')} the US. Freddie Mac’s national average today is ${pct(P.m30, 2)}.`],
       [`How much do rates vary between ${name} buyers?`, `Most paid between ${range(s.rate)}. On the typical ${name} loan of ${usd(loan)}, that is ${usd(payLo)} versus ${usd(payHi)} a month, or ${usd((payHi - payLo) * 360)} over 30 years.`],
       [`Which lenders make the most home loans in ${name}?`, lenders.length ? `${lenders.slice(0, 5).map(([l, x]) => `${lname(l)} (typical rate ${pct(x.rate[2])})`).join('; ')}.` : 'No lender made enough loans to compare.'],
@@ -528,6 +553,8 @@ function buildMortgage(out, head, body) {
       main: hero(`${Y} home loans · ${name}`, `Mortgage rates in ${name}: what buyers actually paid`, `Half of ${name} buyers paid <b>${pct(s.rate[2])}</b> or less on a 30-year fixed loan in ${Y}${Math.abs(diffUS) < 0.0005 ? ', the same as the US' : `, ${pct(Math.abs(diffUS))} ${diffUS > 0 ? 'above' : 'below'} the US`}. Shopping well is worth ${usd((payHi - payLo) * 12)} a year on a typical loan.`,
         `<div style="margin-top:28px">${rateRange(pts(s.rate), `${name} buyers`, { us: N.rate[2], today: todayNote })}</div>`)
         + sec(`Lenders in ${name}`, lenders.length ? lenderTable(lenders.slice(0, 15), st, { collapse: 5 }) : '<div class="card"><p class="prose" style="margin:0">Not enough loans per lender to compare.</p></div>', lenders.length ? `The biggest home lenders in ${name}, and the typical rate their buyers paid.${cheapest ? ` Lowest of these: <b>${esc(lname(cheapest[0]))}</b> at ${pct(cheapest[1].rate[2])}.` : ''}` : '')
+        + sec(`What buying in ${name} costs`, sc.html, sc.lede)
+        + sec(`How ${name} compares`, rankSec(s, stKeys.map((k) => H.states[k].state), 'states', `<div class="kv"><span>Versus the US typical rate</span><b>${pct(N.rate[2])}</b></div>`))
         + sec(`About ${name} buyers`, moreTabs(s, name))
         + (counties.length ? sec(`${name} counties`, `<div class="card"><input class="filter" type="search" placeholder="Search ${counties.length} counties" data-filter="cty-${st}" aria-label="Search counties"><div class="rows" id="cty-${st}" data-collapse="6">${counties.map(([c, x]) => `<a class="row" href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}"><div><div class="n">${esc(countyName(CN[c]))}</div><div class="m">Typical home ${usdK(x.pv)}</div></div><div class="rr"><div class="r">${pct(x.rate[2])}</div><div class="m">typical rate</div></div></a>`).join('')}</div></div>`, `Largest first.`) : '')
         + callout(`Did you get a good rate?`, `See how your mortgage compares with ${name} buyers. Free, about a minute.`, cta, 'Check my mortgage')
@@ -546,6 +573,9 @@ function buildMortgage(out, head, body) {
         [`What does a typical home cost in ${cname}?`, `${usd(x.pv)} on these loans, with a typical loan of ${usd(x.amt)}.`],
         [`How much could a better rate save in ${cname}?`, `On the typical loan of ${usd(x.amt)}, paying ${pct(x.rate[1])} instead of ${pct(x.rate[3])} saves ${usd(ch - cl)} a month, ${usd((ch - cl) * 360)} over 30 years.`],
       ];
+      const cc = costSec(x, cname);
+      faq.push([`What is the monthly mortgage payment on a typical home in ${cname}?`, `About ${usd(cc.pay)} a month in principal and interest on the typical ${usd(x.amt)} loan at ${pct(x.rate[2])}, before property tax and insurance.${cc.close != null ? ` Buyers also needed about ${usd(cc.down + cc.close)} in cash for the down payment and closing costs.` : ''}`],
+        [`What income do you need to buy in ${cname}?`, `About ${usd(cc.incNeed)} a year keeps the principal and interest on the typical loan at 28% of gross income, a common lender guideline. Taxes, insurance and other debts raise that.`]);
       const kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
       const cmp = `<div class="eyebrow" style="margin-top:18px">Compared with ${name}</div>` + kv('Typical rate', `${pct(x.rate[2])} vs ${pct(s.rate[2])}`) + kv('Home price', `${usdK(x.pv)} vs ${usdK(s.pv)}`);
       const near = counties.filter(([k]) => k !== c).slice(0, 10);
@@ -554,6 +584,8 @@ function buildMortgage(out, head, body) {
         desc: DS(`Half of buyers in ${cname}, ${name} paid ${pct(x.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(x.rate)}. Home prices and closing costs.`, `Half of buyers in ${cname}, ${st} paid ${pct(x.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(x.rate)}.`),
         main: hero(`${Y} home loans · ${name}`, `Mortgage rates in ${esc(cname)}, ${name}`, `Half of buyers here paid <b>${pct(x.rate[2])}</b> or less on a 30-year fixed loan in ${Y}${Math.abs(d) < 0.0005 ? ', the same as the state' : `, ${pct(Math.abs(d))} ${d > 0 ? 'above' : 'below'} ${name} overall`}.`,
           `<div style="margin-top:28px">${rateRange([[25, x.rate[1]], [50, x.rate[2]], [75, x.rate[3]]], `${cname} buyers`, { today: todayNote })}</div>`)
+          + sec('What buying here costs', cc.html, cc.lede)
+          + sec(`How ${esc(cname)} compares`, rankSec(x, counties.map(([, y]) => y), `${name} counties with ${MIN_C}+ loans`, kv('Versus all of ' + name, `${Math.abs(d) < 0.0005 ? 'same rate' : `${pct(Math.abs(d))} ${d > 0 ? 'higher' : 'lower'}`}`) + kv('Versus the US typical rate', `${pct(N.rate[2])}`)))
           + sec('About buyers here', moreTabs(x, cname, cmp))
           + (lenders.length ? sec(`Biggest lenders in ${name}`, lenderTable(lenders.slice(0, 10), st, { collapse: 4 }), `Statewide; most also lend in ${esc(cname)}.`) : '')
           + callout('Did you get a good rate?', `See how your mortgage compares. Free, about a minute.`, cta, 'Check my mortgage')
@@ -587,6 +619,8 @@ function buildMortgage(out, head, body) {
     const bnote = isB(lei) ? ' It is owned by a home builder, and builders often pay to buy rates down on the new homes they sell.' : '';
     if (!one) {
       const lo = Math.min(...L.map(([, s]) => s.rate[2])), hi = Math.max(...L.map(([, s]) => s.rate[2]));
+      const tot = L.reduce((t, [, s]) => t + s.n, 0), med = (a) => { const v = a.filter((z) => z != null).sort((p, q) => p - q); return v.length ? v[Math.floor((v.length - 1) / 2)] : null; };
+      const costMed = med(L.map(([, s]) => s.cost)), amtMed = med(L.map(([, s]) => s.amt));
       const crumbs = [['Home', '/'], ['Mortgage lenders', '/mortgage-lenders'], [ln, '/mortgage-lenders/' + ls]];
       const faq = [
         [`What mortgage rates did ${ln} buyers get in ${Y}?`, Math.abs(hi - lo) < 0.0005 ? `In all ${L.length} states we cover, the typical rate its buyers paid was ${pct(lo)} (30-year fixed, HMDA).` : `Across the ${L.length} states we cover, the typical rate its buyers paid ranged from ${pct(lo)} to ${pct(hi)} (30-year fixed, HMDA).`],
@@ -596,7 +630,8 @@ function buildMortgage(out, head, body) {
         title: T(`${lt}: what buyers paid in ${Y}`, `${lt} in ${Y}`, lt),
         desc: DS(`${lt} in ${L.length} states: the typical rate its buyers paid in ${Y}, against all lenders in each state. Lower than the state in ${below} of ${L.length}.`, `${lt} in ${L.length} states: the typical rate its buyers paid in ${Y}, against all lenders in each state.`),
         main: hero(`${Y} home loans · Lender`, esc(lt), `What ${esc(ln)}’s buyers actually paid on 30-year fixed home loans in ${Y}, against every lender in the same state. Lower than the state in <b>${below} of ${L.length}</b> states.${bnote}`)
-          + sec('By state', `<div class="card tw">${table([['State'], ['Its typical rate'], ['State typical rate', { hideS: 1 }], ['vs. the state']], vs.map(([st, s, d]) => [[`<a href="/mortgage-lenders/${ls}/${stSlug(st)}">${STATES[st]}</a>`], [`<b>${pct(s.rate[2])}</b>`, s.rate[2]], [pct(H.states[st].state.rate[2]), H.states[st].state.rate[2]], [Math.abs(d) < 0.0005 ? 'Same' : `<span style="color:${d > 0 ? '#A5512B' : '#3D7A55'}">${d > 0 ? '+' : '−'}${pct(Math.abs(d))}</span>`, d]]), { collapse: 8, note: 'Typical rate = half of buyers paid less. Green: lower than the state.' })}</div>`)
+          + sec('By state', `<div class="card tw">${table([['State'], ['Its typical rate'], ['vs. the state'], ['A month', { num: 1, hideS: 1 }], ['Share', { num: 1, hideS: 1 }]], vs.map(([st, s, d]) => { const S0 = H.states[st].state, m = pmt(s.rate[2], 360, s.amt) - pmt(S0.rate[2], 360, s.amt); return [[`<a href="/mortgage-lenders/${ls}/${stSlug(st)}">${STATES[st]}</a><small>${num(s.n)} loans</small>`], [`<b>${pct(s.rate[2])}</b><small>state ${pct(S0.rate[2])}</small>`, s.rate[2]], [Math.abs(d) < 0.0005 ? 'Same' : `<span style="color:${d > 0 ? '#A5512B' : '#3D7A55'}">${d > 0 ? '+' : '−'}${pct(Math.abs(d))}</span>`, d], [Math.abs(m) < 1 ? '—' : `${m > 0 ? '+' : '−'}${usd(Math.abs(m))}`, m], [pct(s.n / S0.n * 100, 1), s.n / S0.n]]; }), { collapse: 8, note: 'Typical rate = half of buyers paid less. Green: lower than the state. A month: extra (or saved) principal and interest on its typical loan in that state, at its rate versus the state’s. Share: its part of the state’s loans.' })}</div>`)
+          + sec('At a glance', `<div class="card">${kv2('30-year fixed home loans', num(tot))}${kv2('States with 100+ loans', String(L.length))}${kv2('Biggest state', `${STATES[L[0][0]]} (${num(L[0][1].n)} loans)`)}${kv2('Lowest typical rate', `${pct(lo)} · ${lo === hi ? 'every state' : vs.filter((v) => Math.abs(v[1].rate[2] - lo) < 0.0005).map((v) => STATES[v[0]]).slice(0, 3).join(', ')}`)}${lo === hi ? '' : kv2('Highest typical rate', `${pct(hi)} · ${vs.filter((v) => Math.abs(v[1].rate[2] - hi) < 0.0005).map((v) => STATES[v[0]]).slice(0, 3).join(', ')}`)}${costMed != null ? kv2('Typical closing costs (middle state)', usd(costMed)) : ''}${kv2('Typical loan (middle state)', usd(amtMed))}<p class="note">From HMDA ${Y}: 30-year fixed conventional loans for homes the buyer lives in.</p></div>`)
           + callout('Got a quote or a loan already?', 'See how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
           + faqBlock(faq) + sources(SRCS, METHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
@@ -613,12 +648,15 @@ function buildMortgage(out, head, body) {
         [`What rate did ${ln} give buyers in ${name}?`, `Half of its ${name} buyers paid ${pct(s.rate[2])} or less on 30-year fixed loans closed in ${Y}; most paid ${range(s.rate)}. Across all ${name} lenders: ${pct(S0.rate[2])}.`],
         [`How big is ${ln} in ${name}?`, `It made ${num(s.n)} of the ${num(S0.n)} 30-year fixed home loans in ${name} in ${Y} (${(s.n / S0.n * 100).toFixed(1)}%).`],
         [`What were ${ln}’s closing costs in ${name}?`, s.cost != null ? `Typically ${usd(s.cost)}, against ${usd(S0.cost)} across ${name}.` : 'Not reported.'],
+        [`What is the monthly payment on a typical ${ln} loan in ${name}?`, `About ${usd(pmt(s.rate[2], 360, s.amt))} in principal and interest on its typical ${usd(s.amt)} loan at ${pct(s.rate[2])}, against ${usd(pmt(S0.rate[2], 360, s.amt))} at the ${name} typical rate.`],
       ];
       const p = { path: here, crumbs, mod, cta,
         title: T(`${lt} in ${name} (${Y})`, `${lt} in ${name}`, `${lt} in ${st} (${Y})`, `${lt} in ${st}`, `${st}: ${lt}`),
         desc: DS(`Half of ${ln}’s ${name} buyers paid ${pct(s.rate[2])} or less on a 30-year fixed mortgage in ${Y}, against ${pct(S0.rate[2])} for all ${name} lenders. Closing costs compared.`, `Half of ${ln}’s ${name} buyers paid ${pct(s.rate[2])} or less on a 30-year fixed mortgage in ${Y}, against ${pct(S0.rate[2])} for all ${name} lenders.`),
         main: hero(`${Y} home loans · ${name}`, `${esc(lt)} in ${name}`, `${Math.abs(d) < 0.0005 ? 'The same as' : `<b>${pct(Math.abs(d))} ${d > 0 ? 'higher' : 'lower'}</b> than`} the typical ${name} rate${Math.abs(yr) >= 1 ? `, about ${usd(Math.abs(yr))} a year ${d > 0 ? 'more' : 'less'} on a typical loan` : ''}.${bnote}`,
           kpis(null, [[pct(s.rate[2]), `Typical rate, ${esc(ln)}`], [pct(S0.rate[2]), `Typical rate, all ${name} lenders`], [s.cost != null ? usd(s.cost) : '—', `Typical closing costs (state: ${usd(S0.cost)})`]]))
+          + sec(`What ${esc(ln)}’s rate means in dollars`, `<div class="card">${kv2(`Monthly payment at ${pct(s.rate[2])}`, usd(pmt(s.rate[2], 360, s.amt)))}${kv2(`At the ${name} typical rate, ${pct(S0.rate[2])}`, usd(pmt(S0.rate[2], 360, s.amt)))}${kv2('Difference over 30 years', Math.abs(yr) < 1 ? 'about the same' : `${usd(Math.abs(yr) * 30)} ${d > 0 ? 'more' : 'less'}`)}${s.cost != null ? kv2('Closing costs versus the state', `${usd(s.cost)} vs ${usd(S0.cost)}`) : ''}<p class="note">Principal and interest on ${esc(ln)}’s typical ${name} loan of ${usd(s.amt)}, 30-year fixed.</p></div>`)
+          + sec(`Where ${esc(ln)} ranks in ${name}`, (() => { const pr = peers.map(([, y]) => y); const inP = pr.includes(s); const all = inP ? pr : [...pr, s]; const byN = [...all].sort((a, b) => b.n - a.n).indexOf(s) + 1; return rankSec(s, all, `biggest ${name} home lenders in our data (each with ${MIN_L}+ loans)`, kv2('Size', `${ord(byN)} biggest of ${all.length} · ${pct(s.n / S0.n * 100, 1)} of ${name} loans`)); })())
           + sec(`Other lenders in ${name}`, lenderTable(peers.slice(0, 15), st, { collapse: 5 }))
           + callout(`Got a quote from ${esc(ln)}?`, 'See how it compares with other buyers. Free, about a minute.', cta, 'Check my mortgage')
           + faqBlock(faq)
