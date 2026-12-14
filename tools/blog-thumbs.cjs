@@ -6,7 +6,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const R = path.join(__dirname, '..'); const LESSONS = process.argv.includes('--lessons');
 const FI = process.argv.indexOf('--format'); const FMT = FI > 0 ? process.argv[FI + 1] : '';
-const SZ = { '9x16': [1080, 1920, 300, 380], ig: [1080, 1440, 110, 120] }[FMT]; // width, height, top and bottom padding (9:16 keeps clear of app overlays)
+const SZ = { '9x16': [1080, 1920, 300, 380], ig: [1080, 1440, 225, 225, 175] }[FMT]; // width, height, top and bottom padding, side padding (9:16 keeps clear of app overlays; ig keeps text in the centre 810px, because a Reel cover is cropped to 9:16)
 const D = JSON.parse(fs.readFileSync(R + (LESSONS ? '/source/learn/thumbs.json' : '/source/blog/thumbs.json')));
 const V = JSON.parse(fs.readFileSync(R + '/source/blog/videos.json')); const F = 'file://' + R + '/source/ds/rovia/fonts/';
 const css = `@font-face{font-family:C;src:url(${F}CanelaDeck-Regular-Trial.otf)}@font-face{font-family:L;src:url(${F}TWKLausanne-400.woff2);font-weight:400}@font-face{font-family:L;src:url(${F}TWKLausanne-600.woff2);font-weight:600}
@@ -37,9 +37,9 @@ h1{position:absolute;left:80px;top:222px;font-family:C;font-weight:400;font-size
 
 // Vertical layout: same look, stacked. Title lines are auto-fitted to the content width.
 async function vert(p, tmp, W, H, kick, a, c, sub, g, cta, out) {
-  const [, , top, bot] = SZ; const big = FMT === '9x16';
+  const [, , top, bot, side = 90] = SZ; const big = FMT === '9x16';
   const v = css.replace('width:1280px;height:720px', `width:${W}px;height:${H}px`) + `
-.wrap{position:absolute;left:90px;right:90px;top:${top}px;bottom:${bot}px;display:flex;flex-direction:column}
+.wrap{position:absolute;left:${side}px;right:${side}px;top:${top}px;bottom:${bot}px;display:flex;flex-direction:column}
 .wrap .logo,.wrap .k,.wrap h1,.wrap .s,.wrap .pill{position:static}.wrap .logo{font-size:${big ? 46 : 40}px}
 .mid{margin:auto 0;display:flex;flex-direction:column;gap:${big ? 34 : 28}px}.wrap .k{font-size:${big ? 30 : 26}px}
 .wrap h1{width:auto;white-space:normal;line-height:1.02;font-size:${big ? 168 : 150}px}.wrap h1 div{white-space:nowrap}
@@ -48,6 +48,6 @@ async function vert(p, tmp, W, H, kick, a, c, sub, g, cta, out) {
 .glyph{right:-20px;top:${big ? '22%' : '30%'}}`;
   fs.writeFileSync(tmp, `<meta charset=utf-8><style>${v}</style><div class=bg></div><div class=glyph style="font-size:${g.length > 1 ? (big ? 420 : 360) : (big ? 900 : 760)}px">${g}</div><div class=wrap><div class=logo>loanrates<b>.fyi</b></div><div class=mid><div class=k>${kick}</div><h1><div>${a}</div><div><span>${c}</span></div></h1><div class=s>${sub}</div></div><div class=pill><i></i>${cta}</div></div>`);
   await p.goto('file://' + tmp);
-  await p.evaluate(async (max) => { await document.fonts.ready; const h = document.querySelector('h1'); let f = parseFloat(getComputedStyle(h).fontSize); const wide = () => [...h.children].some((d) => d.scrollWidth > max); while (wide() && f > 70) { f -= 2; h.style.fontSize = f + 'px'; } }, W - 180);
+  await p.evaluate(async (max) => { await document.fonts.ready; const h = document.querySelector('h1'); let f = parseFloat(getComputedStyle(h).fontSize); const wide = () => [...h.children].some((d) => d.scrollWidth > max); while (wide() && f > 70) { f -= 2; h.style.fontSize = f + 'px'; } }, W - 2 * side);
   await p.waitForTimeout(100); await p.screenshot({ path: out, type: 'jpeg', quality: 85 });
 }
