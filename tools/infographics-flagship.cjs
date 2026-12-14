@@ -79,11 +79,17 @@ ${tileMap(Object.fromEntries(S2.map((x) => [x.st, x.total])), k$, { s: 90 })}
 <div class="card" style="margin-top:44px;padding:30px 34px;font-size:20px;line-height:1.5;color:${SUB}"><b style="color:${NAVY}">How to read this.</b> Balances are averages per person with a credit report, so they include people who owe nothing on a given loan type. Places with pricey homes rank high because of mortgages; car and card debt tell a different story, so the colors matter as much as the length of the bar.</div>
 ` + foot(`Source: ${R.stateSrc.debt[0]}. “Other” is the rest of the total (consumer finance and retail loans, HELOCs). Analysis: loanrates.fyi.`, 'loanrates.fyi/report', 'What each kind of loan costs, state by state'));
 
+
+// ---------- standalone map cards (for map subreddits, Voronoi, X) ----------
+const mapCard = (kick, title, dek, val, fmt, src, url, cta) => doc(1200, head(kick, title, dek).replace('font-size:76px', 'font-size:60px') + tileMap(val, fmt, { s: 90 }) + foot(src, url, cta));
+const M3 = mapCard('2025 home buyers · every state', 'How much of a home buyer’s income goes to the mortgage, by state', 'Monthly principal and interest on the typical 2025 home loan, as a share of the typical buyer’s gross income.', Object.fromEntries(ST.map((x) => [x.st, x.share])), (v) => (v * 100).toFixed(1) + '%', `Source: CFPB HMDA 2025 public loan data (${NAT.n.toLocaleString('en-US')} home-purchase, 30-year fixed, conventional, owner-occupied loans): state median loan, rate and income. Analysis: loanrates.fyi.`, 'loanrates.fyi/infographics', 'Every state, ranked');
+const M4 = mapCard('Household debt · every state', 'What the average person owes, by state', 'Total debt per person with a credit file: mortgages, car loans, student loans, credit cards and other.', Object.fromEntries(S2.map((x) => [x.st, x.total])), k$, `Source: ${R.stateSrc.debt[0]}. Analysis: loanrates.fyi.`, 'loanrates.fyi/infographics', 'Every state, ranked');
+
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 1000 }, deviceScaleFactor: 1 });
   let cur = ''; await p.route('**/*', (r) => { const u = new URL(r.request().url()); if (u.host !== 'x') return r.abort(); if (u.pathname === '/doc') return r.fulfill({ body: cur, contentType: 'text/html' }); return r.fulfill({ body: fs.readFileSync(SITE + u.pathname) }); });
   const out = [];
-  for (const [id, html] of [['home-buyer-income-bite-by-state', M1], ['household-debt-by-state', M2]]) {
+  for (const [id, html] of [['home-buyer-income-bite-by-state', M1], ['household-debt-by-state', M2], ['map-mortgage-bite-by-state', M3], ['map-household-debt-by-state', M4]]) {
     cur = html; await p.goto('http://x/doc', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(100);
     const h = await p.evaluate(() => document.getElementById('wrap').getBoundingClientRect().height);
     await p.setViewportSize({ width: 1200, height: Math.ceil(h) });
