@@ -326,6 +326,9 @@ export function buildStaticPages(out, head, body, lessons) {
   const pages = [about(today), methodology(today), author(posts, lessons, today), privacy(today), terms(today), infographicIndex(today), ...IG.map((g) => infographicPage(g, today))];
   fs.mkdirSync(path.join(out, 'infographics/img'), { recursive: true });
   for (const g of IG) fs.copyFileSync(path.join(root, 'source/infographics', g.file), path.join(out, 'infographics/img', g.file));
+  // Extra share images (Pinterest pins, map cards) served from /infographics/img/ so pins can link a loanrates.fyi image.
+  for (const f of fs.readdirSync(path.join(root, 'source/infographics'))) if (/^map-.*\.png$/.test(f)) fs.copyFileSync(path.join(root, 'source/infographics', f), path.join(out, 'infographics/img', f));
+  fs.cpSync(path.join(root, 'source/infographics/pins'), path.join(out, 'infographics/img/pins'), { recursive: true });
   for (const p of pages) {
     const f = path.join(out, p.url.slice(1) + '.html');
     fs.mkdirSync(path.dirname(f), { recursive: true });
