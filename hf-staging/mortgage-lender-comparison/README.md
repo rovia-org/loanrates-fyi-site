@@ -1,12 +1,12 @@
 ---
-title: Compare mortgage lenders in your state
+title: "Compare mortgage lenders in your state"
 emoji: 🏦
 colorFrom: yellow
 colorTo: blue
 sdk: static
 pinned: false
 license: cc-by-4.0
-short_description: What the busiest US mortgage lenders charged in 2025, by state
+short_description: What the busiest mortgage lenders charged, by state
 datasets:
 - LoanRates/us-mortgage-rates-hmda-2025
 tags:

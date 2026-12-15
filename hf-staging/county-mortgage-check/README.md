@@ -1,5 +1,5 @@
 ---
-title: Your county: rate by down payment and loan limit
+title: "Your county - rate by down payment and loan limit"
 emoji: 🏡
 colorFrom: yellow
 colorTo: blue

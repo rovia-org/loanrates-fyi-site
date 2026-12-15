@@ -1,5 +1,5 @@
 ---
-title: How much do people in your state owe?
+title: "How much do people in your state owe?"
 emoji: 📈
 colorFrom: yellow
 colorTo: blue

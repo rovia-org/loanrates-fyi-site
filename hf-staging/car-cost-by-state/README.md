@@ -1,5 +1,5 @@
 ---
-title: What a car really costs in your state
+title: "What a car really costs in your state"
 emoji: 🚗
 colorFrom: yellow
 colorTo: blue
