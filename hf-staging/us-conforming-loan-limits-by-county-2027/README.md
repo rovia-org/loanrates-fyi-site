@@ -27,7 +27,7 @@ The 2027 Fannie Mae and Freddie Mac loan limits for 1 to 4 unit homes in all 3,2
 
 - Baseline one-unit limit: **$855,400** in 2027, up from $832,750 (+2.7%).
 - High-cost ceiling: $1,283,100 (2026: $1,249,125).
-- 160 counties sit above the baseline, most in Alaska, Colorado, Virginia, California, Tennessee and New Jersey (Alaska, Hawaii, Guam and the US Virgin Islands have their own higher baseline).
+- 164 counties and county-equivalents sit above the baseline, most in Alaska, Colorado, Virginia, California, Tennessee and New Jersey (Alaska, Hawaii, Guam and the US Virgin Islands have their own higher baseline).
 
 ## Files
 
