@@ -19,7 +19,7 @@ const CSS = `.sp{padding-top:40px;padding-bottom:72px;max-width:760px}.sp h1{mar
 .sp .muted{font-size:14px;color:#8A847A}
 @media (max-width:560px){.sp{padding-top:28px}.sp h2{font-size:24px}.sp p,.sp li{font-size:16px}.sp .dek{font-size:17px}}`;
 
-function shell({ title, desc, url, ld, robots, main }, head, body) {
+function shell({ title, desc, url, ld, robots, main, css }, head, body) {
   return `<!doctype html>
 <html lang="en-US">
 <head>
@@ -45,7 +45,7 @@ ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}${robots ? `<
 <link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/brand/colors_and_type.css">
 <link rel="stylesheet" href="/css/data-pages.css">
-<style>${CSS}</style>
+<style>${CSS}${css || ''}</style>
 ${ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 ${body}
@@ -62,7 +62,7 @@ ${main}
  <div><b>Rates</b><a href="/rates">Today's lender rates</a><a href="/mortgage-rates">Mortgage rates by state</a><a href="/auto-loans">Car loan rates by state</a></div>
  <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
  <div><b>Tools</b><a href="/calculators">Calculators</a><a href="/report">Borrowing cost report</a><a href="/check">Check my rate</a></div>
- <div><b>About</b><a href="/about">About us</a><a href="/methodology">How we get our numbers</a><a href="/authors/shivang-badaya">Our author</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+ <div><b>About</b><a href="/about">About us</a><a href="/methodology">How we get our numbers</a><a href="/infographics">Infographics</a><a href="/authors/shivang-badaya">Our author</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 </div>
 loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers.</div></footer>
 </body>
@@ -251,11 +251,81 @@ function about(today) {
 <p>loanrates.fyi is not a lender, broker or financial adviser, and it does not make loans. Nothing here is a loan offer or personal advice. Rates change daily, so check the current rate and terms with a lender before you apply.</p>` };
 }
 
+
+// Infographics (/infographics and /infographics/<slug>): long-form state rankings made for sharing, with an embed code
+// that credits loanrates.fyi. Images live in source/infographics/ (made by gen-flagship.cjs in the project files).
+const IG = [
+  { slug: 'home-buyer-income-bite-by-state', file: 'home-buyer-income-bite-by-state.png', w: 1200, h: 4765,
+    name: 'Where a new mortgage takes the biggest bite of your income',
+    desc: 'Every state ranked by how much of a typical 2025 home buyer’s income goes to the mortgage payment, from 1.68 million real 30-year fixed loans (CFPB HMDA data).',
+    dek: 'For each state, what a typical 2025 home buyer borrowed, the rate they actually closed at, and what they earned. Built from 1,683,709 real 30-year fixed home loans, not advertised rates.',
+    find: ['Utah buyers hand the most of their income to the mortgage: 26.0%, or $2,813 a month in principal and interest.',
+      'Hawaii (25.2%), Washington, Idaho and Oregon (24.1% each) follow.',
+      'The typical US buyer pays $2,181 a month on a $345,000 loan at 6.5%, about 20.3% of income.',
+      'Iowa and Oklahoma (17.9%), Texas (18.0%), Louisiana (18.1%) and Arkansas (18.3%) take the smallest bite.',
+      'Taxes, insurance and PMI come on top, so the full housing bill is bigger.'],
+    method: 'For each state we take the median loan amount, the median interest rate and the median buyer income on 2025 home-purchase loans, then compute the 30-year fixed principal and interest payment as a share of gross income. Loans: home-purchase, 30-year fixed, conventional, first-lien, owner-occupied, site-built, single-unit (CFPB HMDA 2025 public data, snapshot retrieved Dec 10, 2026). The US figure uses the national median loan and rate against the loan-weighted middle of the state income medians.',
+    rel: [['Mortgage rates by state and county', '/mortgage-rates'], ['Mortgage lenders compared', '/mortgage-lenders'], ['Check my mortgage rate', '/check/mortgage']] },
+  { slug: 'household-debt-by-state', file: 'household-debt-by-state.png', w: 1200, h: 4913,
+    name: 'What the average person owes, state by state',
+    desc: 'Debt per person in every state, split into mortgages, car loans, student loans and credit cards (New York Fed Consumer Credit Panel / Equifax).',
+    dek: 'Debt per person with a credit file in every state and DC, split into mortgages, car loans, student loans and credit cards.',
+    find: ['People in the District of Columbia owe the most: $102,400 each, $78,140 of it mortgage.',
+      'Colorado ($92,690), California ($87,850), Washington ($85,880) and Hawaii ($83,480) follow.',
+      'West Virginia owes the least at $37,850 per person, ahead of Mississippi ($41,450) and Arkansas ($43,090).',
+      'Car debt peaks in Texas at $8,000 per person; credit cards peak in DC at $5,500, and student loans in DC at $12,650.'],
+    method: 'Average balances per person with a credit report, from the New York Fed Consumer Credit Panel / Equifax state-level household debt statistics for Q4 2025 (published February 2026). Averages include people who owe nothing on a given type of loan. “Other” is the remainder of the total (consumer finance and retail loans, HELOCs).',
+    rel: [['What borrowing costs in America', '/report'], ['Borrowing cost calculator', '/report/calculator'], ['Check my rate', '/check']] },
+];
+const IG_CSS = `.ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 28px}.ig-card{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:18px;overflow:hidden;text-decoration:none;color:#26334B}.ig-card:hover{border-color:#D7C397}
+.ig-card .th{height:300px;overflow:hidden;border-bottom:1px solid #E6EAF0}.ig-card .th img{width:100%;height:auto;display:block}.ig-card b{display:block;padding:16px 18px 4px;font-size:18px;line-height:1.3}.ig-card span{display:block;padding:0 18px 18px;font-size:14px;color:#5C6879;line-height:1.5}
+.ig-img{display:block;width:100%;height:auto;border:1px solid #E6EAF0;border-radius:14px;margin:8px 0 24px;background:#fff}
+.ig-embed{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,monospace;color:#3D4A61;border:1px solid #DCE4EF;border-radius:12px;padding:12px;background:#fff}
+@media (max-width:560px){.ig-grid{grid-template-columns:1fr}}`;
+const igImg = (g) => `/infographics/img/${g.file}`;
+const igEmbed = (g) => `<a href="${SITE}/infographics/${g.slug}"><img src="${SITE}${igImg(g)}" alt="${esc(g.name)}" width="${g.w}" style="max-width:100%;height:auto"></a>\n<p>Infographic by <a href="${SITE}/infographics/${g.slug}">loanrates.fyi</a></p>`;
+function infographicPage(g, today) {
+  const url = '/infographics/' + g.slug, title = g.name + ' | loanrates.fyi';
+  return { url, title, desc: g.desc, mod: today, css: IG_CSS,
+    ld: [{ '@type': 'WebPage', '@id': SITE + url, url: SITE + url, name: title, description: g.desc, inLanguage: 'en-US', dateModified: today, publisher: ORG, isPartOf: { '@id': SITE + '/#site' }, primaryImageOfPage: { '@id': SITE + igImg(g) } },
+      { '@type': 'ImageObject', '@id': SITE + igImg(g), contentUrl: SITE + igImg(g), url: SITE + igImg(g), name: g.name, description: g.desc, width: g.w, height: g.h, creditText: 'loanrates.fyi', copyrightNotice: 'loanrates.fyi', creator: ORG, acquireLicensePage: SITE + url },
+      crumbs([['Home', '/'], ['Infographics', '/infographics'], [g.name, url]])],
+    main: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/infographics">Infographics</a><span>/</span><span>${esc(g.name)}</span></nav>
+<h1>${esc(g.name)}</h1>
+<p class="dek">${esc(g.dek)}</p>
+<h2>Key findings</h2>
+<ul>${g.find.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+<img class="ig-img" src="${igImg(g)}" alt="${esc(g.name)}: ${esc(g.desc)}" width="${g.w}" height="${g.h}">
+<h2>Share or embed this infographic</h2>
+<p>You're welcome to use this infographic on your site, in a newsletter or in a story. Please keep it unchanged and credit loanrates.fyi with a link to this page. Copy the code below to embed it.</p>
+<textarea class="ig-embed" readonly onclick="this.select()" aria-label="Embed code">${esc(igEmbed(g))}</textarea>
+<p class="muted"><a href="${igImg(g)}" download>Download the full-size image (PNG, ${g.w}×${g.h})</a></p>
+<h2>Data and method</h2>
+<p>${esc(g.method)}</p>
+<p>Read <a href="/methodology">how we get our numbers</a> for every source we use.</p>
+<h2>Related</h2>
+<div class="links">${g.rel.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div>
+<p class="muted" style="margin-top:28px">Published ${new Date(today + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}. For information only; check your own rate with a lender before you decide.</p>` };
+}
+function infographicIndex(today) {
+  const url = '/infographics', title = 'Infographics: US borrowing data, state by state | loanrates.fyi';
+  const desc = 'Free-to-share infographics on what Americans borrow and pay: mortgages, household debt and more, state by state, from public data.';
+  return { url, title, desc, mod: today, css: IG_CSS,
+    ld: [{ '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'en-US', dateModified: today, publisher: ORG, isPartOf: { '@id': SITE + '/#site' } }, crumbs([['Home', '/'], ['Infographics', url]])],
+    main: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Infographics</span></nav>
+<h1>Infographics</h1>
+<p class="dek">What Americans borrow and pay, state by state, drawn from public data. Free to share and embed with a credit to loanrates.fyi.</p>
+<div class="ig-grid">${IG.map((g) => `<a class="ig-card" href="/infographics/${g.slug}"><div class="th"><img src="${igImg(g)}" alt="" loading="lazy" width="${g.w}" height="${g.h}"></div><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>
+<p>Every figure comes from a public source and carries its date. See <a href="/methodology">how we get our numbers</a>.</p>` };
+}
+
 export function buildStaticPages(out, head, body, lessons) {
   const today = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(out, '404.html'), shell(notFound(), head, body));
   const posts = loadPosts().filter((p) => !p.draft);
-  const pages = [about(today), methodology(today), author(posts, lessons, today), privacy(today), terms(today)];
+  const pages = [about(today), methodology(today), author(posts, lessons, today), privacy(today), terms(today), infographicIndex(today), ...IG.map((g) => infographicPage(g, today))];
+  fs.mkdirSync(path.join(out, 'infographics/img'), { recursive: true });
+  for (const g of IG) fs.copyFileSync(path.join(root, 'source/infographics', g.file), path.join(out, 'infographics/img', g.file));
   for (const p of pages) {
     const f = path.join(out, p.url.slice(1) + '.html');
     fs.mkdirSync(path.dirname(f), { recursive: true });
