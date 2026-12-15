@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What do home buyers in your state pay? · loanrates.fyi</title>
+<style>
+:root{--bg:#FAF9F6;--ink:#26334B;--mute:#4A5568;--line:#E6EAF0;--gold:#B08F50;--red:#A4493D;--grey:#8D9BB3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:640px}
+select{font:inherit;font-size:18px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.v{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.n{font-size:14px;color:var(--mute)}
+.bars div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.bars span:first-child{width:118px;flex:none;white-space:nowrap;color:var(--mute)}.bars i{display:block;height:12px;border-radius:6px;background:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+.cta{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:600}
+footer{margin-top:36px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
+.wide{grid-column:1/-1}
+</style></head><body><main>
+<h1>What do home buyers in your state pay?</h1>
+<p class="sub">Real 2025 mortgages, not advertised rates: 1.68 million home-purchase loans reported under the Home Mortgage Disclosure Act.</p>
+<label for="st" class="k" style="display:block;margin-bottom:6px">Your state</label>
+<select id="st"><option>Loading…</option></select>
+<div id="out"></div>
+<footer>
+<p>Data: CFPB / FFIEC HMDA 2025 (first-lien home-purchase loans). Rates are note rates at closing and leave out points. Payment assumes a 30-year fixed loan at the median rate and loan amount, principal and interest only.</p>
+<p>Datasets: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank">rates by state, county and lender</a> · <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-payment-vs-income-by-state-2025" target="_blank">payment vs income</a> · <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-by-down-payment-2025" target="_blank">rate by down payment</a> · <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-approval-denial-rates-by-state-2025" target="_blank">approvals and denials</a> · <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-debt-to-income-by-state-2025" target="_blank">debt-to-income</a></p>
+<p>Made by <a href="https://loanrates.fyi/?utm_source=huggingface&utm_medium=space" target="_blank">loanrates.fyi</a>, open data on what Americans pay to borrow.</p>
+</footer>
+</main>
+<script>
+const R='https://huggingface.co/datasets/LoanRates/';
+const F={st:R+'us-mortgage-rates-hmda-2025/resolve/main/states.csv',lend:R+'us-mortgage-rates-hmda-2025/resolve/main/lenders_by_state.csv',pay:R+'us-mortgage-payment-vs-income-by-state-2025/resolve/main/payment_vs_income_by_state.csv',dp:R+'us-mortgage-rates-by-down-payment-2025/resolve/main/rate_by_down_payment_by_state.csv',den:R+'us-mortgage-approval-denial-rates-by-state-2025/resolve/main/outcomes_by_state_and_purpose.csv',dti:R+'us-mortgage-debt-to-income-by-state-2025/resolve/main/debt_to_income_by_state.csv'};
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const $=n=>Number(n).toLocaleString('en-US');const pct=n=>(+n).toFixed(2)+'%';
+const title=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bLlc\b/g,'LLC').replace(/\bN\.a\.?/gi,'N.A.').replace(/\b([B-DF-HJ-NP-TV-Z]{2,4})\b/gi,m=>/[aeiou]/i.test(m)?m:m.toUpperCase()).replace(/\bJpmorgan\b/g,'JPMorgan');
+let D={};
+Promise.all(Object.entries(F).map(([k,u])=>fetch(u).then(r=>r.text()).then(t=>[k,csv(t)]))).then(e=>{D=Object.fromEntries(e);
+ const names=Object.fromEntries(D.dp.map(r=>[r.state,r.state_name]));const sel=document.getElementById('st');
+ sel.innerHTML=Object.keys(names).sort((a,b)=>names[a]<names[b]?-1:1).map(s=>`<option value="${s}">${names[s]}</option>`).join('');
+ const q=new URLSearchParams(location.search).get('state');sel.value=(q&&names[q.toUpperCase()])?q.toUpperCase():'CA';sel.onchange=show;show();
+}).catch(()=>{document.getElementById('out').innerHTML='<p>Could not load the data. Please refresh.</p>'});
+function show(){const s=document.getElementById('st').value;const g=(a,k='state')=>D[a].find(r=>r[k]==s)||{};
+ const st=g('st'),p=g('pay'),dp=g('dp'),dti=g('dti');const den=D.den.find(r=>r.state==s&&r.loan_purpose=='Home purchase')||{};const usden=D.den.find(r=>r.state=='US'&&r.loan_purpose=='Home purchase')||{};
+ const name=dp.state_name, slug=name.toLowerCase().replace(/ /g,'-');
+ const bands=[['40%+ down',dp.median_rate_40pct_plus_down],['20–40% down',dp.median_rate_20_to_40pct_down],['10–20% down',dp.median_rate_10_to_20pct_down],['Under 10% down',dp.median_rate_under_10pct_down]].filter(b=>b[1]);
+ const lo=Math.min(...bands.map(b=>+b[1]))-.25,hi=Math.max(...bands.map(b=>+b[1]));
+ const L=D.lend.filter(r=>r.state==s).sort((a,b)=>b.loans_in_rate_sample-a.loans_in_rate_sample).slice(0,5);
+ document.getElementById('out').innerHTML=`<div class="grid">
+ <div class="card"><div class="k">Median rate</div><div class="v">${pct(st.rate_median)}</div><div class="n">Half of buyers paid between ${pct(st.rate_p25)} and ${pct(st.rate_p75)}. ${$(st.loans_in_rate_sample)} loans.</div></div>
+ <div class="card"><div class="k">Monthly payment</div><div class="v">$${$(p.monthly_principal_interest)}</div><div class="n">${p.payment_share_of_income_pct}% of the median buyer's income ($${$(p.median_buyer_income)}) on a $${$(p.median_loan_amount)} loan for a $${$(p.median_property_value)} home.</div></div>
+ <div class="card"><div class="k">Turned down</div><div class="v">${den.denial_rate_pct}%</div><div class="n">of home-purchase applications were denied, against ${usden.denial_rate_pct}% nationally.</div></div>
+ <div class="card"><div class="k">Stretched buyers</div><div class="v">${dti.share_44_plus_pct}%</div><div class="n">of buyers took on debt payments of 44% or more of income.</div></div>
+ <div class="card"><div class="k">Rate by down payment</div><div class="bars">${bands.map(b=>`<div><span>${b[0]}</span><i style="width:${Math.max(8,140*(b[1]-lo)/(hi-lo||1))}px"></i><b>${pct(b[1])}</b></div>`).join('')}</div></div>
+ <div class="card"><div class="k">Closing costs</div><div class="v">$${$(st.median_total_loan_costs)}</div><div class="n">Median total loan costs paid at closing.</div></div>
+ <div class="card wide"><div class="k">Busiest lenders in ${name}</div><table><tr><th>Lender</th><th class="r">Loans</th><th class="r">Median rate</th><th class="r">Middle half</th></tr>${L.map(r=>`<tr><td>${title(r.lender_name)}</td><td class="r">${$(r.loans_in_rate_sample)}</td><td class="r">${pct(r.rate_median)}</td><td class="r">${pct(r.rate_p25)}–${pct(r.rate_p75)}</td></tr>`).join('')}</table></div>
+ </div><a class="cta" target="_blank" href="https://loanrates.fyi/mortgage-rates/${slug}?utm_source=huggingface&utm_medium=space&utm_campaign=state_explorer">See every county and lender in ${name} on loanrates.fyi →</a>`;}
+</script></body></html>
