@@ -1,0 +1,261 @@
+state,state_name,loan_purpose,applications,originated,approved_not_accepted,denied,withdrawn,incomplete,denial_rate_pct,originated_share_of_applications_pct,loanrates_page
+AL,Alabama,Home purchase,104453,63509,3876,16068,14313,6687,19.3,60.8,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,Home improvement,16251,8263,999,5141,1021,827,35.7,50.8,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,Other purpose,21765,10230,1288,6777,1884,1586,37.0,47.0,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,Refinance,30981,17724,1565,4602,4293,2797,19.3,57.2,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,Cash-out refinance,34309,15370,922,8645,6309,3063,34.7,44.8,https://loanrates.fyi/mortgage-rates/alabama
+AK,Alaska,Home purchase,10174,7564,185,543,1748,134,6.5,74.3,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,Home improvement,1467,681,79,436,155,116,36.5,46.4,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,Other purpose,1993,852,115,568,256,202,37.0,42.7,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,Refinance,2343,1201,147,324,420,251,19.4,51.3,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,Cash-out refinance,3639,1606,110,878,672,373,33.8,44.1,https://loanrates.fyi/mortgage-rates/alaska
+AZ,Arizona,Home purchase,133774,95029,2917,11691,21023,3114,10.7,71.0,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,Home improvement,29997,15442,2055,8381,2457,1662,32.4,51.5,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,Other purpose,39391,18103,2642,11415,4343,2888,35.5,46.0,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,Refinance,50363,27959,2356,7525,8610,3913,19.9,55.5,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,Cash-out refinance,55550,27297,1751,11139,10902,4461,27.7,49.1,https://loanrates.fyi/mortgage-rates/arizona
+AR,Arkansas,Home purchase,61942,38597,2128,8532,9201,3484,17.3,62.3,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,Home improvement,9129,4895,427,2646,780,381,33.2,53.6,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,Other purpose,12103,5390,627,3733,1557,796,38.3,44.5,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,Refinance,17214,10243,666,2255,2544,1506,17.1,59.5,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,Cash-out refinance,16584,7356,364,4106,3249,1509,34.7,44.4,https://loanrates.fyi/mortgage-rates/arkansas
+CA,California,Home purchase,380164,257970,12161,33987,64808,11238,11.2,67.9,https://loanrates.fyi/mortgage-rates/california
+CA,California,Home improvement,112074,51902,6422,33685,10119,9946,36.6,46.3,https://loanrates.fyi/mortgage-rates/california
+CA,California,Other purpose,134790,56016,8611,39777,16890,13496,38.1,41.6,https://loanrates.fyi/mortgage-rates/california
+CA,California,Refinance,183038,101847,7627,28064,31137,14363,20.4,55.6,https://loanrates.fyi/mortgage-rates/california
+CA,California,Cash-out refinance,207789,104368,7168,41825,38842,15586,27.3,50.2,https://loanrates.fyi/mortgage-rates/california
+CO,Colorado,Home purchase,116460,81568,3453,8872,19924,2643,9.4,70.0,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,Home improvement,22893,12231,1322,6078,2150,1112,31.0,53.4,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,Other purpose,31725,14577,1685,9410,3901,2152,36.7,45.9,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,Refinance,45107,26449,1966,6670,7176,2846,19.0,58.6,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,Cash-out refinance,44165,21559,1557,9680,8192,3177,29.5,48.8,https://loanrates.fyi/mortgage-rates/colorado
+CT,Connecticut,Home purchase,49407,35676,965,3964,7479,1323,9.8,72.2,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,Home improvement,16181,8806,526,4558,1203,1088,32.8,54.4,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,Other purpose,17093,8241,686,5015,1814,1337,36.0,48.2,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,Refinance,18671,10950,673,3143,2295,1610,21.3,58.6,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,Cash-out refinance,22393,11040,631,4854,3818,2050,29.4,49.3,https://loanrates.fyi/mortgage-rates/connecticut
+DE,Delaware,Home purchase,20128,14078,397,2145,2694,814,12.9,69.9,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,Home improvement,5066,2611,143,1616,419,277,37.0,51.5,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,Other purpose,5259,2436,144,1706,598,375,39.8,46.3,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,Refinance,7212,4128,310,1023,1023,728,18.7,57.2,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,Cash-out refinance,8001,3778,167,1804,1421,831,31.4,47.2,https://loanrates.fyi/mortgage-rates/delaware
+DC,District of Columbia,Home purchase,7971,5474,161,638,1517,181,10.2,68.7,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,Home improvement,1655,660,67,623,152,153,46.1,39.9,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,Other purpose,1642,589,44,614,233,162,49.2,35.9,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,Refinance,2871,1481,85,510,543,252,24.6,51.6,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,Cash-out refinance,2608,1093,65,641,539,270,35.6,41.9,https://loanrates.fyi/mortgage-rates/district-of-columbia
+FL,Florida,Home purchase,450107,292562,10308,59060,73702,14475,16.3,65.0,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,Home improvement,87351,35889,4720,30822,8113,7807,43.1,41.1,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,Other purpose,117162,43260,6870,41174,14049,11809,45.1,36.9,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,Refinance,114787,50453,6025,25001,21265,12043,30.7,44.0,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,Cash-out refinance,162192,68738,5326,40166,33170,14792,35.2,42.4,https://loanrates.fyi/mortgage-rates/florida
+GA,Georgia,Home purchase,202202,129478,4721,23735,35760,8508,15.0,64.0,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,Home improvement,40173,18036,1792,13733,3665,2947,40.9,44.9,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,Other purpose,48917,20258,2349,16425,5776,4109,42.1,41.4,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,Refinance,69793,36462,3646,11052,11631,7002,21.6,52.2,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,Cash-out refinance,87937,38650,2493,21336,16807,8651,34.1,44.0,https://loanrates.fyi/mortgage-rates/georgia
+HI,Hawaii,Home purchase,14539,9935,280,1457,2435,432,12.5,68.3,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,Home improvement,4062,1833,127,1563,402,137,44.4,45.1,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,Other purpose,4903,1913,117,2011,574,288,49.8,39.0,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,Refinance,7235,4032,283,1507,990,423,25.9,55.7,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,Cash-out refinance,5122,2143,168,1291,1065,455,35.8,41.8,https://loanrates.fyi/mortgage-rates/hawaii
+ID,Idaho,Home purchase,39815,29211,1734,2603,5514,753,7.8,73.4,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,Home improvement,11676,7155,761,2561,963,236,24.4,61.3,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,Other purpose,8419,4187,353,2303,1037,539,33.7,49.7,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,Refinance,11915,6754,763,1751,1982,665,18.9,56.7,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,Cash-out refinance,17965,9283,907,3762,3107,906,27.0,51.7,https://loanrates.fyi/mortgage-rates/idaho
+IL,Illinois,Home purchase,183437,126465,3821,17264,30644,5243,11.7,68.9,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,Home improvement,38392,17909,1768,12593,3428,2694,39.0,46.6,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,Other purpose,47330,20266,2773,14901,5310,4080,39.3,42.8,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,Refinance,63276,37322,2168,8459,9964,5363,17.6,59.0,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,Cash-out refinance,63371,30549,1789,14557,10873,5603,31.0,48.2,https://loanrates.fyi/mortgage-rates/illinois
+IN,Indiana,Home purchase,122874,87808,3603,11896,16610,2957,11.5,71.5,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,Home improvement,29412,16960,1175,7886,2083,1308,30.3,57.7,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,Other purpose,34196,17703,1584,9560,3407,1942,33.1,51.8,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,Refinance,44340,26756,1911,6067,6144,3462,17.5,60.3,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,Cash-out refinance,55019,28714,1596,11857,8815,4037,28.1,52.2,https://loanrates.fyi/mortgage-rates/indiana
+IA,Iowa,Home purchase,53774,41879,1170,4029,6007,689,8.6,77.9,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,Home improvement,10493,6855,317,1702,981,638,19.2,65.3,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,Other purpose,13717,7534,563,2966,1673,981,26.8,54.9,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,Refinance,18384,12476,562,2146,2286,914,14.1,67.9,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,Cash-out refinance,14437,7136,399,3390,2413,1099,31.0,49.4,https://loanrates.fyi/mortgage-rates/iowa
+KS,Kansas,Home purchase,45150,33265,1141,3657,6147,940,9.6,73.7,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,Home improvement,9069,5230,483,2283,634,439,28.6,57.7,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,Other purpose,9744,4738,567,2805,925,709,34.6,48.6,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,Refinance,15648,9838,610,2009,2106,1085,16.1,62.9,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,Cash-out refinance,15176,7421,411,3492,2680,1172,30.8,48.9,https://loanrates.fyi/mortgage-rates/kansas
+KY,Kentucky,Home purchase,84569,51753,2432,13375,11569,5440,19.8,61.2,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,Home improvement,16049,9075,624,4308,1299,743,30.8,56.5,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,Other purpose,19058,9647,866,5347,2017,1181,33.7,50.6,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,Refinance,27084,16732,1104,3653,3625,1970,17.0,61.8,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,Cash-out refinance,26364,13189,606,5921,4529,2119,30.0,50.0,https://loanrates.fyi/mortgage-rates/kentucky
+LA,Louisiana,Home purchase,73919,41291,3332,14361,9876,5059,24.3,55.9,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,Home improvement,8019,3422,564,2810,733,490,41.3,42.7,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,Other purpose,11758,4846,761,3951,1233,967,41.3,41.2,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,Refinance,20120,12247,966,2632,2492,1783,16.6,60.9,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,Cash-out refinance,19444,7449,551,5795,3702,1947,42.0,38.3,https://loanrates.fyi/mortgage-rates/louisiana
+ME,Maine,Home purchase,22976,16396,561,2035,3609,375,10.7,71.4,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,Home improvement,7910,4851,253,1801,668,337,26.1,61.3,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,Other purpose,7248,3671,271,1943,821,542,33.0,50.6,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,Refinance,8693,5336,317,1230,1241,569,17.9,61.4,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,Cash-out refinance,10256,5231,222,2315,1696,792,29.8,51.0,https://loanrates.fyi/mortgage-rates/maine
+MD,Maryland,Home purchase,91433,63681,1814,8257,15325,2356,11.2,69.6,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,Home improvement,24540,10933,1107,8325,2292,1883,40.9,44.6,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,Other purpose,29781,12144,1381,10330,3440,2486,43.3,40.8,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,Refinance,37805,19769,1997,5918,6273,3848,21.4,52.3,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,Cash-out refinance,43771,20125,1462,9913,8204,4067,31.5,46.0,https://loanrates.fyi/mortgage-rates/maryland
+MA,Massachusetts,Home purchase,84908,62800,1489,6015,12437,2167,8.6,74.0,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,Home improvement,31515,17624,967,8608,2320,1996,31.6,55.9,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,Other purpose,25570,12444,734,7606,2755,2031,36.6,48.7,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,Refinance,42615,25976,1388,6614,5636,3001,19.5,61.0,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,Cash-out refinance,31998,16765,697,6255,5353,2928,26.4,52.4,https://loanrates.fyi/mortgage-rates/massachusetts
+MI,Michigan,Home purchase,159421,107241,4624,20607,21656,5293,15.6,67.3,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,Home improvement,45578,25030,2177,12288,3942,2141,31.1,54.9,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,Other purpose,50287,24846,2711,14056,5598,3076,33.8,49.4,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,Refinance,60478,36765,2420,9517,8007,3769,19.5,60.8,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,Cash-out refinance,67373,35578,1909,14487,10620,4779,27.9,52.8,https://loanrates.fyi/mortgage-rates/michigan
+MN,Minnesota,Home purchase,89527,68946,1956,6163,10982,1480,8.0,77.0,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,Home improvement,20551,12687,954,4316,1687,907,24.0,61.7,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,Other purpose,22607,11374,1303,6234,2333,1363,33.0,50.3,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,Refinance,26906,17012,958,3290,3880,1766,15.5,63.2,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,Cash-out refinance,25388,12751,760,5143,4514,2220,27.6,50.2,https://loanrates.fyi/mortgage-rates/minnesota
+MS,Mississippi,Home purchase,54293,30006,2810,10955,6630,3892,25.0,55.3,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,Home improvement,6857,3127,418,2543,413,356,41.8,45.6,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,Other purpose,11145,5134,601,3748,953,709,39.5,46.1,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,Refinance,17694,11099,776,2539,2099,1181,17.6,62.7,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,Cash-out refinance,13497,5343,325,3928,2564,1337,40.9,39.6,https://loanrates.fyi/mortgage-rates/mississippi
+MO,Missouri,Home purchase,111947,79711,2969,9598,16602,3067,10.4,71.2,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,Home improvement,20994,11757,559,5864,1589,1225,32.3,56.0,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,Other purpose,23532,11542,633,7338,2448,1571,37.6,49.0,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,Refinance,39928,24885,1597,4421,5900,3125,14.3,62.3,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,Cash-out refinance,37726,18826,901,8046,6822,3131,29.0,49.9,https://loanrates.fyi/mortgage-rates/missouri
+MT,Montana,Home purchase,16942,11766,344,1448,2974,410,10.7,69.4,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,Home improvement,3361,2055,73,834,285,114,28.2,61.1,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,Other purpose,3886,1979,124,1016,472,295,32.6,50.9,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,Refinance,6145,3796,245,754,914,436,15.7,61.8,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,Cash-out refinance,6766,3399,118,1446,1235,568,29.1,50.2,https://loanrates.fyi/mortgage-rates/montana
+NE,Nebraska,Home purchase,31758,24507,636,1988,4204,423,7.3,77.2,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,Home improvement,5741,3498,282,1225,460,276,24.5,60.9,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,Other purpose,7167,3529,381,1898,775,584,32.7,49.2,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,Refinance,11001,7330,433,1098,1406,734,12.4,66.6,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,Cash-out refinance,9603,5048,222,1972,1626,735,27.2,52.6,https://loanrates.fyi/mortgage-rates/nebraska
+NV,Nevada,Home purchase,55418,38593,1714,5215,8728,1168,11.5,69.6,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,Home improvement,10116,4707,348,3494,866,701,40.9,46.5,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,Other purpose,15060,6321,518,5195,1741,1285,43.2,42.0,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,Refinance,17112,9067,852,2508,3152,1533,20.2,53.0,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,Cash-out refinance,22926,10899,648,4647,4924,1808,28.7,47.5,https://loanrates.fyi/mortgage-rates/nevada
+NH,New Hampshire,Home purchase,21210,15283,528,1690,3202,507,9.7,72.1,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,Home improvement,8664,5037,302,2163,700,462,28.8,58.1,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,Other purpose,7603,3641,332,2242,807,581,36.1,47.9,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,Refinance,10059,6243,371,1376,1387,682,17.2,62.1,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,Cash-out refinance,10161,5403,275,2041,1624,818,26.4,53.2,https://loanrates.fyi/mortgage-rates/new-hampshire
+NJ,New Jersey,Home purchase,122406,81024,2934,10421,23463,4564,11.0,66.2,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,Home improvement,40437,19408,1798,12168,3353,3710,36.5,48.0,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,Other purpose,45236,19190,2403,13772,5377,4494,38.9,42.4,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,Refinance,50391,28203,1832,7719,8036,4601,20.4,56.0,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,Cash-out refinance,61508,30380,1777,12533,10942,5876,28.0,49.4,https://loanrates.fyi/mortgage-rates/new-jersey
+NM,New Mexico,Home purchase,38568,22743,1157,5840,6177,2651,19.6,59.0,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,Home improvement,5064,2455,212,1350,579,468,33.6,48.5,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,Other purpose,7084,3132,335,1983,945,689,36.4,44.2,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,Refinance,9793,5051,453,1467,1722,1100,21.0,51.6,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,Cash-out refinance,13182,5930,418,3069,2609,1156,32.6,45.0,https://loanrates.fyi/mortgage-rates/new-mexico
+NY,New York,Home purchase,172726,119881,4885,18225,22735,7000,12.7,69.4,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,Home improvement,60894,31068,1545,20118,4668,3495,38.2,51.0,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,Other purpose,50414,23571,1310,17239,4936,3358,40.9,46.8,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,Refinance,47932,26993,1586,9923,6058,3372,25.8,56.3,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,Cash-out refinance,57718,30694,1623,11466,9372,4563,26.2,53.2,https://loanrates.fyi/mortgage-rates/new-york
+NC,North Carolina,Home purchase,222959,149850,5542,24073,31497,11997,13.4,67.2,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,Home improvement,49361,24703,1812,15518,4014,3314,36.9,50.0,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,Other purpose,53771,24642,2641,16948,5503,4037,38.3,45.8,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,Refinance,81283,45270,3723,12681,12063,7546,20.6,55.7,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,Cash-out refinance,78873,36649,2208,18590,14614,6812,32.4,46.5,https://loanrates.fyi/mortgage-rates/north-carolina
+ND,North Dakota,Home purchase,10738,8375,150,659,1383,171,7.2,78.0,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,Home improvement,1871,1283,64,309,136,79,18.7,68.6,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,Other purpose,2423,1380,102,528,242,171,26.3,57.0,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,Refinance,3035,2022,93,322,428,170,13.2,66.6,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,Cash-out refinance,2501,1273,50,535,454,189,28.8,50.9,https://loanrates.fyi/mortgage-rates/north-dakota
+OH,Ohio,Home purchase,190879,133015,4513,16569,30828,5954,10.8,69.7,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,Home improvement,59262,31623,2371,18164,4744,2360,34.8,53.4,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,Other purpose,60238,29164,3065,18126,6354,3529,36.0,48.4,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,Refinance,75149,44010,2794,12045,10874,5426,20.5,58.6,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,Cash-out refinance,77836,39554,2248,17168,13011,5855,29.1,50.8,https://loanrates.fyi/mortgage-rates/ohio
+OK,Oklahoma,Home purchase,75573,47287,3108,10166,10982,4030,16.8,62.6,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,Home improvement,10374,5739,573,2651,870,541,29.6,55.3,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,Other purpose,12962,5641,744,3927,1645,1005,38.1,43.5,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,Refinance,19964,11025,923,2773,3498,1745,18.8,55.2,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,Cash-out refinance,21993,9345,723,5719,4378,1828,36.2,42.5,https://loanrates.fyi/mortgage-rates/oklahoma
+OR,Oregon,Home purchase,62068,43910,2123,4747,9966,1322,9.3,70.7,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,Home improvement,18363,10811,966,4344,1406,836,26.9,58.9,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,Other purpose,20367,9866,1023,5564,2360,1554,33.8,48.4,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,Refinance,22249,12826,959,3027,3723,1714,18.0,57.6,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,Cash-out refinance,24330,11940,744,4874,4826,1946,27.8,49.1,https://loanrates.fyi/mortgage-rates/oregon
+PA,Pennsylvania,Home purchase,169202,123644,4306,14637,22143,4472,10.3,73.1,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,Home improvement,67890,38099,2210,18815,5264,3502,31.8,56.1,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,Other purpose,63511,31773,2858,18290,6210,4380,34.6,50.0,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,Refinance,75053,45350,2483,13142,9068,5010,21.6,60.4,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,Cash-out refinance,71762,33912,1859,16927,12269,6795,32.1,47.3,https://loanrates.fyi/mortgage-rates/pennsylvania
+RI,Rhode Island,Home purchase,14569,10600,274,1030,2327,338,8.7,72.8,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,Home improvement,6911,3598,142,2141,578,452,36.4,52.1,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,Other purpose,5852,2776,130,1890,590,466,39.4,47.4,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,Refinance,8796,5293,278,1510,1089,626,21.3,60.2,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,Cash-out refinance,7388,3735,152,1564,1240,697,28.7,50.6,https://loanrates.fyi/mortgage-rates/rhode-island
+SC,South Carolina,Home purchase,136598,85452,3731,19764,19562,8089,18.1,62.6,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,Home improvement,17501,9008,477,5339,1607,1070,36.0,51.5,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,Other purpose,23612,11273,716,7121,2795,1707,37.3,47.7,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,Refinance,34567,18326,1824,5089,5749,3579,20.2,53.0,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,Cash-out refinance,40369,18989,1052,8928,7710,3690,30.8,47.0,https://loanrates.fyi/mortgage-rates/south-carolina
+SD,South Dakota,Home purchase,13214,9881,188,973,2003,169,8.8,74.8,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,Home improvement,1939,1216,91,409,148,75,23.8,62.7,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,Other purpose,2324,1126,114,637,289,158,33.9,48.5,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,Refinance,4345,2676,113,500,828,228,15.2,61.6,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,Cash-out refinance,4084,2211,73,783,741,276,25.5,54.1,https://loanrates.fyi/mortgage-rates/south-dakota
+TN,Tennessee,Home purchase,140635,91425,4255,15726,21507,7722,14.1,65.0,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,Home improvement,27003,14177,1520,8180,1778,1348,34.3,52.5,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,Other purpose,31328,15165,1767,9448,2968,1980,35.8,48.4,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,Refinance,48152,27443,2362,6785,7389,4173,18.5,57.0,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,Cash-out refinance,56300,28011,1699,11865,10128,4597,28.5,49.8,https://loanrates.fyi/mortgage-rates/tennessee
+TX,Texas,Home purchase,576436,356285,20317,83578,87526,28730,18.2,61.8,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,Home improvement,48619,19087,1526,19464,4920,3622,48.6,39.3,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,Other purpose,72063,26680,2108,28581,8078,6616,49.8,37.0,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,Refinance,137642,65793,7150,25675,25611,13413,26.0,47.8,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,Cash-out refinance,124561,58657,4765,29140,22569,9430,31.5,47.1,https://loanrates.fyi/mortgage-rates/texas
+UT,Utah,Home purchase,62357,44237,2146,4746,9900,1328,9.3,70.9,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,Home improvement,16916,10492,944,3929,956,595,25.6,62.0,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,Other purpose,19608,10332,902,5784,1497,1093,34.0,52.7,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,Refinance,31431,19138,1293,5611,3788,1601,21.5,60.9,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,Cash-out refinance,21392,11745,788,4134,3311,1414,24.8,54.9,https://loanrates.fyi/mortgage-rates/utah
+VT,Vermont,Home purchase,8777,6445,185,672,1257,218,9.2,73.4,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,Home improvement,3134,1971,73,647,273,170,24.0,62.9,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,Other purpose,2532,1364,68,632,283,185,30.6,53.9,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,Refinance,3261,2174,89,399,391,208,15.0,66.7,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,Cash-out refinance,2978,1463,67,715,495,238,31.8,49.1,https://loanrates.fyi/mortgage-rates/vermont
+VA,Virginia,Home purchase,146390,103337,3055,12194,22219,5585,10.3,70.6,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,Home improvement,36258,19310,1524,9747,3259,2418,31.9,53.3,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,Other purpose,42278,19629,2150,12430,4716,3353,36.3,46.4,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,Refinance,56915,31796,2798,7484,8803,6034,17.8,55.9,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,Cash-out refinance,59284,28965,1595,12521,10758,5445,29.1,48.9,https://loanrates.fyi/mortgage-rates/virginia
+WA,Washington,Home purchase,119193,85968,3370,8063,19146,2646,8.3,72.1,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,Home improvement,32732,18288,1347,9057,2569,1471,31.6,55.9,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,Other purpose,36064,16964,1499,11300,3875,2426,38.0,47.0,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,Refinance,52938,30736,2101,7320,8968,3813,18.2,58.1,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,Cash-out refinance,46281,23431,1394,9210,8656,3590,27.1,50.6,https://loanrates.fyi/mortgage-rates/washington
+WV,West Virginia,Home purchase,29195,17150,1111,4755,3914,2265,20.7,58.7,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,Home improvement,4713,2372,142,1594,359,246,38.8,50.3,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,Other purpose,5129,2313,149,1674,590,403,40.5,45.1,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,Refinance,6581,3738,294,1208,851,490,23.1,56.8,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,Cash-out refinance,8432,4042,197,2218,1252,723,34.4,47.9,https://loanrates.fyi/mortgage-rates/west-virginia
+WI,Wisconsin,Home purchase,87133,66746,2469,6494,10031,1393,8.6,76.6,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,Home improvement,26939,17996,1127,5317,1698,801,21.8,66.8,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,Other purpose,31623,18900,1486,7439,2511,1287,26.7,59.8,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,Refinance,41863,28694,1529,4904,4893,1843,14.0,68.5,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,Cash-out refinance,39246,22205,1274,7633,5825,2309,24.5,56.6,https://loanrates.fyi/mortgage-rates/wisconsin
+WY,Wyoming,Home purchase,10631,7320,264,1108,1608,331,12.7,68.9,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,Home improvement,1607,946,51,347,181,82,25.8,58.9,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,Other purpose,2223,1092,73,628,264,166,35.0,49.1,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,Refinance,3196,1900,140,396,496,264,16.3,59.4,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,Cash-out refinance,4181,2066,95,920,740,360,29.9,49.4,https://loanrates.fyi/mortgage-rates/wyoming
+US,United States,Home purchase,5304939,3576617,148313,576288,807494,196227,13.4,67.4,https://loanrates.fyi/mortgage-rates
+US,United States,Home improvement,1193024,612811,52326,354494,99339,74054,34.8,51.4,https://loanrates.fyi/mortgage-rates
+US,United States,Other purpose,1375493,623384,67277,426005,151648,107179,38.1,45.3,https://loanrates.fyi/mortgage-rates
+US,United States,Refinance,1843354,1040789,79604,287638,284747,150576,20.4,56.5,https://loanrates.fyi/mortgage-rates
+US,United States,Cash-out refinance,1965729,951304,59321,435844,356187,163073,30.1,48.4,https://loanrates.fyi/mortgage-rates

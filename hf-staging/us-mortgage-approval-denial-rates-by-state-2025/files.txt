@@ -1,0 +1,4 @@
+README.md
+chart.png
+outcomes_by_state_and_loan_type.csv
+outcomes_by_state_and_purpose.csv

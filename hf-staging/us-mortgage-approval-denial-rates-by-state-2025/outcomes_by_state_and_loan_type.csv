@@ -1,0 +1,209 @@
+state,state_name,loan_type,applications,originated,approved_not_accepted,denied,withdrawn,incomplete,denial_rate_pct,originated_share_of_applications_pct,loanrates_page
+AL,Alabama,Conventional,141949,77900,6662,31248,15622,10517,27.0,54.9,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,FHA,36903,20609,973,6378,6494,2449,22.8,55.8,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,VA,26246,14805,970,3297,5236,1938,17.3,56.4,https://loanrates.fyi/mortgage-rates/alabama
+AL,Alabama,USDA,2742,1804,57,329,481,71,15.0,65.8,https://loanrates.fyi/mortgage-rates/alabama
+AK,Alaska,Conventional,12595,7502,430,1988,2004,671,20.0,59.6,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,FHA,2480,1531,58,356,396,139,18.3,61.7,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,VA,4463,2815,147,392,844,265,11.7,63.1,https://loanrates.fyi/mortgage-rates/alaska
+AK,Alaska,USDA,83,59,1,13,9,1,17.8,71.1,https://loanrates.fyi/mortgage-rates/alaska
+AZ,Arizona,Conventional,225370,133178,9506,39375,32075,11236,21.6,59.1,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,FHA,52449,31964,1184,7470,9045,2786,18.4,60.9,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,VA,30425,18103,1019,3228,6081,1994,14.4,59.5,https://loanrates.fyi/mortgage-rates/arizona
+AZ,Arizona,USDA,912,633,16,94,144,25,12.7,69.4,https://loanrates.fyi/mortgage-rates/arizona
+AR,Arkansas,Conventional,83277,47134,3330,16574,10847,5392,24.7,56.6,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,FHA,18530,10580,422,2933,3278,1317,21.0,57.1,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,VA,12393,6834,393,1566,2673,927,17.8,55.1,https://loanrates.fyi/mortgage-rates/arkansas
+AR,Arkansas,USDA,2791,1942,68,205,536,40,9.3,69.6,https://loanrates.fyi/mortgage-rates/arkansas
+CA,California,Conventional,854153,481897,35664,153088,130286,53218,22.8,56.4,https://loanrates.fyi/mortgage-rates/california
+CA,California,FHA,111156,61425,4388,17486,20718,7139,21.0,55.3,https://loanrates.fyi/mortgage-rates/california
+CA,California,VA,52294,28590,1922,6701,10816,4265,18.0,54.7,https://loanrates.fyi/mortgage-rates/california
+CA,California,USDA,588,356,34,88,99,11,18.4,60.5,https://loanrates.fyi/mortgage-rates/california
+CO,Colorado,Conventional,202469,121939,7985,32912,30466,9167,20.2,60.2,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,FHA,32204,18723,963,5221,6018,1279,21.0,58.1,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,VA,25608,15540,1028,2561,4814,1665,13.4,60.7,https://loanrates.fyi/mortgage-rates/colorado
+CO,Colorado,USDA,323,216,9,36,57,5,13.8,66.9,https://loanrates.fyi/mortgage-rates/colorado
+CT,Connecticut,Conventional,105115,64996,2915,18286,13171,5747,21.2,61.8,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,FHA,13343,6793,377,2548,2436,1189,26.2,50.9,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,VA,4881,2640,166,670,936,469,19.3,54.1,https://loanrates.fyi/mortgage-rates/connecticut
+CT,Connecticut,USDA,413,288,23,32,67,3,9.3,69.7,https://loanrates.fyi/mortgage-rates/connecticut
+DE,Delaware,Conventional,34618,20975,832,6486,4195,2130,22.9,60.6,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,FHA,7162,3878,173,1339,1200,572,24.8,54.1,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,VA,3813,2123,152,458,757,323,16.8,55.7,https://loanrates.fyi/mortgage-rates/delaware
+DE,Delaware,USDA,79,57,4,11,7,0,15.3,72.2,https://loanrates.fyi/mortgage-rates/delaware
+DC,District of Columbia,Conventional,14629,8222,355,2700,2507,845,23.9,56.2,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,FHA,1119,507,35,219,265,93,28.8,45.3,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,VA,1004,570,33,107,213,81,15.1,56.8,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DC,District of Columbia,USDA,1,1,0,0,0,0,0.0,100.0,https://loanrates.fyi/mortgage-rates/district-of-columbia
+FL,Florida,Conventional,685065,354300,26207,154799,104440,45319,28.9,51.7,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,FHA,156050,87249,3897,29257,26574,9073,24.3,55.9,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,VA,88997,48436,3152,11936,18974,6499,18.8,54.4,https://loanrates.fyi/mortgage-rates/florida
+FL,Florida,USDA,1785,1061,47,306,331,40,21.6,59.4,https://loanrates.fyi/mortgage-rates/florida
+GA,Georgia,Conventional,307038,167566,10425,63567,44989,20491,26.3,54.6,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,FHA,86540,45102,2471,15522,17052,6393,24.6,52.1,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,VA,53702,29010,2079,7056,11256,4301,18.5,54.0,https://loanrates.fyi/mortgage-rates/georgia
+GA,Georgia,USDA,1866,1253,41,178,357,37,12.1,67.1,https://loanrates.fyi/mortgage-rates/georgia
+HI,Hawaii,Conventional,29191,15836,802,6988,4281,1284,29.6,54.2,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,FHA,1813,920,51,396,319,127,29.0,50.7,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,VA,4800,3061,121,438,857,323,12.1,63.8,https://loanrates.fyi/mortgage-rates/hawaii
+HI,Hawaii,USDA,60,41,1,7,10,1,14.3,68.3,https://loanrates.fyi/mortgage-rates/hawaii
+ID,Idaho,Conventional,70771,44645,3914,10872,9218,2122,18.3,63.1,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,FHA,10967,7082,301,1278,1848,458,14.8,64.6,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,VA,7831,4740,297,801,1490,503,13.7,60.5,https://loanrates.fyi/mortgage-rates/idaho
+ID,Idaho,USDA,251,140,8,32,54,17,17.8,55.8,https://loanrates.fyi/mortgage-rates/idaho
+IL,Illinois,Conventional,326300,196160,10356,55458,46847,17479,21.2,60.1,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,FHA,47303,23763,1227,9412,9112,3789,27.4,50.2,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,VA,20856,11695,719,2737,4024,1681,18.1,56.1,https://loanrates.fyi/mortgage-rates/illinois
+IL,Illinois,USDA,1480,973,19,197,254,37,16.6,65.7,https://loanrates.fyi/mortgage-rates/illinois
+IN,Indiana,Conventional,218414,139713,7752,36900,25353,8696,20.0,64.0,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,FHA,45663,25674,1352,7794,7507,3336,22.4,56.2,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,VA,19962,11261,699,2566,3818,1618,17.7,56.4,https://loanrates.fyi/mortgage-rates/indiana
+IN,Indiana,USDA,2455,1701,81,201,407,65,10.1,69.3,https://loanrates.fyi/mortgage-rates/indiana
+IA,Iowa,Conventional,91928,65073,2548,11072,10124,3111,14.1,70.8,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,FHA,10744,5974,234,2054,1774,708,24.9,55.6,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,VA,7108,4149,206,943,1318,492,17.8,58.4,https://loanrates.fyi/mortgage-rates/iowa
+IA,Iowa,USDA,1139,737,26,198,157,21,20.6,64.7,https://loanrates.fyi/mortgage-rates/iowa
+KS,Kansas,Conventional,72681,47429,2577,11023,8761,2891,18.1,65.3,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,FHA,11812,6769,313,2062,1908,760,22.6,57.3,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,VA,9329,5651,283,1061,1662,672,15.2,60.6,https://loanrates.fyi/mortgage-rates/kansas
+KS,Kansas,USDA,992,662,41,104,163,22,12.9,66.7,https://loanrates.fyi/mortgage-rates/kansas
+KY,Kentucky,Conventional,131429,76665,4476,26436,15252,8600,24.6,58.3,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,FHA,25393,14571,600,4097,4465,1660,21.3,57.4,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,VA,14531,8076,512,1853,2972,1118,17.7,55.6,https://loanrates.fyi/mortgage-rates/kentucky
+KY,Kentucky,USDA,2065,1341,46,242,358,78,14.9,64.9,https://loanrates.fyi/mortgage-rates/kentucky
+LA,Louisiana,Conventional,91337,46153,4856,22683,10210,7435,30.8,50.5,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,FHA,25744,13977,719,4774,4561,1713,24.5,54.3,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,VA,12566,6712,503,1799,2552,1000,20.0,53.4,https://loanrates.fyi/mortgage-rates/louisiana
+LA,Louisiana,USDA,3650,2430,100,302,719,99,10.7,66.6,https://loanrates.fyi/mortgage-rates/louisiana
+ME,Maine,Conventional,46385,29526,1314,7614,6087,1844,19.8,63.7,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,FHA,6060,3336,180,1101,1026,417,23.8,55.0,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,VA,4212,2347,122,534,858,351,17.8,55.7,https://loanrates.fyi/mortgage-rates/maine
+ME,Maine,USDA,441,289,8,77,64,3,20.6,65.5,https://loanrates.fyi/mortgage-rates/maine
+MD,Maryland,Conventional,167935,94420,5833,33788,24018,9876,25.2,56.2,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,FHA,34909,18407,980,6148,6615,2759,24.1,52.7,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,VA,23910,13414,930,2766,4804,1996,16.2,56.1,https://loanrates.fyi/mortgage-rates/maryland
+MD,Maryland,USDA,597,423,19,43,102,10,8.9,70.9,https://loanrates.fyi/mortgage-rates/maryland
+MA,Massachusetts,Conventional,191839,121851,4491,31363,24199,9935,19.9,63.5,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,FHA,17769,9718,555,2947,3065,1484,22.3,54.7,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,VA,6704,3823,210,764,1203,704,15.9,57.0,https://loanrates.fyi/mortgage-rates/massachusetts
+MA,Massachusetts,USDA,315,222,19,31,42,1,11.4,70.5,https://loanrates.fyi/mortgage-rates/massachusetts
+MI,Michigan,Conventional,317075,194062,11940,58966,37809,14298,22.3,61.2,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,FHA,44542,23190,1190,9121,7910,3131,27.2,52.1,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,VA,20511,11536,684,2796,3904,1591,18.6,56.2,https://loanrates.fyi/mortgage-rates/michigan
+MI,Michigan,USDA,1098,717,29,103,209,40,12.1,65.3,https://loanrates.fyi/mortgage-rates/michigan
+MN,Minnesota,Conventional,155656,105571,5210,20815,18289,5771,15.8,67.8,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,FHA,17883,10274,377,2993,3037,1202,21.9,57.5,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,VA,10723,6393,336,1288,1948,758,16.1,59.6,https://loanrates.fyi/mortgage-rates/minnesota
+MN,Minnesota,USDA,750,551,10,57,126,6,9.2,73.5,https://loanrates.fyi/mortgage-rates/minnesota
+MS,Mississippi,Conventional,73157,37970,3939,18731,7153,5364,30.9,51.9,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,FHA,17561,9594,513,3332,2991,1131,24.8,54.6,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,VA,10868,5904,404,1469,2160,931,18.9,54.3,https://loanrates.fyi/mortgage-rates/mississippi
+MS,Mississippi,USDA,1916,1250,74,186,356,50,12.3,65.2,https://loanrates.fyi/mortgage-rates/mississippi
+MO,Missouri,Conventional,176038,112792,4890,27447,22702,8207,18.9,64.1,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,FHA,33483,19304,968,5114,5900,2197,20.1,57.7,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,VA,21282,12318,704,2430,4164,1666,15.7,57.9,https://loanrates.fyi/mortgage-rates/missouri
+MO,Missouri,USDA,3435,2366,101,300,619,49,10.8,68.9,https://loanrates.fyi/mortgage-rates/missouri
+MT,Montana,Conventional,28077,17815,680,4260,4152,1170,18.7,63.5,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,FHA,4293,2458,84,685,785,281,21.2,57.3,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,VA,4597,2642,138,534,913,370,16.1,57.5,https://loanrates.fyi/mortgage-rates/montana
+MT,Montana,USDA,141,86,3,19,31,2,17.6,61.0,https://loanrates.fyi/mortgage-rates/montana
+NE,Nebraska,Conventional,50822,35020,1606,6307,6060,1829,14.7,68.9,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,FHA,7887,4724,144,1259,1274,486,20.5,59.9,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,VA,6191,3892,197,591,1077,434,12.6,62.9,https://loanrates.fyi/mortgage-rates/nebraska
+NE,Nebraska,USDA,383,284,7,25,63,4,7.9,74.2,https://loanrates.fyi/mortgage-rates/nebraska
+NV,Nevada,Conventional,85610,48970,2955,16705,12561,4419,24.3,57.2,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,FHA,20754,12416,644,2733,3892,1069,17.3,59.8,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,VA,14248,8200,476,1611,2955,1006,15.7,57.6,https://loanrates.fyi/mortgage-rates/nevada
+NV,Nevada,USDA,142,96,6,19,20,1,15.7,67.6,https://loanrates.fyi/mortgage-rates/nevada
+NH,New Hampshire,Conventional,49310,30747,1533,8260,6386,2384,20.4,62.4,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,FHA,4593,2601,135,825,674,358,23.2,56.6,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,VA,3619,2122,132,414,644,307,15.5,58.6,https://loanrates.fyi/mortgage-rates/new-hampshire
+NH,New Hampshire,USDA,179,139,8,14,17,1,8.7,77.7,https://loanrates.fyi/mortgage-rates/new-hampshire
+NJ,New Jersey,Conventional,272508,154396,9267,48912,41086,18847,23.0,56.7,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,FHA,36513,18162,1091,6234,7642,3384,24.5,49.7,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,VA,10741,5468,357,1433,2473,1010,19.7,50.9,https://loanrates.fyi/mortgage-rates/new-jersey
+NJ,New Jersey,USDA,336,194,31,39,68,4,14.8,57.7,https://loanrates.fyi/mortgage-rates/new-jersey
+NM,New Mexico,Conventional,51613,26979,1844,10555,7756,4479,26.8,52.3,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,FHA,12608,6958,383,2070,2343,854,22.0,55.2,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,VA,8977,5036,316,1027,1869,729,16.1,56.1,https://loanrates.fyi/mortgage-rates/new-mexico
+NM,New Mexico,USDA,503,340,33,60,68,2,13.9,67.6,https://loanrates.fyi/mortgage-rates/new-mexico
+NY,New York,Conventional,351432,210321,10084,70144,41568,19315,24.1,59.8,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,FHA,28370,15893,646,5493,4476,1862,24.9,56.0,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,VA,9490,5727,209,1265,1687,602,17.6,60.3,https://loanrates.fyi/mortgage-rates/new-york
+NY,New York,USDA,465,298,22,82,51,12,20.4,64.1,https://loanrates.fyi/mortgage-rates/new-york
+NC,North Carolina,Conventional,362254,210054,11455,71003,45332,24410,24.3,58.0,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,FHA,62830,35226,1881,10240,11014,4469,21.6,56.1,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,VA,59399,34597,2541,6404,11056,4801,14.7,58.2,https://loanrates.fyi/mortgage-rates/north-carolina
+NC,North Carolina,USDA,1893,1282,60,190,329,32,12.4,67.7,https://loanrates.fyi/mortgage-rates/north-carolina
+ND,North Dakota,Conventional,15698,11203,362,1776,1830,527,13.3,71.4,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,FHA,2628,1659,52,369,432,116,17.7,63.1,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,VA,2120,1385,42,194,362,137,12.0,65.3,https://loanrates.fyi/mortgage-rates/north-dakota
+ND,North Dakota,USDA,122,86,3,14,19,0,13.6,70.5,https://loanrates.fyi/mortgage-rates/north-dakota
+OH,Ohio,Conventional,367485,224557,12323,67246,47303,16056,22.1,61.1,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,FHA,63324,34591,1563,10766,11893,4511,22.9,54.6,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,VA,31062,17331,1067,3912,6245,2507,17.5,55.8,https://loanrates.fyi/mortgage-rates/ohio
+OH,Ohio,USDA,2132,1454,46,177,403,52,10.6,68.2,https://loanrates.fyi/mortgage-rates/ohio
+OK,Oklahoma,Conventional,96728,53856,4762,19054,12634,6422,24.5,55.7,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,FHA,24558,14231,627,3722,4610,1368,20.0,57.9,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,VA,17991,9872,624,2326,3832,1337,18.1,54.9,https://loanrates.fyi/mortgage-rates/oklahoma
+OK,Oklahoma,USDA,1622,1092,62,143,302,23,11.0,67.3,https://loanrates.fyi/mortgage-rates/oklahoma
+OR,Oregon,Conventional,118215,72345,4848,18822,16766,5434,19.6,61.2,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,FHA,17326,10350,550,2346,3081,999,17.7,59.7,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,VA,11491,6425,406,1361,2364,935,16.6,55.9,https://loanrates.fyi/mortgage-rates/oregon
+OR,Oregon,USDA,412,265,14,39,85,9,12.3,64.3,https://loanrates.fyi/mortgage-rates/oregon
+PA,Pennsylvania,Conventional,374073,233522,11796,69010,41624,18121,22.0,62.4,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,FHA,49826,26453,1210,9388,8600,4175,25.3,53.1,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,VA,21848,11598,656,3251,4519,1824,21.0,53.1,https://loanrates.fyi/mortgage-rates/pennsylvania
+PA,Pennsylvania,USDA,1751,1236,58,179,233,45,12.2,70.6,https://loanrates.fyi/mortgage-rates/pennsylvania
+RI,Rhode Island,Conventional,36353,22003,766,7090,4532,1962,23.7,60.5,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,FHA,5202,2867,140,822,926,447,21.5,55.1,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,VA,1847,1056,64,211,346,170,15.9,57.2,https://loanrates.fyi/mortgage-rates/rhode-island
+RI,Rhode Island,USDA,120,78,6,15,21,0,15.2,65.0,https://loanrates.fyi/mortgage-rates/rhode-island
+SC,South Carolina,Conventional,174005,97819,5172,35315,23118,12581,25.5,56.2,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,FHA,43264,24789,1234,6915,7395,2931,21.0,57.3,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,VA,33648,19293,1347,3813,6595,2600,15.6,57.3,https://loanrates.fyi/mortgage-rates/south-carolina
+SC,South Carolina,USDA,1821,1182,56,221,331,31,15.1,64.9,https://loanrates.fyi/mortgage-rates/south-carolina
+SD,South Dakota,Conventional,18987,12823,431,2364,2799,570,15.1,67.5,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,FHA,3628,2208,54,595,617,154,20.8,60.9,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,VA,3008,1873,87,321,546,181,14.1,62.3,https://loanrates.fyi/mortgage-rates/south-dakota
+SD,South Dakota,USDA,287,207,7,23,48,2,9.7,72.1,https://loanrates.fyi/mortgage-rates/south-dakota
+TN,Tennessee,Conventional,218607,127505,8812,40524,28017,13749,22.9,58.3,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,FHA,48660,27709,1460,7432,8648,3411,20.3,56.9,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,VA,33272,19017,1235,3774,6632,2614,15.7,57.2,https://loanrates.fyi/mortgage-rates/tennessee
+TN,Tennessee,USDA,2938,2016,104,286,483,49,11.9,68.6,https://loanrates.fyi/mortgage-rates/tennessee
+TX,Texas,Conventional,700789,359353,28029,156935,104576,51896,28.8,51.3,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,FHA,163641,106574,4292,20711,26555,5509,15.7,65.1,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,VA,90962,57775,3488,8465,16846,4388,12.1,63.5,https://loanrates.fyi/mortgage-rates/texas
+TX,Texas,USDA,4300,2987,102,400,772,39,11.5,69.5,https://loanrates.fyi/mortgage-rates/texas
+UT,Utah,Conventional,123923,78209,5211,21103,14715,4685,20.2,63.1,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,FHA,19646,12642,566,2297,3316,825,14.8,64.3,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,VA,7893,4941,292,777,1368,515,12.9,62.6,https://loanrates.fyi/mortgage-rates/utah
+UT,Utah,USDA,264,165,4,33,55,7,16.3,62.5,https://loanrates.fyi/mortgage-rates/utah
+VT,Vermont,Conventional,18203,12064,426,2624,2290,799,17.4,66.3,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,FHA,1376,737,29,282,212,116,26.9,53.6,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,VA,1060,593,26,150,187,104,19.5,55.9,https://loanrates.fyi/mortgage-rates/vermont
+VT,Vermont,USDA,45,24,1,9,11,0,26.5,53.3,https://loanrates.fyi/mortgage-rates/vermont
+VA,Virginia,Conventional,240993,144486,7643,41980,31874,15010,21.6,60.0,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,FHA,41786,23512,1234,6799,7059,3182,21.6,56.3,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,VA,56932,34003,2191,5494,10621,4623,13.2,59.7,https://loanrates.fyi/mortgage-rates/virginia
+VA,Virginia,USDA,1452,1053,58,112,208,21,9.2,72.5,https://loanrates.fyi/mortgage-rates/virginia
+WA,Washington,Conventional,232745,142796,7938,38450,33101,10460,20.3,61.4,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,FHA,28121,16764,821,3894,5020,1622,18.1,59.6,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,VA,25707,15325,910,2576,5038,1858,13.7,59.6,https://loanrates.fyi/mortgage-rates/washington
+WA,Washington,USDA,738,556,48,45,80,9,6.9,75.3,https://loanrates.fyi/mortgage-rates/washington
+WV,West Virginia,Conventional,38971,20941,1441,9114,4365,3110,28.9,53.7,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,FHA,8984,5034,247,1627,1451,625,23.6,56.0,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,VA,5169,2996,173,628,1002,370,16.5,58.0,https://loanrates.fyi/mortgage-rates/west-virginia
+WV,West Virginia,USDA,950,658,32,87,150,23,11.2,69.3,https://loanrates.fyi/mortgage-rates/west-virginia
+WI,Wisconsin,Conventional,197978,138548,7042,27118,19973,5297,15.7,70.0,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,FHA,16452,8607,444,3237,2770,1394,26.3,52.3,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,VA,11914,7083,379,1385,2143,924,15.7,59.5,https://loanrates.fyi/mortgage-rates/wisconsin
+WI,Wisconsin,USDA,621,431,21,67,83,19,12.9,69.4,https://loanrates.fyi/mortgage-rates/wisconsin
+WY,Wyoming,Conventional,14710,8934,418,2519,2085,754,21.2,60.7,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,FHA,3741,2355,100,520,574,192,17.5,63.0,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,VA,3203,1897,104,338,611,253,14.5,59.2,https://loanrates.fyi/mortgage-rates/wyoming
+WY,Wyoming,USDA,190,142,1,22,21,4,13.3,74.7,https://loanrates.fyi/mortgage-rates/wyoming
+US,United States,Conventional,9066503,5308741,326053,1698369,1217408,515932,23.2,58.6,https://loanrates.fyi/mortgage-rates
+US,United States,FHA,1589593,900434,44132,262613,280773,101641,21.8,56.6,https://loanrates.fyi/mortgage-rates
+US,United States,VA,975408,560693,35248,114472,192265,72730,16.1,57.5,https://loanrates.fyi/mortgage-rates
+US,United States,USDA,56034,37864,1675,5692,9680,1123,12.6,67.6,https://loanrates.fyi/mortgage-rates

@@ -1,0 +1,52 @@
+state,state_name,loans_in_rate_sample,median_rate_all,median_rate_40pct_plus_down,median_rate_20_to_40pct_down,median_rate_10_to_20pct_down,median_rate_under_10pct_down,loans_40pct_plus_down,loans_20_to_40pct_down,loans_10_to_20pct_down,loans_under_10pct_down,median_ltv_pct,loanrates_page
+AK,Alaska,3020,6.49,6.375,6.375,6.5,6.5,257,987,513,1240,90,https://loanrates.fyi/mortgage-rates/alaska
+AL,Alabama,19976,6.5,6.49,6.5,6.625,6.625,2382,7352,3216,6904,83.3,https://loanrates.fyi/mortgage-rates/alabama
+AR,Arkansas,12153,6.625,6.49,6.624,6.625,6.625,1404,4533,1816,4344,83,https://loanrates.fyi/mortgage-rates/arkansas
+AZ,Arizona,42246,6.5,6.49,6.5,6.5,6.625,6475,17390,7158,10996,80,https://loanrates.fyi/mortgage-rates/arizona
+CA,California,144583,6.5,6.375,6.5,6.625,6.625,24985,70632,21218,25741,80,https://loanrates.fyi/mortgage-rates/california
+CO,Colorado,42385,6.5,6.375,6.499,6.5,6.587,6423,18335,7376,10078,80,https://loanrates.fyi/mortgage-rates/colorado
+CT,Connecticut,20386,6.5,6.375,6.5,6.625,6.625,2423,8559,3428,5824,80,https://loanrates.fyi/mortgage-rates/connecticut
+DC,District of Columbia,3796,6.375,6.25,6.375,6.375,6.5,439,1663,694,973,80,https://loanrates.fyi/mortgage-rates/district-of-columbia
+DE,Delaware,6621,6.625,6.5,6.625,6.625,6.625,1166,2581,994,1806,80,https://loanrates.fyi/mortgage-rates/delaware
+FL,Florida,120375,6.5,6.375,6.5,6.625,6.625,16296,50704,18781,33117,80,https://loanrates.fyi/mortgage-rates/florida
+GA,Georgia,52552,6.5,6.49,6.5,6.5,6.625,6308,20910,8225,16719,80,https://loanrates.fyi/mortgage-rates/georgia
+HI,Hawaii,4674,6.499,6.25,6.375,6.5,6.625,962,2109,676,866,80,https://loanrates.fyi/mortgage-rates/hawaii
+IA,Iowa,20539,6.375,6.25,6.375,6.375,6.49,1654,6578,3405,8870,90,https://loanrates.fyi/mortgage-rates/iowa
+ID,Idaho,13286,6.49,6.375,6.49,6.5,6.499,2530,5355,2009,3288,80,https://loanrates.fyi/mortgage-rates/idaho
+IL,Illinois,70138,6.625,6.5,6.625,6.625,6.75,6310,27319,11640,24577,85,https://loanrates.fyi/mortgage-rates/illinois
+IN,Indiana,44180,6.625,6.5,6.625,6.625,6.625,3854,15192,6885,18085,89.1,https://loanrates.fyi/mortgage-rates/indiana
+KS,Kansas,15587,6.625,6.5,6.625,6.625,6.625,1457,5462,2470,6139,87.1,https://loanrates.fyi/mortgage-rates/kansas
+KY,Kentucky,20672,6.625,6.5,6.625,6.625,6.625,2267,7410,3234,7701,85,https://loanrates.fyi/mortgage-rates/kentucky
+LA,Louisiana,12250,6.625,6.5,6.624,6.625,6.625,1120,4373,2136,4519,85,https://loanrates.fyi/mortgage-rates/louisiana
+MA,Massachusetts,36291,6.5,6.375,6.475,6.5,6.575,5869,16388,5952,8067,80,https://loanrates.fyi/mortgage-rates/massachusetts
+MD,Maryland,32460,6.6,6.49,6.5,6.625,6.625,3342,11770,5525,11632,85,https://loanrates.fyi/mortgage-rates/maryland
+ME,Maine,6687,6.625,6.5,6.625,6.75,6.75,987,2854,1110,1718,80,https://loanrates.fyi/mortgage-rates/maine
+MI,Michigan,59702,6.625,6.5,6.625,6.625,6.625,4997,20101,9136,25029,90,https://loanrates.fyi/mortgage-rates/michigan
+MN,Minnesota,41137,6.625,6.49,6.5,6.625,6.625,3777,14582,6901,15800,86,https://loanrates.fyi/mortgage-rates/minnesota
+MO,Missouri,35347,6.625,6.5,6.625,6.625,6.625,3459,12402,5436,13851,86.7,https://loanrates.fyi/mortgage-rates/missouri
+MS,Mississippi,7095,6.625,6.5,6.625,6.625,6.625,757,2528,1067,2516,84.9,https://loanrates.fyi/mortgage-rates/mississippi
+MT,Montana,4937,6.625,6.5,6.625,6.624,6.625,978,2033,752,1152,80,https://loanrates.fyi/mortgage-rates/montana
+NC,North Carolina,68961,6.49,6.375,6.5,6.499,6.5,8752,25338,12152,22415,82,https://loanrates.fyi/mortgage-rates/north-carolina
+ND,North Dakota,3660,6.375,6.374,6.375,6.375,6.45,310,1285,616,1448,87.7,https://loanrates.fyi/mortgage-rates/north-dakota
+NE,Nebraska,11132,6.5,6.5,6.5,6.5,6.625,1103,3915,1537,4400,85.7,https://loanrates.fyi/mortgage-rates/nebraska
+NH,New Hampshire,8486,6.625,6.5,6.625,6.625,6.75,1311,3630,1370,2174,80,https://loanrates.fyi/mortgage-rates/new-hampshire
+NJ,New Jersey,46558,6.624,6.5,6.5,6.625,6.625,6766,22530,7787,8786,80,https://loanrates.fyi/mortgage-rates/new-jersey
+NM,New Mexico,7778,6.625,6.5,6.625,6.625,6.625,899,2827,1208,2828,84.8,https://loanrates.fyi/mortgage-rates/new-mexico
+NV,Nevada,17086,6.5,6.375,6.5,6.5,6.625,2592,6908,2829,4487,80,https://loanrates.fyi/mortgage-rates/nevada
+NY,New York,70357,6.5,6.375,6.5,6.5,6.625,10349,32831,11226,15634,80,https://loanrates.fyi/mortgage-rates/new-york
+OH,Ohio,68910,6.625,6.5,6.575,6.625,6.74,5885,24095,11907,26747,86.7,https://loanrates.fyi/mortgage-rates/ohio
+OK,Oklahoma,15097,6.625,6.5,6.625,6.625,6.625,1597,5503,2317,5617,85,https://loanrates.fyi/mortgage-rates/oklahoma
+OR,Oregon,23674,6.587,6.5,6.62,6.625,6.625,3597,9828,3966,5955,80,https://loanrates.fyi/mortgage-rates/oregon
+PA,Pennsylvania,65998,6.625,6.5,6.5,6.625,6.625,6218,23898,10976,23927,85,https://loanrates.fyi/mortgage-rates/pennsylvania
+RI,Rhode Island,5068,6.625,6.5,6.624,6.625,6.75,723,2162,824,1321,80,https://loanrates.fyi/mortgage-rates/rhode-island
+SC,South Carolina,34106,6.5,6.375,6.5,6.5,6.625,5669,13633,5167,9400,80,https://loanrates.fyi/mortgage-rates/south-carolina
+SD,South Dakota,4174,6.5,6.375,6.49,6.5,6.5,512,1507,675,1476,84,https://loanrates.fyi/mortgage-rates/south-dakota
+TN,Tennessee,37561,6.5,6.49,6.5,6.624,6.624,5296,14713,6056,11276,80,https://loanrates.fyi/mortgage-rates/tennessee
+TX,Texas,137399,6.5,6.375,6.5,6.5,6.624,13774,55870,23509,42309,80,https://loanrates.fyi/mortgage-rates/texas
+UT,Utah,22494,6.5,6.375,6.5,6.5,6.5,3094,8366,3706,7119,80,https://loanrates.fyi/mortgage-rates/utah
+VA,Virginia,47737,6.5,6.49,6.5,6.624,6.625,6162,19205,7862,14217,80,https://loanrates.fyi/mortgage-rates/virginia
+VT,Vermont,3328,6.5,6.49,6.5,6.5,6.5,499,1385,512,929,80,https://loanrates.fyi/mortgage-rates/vermont
+WA,Washington,47084,6.5,6.45,6.5,6.625,6.625,6945,21698,7106,11134,80,https://loanrates.fyi/mortgage-rates/washington
+WI,Wisconsin,35944,6.575,6.5,6.599,6.625,6.625,3660,13015,6490,12048,85,https://loanrates.fyi/mortgage-rates/wisconsin
+WV,West Virginia,5814,6.5,6.49,6.5,6.5,6.5,478,1661,878,2785,90,https://loanrates.fyi/mortgage-rates/west-virginia
+WY,Wyoming,2228,6.5,6.375,6.575,6.625,6.625,346,887,349,636,80,https://loanrates.fyi/mortgage-rates/wyoming
