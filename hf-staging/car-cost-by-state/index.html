@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a car really costs in your state · loanrates.fyi</title>
+<style>
+:root{--bg:#FAF9F6;--ink:#26334B;--mute:#4A5568;--line:#E6EAF0;--gold:#B08F50;--red:#A4493D;--grey:#8D9BB3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:660px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+select,input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:150px}
+input{width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.v{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.n{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500;cursor:pointer;white-space:nowrap}td.r,th.r{text-align:right}
+tr.best td{background:#F6F1E6}
+.cta{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:600}
+footer{margin-top:36px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
+.wide{grid-column:1/-1}.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>What a car really costs in your state</h1>
+<p class="sub">The sticker price is only the start. Add your state&#39;s car tax and the interest on the loan, and see the real total.</p>
+<div class="ctl"><label>State<select id="st"></select></label><label>Car price<input id="price" type="number" value="30000" step="1000" min="1000"></label><label>Down payment<input id="down" type="number" value="3000" step="500" min="0"></label><label>Loan length<select id="term"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option></select></label><label>APR %<input id="apr" type="number" step="0.01" value="7.54"></label></div>
+<div id="out"></div>
+<footer><p>Tax: state-level rate only; city and county sales taxes, registration and dealer fees can add more. We assume the tax is financed with the car. Default APR: Federal Reserve G.19, average 60-month new-car loan rate at commercial banks, latest quarter. Your rate depends on your credit score. Datasets: <a href="https://huggingface.co/datasets/LoanRates/us-car-sales-tax-by-state-2026" target="_blank">car sales tax by state</a> · <a href="https://huggingface.co/datasets/LoanRates/us-consumer-loan-interest-rates-quarterly-1994-2026" target="_blank">consumer loan rates</a>.</p><p>Made by <a href="https://loanrates.fyi/?utm_source=huggingface&utm_medium=space" target="_blank">loanrates.fyi</a>, open data on what Americans pay to borrow. More tools: <a href="https://huggingface.co/LoanRates" target="_blank">huggingface.co/LoanRates</a></p></footer>
+</main>
+<script>
+const R='https://huggingface.co/datasets/LoanRates/';
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const load=F=>Promise.all(Object.entries(F).map(([k,u])=>fetch(R+u).then(r=>r.text()).then(t=>[k,csv(t)]))).then(Object.fromEntries);
+const $=n=>Math.round(Number(n)).toLocaleString('en-US');const pct=n=>(+n).toFixed(2)+'%';
+const pmt=(P,apr,n)=>{const r=apr/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+const slug=s=>s.toLowerCase().replace(/ /g,'-');
+const title=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bLlc\b/g,'LLC').replace(/\b([B-DF-HJ-NP-TV-Z]{2,4})\b/gi,m=>/[aeiou]/i.test(m)?m:m.toUpperCase()).replace(/\bJpmorgan\b/g,'JPMorgan').replace(/ (Of|And|The|For) /g,m=>m.toLowerCase());
+const Q=new URLSearchParams(location.search);
+const UTM='utm_source=huggingface&utm_medium=space&utm_campaign=';
+const fail=()=>{document.getElementById('out').innerHTML='<p>Could not load the data. Please refresh.</p>'};
+</script>
+<script>let D;load({t:'us-car-sales-tax-by-state-2026/resolve/main/car_sales_tax_by_state.csv',g:'us-consumer-loan-interest-rates-quarterly-1994-2026/resolve/main/consumer_loan_rates_quarterly.csv'}).then(d=>{D=d;const g=d.g.filter(r=>r.new_car_60mo_bank_pct).slice(-1)[0];if(g){document.getElementById('apr').value=(+g.new_car_60mo_bank_pct).toFixed(2);D.q=g.quarter}
+const s=document.getElementById('st');s.innerHTML=d.t.slice().sort((a,b)=>a.state_name<b.state_name?-1:1).map(r=>`<option value="${r.state}">${r.state_name}</option>`).join('');const q=(Q.get('state')||'').toUpperCase();s.value=d.t.some(r=>r.state==q)?q:'TX';
+['st','price','down','term','apr'].forEach(i=>document.getElementById(i).oninput=show);show()}).catch(fail);
+function show(){const s=document.getElementById('st').value,P=+document.getElementById('price').value||0,dn=+document.getElementById('down').value||0,n=+document.getElementById('term').value,apr=+document.getElementById('apr').value||0;
+const t=D.t.find(r=>r.state==s);const rate=t.state_rate_pct?+t.state_rate_pct:0;const tax=t.tax_kind=='varies'?0:P*rate/100;const fin=Math.max(0,P+tax-dn);const m=pmt(fin,apr,n);const int=m*n-fin;
+const kind={sales:`${rate}% state sales tax`,excise:`${rate}% tax in place of sales tax`,none:'No state sales tax on cars',varies:'Set by the car (see note)'}[t.tax_kind];
+document.getElementById('out').innerHTML=`<div class="grid">
+<div class="card"><div class="k">State tax</div><div class="v">$${$(tax)}</div><div class="n">${kind}. ${t.note||''}</div></div>
+<div class="card"><div class="k">You finance</div><div class="v">$${$(fin)}</div><div class="n">Price plus tax, minus $${$(dn)} down.</div></div>
+<div class="card"><div class="k">Monthly payment</div><div class="v">$${$(m)}</div><div class="n">for ${n} months at ${apr.toFixed(2)}% APR${D.q?` (Fed average, ${D.q}, is the default)`:''}.</div></div>
+<div class="card"><div class="k">Interest paid</div><div class="v">$${$(int)}</div><div class="n">over the life of the loan.</div></div>
+<div class="card wide"><div class="k">Total cost of the car</div><div class="v">$${$(P+tax+int)}</div><div class="n">$${$(P)} price + $${$(tax)} state tax + $${$(int)} interest. Each point of APR on this loan costs about $${$(pmt(fin,apr+1,n)*n-m*n)}.</div></div></div>
+<a class="cta" target="_blank" href="https://loanrates.fyi/auto-loans/${slug(t.state_name)}?${UTM}car_cost">Car loan rates and costs in ${t.state_name} on loanrates.fyi →</a>`}</script></body></html>

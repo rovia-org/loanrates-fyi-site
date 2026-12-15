@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much do people in your state owe? · loanrates.fyi</title>
+<style>
+:root{--bg:#FAF9F6;--ink:#26334B;--mute:#4A5568;--line:#E6EAF0;--gold:#B08F50;--red:#A4493D;--grey:#8D9BB3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:660px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+select,input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:150px}
+input{width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.v{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.n{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500;cursor:pointer;white-space:nowrap}td.r,th.r{text-align:right}
+tr.best td{background:#F6F1E6}
+.cta{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:600}
+footer{margin-top:36px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
+.wide{grid-column:1/-1}.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>How much do people in your state owe?</h1>
+<p class="sub">Debt per adult with a credit report, every year from 2003 to 2025, and how much of it is badly behind.</p>
+<div class="ctl"><label>State<select id="st"></select></label></div>
+<div id="out"></div>
+<footer><p>Source: New York Fed Consumer Credit Panel / Equifax, state-level Household Debt and Credit data, year-end values. Total includes home-equity lines and other debt. 90+ days late = percent of balance 90 or more days delinquent; student-loan figures for 2020–2024 are low because of the federal payment pause. Datasets: <a href="https://huggingface.co/datasets/LoanRates/us-household-debt-per-person-by-state-2003-2025" target="_blank">debt per person</a> · <a href="https://huggingface.co/datasets/LoanRates/us-debt-delinquency-by-state-2003-2025" target="_blank">delinquency</a>.</p><p>Made by <a href="https://loanrates.fyi/?utm_source=huggingface&utm_medium=space" target="_blank">loanrates.fyi</a>, open data on what Americans pay to borrow. More tools: <a href="https://huggingface.co/LoanRates" target="_blank">huggingface.co/LoanRates</a></p></footer>
+</main>
+<script>
+const R='https://huggingface.co/datasets/LoanRates/';
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const load=F=>Promise.all(Object.entries(F).map(([k,u])=>fetch(R+u).then(r=>r.text()).then(t=>[k,csv(t)]))).then(Object.fromEntries);
+const $=n=>Math.round(Number(n)).toLocaleString('en-US');const pct=n=>(+n).toFixed(2)+'%';
+const pmt=(P,apr,n)=>{const r=apr/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+const slug=s=>s.toLowerCase().replace(/ /g,'-');
+const title=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bLlc\b/g,'LLC').replace(/\b([B-DF-HJ-NP-TV-Z]{2,4})\b/gi,m=>/[aeiou]/i.test(m)?m:m.toUpperCase()).replace(/\bJpmorgan\b/g,'JPMorgan').replace(/ (Of|And|The|For) /g,m=>m.toLowerCase());
+const Q=new URLSearchParams(location.search);
+const UTM='utm_source=huggingface&utm_medium=space&utm_campaign=';
+const fail=()=>{document.getElementById('out').innerHTML='<p>Could not load the data. Please refresh.</p>'};
+</script>
+<script>let D;load({p:'us-household-debt-per-person-by-state-2003-2025/resolve/main/debt_per_person_by_state_2003_2025.csv',d:'us-debt-delinquency-by-state-2003-2025/resolve/main/debt_90plus_delinquent_by_state_2003_2025.csv'}).then(d=>{D=d;const names={};d.p.forEach(r=>{if(r.state!='US')names[r.state]=r.state_name});D.names=names;
+const s=document.getElementById('st');s.innerHTML=Object.keys(names).sort((a,b)=>names[a]<names[b]?-1:1).map(k=>`<option value="${k}">${names[k]}</option>`).join('');const q=(Q.get('state')||'').toUpperCase();s.value=names[q]?q:'CA';s.onchange=show;show()}).catch(fail);
+function chart(a,b){const W=880,H=260,pl=56,pb=26,all=a.concat(b).map(r=>+r.total_debt_usd),mx=Math.ceil(Math.max(...all)/20000)*20000,x=i=>pl+i*(W-pl-10)/22,y=v=>H-pb-(v/mx)*(H-pb-10);
+const line=(rs,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${rs.map((r,i)=>x(i)+','+y(+r.total_debt_usd)).join(' ')}"/>`;
+let g='';for(let v=0;v<=mx;v+=mx/4)g+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E6EAF0"/><text x="${pl-8}" y="${y(v)+4}" font-size="12" fill="#4A5568" text-anchor="end">$${v/1000}k</text>`;
+for(let i=0;i<23;i+=4)g+=`<text x="${x(i)}" y="${H-6}" font-size="12" fill="#4A5568" text-anchor="middle">${2003+i}</text>`;
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}${line(b,'#8D9BB3',2.5)}${line(a,'#B08F50',3.5)}</svg><div class="n"><b style="color:#B08F50">━</b> ${D.names[a[0].state]} &nbsp; <b style="color:#8D9BB3">━</b> United States</div>`}
+function show(){const s=document.getElementById('st').value,name=D.names[s];const A=D.p.filter(r=>r.state==s).sort((a,b)=>a.year-b.year),U=D.p.filter(r=>r.state=='US').sort((a,b)=>a.year-b.year);const a=A[22],u=U[22];
+const dA=D.d.find(r=>r.state==s&&r.year=='2025'),dU=D.d.find(r=>r.state=='US'&&r.year=='2025');
+const cmp=(v,w)=>{const p=Math.round(100*(v/w-1));return p==0?'same as the US':(p>0?`${p}% above`:`${-p}% below`)+' the US'};
+const items=[['Mortgage','mortgage_usd','mortgage_90plus_pct'],['Auto loan','auto_loan_usd','auto_loan_90plus_pct'],['Credit card','credit_card_usd','credit_card_90plus_pct'],['Student loan','student_loan_usd','student_loan_90plus_pct']];
+document.getElementById('out').innerHTML=`<div class="grid"><div class="card"><div class="k">Total debt per person, 2025</div><div class="v">$${$(a.total_debt_usd)}</div><div class="n">${cmp(+a.total_debt_usd,+u.total_debt_usd)} ($${$(u.total_debt_usd)}). It was $${$(A[0].total_debt_usd)} in 2003.</div></div>
+${items.map(([l,k,dk])=>`<div class="card"><div class="k">${l}</div><div class="v">$${$(a[k])}</div><div class="n">US $${$(u[k])}. ${dA&&dA[dk]?`${(+dA[dk]).toFixed(1)}% of balances 90+ days late (US ${(+dU[dk]).toFixed(1)}%).`:''}</div></div>`).join('')}
+<div class="card wide"><div class="k">Total debt per person, 2003–2025</div>${chart(A,U)}</div></div>
+<a class="cta" target="_blank" href="https://loanrates.fyi/report?${UTM}debt_by_state">What borrowing costs in ${name}: the loanrates.fyi report →</a>`}</script></body></html>

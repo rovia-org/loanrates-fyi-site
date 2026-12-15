@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare mortgage lenders in your state · loanrates.fyi</title>
+<style>
+:root{--bg:#FAF9F6;--ink:#26334B;--mute:#4A5568;--line:#E6EAF0;--gold:#B08F50;--red:#A4493D;--grey:#8D9BB3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:660px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+select,input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:150px}
+input{width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.v{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.n{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500;cursor:pointer;white-space:nowrap}td.r,th.r{text-align:right}
+tr.best td{background:#F6F1E6}
+.cta{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:600}
+footer{margin-top:36px;font-size:13px;color:var(--mute)}footer a{color:var(--ink)}
+.wide{grid-column:1/-1}.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>Compare mortgage lenders in your state</h1>
+<p class="sub">What each of the busiest lenders in your state charged real 2025 home buyers, from the Home Mortgage Disclosure Act data. Not quotes, not ads: closed loans.</p>
+<div class="ctl"><label>State<select id="st"></select></label><label>Your loan amount<input id="amt" type="number" value="350000" step="10000" min="10000"></label></div>
+<div id="out"></div>
+<footer><p>Data: CFPB / FFIEC HMDA 2025, first-lien home-purchase loans; the busiest lenders in each state by loans with a reported rate. Rates are note rates at closing and leave out points; a lender with a low rate may have charged more in points or, for home builders&#39; lenders, priced a buydown into the home. Payment: 30-year fixed, principal and interest. Dataset: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank">LoanRates/us-mortgage-rates-hmda-2025</a>.</p><p>Made by <a href="https://loanrates.fyi/?utm_source=huggingface&utm_medium=space" target="_blank">loanrates.fyi</a>, open data on what Americans pay to borrow. More tools: <a href="https://huggingface.co/LoanRates" target="_blank">huggingface.co/LoanRates</a></p></footer>
+</main>
+<script>
+const R='https://huggingface.co/datasets/LoanRates/';
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const load=F=>Promise.all(Object.entries(F).map(([k,u])=>fetch(R+u).then(r=>r.text()).then(t=>[k,csv(t)]))).then(Object.fromEntries);
+const $=n=>Math.round(Number(n)).toLocaleString('en-US');const pct=n=>(+n).toFixed(2)+'%';
+const pmt=(P,apr,n)=>{const r=apr/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+const slug=s=>s.toLowerCase().replace(/ /g,'-');
+const title=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bLlc\b/g,'LLC').replace(/\b([B-DF-HJ-NP-TV-Z]{2,4})\b/gi,m=>/[aeiou]/i.test(m)?m:m.toUpperCase()).replace(/\bJpmorgan\b/g,'JPMorgan').replace(/ (Of|And|The|For) /g,m=>m.toLowerCase());
+const Q=new URLSearchParams(location.search);
+const UTM='utm_source=huggingface&utm_medium=space&utm_campaign=';
+const fail=()=>{document.getElementById('out').innerHTML='<p>Could not load the data. Please refresh.</p>'};
+</script>
+<script>let D,sortK='loans_in_rate_sample',sortD=-1;
+load({l:'us-mortgage-rates-hmda-2025/resolve/main/lenders_by_state.csv',p:'us-mortgage-rates-by-down-payment-2025/resolve/main/rate_by_down_payment_by_state.csv'}).then(d=>{D=d;const names=Object.fromEntries(d.p.map(r=>[r.state,r.state_name]));const s=document.getElementById('st');
+s.innerHTML=Object.keys(names).sort((a,b)=>names[a]<names[b]?-1:1).map(k=>`<option value="${k}">${names[k]}</option>`).join('');const q=(Q.get('state')||'').toUpperCase();s.value=names[q]?q:'TX';D.names=names;s.onchange=show;document.getElementById('amt').oninput=show;show()}).catch(fail);
+function sortBy(k){sortD=(sortK==k)?-sortD:(k=='lender_name'?1:-1);sortK=k;show()}
+function show(){const s=document.getElementById('st').value,amt=+document.getElementById('amt').value||0,name=D.names[s];
+const L=D.l.filter(r=>r.state==s);const best=Math.min(...L.map(r=>+r.rate_median));const bp=pmt(amt,best,360);
+L.sort((a,b)=>{const x=a[sortK],y=b[sortK];return (isNaN(x)?(x<y?-1:1):(x-y))*sortD});
+const cols=[['lender_name','Lender',''],['loans_in_rate_sample','Loans','r'],['rate_median','Median rate','r'],['rate_p25','Middle half','r'],['median_total_loan_costs','Closing costs','r'],['pay','Monthly payment','r']];
+document.getElementById('out').innerHTML=`<div class="grid"><div class="card"><div class="k">Lowest median rate</div><div class="v">${pct(best)}</div><div class="n">among ${L.length} of the busiest lenders in ${name}</div></div>
+<div class="card"><div class="k">Highest median rate</div><div class="v">${pct(Math.max(...L.map(r=>+r.rate_median)))}</div><div class="n">$${$(pmt(amt,Math.max(...L.map(r=>+r.rate_median)),360)-bp)} more a month than the lowest on your loan</div></div>
+<div class="card wide scroll"><table><tr>${cols.map(c=>`<th class="${c[2]}" onclick="sortBy('${c[0]=='pay'?'rate_median':c[0]}')">${c[1]} ↕</th>`).join('')}</tr>
+${L.map(r=>{const p=pmt(amt,+r.rate_median,360);return `<tr class="${+r.rate_median==best?'best':''}"><td>${title(r.lender_name)}</td><td class="r">${$(r.loans_in_rate_sample)}</td><td class="r">${pct(r.rate_median)}</td><td class="r">${pct(r.rate_p25)}–${pct(r.rate_p75)}</td><td class="r">${+r.median_total_loan_costs?"$"+$(r.median_total_loan_costs):"—"}</td><td class="r">$${$(p)}${p>bp+1?`<br><span class="n">+$${$(p-bp)}</span>`:''}</td></tr>`}).join('')}</table></div></div>
+<a class="cta" target="_blank" href="https://loanrates.fyi/mortgage-rates/${slug(name)}?${UTM}lender_compare">See every lender and county in ${name} on loanrates.fyi →</a>`}</script></body></html>
