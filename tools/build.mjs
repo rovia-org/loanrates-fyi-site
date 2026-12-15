@@ -84,6 +84,7 @@ const pageHtml = (p) => `<!doctype html>
 ${gtmHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="0106b567b98a7456810d5fb7d773ae2e"/>
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${SITE}${p.path}">
