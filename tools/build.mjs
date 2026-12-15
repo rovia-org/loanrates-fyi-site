@@ -76,6 +76,8 @@ function liveRates() {
 }
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 fs.cpSync(path.join(path.dirname(src), 'og'), path.join(out, 'og'), { recursive: true });
+// Open data downloads (HMDA 2025 summaries), linked from Kaggle, Zenodo and Hugging Face listings.
+fs.cpSync(path.join(path.dirname(src), 'downloads'), path.join(out, 'data'), { recursive: true });
 const pageHtml = (p) => `<!doctype html>
 <html lang="en-US">
 <head>
