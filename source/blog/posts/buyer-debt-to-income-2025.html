@@ -54,70 +54,407 @@
       "loanrates.fyi, US mortgage debt-to-income by state 2025, CC BY 4.0",
       "https://huggingface.co/datasets/LoanRates/us-mortgage-debt-to-income-by-state-2025"
     ]
+  ],
+  "faq": [
+    [
+      "What is a good debt-to-income ratio for a mortgage?",
+      "Many lenders and guides treat 36% or less as comfortable. Conventional loans approved through automated underwriting can go up to about 50%, but at that level little room is left for other costs."
+    ],
+    [
+      "What is the maximum DTI for a conventional loan?",
+      "For loans sold to Fannie Mae, the usual limit is 50% through its automated underwriting system, and 36% to 45% for manually underwritten loans, depending on credit score and savings."
+    ],
+    [
+      "Does DTI include rent, utilities or groceries?",
+      "No. DTI counts debt payments on your credit report and the new housing payment (principal, interest, property tax, insurance, mortgage insurance and HOA dues). Living costs are left out."
+    ],
+    [
+      "How many 2025 home buyers had a DTI over 43%?",
+      "About 30% of buyers with a 30-year fixed conventional loan had a DTI of 44% or more, according to the 2025 HMDA records."
+    ]
   ]
 }
 </script>
 
-<p>Your debt-to-income ratio (DTI) is your monthly debt payments, including the new mortgage, divided by your gross monthly income. It is one of the first numbers a lender checks. The public mortgage records for 2025 report it for every loan, so we can see how far buyers stretched.</p>
-<p>We looked at 1,668,924 30-year fixed conventional home purchase loans from the 2025 HMDA records.</p>
-<h2>The answer: a lot of buyers went close to the limit</h2>
+<p>Your debt-to-income ratio (DTI) is the share of your gross monthly income that goes to debt payments, counting the new mortgage. Lenders check it on every application, and it decides how big a loan you can get. Since 2018 the public mortgage records have reported each borrower's DTI, so for the first time we can see how far real buyers actually stretched.</p>
+<p>We looked at 1,668,924 30-year fixed conventional home purchase loans made in 2025.</p>
+<h2>The short answer</h2>
 <ul>
 <li><strong>30%</strong> of buyers had a DTI of 44% or more.</li>
-<li><strong>38%</strong> were under 36%, the level many guides call comfortable.</li>
-<li>The single most common value above 35% was <strong>49%</strong>: 7.6% of all loans, nearly twice the share at 48%.</li>
+<li><strong>32%</strong> were between 36% and 43%.</li>
+<li><strong>38%</strong> were under 36%, the level many lenders and guides treat as comfortable.</li>
+<li>The most common single value above 35% was <strong>49%</strong>: 7.6% of all loans, nearly twice the share at 48% (4.7%).</li>
+<li>Fewer than 1 in 100 loans went above 50%.</li>
 </ul>
 <figure class="chart"><img src="/blog/charts/buyer-debt-to-income-2025.png" alt="Share of loans by debt-to-income ratio. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="675" loading="lazy"><figcaption>Share of loans by debt-to-income ratio. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
-<p>That pile-up at 49% is not a coincidence. For loans run through Fannie Mae's automated underwriting, the usual ceiling is 50% (<a href="https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios" target="_blank" rel="noopener">Fannie Mae Selling Guide B3-6-02</a>). Buyers and loan officers size the house to land just under it.</p>
-<h2>Where buyers stretched most</h2>
-<p>The share of buyers at 44% DTI or more ranged from 21% in West Virginia to 41% in Hawaii.</p>
+<h2>Why so many buyers land on 49%</h2>
+<p>The spike is a fingerprint of underwriting rules. Most conventional loans are sold to Fannie Mae or Freddie Mac, and for loans approved through Fannie Mae's automated system the usual ceiling is 50% DTI. For loans underwritten by hand the limit is 36%, or up to 45% with strong credit or savings (<a href="https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios" target="_blank" rel="noopener">Fannie Mae Selling Guide B3-6-02</a>).</p>
+<p>When house prices are high relative to income, buyers and loan officers size the purchase to the largest loan the system will approve. That pushes a large group right up against the line, and only 0.8% of loans got past it.</p>
+<p>Other loan types have their own rules. FHA loans can go higher with compensating factors, and VA loans look at "residual income", the money left each month after major expenses, as well as DTI. That is one reason our figures, which cover conventional loans only, stop so sharply at 50%.</p>
+<h2>Work out your own DTI</h2>
+<p>Take a household earning $100,000 a year, or $8,333 a month before tax.</p>
 <table>
 <thead>
 <tr>
-<th>Most stretched</th>
-<th>44%+ DTI</th>
-<th>Least stretched</th>
-<th>44%+ DTI</th>
+<th>Monthly payment</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New mortgage: principal, interest, property tax, insurance</td>
+<td>$2,350</td>
+</tr>
+<tr>
+<td>Car loan</td>
+<td>$450</td>
+</tr>
+<tr>
+<td>Student loan</td>
+<td>$250</td>
+</tr>
+<tr>
+<td>Credit card minimum payments</td>
+<td>$100</td>
+</tr>
+<tr>
+<td><strong>Total debt payments</strong></td>
+<td><strong>$3,150</strong></td>
+</tr>
+</tbody>
+</table>
+<p>DTI is $3,150 ÷ $8,333 = <strong>37.8%</strong>. Lenders use the minimum payments on your credit report, not what you actually pay, and they leave out living costs like groceries, utilities and childcare. That is why a DTI that looks fine to a lender can still feel tight.</p>
+<p>At 49%, the same household would be paying $4,083 a month toward debt, leaving about $4,250 before tax for everything else.</p>
+<h2>State by state</h2>
+<p>The share of buyers at 44% DTI or more ran from 21% in West Virginia to 41% in Hawaii. Here is every state and DC, most stretched first.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Under 36%</th>
+<th>36% to 43%</th>
+<th>44% or more</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="/mortgage-rates/hawaii">Hawaii</a></td>
+<td>24.9%</td>
+<td>34.0%</td>
 <td>41.1%</td>
-<td><a href="/mortgage-rates/west-virginia">West Virginia</a></td>
-<td>21.1%</td>
 </tr>
 <tr>
 <td><a href="/mortgage-rates/california">California</a></td>
+<td>29.4%</td>
+<td>34.0%</td>
 <td>36.6%</td>
-<td><a href="/mortgage-rates/north-dakota">North Dakota</a></td>
-<td>21.7%</td>
 </tr>
 <tr>
 <td><a href="/mortgage-rates/florida">Florida</a></td>
+<td>32.5%</td>
+<td>30.9%</td>
 <td>36.6%</td>
-<td><a href="/mortgage-rates/district-of-columbia">District of Columbia</a></td>
-<td>22.4%</td>
 </tr>
 <tr>
 <td><a href="/mortgage-rates/nevada">Nevada</a></td>
+<td>33.0%</td>
+<td>31.3%</td>
 <td>35.7%</td>
-<td><a href="/mortgage-rates/mississippi">Mississippi</a></td>
-<td>22.5%</td>
 </tr>
 <tr>
 <td><a href="/mortgage-rates/utah">Utah</a></td>
+<td>33.4%</td>
+<td>32.6%</td>
 <td>34.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/washington">Washington</a></td>
+<td>33.7%</td>
+<td>33.2%</td>
+<td>33.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/colorado">Colorado</a></td>
+<td>35.6%</td>
+<td>31.3%</td>
+<td>33.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arizona">Arizona</a></td>
+<td>37.2%</td>
+<td>30.6%</td>
+<td>32.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maryland">Maryland</a></td>
+<td>36.1%</td>
+<td>32.0%</td>
+<td>31.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-hampshire">New Hampshire</a></td>
+<td>34.7%</td>
+<td>33.7%</td>
+<td>31.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/delaware">Delaware</a></td>
+<td>37.2%</td>
+<td>31.3%</td>
+<td>31.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-jersey">New Jersey</a></td>
+<td>36.6%</td>
+<td>31.9%</td>
+<td>31.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oregon">Oregon</a></td>
+<td>36.9%</td>
+<td>31.8%</td>
+<td>31.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/idaho">Idaho</a></td>
+<td>37.1%</td>
+<td>31.6%</td>
+<td>31.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/rhode-island">Rhode Island</a></td>
+<td>37.0%</td>
+<td>31.8%</td>
+<td>31.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/texas">Texas</a></td>
+<td>37.7%</td>
+<td>31.4%</td>
+<td>30.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/georgia">Georgia</a></td>
+<td>38.5%</td>
+<td>31.0%</td>
+<td>30.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/connecticut">Connecticut</a></td>
+<td>38.1%</td>
+<td>31.7%</td>
+<td>30.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-mexico">New Mexico</a></td>
+<td>40.5%</td>
+<td>29.9%</td>
+<td>29.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/minnesota">Minnesota</a></td>
+<td>38.3%</td>
+<td>32.4%</td>
+<td>29.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alaska">Alaska</a></td>
+<td>38.3%</td>
+<td>32.6%</td>
+<td>29.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/virginia">Virginia</a></td>
+<td>39.3%</td>
+<td>31.6%</td>
+<td>29.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/montana">Montana</a></td>
+<td>38.5%</td>
+<td>32.6%</td>
+<td>28.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/illinois">Illinois</a></td>
+<td>39.7%</td>
+<td>31.6%</td>
+<td>28.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maine">Maine</a></td>
+<td>38.9%</td>
+<td>32.5%</td>
+<td>28.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-carolina">South Carolina</a></td>
+<td>40.2%</td>
+<td>31.3%</td>
+<td>28.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/massachusetts">Massachusetts</a></td>
+<td>36.9%</td>
+<td>34.8%</td>
+<td>28.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/vermont">Vermont</a></td>
+<td>38.6%</td>
+<td>33.1%</td>
+<td>28.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wyoming">Wyoming</a></td>
+<td>40.4%</td>
+<td>31.4%</td>
+<td>28.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/tennessee">Tennessee</a></td>
+<td>40.2%</td>
+<td>32.0%</td>
+<td>27.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-york">New York</a></td>
+<td>41.1%</td>
+<td>31.3%</td>
+<td>27.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-dakota">South Dakota</a></td>
+<td>40.2%</td>
+<td>32.6%</td>
+<td>27.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/michigan">Michigan</a></td>
+<td>41.1%</td>
+<td>32.6%</td>
+<td>26.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/louisiana">Louisiana</a></td>
+<td>43.7%</td>
+<td>30.1%</td>
+<td>26.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-carolina">North Carolina</a></td>
+<td>41.9%</td>
+<td>32.1%</td>
+<td>26.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/pennsylvania">Pennsylvania</a></td>
+<td>42.9%</td>
+<td>31.0%</td>
+<td>26.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/kentucky">Kentucky</a></td>
+<td>42.5%</td>
+<td>31.5%</td>
+<td>26.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/nebraska">Nebraska</a></td>
+<td>41.9%</td>
+<td>32.2%</td>
+<td>25.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oklahoma">Oklahoma</a></td>
+<td>45.2%</td>
+<td>29.3%</td>
+<td>25.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/ohio">Ohio</a></td>
+<td>42.9%</td>
+<td>31.8%</td>
+<td>25.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wisconsin">Wisconsin</a></td>
+<td>42.6%</td>
+<td>32.2%</td>
+<td>25.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/indiana">Indiana</a></td>
+<td>44.1%</td>
+<td>31.4%</td>
+<td>24.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/missouri">Missouri</a></td>
+<td>43.9%</td>
+<td>31.8%</td>
+<td>24.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alabama">Alabama</a></td>
+<td>45.9%</td>
+<td>30.4%</td>
+<td>23.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arkansas">Arkansas</a></td>
+<td>47.4%</td>
+<td>29.4%</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/iowa">Iowa</a></td>
+<td>44.3%</td>
+<td>32.5%</td>
+<td>23.2%</td>
+</tr>
+<tr>
 <td><a href="/mortgage-rates/kansas">Kansas</a></td>
+<td>45.9%</td>
+<td>30.9%</td>
 <td>23.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/mississippi">Mississippi</a></td>
+<td>45.3%</td>
+<td>32.2%</td>
+<td>22.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/district-of-columbia">District of Columbia</a></td>
+<td>47.2%</td>
+<td>30.4%</td>
+<td>22.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-dakota">North Dakota</a></td>
+<td>46.5%</td>
+<td>31.7%</td>
+<td>21.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/west-virginia">West Virginia</a></td>
+<td>49.9%</td>
+<td>29.0%</td>
+<td>21.1%</td>
 </tr>
 </tbody>
 </table>
-<p>The pattern follows home prices. In Hawaii, California and Florida, a typical house costs far more than a typical income can carry at 6.5%, so buyers take whatever the lender will approve.</p>
-<h2>Why it matters for you</h2>
-<p>A loan approved at 49% DTI is legal and common, but it leaves little room for a car repair, a job change or rising insurance and property taxes, which are not fixed for the life of the loan. Two practical steps before you apply:</p>
+<p>The pattern tracks home prices: across states, the share of stretched buyers rises with the typical home value (correlation 0.70). In Hawaii, California, Florida and Nevada, a typical house costs far more than a typical income can carry at 6.5%, so buyers take what the lender will approve. In West Virginia, North Dakota and Mississippi, homes are cheaper and most buyers had room to spare.</p>
+<h2>What a high DTI means for you</h2>
+<p>A loan approved at 49% is legal and common. It still leaves little room for a job change, a new baby, a car repair, or rising property taxes and insurance, which are not fixed for the life of the loan. Some practical steps:</p>
 <ol>
-<li>Work out your own DTI with the new payment, taxes and insurance included. Our guide explains <a href="/learn/what-is-a-debt-to-income-ratio-and-what-is-a-good-one">what counts and what a good DTI is</a>.</li>
-<li>Decide your own ceiling before the lender tells you theirs. <a href="/learn/how-much-house-can-i-afford">How much house can I afford?</a> walks through it.</li>
+<li><strong>Set your own ceiling before the lender sets theirs.</strong> Many buyers aim for housing costs under about 28% of gross income and total debt under 36%. Our guide on <a href="/learn/how-much-house-can-i-afford">how much house you can afford</a> walks through it.</li>
+<li><strong>Pay down small debts first.</strong> Clearing a $450 car payment lowers DTI by more than five points on a $100,000 income. One buyer <a href="/stories/paid-off-a-car-loan-to-get-approved-for-a-mortgage">paid off a car loan to get approved</a>.</li>
+<li><strong>Price in taxes and insurance.</strong> They count toward DTI and vary a lot by county. The <a href="/calculators/monthly-payment">monthly payment calculator</a> includes them.</li>
+<li><strong>Know what counts.</strong> Our explainer on <a href="/learn/what-is-a-debt-to-income-ratio-and-what-is-a-good-one">what a good debt-to-income ratio is</a> lists which debts lenders include.</li>
 </ol>
+<h2>How we measured</h2>
+<p>Every number here comes from the public Home Mortgage Disclosure Act (HMDA) records for 2025, which almost every US mortgage lender must file. Unless we say otherwise we use first-lien, 30-year fixed, conventional home purchase loans for an owner-occupied, site-built, single-unit home, with an interest rate between 1% and 15%. Medians are the middle loan in each group: half of buyers paid more, half paid less. HMDA rounds loan amounts and property values to the middle of each $10,000 band, so dollar figures are approximate. Full method: <a href="/methodology">how we get our numbers</a>. HMDA reports DTI in bands below 36% and above 49%, and as exact whole numbers from 36% to 49%, which is why the chart groups the ends. Loans without a reported DTI are left out.</p>
 <h2>The data</h2>
-<p>Counts by DTI bucket for every state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-debt-to-income-by-state-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-debt-to-income-by-state-2025</a> (CC BY 4.0). Rates buyers paid in each state: <a href="/mortgage-rates">loanrates.fyi/mortgage-rates</a>.</p>
+<p>Counts by DTI band for every state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-debt-to-income-by-state-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-debt-to-income-by-state-2025</a> (CC BY 4.0). Rates buyers paid in each state: <a href="/mortgage-rates">mortgage rates by state</a>.</p>
