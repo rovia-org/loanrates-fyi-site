@@ -13,6 +13,7 @@ const AUTHOR_BIO = 'Shivang Badaya writes Borrowing 101 and the loanrates.fyi gu
 export const CATS = [
   ['types', 'Every type of loan', 'How each kind of loan works, what it costs and who it suits.'],
   ['taking', 'Taking a loan', 'Everything around borrowing: credit, costs, rights and what to do when things go wrong.'],
+  ['data', 'From the data', 'Short reads built on public loan records: what US borrowers actually paid in 2025, and what it means for you.'],
 ];
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -124,7 +125,7 @@ function postPage(p, posts, gtm) {
   const vmins = p.video ? Math.max(1, Math.round(p.video.secs / 60)) : 0;
   const related = (p.related || []).map((s) => posts.find((x) => x.slug === s)).filter(Boolean);
   const tocList = p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('');
-  const lessons = p.lessons || [], tools = p.tools || [], data = DATA[p.slug] || [];
+  const lessons = p.lessons || [], tools = p.tools || [], data = DATA[p.slug] || (p.cat === 'data' ? [MR, ML, REP] : []);
   // Links to guides that aren't published yet become plain text, so no page links to a 404.
   const have = new Set(posts.map((x) => x.slug));
   const body = p.body.replace(/<a href="\/blog\/([a-z0-9-]+)(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, s, h, t) => have.has(s) ? m : t);
@@ -206,6 +207,9 @@ export function buildBlog(out, gtmHead = '', gtmBody = '') {
   // Video thumbnails (rendered by tools/blog-thumbs.cjs) are served from /blog/thumbs/.
   const th = path.join(root, 'source/blog/thumbs');
   if (fs.existsSync(th)) { fs.mkdirSync(path.join(out, 'blog/thumbs'), { recursive: true }); for (const f of fs.readdirSync(th)) fs.copyFileSync(path.join(th, f), path.join(out, 'blog/thumbs', f)); }
+  // Charts in data stories are served from /blog/charts/.
+  const ch = path.join(root, 'source/blog/charts');
+  if (fs.existsSync(ch)) { fs.mkdirSync(path.join(out, 'blog/charts'), { recursive: true }); for (const f of fs.readdirSync(ch)) fs.copyFileSync(path.join(ch, f), path.join(out, 'blog/charts', f)); }
   for (const p of posts) fs.writeFileSync(path.join(out, 'blog', p.slug + '.html'), postPage(p, posts, gtm));
   const sm = path.join(out, 'sitemap.xml');
   if (fs.existsSync(sm)) {

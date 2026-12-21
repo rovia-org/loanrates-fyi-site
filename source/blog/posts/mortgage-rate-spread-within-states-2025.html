@@ -1,0 +1,77 @@
+<script type="application/json">
+{
+  "order": 103,
+  "cat": "data",
+  "kicker": "Data story",
+  "title": "Two buyers, one state, a 1.25-point gap in mortgage rates",
+  "short": "Rate gaps inside each state",
+  "seo": "Mortgage rate gaps within each state, 2025: why buyers paid 1.25 points apart",
+  "desc": "Within every US state in 2025, the cheapest 10% of home buyers paid about 1.25 points less than the most expensive 10% for the same kind of loan. What that costs and how to close the gap.",
+  "meta": "In the typical state, the luckiest 10% of 2025 buyers paid 5.875% or less and the unluckiest 7.125% or more. What the gap costs.",
+  "dek": "There is no single mortgage rate. The 2025 records show how far apart buyers in the same state landed, and what a gap that size costs over 30 years.",
+  "pub": "2026-12-21",
+  "check": "mortgage",
+  "takeaways": [
+    "In the typical state, the cheapest 10% of buyers paid 5.875% or less and the most expensive 10% paid 7.125% or more: a 1.25-point gap.",
+    "On a $335,000 loan that gap is about $275 a month, or roughly $99,000 of extra interest over 30 years.",
+    "Nevada had the widest gap (2.12 points), helped by builder buydowns at the low end. Getting three written quotes is the habit that closes it."
+  ],
+  "lessons": [
+    [
+      "How do lenders decide your interest rate?",
+      "/learn/how-do-lenders-decide-your-interest-rate"
+    ],
+    [
+      "Does shopping for a loan hurt your credit score?",
+      "/learn/does-shopping-for-a-loan-hurt-your-credit-score"
+    ],
+    [
+      "What are mortgage points, and are they worth it?",
+      "/learn/what-are-mortgage-points-and-are-they-worth-it"
+    ]
+  ],
+  "tools": [
+    [
+      "Check my rate",
+      "/check/mortgage"
+    ],
+    [
+      "Compare current rates",
+      "/rates"
+    ]
+  ],
+  "related": [
+    "mortgages-complete-guide",
+    "true-cost-of-a-loan",
+    "how-to-get-a-loan"
+  ],
+  "sources": [
+    [
+      "FFIEC, HMDA Data Browser, 2025 snapshot national loan-level dataset",
+      "https://ffiec.cfpb.gov/data-browser/"
+    ],
+    [
+      "loanrates.fyi, US mortgage rates by state, county and lender (HMDA 2025), CC BY 4.0",
+      "https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025"
+    ]
+  ]
+}
+</script>
+
+<p>People talk about "today's mortgage rate" as if there were one. The 2025 public mortgage records show something else: inside every state, buyers with the same kind of loan paid very different rates.</p>
+<p>We took 30-year fixed conventional home purchase loans from the 2025 HMDA records and compared the rate paid by the cheapest 10% of buyers in each state with the rate paid by the most expensive 10%.</p>
+<h2>The gap was over 1.1 points everywhere</h2>
+<ul>
+<li>In the typical state, the cheapest 10% paid <strong>5.875%</strong> or less and the most expensive 10% paid <strong>7.125%</strong> or more: a gap of <strong>1.25 points</strong>.</li>
+<li>The narrowest gap was 1.12 points (North Dakota). The widest was 2.12 points in <a href="/mortgage-rates/nevada">Nevada</a>, where the cheapest tenth paid 5.125% or less.</li>
+</ul>
+<figure class="chart"><img src="/blog/charts/mortgage-rate-spread-within-states-2025.png" alt="Rate range by state. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="1100" loading="lazy"><figcaption>Rate range by state. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
+<h2>What a 1.25-point gap costs</h2>
+<p>On the typical state's loan of $335,000, the payment at 5.875% is $1,982 a month; at 7.125% it is $2,257. Over 30 years that is about <strong>$99,110</strong> more interest, for the same house and the same loan type.</p>
+<h2>Why rates differ so much</h2>
+<p>Some of the gap is earned: credit score, down payment and debt-to-income all move the price. Some is bought: buyers who pay points get a lower rate. And some of the lowest rates, especially in fast-growing Nevada, Arizona, Texas and Florida, are builder buydowns, where a home builder's own lender cuts the rate to sell a new house.</p>
+<p>But a lot of the gap comes from which lender the buyer picked. In our state-by-state lender tables, the typical rates of the 15 biggest lenders in a state were usually more than half a point apart (the middle state: 0.875 points between the cheapest and dearest). Our explainer on <a href="/learn/how-do-lenders-decide-your-interest-rate">how lenders decide your rate</a> covers what you can change.</p>
+<h2>The one habit that closes the gap</h2>
+<p>Get at least three written Loan Estimates on the same day, for the same loan, and compare rate and points together. Rate shopping within a short window counts as one credit check (<a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score">does shopping hurt your credit?</a>).</p>
+<h2>The data</h2>
+<p>Rate percentiles for every state and 1,400 counties, plus the 15 biggest lenders per state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-rates-hmda-2025</a> (CC BY 4.0). See where your state sits on <a href="/mortgage-rates">loanrates.fyi/mortgage-rates</a>.</p>
