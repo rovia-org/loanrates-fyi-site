@@ -1,0 +1,186 @@
+{
+ "slug": "mortgage-payment-share-of-income-2025",
+ "tag": "Where the mortgage bites hardest",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  7
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Home prices alone don't tell you where buying is hardest. What matters is the payment compared with what buyers earn. The records report both, so we worked it out for people who actually bought.",
+   "kick": "From the data",
+   "head": "Where the mortgage<br><em style=\"font-style:normal;color:#9D7A33\">bites hardest</em>"
+  },
+  {
+   "say": "In the middle state, the typical buyer spent twenty point seven percent of gross income on principal and interest. Utah was highest, at twenty-six percent. Oklahoma was lowest, at seventeen point nine.",
+   "kick": "Principal and interest, share of income",
+   "rows": [
+    {
+     "l": "Utah",
+     "v": "26.0%",
+     "g": 1,
+     "at": "Utah"
+    },
+    {
+     "l": "Middle state",
+     "v": "20.7%",
+     "at": "twenty point"
+    },
+    {
+     "l": "Oklahoma",
+     "v": "17.9%",
+     "at": "Oklahoma"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "California isn't at the top. Its buyers took the biggest loans, but also had the highest incomes. Utah's typical buyer borrowed four hundred forty-five thousand on a hundred and thirty thousand income. California's borrowed six hundred fifteen thousand on a hundred and ninety-eight thousand.",
+   "kick": "Why Utah, not California",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Utah",
+     "v": "$445,000",
+     "s": "loan on $130,000 income, 26.0%",
+     "at": "Utah's"
+    },
+    {
+     "l": "California",
+     "v": "$615,000",
+     "s": "loan on $198,000 income, 23.6%",
+     "at": "California's"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Hawaii, Oregon, Washington and Idaho round out the top five. Iowa, Texas and Louisiana sit near the bottom with Oklahoma.",
+   "kick": "Top and bottom",
+   "rows": [
+    {
+     "l": "Hawaii",
+     "v": "25.2%",
+     "at": "Hawaii"
+    },
+    {
+     "l": "Oregon, Washington, Idaho",
+     "v": "24.1%",
+     "at": "Oregon"
+    },
+    {
+     "l": "Texas",
+     "v": "18.0%",
+     "at": "Texas"
+    },
+    {
+     "l": "Iowa",
+     "v": "17.9%",
+     "at": "Iowa"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "In dollars: a buyer earning a hundred and ten thousand who spends the middle state's share pays about eighteen ninety-seven a month. At Utah's share, twenty-three eighty-three.",
+   "kick": "On a $110,000 income",
+   "cmp": [
+    {
+     "l": "Middle state share",
+     "v": "$1,897",
+     "s": "a month",
+     "n": 1897,
+     "at": "middle"
+    },
+    {
+     "hi": 1,
+     "l": "Utah's share",
+     "v": "$2,383",
+     "s": "a month",
+     "n": 2383,
+     "at": "Utah's"
+    }
+   ]
+  },
+  {
+   "say": "Rates matter a lot. Each point of rate adds roughly two points of income share. In Utah, the share goes from twenty-three percent at five and a half to almost twenty-nine at seven and a half.",
+   "kick": "Utah, same loan and income",
+   "rows": [
+    {
+     "l": "At 5.5%",
+     "v": "23.3%",
+     "at": "five"
+    },
+    {
+     "l": "At 6.5%",
+     "v": "26.0%",
+     "at": "twenty-three"
+    },
+    {
+     "l": "At 7.5%",
+     "v": "28.7%",
+     "g": 1,
+     "at": "seven"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "The number leaves things out. Property tax and insurance come on top, and they're high in Texas, New Jersey and Illinois. People priced out don't appear at all. And FHA and VA buyers aren't included.",
+   "kick": "What the number leaves out",
+   "rows": [
+    {
+     "l": "Property tax and insurance",
+     "v": "On top",
+     "at": "Property"
+    },
+    {
+     "l": "People priced out",
+     "v": "Not counted",
+     "at": "priced"
+    },
+    {
+     "l": "FHA and VA buyers",
+     "v": "Not included",
+     "at": "FHA"
+    }
+   ]
+  },
+  {
+   "say": "Use it as a check on your own budget. Multiply your gross monthly income by point two eight. Subtract property tax, insurance and any HOA fee. What's left is the principal and interest you can carry.",
+   "kick": "Check your own budget",
+   "rows": [
+    {
+     "l": "Gross monthly income × 0.28",
+     "v": "1",
+     "at": "Multiply"
+    },
+    {
+     "l": "Minus tax, insurance, HOA",
+     "v": "2",
+     "at": "Subtract"
+    },
+    {
+     "l": "= principal and interest you can carry",
+     "v": "3",
+     "g": 1,
+     "at": "left"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "slug": "mortgage-denials-by-loan-purpose-2025",
+ "tag": "Mortgage denials by purpose",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "You'd expect a homeowner with equity to borrow more easily than a first-time buyer. The twenty twenty-five records say the opposite. Borrowing against a home you own was turned down far more often than buying one.",
+   "kick": "From the data",
+   "head": "Owners get turned<br>down <em style=\"font-style:normal;color:#9D7A33\">more than buyers</em>"
+  },
+  {
+   "say": "Buying a home had the lowest denial rate, thirteen point four percent. A plain refinance, twenty point four. A cash-out refinance, thirty point one. Home improvement, thirty-four point eight. And other-purpose loans, mostly home equity borrowing, thirty-eight percent.",
+   "kick": "Denial rate by purpose, 2025",
+   "rows": [
+    {
+     "l": "Home purchase",
+     "v": "13.4%",
+     "at": "Buying"
+    },
+    {
+     "l": "Refinance",
+     "v": "20.4%",
+     "at": "plain"
+    },
+    {
+     "l": "Cash-out refinance",
+     "v": "30.1%",
+     "at": "cash-out"
+    },
+    {
+     "l": "Home improvement",
+     "v": "34.8%",
+     "at": "improvement"
+    },
+    {
+     "l": "Other purpose",
+     "v": "38.1%",
+     "g": 1,
+     "at": "other-purpose"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Why? Many of these are second liens, sitting behind the first mortgage. In a foreclosure, the first lender is paid first, so the second lender takes more risk and screens harder.",
+   "kick": "Second liens",
+   "head": "Second in line,<br><em style=\"font-style:normal;color:#9D7A33\">more risk</em>"
+  },
+  {
+   "say": "Debt-to-income is the usual problem. The owner already has a mortgage payment, and the new loan stacks on top. Lenders also cap total borrowing at eighty to eighty-five percent of the home's value, and a low appraisal can sink it.",
+   "kick": "What trips owners up",
+   "rows": [
+    {
+     "l": "Debt-to-income",
+     "v": "Stacked",
+     "at": "Debt-to-income"
+    },
+    {
+     "l": "Combined loan-to-value cap",
+     "v": "80–85%",
+     "at": "cap"
+    },
+    {
+     "l": "A low appraisal",
+     "v": "✗",
+     "g": 1,
+     "at": "appraisal"
+    }
+   ]
+  },
+  {
+   "say": "Buyers are also pre-screened. Most get pre-approved before an offer, so weak files drop out early. Homeowners often apply cold, and credit may have slipped since the first loan.",
+   "kick": "Why buyers do better",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Buyers",
+     "v": "Pre-approved",
+     "s": "weak files drop out early",
+     "at": "pre-approved"
+    },
+    {
+     "l": "Owners",
+     "v": "Apply cold",
+     "s": "on today's credit",
+     "at": "cold"
+    }
+   ]
+  },
+  {
+   "say": "Try a worked example. A house worth four hundred thousand, with two hundred eighty thousand owed. The owner earns eight thousand a month and wants a fifty thousand dollar home equity loan. Combined loan-to-value: eighty-two and a half percent. Debt-to-income: forty-one percent.",
+   "kick": "Will a $50,000 home equity loan pass?",
+   "rows": [
+    {
+     "l": "Combined loan-to-value",
+     "v": "82.5%",
+     "at": "Combined"
+    },
+    {
+     "l": "Debt-to-income with new loan",
+     "v": "41%",
+     "at": "Debt-to-income"
+    }
+   ]
+  },
+  {
+   "say": "They pass with a lender that allows eighty-five percent, and fail with one that stops at eighty. Asking for thirty-five thousand instead brings it to seventy-eight point eight percent, and passes both.",
+   "kick": "The fix",
+   "cmp": [
+    {
+     "l": "Ask for $50,000",
+     "v": "82.5%",
+     "s": "fails an 80% cap",
+     "n": 82.5,
+     "at": "eighty-five"
+    },
+    {
+     "hi": 1,
+     "l": "Ask for $35,000",
+     "v": "78.8%",
+     "s": "passes both",
+     "n": 78.8,
+     "at": "thirty-five"
+    }
+   ]
+  },
+  {
+   "say": "By state, home purchase denials ran from six and a half percent in Alaska to twenty-five in Mississippi. Texas stands out for home equity: nearly half of home improvement and other-purpose loans were denied, because the state constitution caps borrowing against a homestead at eighty percent.",
+   "kick": "State by state",
+   "rows": [
+    {
+     "l": "Purchase, Alaska",
+     "v": "6.5%",
+     "at": "Alaska"
+    },
+    {
+     "l": "Purchase, Mississippi",
+     "v": "25.0%",
+     "at": "Mississippi"
+    },
+    {
+     "l": "Other purpose, Texas",
+     "v": "49.8%",
+     "g": 1,
+     "at": "Texas"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Before you borrow against your home, work out your combined loan-to-value with a realistic value. Work out your debt-to-income with the new payment. Ask your current lender and a credit union. And if you're denied, ask why. The lender must tell you in writing.",
+   "kick": "Before you apply",
+   "rows": [
+    {
+     "l": "Combined loan-to-value",
+     "v": "1",
+     "at": "combined"
+    },
+    {
+     "l": "Debt-to-income with new payment",
+     "v": "2",
+     "at": "debt-to-income"
+    },
+    {
+     "l": "Ask your lender and a credit union",
+     "v": "3",
+     "at": "credit union"
+    },
+    {
+     "l": "Denied? Ask why, in writing",
+     "v": "4",
+     "g": 1,
+     "at": "denied"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

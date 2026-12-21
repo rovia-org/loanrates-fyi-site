@@ -1,0 +1,180 @@
+{
+ "slug": "mortgage-rates-by-county-income-2025",
+ "tag": "Richer counties pay lower rates",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Mortgage rates are set in national markets, so you might expect everyone to pay about the same. The twenty twenty-five records show a pattern instead. The higher a county's typical buyer income, the lower its typical rate.",
+   "kick": "From the data",
+   "head": "Richer counties<br>pay <em style=\"font-style:normal;color:#9D7A33\">lower rates</em>"
+  },
+  {
+   "say": "We split seven hundred eighty-six counties into five groups by buyer income. The lowest-income fifth paid a typical six point six two five percent. The highest-income fifth paid six and a half.",
+   "kick": "Typical rate by county income",
+   "cmp": [
+    {
+     "l": "Lowest-income fifth",
+     "v": "6.625%",
+     "s": "income $85,000",
+     "n": 6.625,
+     "at": "lowest"
+    },
+    {
+     "hi": 1,
+     "l": "Highest-income fifth",
+     "v": "6.500%",
+     "s": "income $165,000",
+     "n": 6.5,
+     "at": "highest"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "That's about point one two points. On a typical three hundred thirty-five thousand dollar loan, around twenty-eight dollars a month, or almost ten thousand over thirty years.",
+   "kick": "What the gap costs",
+   "big": "$9,941",
+   "sub": "over 30 years on a $335,000 loan, about $28 a month",
+   "src": "Our calculation"
+  },
+  {
+   "say": "Why? Bigger loans get bigger discounts: the top group's loans were more than twice the size. Their files are stronger, with typical loan-to-value of eighty percent, against ninety. And big metros have more lenders competing.",
+   "kick": "Why richer counties pay less",
+   "rows": [
+    {
+     "l": "Loan size, top vs bottom",
+     "v": "2.3×",
+     "at": "Bigger"
+    },
+    {
+     "l": "Loan-to-value, top vs bottom",
+     "v": "80% vs 90%",
+     "at": "stronger"
+    },
+    {
+     "l": "More lenders competing",
+     "v": "✓",
+     "g": 1,
+     "at": "metros"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Some buyers in high-income areas also pay points to buy their rate down. Loan costs were higher, not lower, in the top group: sixty-six hundred dollars, against forty-three hundred.",
+   "kick": "Typical loan costs",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Highest-income fifth",
+     "v": "$6,600",
+     "s": "",
+     "n": 6600,
+     "at": "sixty-six"
+    },
+    {
+     "l": "Lowest-income fifth",
+     "v": "$4,300",
+     "s": "",
+     "n": 4300,
+     "at": "forty-three"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The lowest typical county rate was in Santa Clara, California: five point nine nine percent. The highest were in Indiana, six point eight seven five in Vigo and La Porte counties.",
+   "kick": "Counties with 300+ loans",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Santa Clara County, CA",
+     "v": "5.990%",
+     "s": "income $365,000",
+     "n": 5.99,
+     "at": "Santa"
+    },
+    {
+     "l": "Vigo County, IN",
+     "v": "6.875%",
+     "s": "income $81,000",
+     "n": 6.875,
+     "at": "Indiana"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Iowa is the clear exception. Several modest-income Iowa counties are on the low-rate list, which suggests local competition among banks and credit unions matters too.",
+   "kick": "The exception",
+   "head": "Iowa: modest incomes,<br><em style=\"font-style:normal;color:#9D7A33\">low rates</em>"
+  },
+  {
+   "say": "The county effect shows up inside states too. In California, typical county rates ranged by more than half a point. In Texas, almost as much.",
+   "kick": "Range between counties in one state",
+   "rows": [
+    {
+     "l": "California, 38 counties",
+     "v": "0.635 pts",
+     "g": 1,
+     "at": "California"
+    },
+    {
+     "l": "Texas, 48 counties",
+     "v": "0.625 pts",
+     "at": "Texas"
+    },
+    {
+     "l": "New York, 30 counties",
+     "v": "0.500 pts",
+     "at": "inside"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Use your county's typical rate as a benchmark, not a ceiling. If your quote is above it, ask why. Get three written Loan Estimates the same day, including an online lender if few lenders work near you. And compare the A-P-R, so points don't hide the price.",
+   "kick": "What this means for you",
+   "rows": [
+    {
+     "l": "Look up your county's rate",
+     "v": "1",
+     "at": "benchmark"
+    },
+    {
+     "l": "Above it? Ask why",
+     "v": "2",
+     "at": "above"
+    },
+    {
+     "l": "Three Loan Estimates, same day",
+     "v": "3",
+     "at": "three"
+    },
+    {
+     "l": "Compare the APR",
+     "v": "4",
+     "g": 1,
+     "at": "A-P-R"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "slug": "biggest-smallest-mortgages-by-county-2025",
+ "tag": "Biggest and smallest mortgages",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  10
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "In twenty twenty-five, a typical new mortgage was over ten times bigger in some American counties than in others. Here are the extremes, from the public mortgage records, and what the payment looked like.",
+   "kick": "From the data",
+   "head": "Ten times bigger<br>in <em style=\"font-style:normal;color:#9D7A33\">one county</em>"
+  },
+  {
+   "say": "The biggest typical loan was in Santa Clara County, California: one point one five five million dollars. The smallest was in Fulton County, Illinois: one hundred and five thousand.",
+   "kick": "Typical home purchase loan, 2025",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Santa Clara County, CA",
+     "v": "$1,155,000",
+     "s": "biggest",
+     "n": 1155000,
+     "at": "Santa"
+    },
+    {
+     "l": "Fulton County, IL",
+     "v": "$105,000",
+     "s": "smallest",
+     "n": 105000,
+     "at": "Fulton"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Thirteen of the twenty biggest are in California. The rest are resort areas, like Park City, Maui and Kauai, and high-income places like Manhattan, Seattle and the suburbs of Nashville.",
+   "kick": "Where loans are biggest",
+   "rows": [
+    {
+     "l": "San Mateo County, CA",
+     "v": "$1,115,000",
+     "at": "Thirteen"
+    },
+    {
+     "l": "Marin County, CA",
+     "v": "$1,005,000",
+     "at": "California"
+    },
+    {
+     "l": "Summit County, UT",
+     "v": "$805,000",
+     "at": "Park"
+    },
+    {
+     "l": "Maui County, HI",
+     "v": "$785,000",
+     "at": "Maui"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The smallest typical loans cluster in small-town Illinois, Iowa, Pennsylvania and upstate New York, mostly between one hundred and five and one hundred and thirty-five thousand dollars.",
+   "kick": "Where loans are smallest",
+   "rows": [
+    {
+     "l": "Vermilion County, IL",
+     "v": "$115,000",
+     "at": "Illinois"
+    },
+    {
+     "l": "Des Moines County, IA",
+     "v": "$125,000",
+     "at": "Iowa"
+    },
+    {
+     "l": "Jefferson County, PA",
+     "v": "$125,000",
+     "at": "Pennsylvania"
+    },
+    {
+     "l": "St. Lawrence County, NY",
+     "v": "$135,000",
+     "at": "upstate"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "But incomes rise with loan size, so the payment burden varies far less than the loan. In Santa Clara the typical payment took about twenty-three percent of buyer income. In Fulton County, about fourteen percent.",
+   "kick": "Principal and interest, share of buyer income",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Santa Clara County",
+     "v": "23%",
+     "s": "$6,917 a month on $365,000",
+     "n": 23,
+     "at": "Santa"
+    },
+    {
+     "l": "Fulton County",
+     "v": "14%",
+     "s": "$681 a month on $60,000",
+     "n": 14,
+     "at": "Fulton"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The payment bit hardest not where loans were biggest, but in Maui and Kauai, where the typical payment took thirty percent of income. Loans there are big, and local incomes are not.",
+   "kick": "Where the payment bites hardest",
+   "big": "30%<em> of income</em>",
+   "sub": "Maui and Kauai counties, Hawaii",
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Big loans often cross the conforming limit, the most Fannie Mae and Freddie Mac can buy. For twenty twenty-seven it's eight hundred fifty-five thousand, four hundred dollars, and up to one point two eight million in high-cost areas. Above that is a jumbo loan, with stricter rules.",
+   "kick": "Conforming loan limit, 2027",
+   "rows": [
+    {
+     "l": "Baseline, one-unit home",
+     "v": "$855,400",
+     "at": "eight hundred"
+    },
+    {
+     "l": "High-cost ceiling",
+     "v": "$1,283,100",
+     "at": "high-cost"
+    },
+    {
+     "l": "Above the limit",
+     "v": "Jumbo",
+     "g": 1,
+     "at": "jumbo"
+    }
+   ],
+   "src": "Source: FHFA"
+  },
+  {
+   "say": "California had the most jumbo loans: fifteen point three percent of these purchase loans. In the middle state it was only three point six percent.",
+   "kick": "Share of loans that were jumbo",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "California",
+     "v": "15.3%",
+     "s": "",
+     "n": 15.3,
+     "at": "California"
+    },
+    {
+     "l": "Middle state",
+     "v": "3.6%",
+     "s": "",
+     "n": 3.6,
+     "at": "middle"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "On a big loan, small rate differences are large dollars. A quarter point on one point one five million is about a hundred and eighty-seven dollars a month, or sixty-seven thousand dollars over thirty years.",
+   "kick": "A quarter point on $1,155,000",
+   "big": "$67,190",
+   "sub": "over 30 years, about $187 a month",
+   "src": "Our calculation"
+  },
+  {
+   "say": "On a small loan, the problem flips: fixed fees bite harder. A fifteen hundred dollar origination fee is under point two percent of a million-dollar loan, but more than one percent of a hundred and ten thousand.",
+   "kick": "A $1,500 origination fee",
+   "cmp": [
+    {
+     "l": "On a $1M loan",
+     "v": "&lt;0.2%",
+     "s": "",
+     "at": "million"
+    },
+    {
+     "hi": 1,
+     "l": "On a $110,000 loan",
+     "v": "&gt;1%",
+     "s": "compare Section A fees",
+     "at": "hundred and ten"
+    }
+   ]
+  },
+  {
+   "say": "Borrowing big? Check your county's conforming limit before you set a price range, get quotes from banks and credit unions as well as brokers, and have six to twelve months of payments saved for reserves.",
+   "kick": "If you're borrowing big",
+   "rows": [
+    {
+     "l": "Check your county's limit",
+     "v": "1",
+     "at": "Check"
+    },
+    {
+     "l": "Banks, credit unions and brokers",
+     "v": "2",
+     "at": "quotes"
+    },
+    {
+     "l": "6 to 12 months of reserves",
+     "v": "3",
+     "g": 1,
+     "at": "saved"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

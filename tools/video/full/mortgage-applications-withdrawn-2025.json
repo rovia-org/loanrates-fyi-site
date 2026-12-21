@@ -1,0 +1,223 @@
+{
+ "slug": "mortgage-applications-withdrawn-2025",
+ "tag": "Why mortgage applications fall apart",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Mortgage denials get the headlines. Walkaways get almost none. Yet in twenty twenty-five they were more common. Here's how all five point three million home purchase applications ended.",
+   "kick": "From the data",
+   "head": "More buyers walk<br>than get <em style=\"font-style:normal;color:#9D7A33\">turned down</em>"
+  },
+  {
+   "say": "Sixty-seven percent ended with a loan. Ten point nine percent were denied. But fifteen percent were withdrawn by the buyer, and almost four percent were closed as incomplete. Another two point eight percent were approved, but the buyer didn't take the loan.",
+   "kick": "How 2025 purchase applications ended",
+   "rows": [
+    {
+     "l": "Loan made",
+     "v": "67.4%",
+     "at": "Sixty-seven"
+    },
+    {
+     "l": "Denied",
+     "v": "10.9%",
+     "at": "denied"
+    },
+    {
+     "l": "Withdrawn by the buyer",
+     "v": "15.2%",
+     "g": 1,
+     "at": "withdrawn"
+    },
+    {
+     "l": "Closed as incomplete",
+     "v": "3.7%",
+     "at": "incomplete"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Together, withdrawn and incomplete files were almost nineteen percent of applications, against eleven percent denied. More than one application in five ended with the buyer stopping, not the lender.",
+   "kick": "Who stopped the application",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Buyer walked away",
+     "v": "18.9%",
+     "s": "withdrawn or incomplete",
+     "n": 18.9,
+     "at": "withdrawn"
+    },
+    {
+     "l": "Lender said no",
+     "v": "10.9%",
+     "s": "denied",
+     "n": 10.9,
+     "at": "eleven"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Withdrawn means the buyer told the lender to stop. Incomplete means the lender asked for something, like pay stubs or an explanation of a deposit, and never got it.",
+   "kick": "What the terms mean",
+   "cmp": [
+    {
+     "l": "Withdrawn",
+     "v": "Buyer stopped",
+     "s": "before a decision",
+     "at": "Withdrawn"
+    },
+    {
+     "hi": 1,
+     "l": "Incomplete",
+     "v": "Missing papers",
+     "s": "file closed by the lender",
+     "at": "Incomplete"
+    }
+   ]
+  },
+  {
+   "say": "The records don't say why, but the usual reasons are well known. The house fell through. The buyer applied with several lenders and dropped the rest. Rates or fees changed. Or the paperwork stalled.",
+   "kick": "Why buyers walk away",
+   "rows": [
+    {
+     "l": "The house fell through",
+     "v": "1",
+     "at": "house"
+    },
+    {
+     "l": "Shopped several lenders",
+     "v": "2",
+     "at": "several"
+    },
+    {
+     "l": "Rates or fees changed",
+     "v": "3",
+     "at": "Rates"
+    },
+    {
+     "l": "Paperwork stalled",
+     "v": "4",
+     "g": 1,
+     "at": "paperwork"
+    }
+   ]
+  },
+  {
+   "say": "Shopping is smart, not a failure. Mortgage credit checks within a short window count as one inquiry for most credit scores.",
+   "kick": "Applying with several lenders",
+   "head": "Shopping around<br>is <em style=\"font-style:normal;color:#9D7A33\">smart</em>"
+  },
+  {
+   "say": "Walkaways were higher for refinances, where the owner can simply keep the old loan. Eighteen percent of cash-out refinance applications were withdrawn, and only forty-eight percent ended with a loan.",
+   "kick": "By purpose",
+   "cmp": [
+    {
+     "l": "Home purchase",
+     "v": "67%",
+     "s": "ended with a loan",
+     "n": 67.4,
+     "at": "Walkaways"
+    },
+    {
+     "hi": 1,
+     "l": "Cash-out refinance",
+     "v": "48%",
+     "s": "ended with a loan",
+     "n": 48.4,
+     "at": "cash-out"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "By state, walkaways ranged from twelve and a half percent in Iowa to almost twenty-three in New Jersey and New Mexico. States with more walkaways also had more denials.",
+   "kick": "Withdrawn or incomplete, by state",
+   "rows": [
+    {
+     "l": "New Jersey",
+     "v": "22.9%",
+     "g": 1,
+     "at": "New Jersey"
+    },
+    {
+     "l": "New Mexico",
+     "v": "22.9%",
+     "at": "New Mexico"
+    },
+    {
+     "l": "Iowa",
+     "v": "12.5%",
+     "at": "Iowa"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "To get your file to a decision, have your papers ready before you apply: thirty days of pay stubs, two years of W-twos, two months of bank statements, and a gift letter if family is helping.",
+   "kick": "Have these ready",
+   "rows": [
+    {
+     "l": "Pay stubs, last 30 days",
+     "v": "✓",
+     "at": "pay"
+    },
+    {
+     "l": "W-2s, last two years",
+     "v": "✓",
+     "at": "W-twos"
+    },
+    {
+     "l": "Bank statements, two months",
+     "v": "✓",
+     "at": "bank"
+    },
+    {
+     "l": "Gift letter, if needed",
+     "v": "✓",
+     "at": "gift"
+    }
+   ]
+  },
+  {
+   "say": "Then get pre-approved, not just pre-qualified. Change nothing between application and closing: no new cards, no car loan. And answer document requests the same day.",
+   "kick": "Then",
+   "rows": [
+    {
+     "l": "Get pre-approved",
+     "v": "1",
+     "at": "pre-approved"
+    },
+    {
+     "l": "No new credit before closing",
+     "v": "2",
+     "at": "nothing"
+    },
+    {
+     "l": "Reply the same day",
+     "v": "3",
+     "g": 1,
+     "at": "same"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

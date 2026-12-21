@@ -1,0 +1,206 @@
+{
+ "slug": "down-payments-by-state-2025",
+ "tag": "Down payments by state",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "You need twenty percent down. It's the most repeated piece of home-buying advice. Here's what buyers with a thirty-year fixed conventional loan actually put down in twenty twenty-five.",
+   "kick": "From the data",
+   "head": "Do you really need<br><em style=\"font-style:normal;color:#9D7A33\">20% down?</em>"
+  },
+  {
+   "say": "Nearly half put down less than twenty percent. Thirty-one percent put down under ten. Sixteen percent put down ten to twenty. Forty-one percent put down twenty to forty, and thirteen percent put down forty or more.",
+   "kick": "Down payment, conventional buyers 2025",
+   "rows": [
+    {
+     "l": "Under 10%",
+     "v": "31%",
+     "g": 1,
+     "at": "Thirty-one"
+    },
+    {
+     "l": "10% to 20%",
+     "v": "16%",
+     "at": "Sixteen"
+    },
+    {
+     "l": "20% to 40%",
+     "v": "41%",
+     "at": "Forty-one"
+    },
+    {
+     "l": "40% or more",
+     "v": "13%",
+     "at": "thirteen"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "In twenty-seven states and DC, the typical buyer put down twenty percent or more. But in Alaska, Iowa, Michigan and West Virginia, the typical buyer put down just ten.",
+   "kick": "Typical down payment",
+   "cmp": [
+    {
+     "l": "27 states and DC",
+     "v": "20%+",
+     "s": "",
+     "at": "twenty-seven"
+    },
+    {
+     "hi": 1,
+     "l": "Alaska, Iowa, Michigan, West Virginia",
+     "v": "10%",
+     "s": "",
+     "at": "Alaska"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "And this is conventional loans only. FHA buyers can put down three and a half percent, and VA buyers nothing, so the real typical down payment across all buyers is lower.",
+   "kick": "Not counted here",
+   "rows": [
+    {
+     "l": "FHA minimum",
+     "v": "3.5%",
+     "at": "FHA"
+    },
+    {
+     "l": "VA minimum",
+     "v": "0%",
+     "g": 1,
+     "at": "VA"
+    }
+   ]
+  },
+  {
+   "say": "Does a bigger down payment buy a lower rate? A little. In the middle state, buyers putting down forty percent or more paid about point one three points less than buyers putting down under ten.",
+   "kick": "Typical rate by down payment",
+   "cmp": [
+    {
+     "l": "Under 10% down",
+     "v": "6.625%",
+     "s": "",
+     "n": 6.625,
+     "at": "under ten"
+    },
+    {
+     "hi": 1,
+     "l": "40%+ down",
+     "v": "6.490%",
+     "s": "about 0.13 points less",
+     "n": 6.49,
+     "at": "forty percent"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The bigger cost is mortgage insurance. Below twenty percent down, conventional lenders require P-M-I. It protects the lender, not you, and typically costs about point three to one and a half percent of the loan a year.",
+   "kick": "Private mortgage insurance",
+   "big": "0.3–1.5%<em>/yr</em>",
+   "sub": "of the loan, depending on down payment and credit"
+  },
+  {
+   "say": "On a four hundred thousand dollar home at six and a half percent, five percent down means about twenty-five ninety-two a month with P-M-I. Twenty percent down means about two thousand and twenty-three, with none.",
+   "kick": "$400,000 home at 6.5%",
+   "cmp": [
+    {
+     "l": "5% down",
+     "v": "$2,592",
+     "s": "a month, with PMI",
+     "n": 2592,
+     "at": "five percent"
+    },
+    {
+     "hi": 1,
+     "l": "20% down",
+     "v": "$2,023",
+     "s": "a month, no PMI",
+     "n": 2023,
+     "at": "Twenty percent"
+    }
+   ],
+   "src": "Principal, interest and illustrative PMI. Our calculation"
+  },
+  {
+   "say": "P-M-I doesn't last forever. You can ask to cancel it when your balance is scheduled to reach eighty percent of the home's original value, and it must end automatically at seventy-eight.",
+   "kick": "Getting rid of PMI",
+   "rows": [
+    {
+     "l": "Ask to cancel",
+     "v": "80% of value",
+     "at": "ask"
+    },
+    {
+     "l": "Ends automatically",
+     "v": "78% of value",
+     "g": 1,
+     "at": "automatically"
+    }
+   ],
+   "src": "Source: Homeowners Protection Act, CFPB"
+  },
+  {
+   "say": "By county, the typical buyer put down as little as five percent, in places like Luzerne County, Pennsylvania, and as much as twenty-eight, in Manhattan and Jasper County, South Carolina.",
+   "kick": "Counties with 300+ loans",
+   "cmp": [
+    {
+     "l": "Luzerne County, PA",
+     "v": "5%",
+     "s": "smallest",
+     "n": 5,
+     "at": "Luzerne"
+    },
+    {
+     "hi": 1,
+     "l": "Manhattan, NY",
+     "v": "28%",
+     "s": "largest",
+     "n": 28,
+     "at": "Manhattan"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Should you wait to save twenty percent? Not always. Waiting means more rent, and maybe higher prices. Compare buying now with ten down against buying later with twenty, and keep an emergency fund either way.",
+   "kick": "Should you wait?",
+   "rows": [
+    {
+     "l": "Buy now with 10% down",
+     "v": "PMI",
+     "at": "buying now"
+    },
+    {
+     "l": "Buy later with 20% down",
+     "v": "More rent",
+     "at": "later"
+    },
+    {
+     "l": "Keep an emergency fund",
+     "v": "✓",
+     "g": 1,
+     "at": "emergency"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

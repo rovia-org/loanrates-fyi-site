@@ -1,0 +1,170 @@
+{
+ "slug": "mortgage-rate-spread-within-states-2025",
+ "tag": "The mortgage rate gap",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  7
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "People talk about today's mortgage rate as if there were one. The twenty twenty-five records show something else. Inside every state, buyers with the same kind of loan paid very different rates.",
+   "kick": "From the data",
+   "head": "There's no such thing<br>as <em style=\"font-style:normal;color:#9D7A33\">today's rate</em>"
+  },
+  {
+   "say": "In the typical state, the cheapest tenth of buyers paid five point eight seven five percent or less. The most expensive tenth paid seven point one two five or more. A gap of one and a quarter points.",
+   "kick": "Same loan type, same state",
+   "cmp": [
+    {
+     "l": "Cheapest 10% of buyers",
+     "v": "5.875%",
+     "s": "or less",
+     "n": 5.875,
+     "at": "cheapest"
+    },
+    {
+     "hi": 1,
+     "l": "Most expensive 10%",
+     "v": "7.125%",
+     "s": "or more",
+     "n": 7.125,
+     "at": "most expensive"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The narrowest gap was in North Dakota, about one point one. The widest was in Nevada, over two points.",
+   "kick": "Gap between cheapest and priciest tenth",
+   "rows": [
+    {
+     "l": "Nevada",
+     "v": "2.12 pts",
+     "g": 1,
+     "at": "Nevada"
+    },
+    {
+     "l": "Typical state",
+     "v": "1.25 pts",
+     "at": "widest"
+    },
+    {
+     "l": "North Dakota",
+     "v": "1.12 pts",
+     "at": "North"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "What does the gap cost? On a typical three hundred thirty-five thousand dollar loan, a quarter point is about fifty-five dollars a month, or nearly twenty thousand over thirty years. The full gap is over a hundred thousand.",
+   "kick": "On a $335,000 loan, 30 years",
+   "rows": [
+    {
+     "l": "0.25 points",
+     "v": "$19,935",
+     "at": "quarter"
+    },
+    {
+     "l": "0.50 points",
+     "v": "$40,081",
+     "at": "nearly"
+    },
+    {
+     "l": "1.25 points",
+     "v": "$101,719",
+     "g": 1,
+     "at": "full"
+    }
+   ],
+   "src": "Our calculation"
+  },
+  {
+   "say": "Some of the gap is earned: credit score, down payment and debt-to-income all move the price. Some is bought, with points or lender credits. And some comes from home builders, whose lenders cut the rate to sell a new home, with the cost built into the price.",
+   "kick": "Why rates differ",
+   "rows": [
+    {
+     "l": "Your credit, down payment, DTI",
+     "v": "Earned",
+     "at": "earned"
+    },
+    {
+     "l": "Points or lender credits",
+     "v": "Bought",
+     "at": "bought"
+    },
+    {
+     "l": "Builder buydowns",
+     "v": "In the price",
+     "g": 1,
+     "at": "builders"
+    }
+   ]
+  },
+  {
+   "say": "A lot comes from the lender you pick. Among the fifteen biggest lenders in each state, typical rates were usually more than half a point apart.",
+   "kick": "Gap between big lenders in a state",
+   "big": "0.875<em> pts</em>",
+   "sub": "median gap among each state's 15 biggest lenders",
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "In Texas, a builder's lender showed a typical rate of four point seven five percent. The big non-bank lenders sat near six and five eighths. That's a buydown, paid for in the house price.",
+   "kick": "Texas lenders, 2025",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "Builder's lender",
+     "v": "4.750%",
+     "s": "buydown, paid in the price",
+     "n": 4.75,
+     "at": "builder's"
+    },
+    {
+     "l": "Big non-bank lenders",
+     "v": "~6.625%",
+     "s": "near the state median",
+     "n": 6.625,
+     "at": "non-bank"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "To land in the cheaper half: get at least three written Loan Estimates on the same day, for the same loan, and compare rate and points together. Shop in a short window, so credit checks count as one. And ask a builder's lender what the buydown really costs.",
+   "kick": "Land in the cheaper half",
+   "rows": [
+    {
+     "l": "Three Loan Estimates, same day",
+     "v": "1",
+     "at": "three"
+    },
+    {
+     "l": "Shop in a short window",
+     "v": "2",
+     "at": "window"
+    },
+    {
+     "l": "Ask what a buydown costs",
+     "v": "3",
+     "g": 1,
+     "at": "buydown"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "slug": "mortgage-closing-costs-by-state-2025",
+ "tag": "Closing costs by state",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Rates get the headlines, but every mortgage comes with a bill at closing: lender fees, points, the appraisal and title insurance. Lenders report this total for every loan, so we can compare what buyers actually paid.",
+   "kick": "From the data",
+   "head": "What buyers paid<br><em style=\"font-style:normal;color:#9D7A33\">at closing</em>"
+  },
+  {
+   "say": "The middle state's buyer paid fifty-two hundred dollars in total loan costs on a thirty-year fixed purchase loan in twenty twenty-five. The range ran from twenty-four hundred in Iowa to ninety-eight hundred in Hawaii, four to one.",
+   "kick": "Typical total loan costs, 2025",
+   "rows": [
+    {
+     "l": "Hawaii",
+     "v": "$9,800",
+     "at": "ninety-eight"
+    },
+    {
+     "l": "Middle state",
+     "v": "$5,200",
+     "g": 1,
+     "at": "fifty-two"
+    },
+    {
+     "l": "Iowa",
+     "v": "$2,400",
+     "at": "Iowa"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "This is the Total Loan Costs line on your Closing Disclosure. It adds up three sections: A, origination charges, which you can compare. B, services the lender picks. And C, services you can shop for, like title.",
+   "kick": "What's in total loan costs",
+   "rows": [
+    {
+     "l": "A. Origination charges",
+     "v": "Compare",
+     "g": 1,
+     "at": "origination"
+    },
+    {
+     "l": "B. Services you can't shop for",
+     "v": "Lender picks",
+     "at": "picks"
+    },
+    {
+     "l": "C. Services you can shop for",
+     "v": "Shop",
+     "at": "title"
+    }
+   ],
+   "src": "Source: CFPB"
+  },
+  {
+   "say": "It leaves out prepaid interest, the first year of insurance, escrow for taxes, and transfer taxes. So the cash you need at closing is usually well above these numbers.",
+   "kick": "Not included",
+   "head": "Your cash to close<br>is <em style=\"font-style:normal;color:#9D7A33\">higher</em>"
+  },
+  {
+   "say": "Bigger loans explain most of it, because points and title insurance scale with the loan. Hawaii, California and DC top the list mainly because their loans are big.",
+   "kick": "Costs follow loan size",
+   "big": "0.74",
+   "sub": "correlation between typical costs and typical loan size, by state",
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "But not always. Iowa is the cheapest state, partly because title protection there comes from a state agency, not private insurers. Texas has a middling loan, yet one of the biggest closing bills, sixty-nine hundred dollars, because title premiums are set by regulation and many buyers pay points.",
+   "kick": "The exceptions",
+   "cmp": [
+    {
+     "l": "Iowa",
+     "v": "$2,400",
+     "s": "state-run title protection",
+     "n": 2400,
+     "at": "Iowa"
+    },
+    {
+     "hi": 1,
+     "l": "Texas",
+     "v": "$6,900",
+     "s": "on a $335,000 loan",
+     "n": 6900,
+     "at": "Texas"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "As a share of the loan, costs ran from one percent in Colorado to two point one percent in Illinois, where fixed fees weigh more on smaller loans.",
+   "kick": "Costs as a share of the loan",
+   "cmp": [
+    {
+     "l": "Colorado",
+     "v": "1.0%",
+     "s": "",
+     "n": 1,
+     "at": "Colorado"
+    },
+    {
+     "hi": 1,
+     "l": "Illinois",
+     "v": "2.1%",
+     "s": "",
+     "n": 2.1,
+     "at": "Illinois"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "By county, the cheapest places to close were in Iowa, under two thousand dollars in Black Hawk and Johnson counties. The most expensive were Monroe and Miami-Dade in Florida, over eleven thousand.",
+   "kick": "Counties with 300+ loans",
+   "cmp": [
+    {
+     "l": "Black Hawk County, IA",
+     "v": "$1,900",
+     "s": "cheapest",
+     "n": 1900,
+     "at": "Black"
+    },
+    {
+     "hi": 1,
+     "l": "Monroe County, FL",
+     "v": "$11,300",
+     "s": "most expensive",
+     "n": 11300,
+     "at": "Monroe"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "To cut your own costs, get Loan Estimates from three lenders on the same day, and compare section A line by line. It varies most, and you can negotiate it.",
+   "kick": "Cut your closing costs",
+   "rows": [
+    {
+     "l": "Three Loan Estimates, same day",
+     "v": "1",
+     "at": "three"
+    },
+    {
+     "l": "Compare Section A line by line",
+     "v": "2",
+     "g": 1,
+     "at": "section"
+    }
+   ]
+  },
+  {
+   "say": "Decide on points deliberately: one point costs one percent of the loan, and only pays off if you keep the loan past break-even. Shop the title services in section C. And compare on A-P-R, not just the rate.",
+   "kick": "And",
+   "rows": [
+    {
+     "l": "Points: check break-even",
+     "v": "1%",
+     "at": "points"
+    },
+    {
+     "l": "Shop title in Section C",
+     "v": "✓",
+     "at": "Shop"
+    },
+    {
+     "l": "Compare on APR",
+     "v": "✓",
+     "g": 1,
+     "at": "compare"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

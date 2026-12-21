@@ -1,0 +1,207 @@
+{
+ "slug": "buyer-debt-to-income-2025",
+ "tag": "How far buyers stretched",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Your debt-to-income ratio is the share of your gross income that goes to debt payments, including the new mortgage. It decides how big a loan you can get. The public records show how far real buyers stretched in twenty twenty-five.",
+   "kick": "From the data",
+   "head": "How far buyers<br><em style=\"font-style:normal;color:#9D7A33\">stretched</em>"
+  },
+  {
+   "say": "We looked at one point six seven million thirty-year fixed conventional purchase loans. Thirty percent of buyers had a ratio of forty-four percent or more. Thirty-two percent were between thirty-six and forty-three. Only thirty-eight percent were under thirty-six, the level many guides call comfortable.",
+   "kick": "Debt-to-income, 2025 buyers",
+   "rows": [
+    {
+     "l": "Under 36%",
+     "v": "38%",
+     "at": "Only"
+    },
+    {
+     "l": "36% to 43%",
+     "v": "32%",
+     "at": "between"
+    },
+    {
+     "l": "44% or more",
+     "v": "30%",
+     "g": 1,
+     "at": "Thirty percent"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The most common single value above thirty-five was forty-nine percent. Seven point six percent of all loans landed right there, nearly twice the share at forty-eight. And fewer than one in a hundred went above fifty.",
+   "kick": "The spike at 49%",
+   "cmp": [
+    {
+     "hi": 1,
+     "l": "DTI of 49%",
+     "v": "7.6%",
+     "s": "of all loans",
+     "n": 7.6,
+     "at": "forty-nine"
+    },
+    {
+     "l": "DTI of 48%",
+     "v": "4.7%",
+     "s": "of all loans",
+     "n": 4.7,
+     "at": "forty-eight"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "That spike is a fingerprint of underwriting rules. For loans approved through Fannie Mae's automated system, the usual ceiling is fifty percent. Buyers and loan officers size the purchase to the biggest loan the system will approve.",
+   "kick": "Why buyers land on 49%",
+   "rows": [
+    {
+     "l": "Fannie Mae automated approval",
+     "v": "50% max",
+     "at": "automated"
+    },
+    {
+     "l": "Manual underwriting",
+     "v": "36%, up to 45%",
+     "at": "officers"
+    },
+    {
+     "l": "Loans above 50%",
+     "v": "0.8%",
+     "g": 1,
+     "at": "approve"
+    }
+   ],
+   "src": "Source: Fannie Mae Selling Guide B3-6-02"
+  },
+  {
+   "say": "Work out your own. A household earning a hundred thousand a year makes eight thousand three hundred thirty-three a month. A twenty-three fifty mortgage, a car loan, a student loan and card minimums add up to three thousand one hundred fifty. That's a ratio of thirty-seven point eight percent.",
+   "kick": "$100,000 a year, $8,333 a month",
+   "rows": [
+    {
+     "l": "Mortgage, with tax and insurance",
+     "v": "$2,350",
+     "at": "twenty-three"
+    },
+    {
+     "l": "Car, student loan, cards",
+     "v": "$800",
+     "at": "car"
+    },
+    {
+     "l": "Debt-to-income",
+     "v": "37.8%",
+     "g": 1,
+     "at": "ratio"
+    }
+   ]
+  },
+  {
+   "say": "Lenders use the minimum payments on your credit report, and they leave out groceries, utilities and childcare. At forty-nine percent, the same household pays four thousand and eighty-three a month toward debt, leaving about four thousand two hundred fifty before tax for everything else.",
+   "kick": "The same household at 49%",
+   "cmp": [
+    {
+     "l": "Toward debt",
+     "v": "$4,083",
+     "s": "a month",
+     "n": 4083,
+     "at": "toward"
+    },
+    {
+     "hi": 1,
+     "l": "Everything else",
+     "v": "~$4,250",
+     "s": "before tax",
+     "n": 4250,
+     "at": "everything"
+    }
+   ]
+  },
+  {
+   "say": "By state, the share of buyers at forty-four percent or more ran from twenty-one percent in West Virginia to forty-one percent in Hawaii. California and Florida were close behind, at almost thirty-seven.",
+   "kick": "Buyers at 44%+ debt-to-income",
+   "rows": [
+    {
+     "l": "Hawaii",
+     "v": "41.1%",
+     "g": 1,
+     "at": "Hawaii"
+    },
+    {
+     "l": "California",
+     "v": "36.6%",
+     "at": "California"
+    },
+    {
+     "l": "Florida",
+     "v": "36.6%",
+     "at": "Florida"
+    },
+    {
+     "l": "West Virginia",
+     "v": "21.1%",
+     "at": "West"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "The pattern tracks home prices. Where a typical house costs more than a typical income can carry, buyers take what the lender will approve.",
+   "kick": "Stretch rises with home prices",
+   "big": "0.70",
+   "sub": "correlation between typical home value and the share of stretched buyers",
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "A loan approved at forty-nine percent is legal and common. But it leaves little room for a job change, a new baby, a car repair, or rising property taxes and insurance.",
+   "kick": "What a high ratio means",
+   "head": "Approved isn't<br>the same as <em style=\"font-style:normal;color:#9D7A33\">comfortable</em>"
+  },
+  {
+   "say": "So set your own ceiling first. Many buyers aim for housing under twenty-eight percent of gross income and total debt under thirty-six. Pay off small debts before you apply: clearing a four-fifty car payment cuts the ratio by more than five points on a hundred-thousand income. And price in taxes and insurance.",
+   "kick": "Set your own ceiling",
+   "rows": [
+    {
+     "l": "Housing costs",
+     "v": "&lt;28%",
+     "at": "housing"
+    },
+    {
+     "l": "All debt payments",
+     "v": "&lt;36%",
+     "at": "total"
+    },
+    {
+     "l": "Pay off a $450 car loan",
+     "v": "−5 pts",
+     "g": 1,
+     "at": "clearing"
+    },
+    {
+     "l": "Count taxes and insurance",
+     "v": "✓",
+     "at": "price"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}

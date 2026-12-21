@@ -1,0 +1,217 @@
+{
+ "slug": "fha-va-vs-conventional-rates-2025",
+ "tag": "FHA and VA vs conventional",
+ "social": [
+  0,
+  1,
+  2,
+  4,
+  9
+ ],
+ "capfix": {
+  "loanrates.fy": "loanrates.fyi",
+  "loanrates .fy": "loanrates.fyi"
+ },
+ "scenes": [
+  {
+   "say": "Government-backed mortgages look cheaper on the rate sheet. But the rate is only part of the cost, and for FHA it's often the smaller part. Here's what the twenty twenty-five records show.",
+   "kick": "From the data",
+   "head": "FHA and VA vs<br><em style=\"font-style:normal;color:#9D7A33\">conventional</em>"
+  },
+  {
+   "say": "In the middle state, the typical conventional rate was six and a half percent. FHA was six point two five, and VA six point two four five. FHA was lower in forty-eight of the fifty-one states, counting DC. VA was lower in all of them.",
+   "kick": "Typical rate, 30-year fixed purchase, 2025",
+   "rows": [
+    {
+     "l": "Conventional",
+     "v": "6.500%",
+     "at": "conventional"
+    },
+    {
+     "l": "FHA",
+     "v": "6.250%",
+     "at": "FHA"
+    },
+    {
+     "l": "VA",
+     "v": "6.245%",
+     "g": 1,
+     "at": "VA"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "Why lower? FHA loans are insured by the government, and VA loans are guaranteed by Veterans Affairs. If the borrower defaults, the government covers much of the loss, so lenders can charge less.",
+   "kick": "Why government loans are cheaper",
+   "cmp": [
+    {
+     "l": "FHA",
+     "v": "Insured",
+     "s": "by the Federal Housing Administration",
+     "at": "FHA"
+    },
+    {
+     "hi": 1,
+     "l": "VA",
+     "v": "Guaranteed",
+     "s": "by Veterans Affairs",
+     "at": "VA"
+    }
+   ]
+  },
+  {
+   "say": "But FHA charges mortgage insurance twice: an upfront premium of one point seven five percent of the loan, and an annual premium of point five five percent. With less than ten percent down, it lasts for the life of the loan.",
+   "kick": "FHA mortgage insurance",
+   "rows": [
+    {
+     "l": "Upfront premium",
+     "v": "1.75%",
+     "at": "upfront"
+    },
+    {
+     "l": "Annual premium",
+     "v": "0.55%/yr",
+     "at": "annual"
+    },
+    {
+     "l": "Under 10% down",
+     "v": "Life of loan",
+     "g": 1,
+     "at": "life"
+    }
+   ],
+   "src": "Source: HUD"
+  },
+  {
+   "say": "On a three hundred fifty thousand dollar home with three and a half percent down, the conventional payment before P-M-I is about twenty-one thirty-five. FHA, with its insurance, is about twenty-two seventy-one.",
+   "kick": "$350,000 home, 3.5% down",
+   "cmp": [
+    {
+     "l": "Conventional, before PMI",
+     "v": "$2,135",
+     "s": "at 6.5%",
+     "n": 2135,
+     "at": "conventional"
+    },
+    {
+     "hi": 1,
+     "l": "FHA, with insurance",
+     "v": "$2,271",
+     "s": "at 6.25%",
+     "n": 2271,
+     "at": "FHA"
+    }
+   ],
+   "src": "Principal, interest and mortgage insurance. Our calculation"
+  },
+  {
+   "say": "So FHA's rate edge is usually wiped out. Still, for a lower credit score, FHA can win, because conventional P-M-I is priced on credit and FHA's premium is not. And conventional P-M-I can be removed at twenty percent equity. FHA's usually can't, without refinancing.",
+   "kick": "When FHA still wins",
+   "rows": [
+    {
+     "l": "Lower credit score",
+     "v": "FHA",
+     "g": 1,
+     "at": "lower"
+    },
+    {
+     "l": "Removable insurance",
+     "v": "Conventional",
+     "at": "removed"
+    },
+    {
+     "l": "Long hold, rising equity",
+     "v": "Conventional",
+     "at": "refinancing"
+    }
+   ]
+  },
+  {
+   "say": "VA is different. There's no monthly mortgage insurance, just a one-time funding fee, two point one five percent for a first-time user with less than five percent down. Veterans with a disability rating are exempt. For eligible buyers, VA is usually the cheapest option.",
+   "kick": "VA funding fee",
+   "big": "2.15%<em> once</em>",
+   "sub": "first use, under 5% down. No monthly insurance.",
+   "src": "Source: VA"
+  },
+  {
+   "say": "Government loans are also approved more often. Across all purposes, conventional applications were denied twenty-three percent of the time, FHA twenty-two, VA sixteen, and USDA under thirteen.",
+   "kick": "Denial rate, all purposes, 2025",
+   "rows": [
+    {
+     "l": "Conventional",
+     "v": "23.2%",
+     "at": "conventional"
+    },
+    {
+     "l": "FHA",
+     "v": "21.8%",
+     "at": "FHA"
+    },
+    {
+     "l": "VA",
+     "v": "16.1%",
+     "at": "VA"
+    },
+    {
+     "l": "USDA",
+     "v": "12.6%",
+     "g": 1,
+     "at": "USDA"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "FHA was eighteen percent of home purchase loans, and most common in Texas, Louisiana and Mississippi. VA was nine percent, most common in Alaska, Hawaii and Virginia, states with big military bases.",
+   "kick": "Who uses them",
+   "cmp": [
+    {
+     "l": "FHA",
+     "v": "18%",
+     "s": "most common in TX, LA, MS",
+     "n": 18,
+     "at": "FHA"
+    },
+    {
+     "hi": 1,
+     "l": "VA",
+     "v": "9%",
+     "s": "most common in AK, HI, VA",
+     "n": 9,
+     "at": "VA was"
+    }
+   ],
+   "src": "Source: FFIEC HMDA 2025 public loan records"
+  },
+  {
+   "say": "How to choose: if you're eligible for VA, start there. Otherwise get an FHA and a conventional quote together, for the same down payment, and compare the full monthly payment with insurance, plus the cash to close.",
+   "kick": "How to choose",
+   "rows": [
+    {
+     "l": "Eligible for VA? Start there",
+     "v": "1",
+     "at": "eligible"
+    },
+    {
+     "l": "FHA and conventional quotes together",
+     "v": "2",
+     "at": "Otherwise"
+    },
+    {
+     "l": "Compare payment with insurance",
+     "v": "3",
+     "g": 1,
+     "at": "compare"
+    }
+   ]
+  },
+  {
+   "say": "Read the full story, with every state, at loanrates dot f-y-i, or check whether you're overpaying.",
+   "kick": "The full story",
+   "head": "loanrates.fyi<span style=\"color:#9D7A33\">/blog</span>",
+   "sub": "Free data from public loan records.",
+   "btn": "Check my rate"
+  }
+ ]
+}
