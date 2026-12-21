@@ -46,36 +46,604 @@
       "loanrates.fyi, US mortgage approval and denial rates by state 2025, CC BY 4.0",
       "https://huggingface.co/datasets/LoanRates/us-mortgage-approval-denial-rates-by-state-2025"
     ]
+  ],
+  "faq": [
+    [
+      "How many mortgage applications are withdrawn?",
+      "In 2025, 15.2% of home purchase mortgage applications were withdrawn by the applicant and another 3.7% were closed as incomplete, together more than the 10.9% that were denied."
+    ],
+    [
+      "What does closed for incompleteness mean on a mortgage?",
+      "The lender asked for documents or information, such as pay stubs, tax returns or an explanation of a deposit, did not receive them in time, and closed the file after sending a written notice."
+    ],
+    [
+      "Does withdrawing a mortgage application hurt your credit?",
+      "Withdrawing does not by itself lower your score. The hard credit check from the application can, but several mortgage checks within a short shopping window are usually counted as one."
+    ],
+    [
+      "What documents do I need for a mortgage application?",
+      "Usually 30 days of pay stubs, two years of W-2s, two months of statements for every bank and investment account, photo ID, and two years of tax returns if you are self-employed or have other income. Gift money needs a signed gift letter."
+    ]
   ]
 }
 </script>
 
-<p>Mortgage denials get attention. Walkaways get almost none, yet in the 2025 public mortgage records they were more common.</p>
-<p>Of all home purchase mortgage applications that reached a final action in 2025:</p>
-<ul>
-<li><strong>67%</strong> became a loan</li>
-<li><strong>3%</strong> were approved but the buyer didn't take the loan</li>
-<li><strong>11%</strong> were denied</li>
-<li><strong>15%</strong> were withdrawn by the applicant</li>
-<li><strong>4%</strong> were closed as incomplete, usually because documents never arrived</li>
-</ul>
+<p>Mortgage denials get the headlines. Walkaways get almost none, yet in the 2025 public mortgage records they were more common. For every home purchase application a lender turned down, more than one ended because the buyer stopped.</p>
+<p>We counted how all 5,304,939 home purchase mortgage applications that reached a final action in 2025 ended.</p>
+<h2>The short answer</h2>
+<table>
+<thead>
+<tr>
+<th>How the application ended</th>
+<th>Applications</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loan made</td>
+<td>3,576,617</td>
+<td>67.4%</td>
+</tr>
+<tr>
+<td>Approved, but the buyer did not take the loan</td>
+<td>148,313</td>
+<td>2.8%</td>
+</tr>
+<tr>
+<td>Denied</td>
+<td>576,288</td>
+<td>10.9%</td>
+</tr>
+<tr>
+<td>Withdrawn by the applicant</td>
+<td>807,494</td>
+<td>15.2%</td>
+</tr>
+<tr>
+<td>Closed as incomplete</td>
+<td>196,227</td>
+<td>3.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Withdrawn and incomplete files together were <strong>18.9%</strong> of applications, compared with 10.9% denied. Add the 2.8% approved but not taken, and more than one application in five ended with the buyer, not the lender, stopping.</p>
 <figure class="chart"><img src="/blog/charts/mortgage-applications-withdrawn-2025.png" alt="How home purchase applications ended. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="520" loading="lazy"><figcaption>How home purchase applications ended. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
-<p>Add the last two together and about <strong>19%</strong> of applications ended with the buyer stopping, more than the 11% that were denied.</p>
+<h2>What "withdrawn" and "incomplete" mean</h2>
+<p>Lenders report one final action for every application. <strong>Withdrawn</strong> means the applicant told the lender to stop before a decision. <strong>Closed for incompleteness</strong> means the lender asked for something, such as pay stubs, a tax return or an explanation of a deposit, and never got it, so it sent a written notice and closed the file. <strong>Approved but not accepted</strong> means the lender said yes and the borrower didn't go ahead.</p>
 <h2>Why buyers walk away</h2>
-<p>The records don't say why, but the usual reasons are well known:</p>
+<p>The records don't say why, but the usual reasons are well known.</p>
 <ul>
-<li><strong>The house fell through</strong>: an inspection problem, a low appraisal, or the seller took another offer.</li>
-<li><strong>The buyer applied with more than one lender</strong> and withdrew the others once they picked one. That is smart shopping, not a failure.</li>
-<li><strong>The numbers changed</strong>: rates moved before the lock, or the Loan Estimate came in higher than expected.</li>
-<li><strong>Paperwork stalled</strong>: missing pay stubs, tax returns or bank statements leave the file "incomplete".</li>
+<li><strong>The house fell through.</strong> An inspection turned up problems, the appraisal came in low, or the seller took another offer. The buyer withdraws and starts again on a new house, often with a new application.</li>
+<li><strong>They applied with more than one lender</strong> and dropped the others once they picked one. That is smart shopping, not a failure, and it inflates the withdrawn count. Multiple mortgage credit checks within a short window count as one for most credit scores (<a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score">shopping and your credit score</a>).</li>
+<li><strong>The numbers changed.</strong> Rates moved before the lock, or the Loan Estimate came in with higher fees than the buyer was quoted.</li>
+<li><strong>Paperwork stalled.</strong> Self-employed buyers, buyers with gift money and buyers who changed jobs get the most document requests. If they can't produce them, the file closes as incomplete.</li>
+<li><strong>The buyer saw the denial coming.</strong> Some applicants withdraw once the lender warns that the file won't pass, which keeps a denial off the record but has the same result.</li>
 </ul>
+<h2>It depends on what the loan is for</h2>
+<p>Walkaways were higher for refinances, where the borrower already has a home and can simply keep the old loan if the deal isn't good enough.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Withdrawn</th>
+<th>Incomplete</th>
+<th>Denied</th>
+<th>Loan made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home purchase</td>
+<td>15.2%</td>
+<td>3.7%</td>
+<td>10.9%</td>
+<td>67.4%</td>
+</tr>
+<tr>
+<td>Refinance</td>
+<td>15.4%</td>
+<td>8.2%</td>
+<td>15.6%</td>
+<td>56.5%</td>
+</tr>
+<tr>
+<td>Cash-out refinance</td>
+<td>18.1%</td>
+<td>8.3%</td>
+<td>22.2%</td>
+<td>48.4%</td>
+</tr>
+<tr>
+<td>Home improvement</td>
+<td>8.3%</td>
+<td>6.2%</td>
+<td>29.7%</td>
+<td>51.4%</td>
+</tr>
+<tr>
+<td>Other purpose</td>
+<td>11.0%</td>
+<td>7.8%</td>
+<td>31.0%</td>
+<td>45.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Shares here are of all applications with a final action, so they differ from the denial rates in our <a href="/blog/mortgage-denials-by-loan-purpose-2025">denials analysis</a>, which count only decided applications.</p>
 <h2>Where it happens most</h2>
-<p>The share of purchase applications withdrawn or closed as incomplete ranged from about 12% in <a href="/mortgage-rates/iowa">Iowa</a> to about 23% in <a href="/mortgage-rates/new-jersey">New Jersey</a> and <a href="/mortgage-rates/new-mexico">New Mexico</a>. Upper Midwest states, where denial rates are also lowest, had the fewest walkaways.</p>
-<h2>Make your own application count</h2>
+<p>The share of purchase applications withdrawn or closed as incomplete ranged from 12.5% in <a href="/mortgage-rates/iowa">Iowa</a> to 22.9% in <a href="/mortgage-rates/new-jersey">New Jersey</a> and <a href="/mortgage-rates/new-mexico">New Mexico</a>. States with more walkaways also tended to have more denials (correlation 0.53), which fits the idea that harder files fall apart in more than one way. Upper Midwest states had the fewest of both.</p>
+<p>Every state and DC, most walkaways first:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Withdrawn</th>
+<th>Incomplete</th>
+<th>Walkaways</th>
+<th>Denied</th>
+<th>Loan made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/mortgage-rates/new-jersey">New Jersey</a></td>
+<td>19.2%</td>
+<td>3.7%</td>
+<td>22.9%</td>
+<td>8.5%</td>
+<td>66.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-mexico">New Mexico</a></td>
+<td>16.0%</td>
+<td>6.9%</td>
+<td>22.9%</td>
+<td>15.1%</td>
+<td>59.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/georgia">Georgia</a></td>
+<td>17.7%</td>
+<td>4.2%</td>
+<td>21.9%</td>
+<td>11.7%</td>
+<td>64.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/district-of-columbia">District of Columbia</a></td>
+<td>19.0%</td>
+<td>2.3%</td>
+<td>21.3%</td>
+<td>8.0%</td>
+<td>68.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/west-virginia">West Virginia</a></td>
+<td>13.4%</td>
+<td>7.8%</td>
+<td>21.2%</td>
+<td>16.3%</td>
+<td>58.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/tennessee">Tennessee</a></td>
+<td>15.3%</td>
+<td>5.5%</td>
+<td>20.8%</td>
+<td>11.2%</td>
+<td>65.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arkansas">Arkansas</a></td>
+<td>14.9%</td>
+<td>5.6%</td>
+<td>20.5%</td>
+<td>13.8%</td>
+<td>62.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-carolina">South Carolina</a></td>
+<td>14.3%</td>
+<td>5.9%</td>
+<td>20.2%</td>
+<td>14.5%</td>
+<td>62.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/louisiana">Louisiana</a></td>
+<td>13.4%</td>
+<td>6.8%</td>
+<td>20.2%</td>
+<td>19.4%</td>
+<td>55.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/texas">Texas</a></td>
+<td>15.2%</td>
+<td>5.0%</td>
+<td>20.2%</td>
+<td>14.5%</td>
+<td>61.8%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/kentucky">Kentucky</a></td>
+<td>13.7%</td>
+<td>6.4%</td>
+<td>20.1%</td>
+<td>15.8%</td>
+<td>61.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alabama">Alabama</a></td>
+<td>13.7%</td>
+<td>6.4%</td>
+<td>20.1%</td>
+<td>15.4%</td>
+<td>60.8%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/california">California</a></td>
+<td>17.0%</td>
+<td>3.0%</td>
+<td>20.0%</td>
+<td>8.9%</td>
+<td>67.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/montana">Montana</a></td>
+<td>17.6%</td>
+<td>2.4%</td>
+<td>20.0%</td>
+<td>8.5%</td>
+<td>69.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oklahoma">Oklahoma</a></td>
+<td>14.5%</td>
+<td>5.3%</td>
+<td>19.9%</td>
+<td>13.5%</td>
+<td>62.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/hawaii">Hawaii</a></td>
+<td>16.7%</td>
+<td>3.0%</td>
+<td>19.7%</td>
+<td>10.0%</td>
+<td>68.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/florida">Florida</a></td>
+<td>16.4%</td>
+<td>3.2%</td>
+<td>19.6%</td>
+<td>13.1%</td>
+<td>65.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/illinois">Illinois</a></td>
+<td>16.7%</td>
+<td>2.9%</td>
+<td>19.6%</td>
+<td>9.4%</td>
+<td>68.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-carolina">North Carolina</a></td>
+<td>14.1%</td>
+<td>5.4%</td>
+<td>19.5%</td>
+<td>10.8%</td>
+<td>67.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/mississippi">Mississippi</a></td>
+<td>12.2%</td>
+<td>7.2%</td>
+<td>19.4%</td>
+<td>20.2%</td>
+<td>55.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/colorado">Colorado</a></td>
+<td>17.1%</td>
+<td>2.3%</td>
+<td>19.4%</td>
+<td>7.6%</td>
+<td>70.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maryland">Maryland</a></td>
+<td>16.8%</td>
+<td>2.6%</td>
+<td>19.3%</td>
+<td>9.0%</td>
+<td>69.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/ohio">Ohio</a></td>
+<td>16.2%</td>
+<td>3.1%</td>
+<td>19.3%</td>
+<td>8.7%</td>
+<td>69.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/virginia">Virginia</a></td>
+<td>15.2%</td>
+<td>3.8%</td>
+<td>19.0%</td>
+<td>8.3%</td>
+<td>70.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alaska">Alaska</a></td>
+<td>17.2%</td>
+<td>1.3%</td>
+<td>18.5%</td>
+<td>5.3%</td>
+<td>74.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/rhode-island">Rhode Island</a></td>
+<td>16.0%</td>
+<td>2.3%</td>
+<td>18.3%</td>
+<td>7.1%</td>
+<td>72.8%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/washington">Washington</a></td>
+<td>16.1%</td>
+<td>2.2%</td>
+<td>18.3%</td>
+<td>6.8%</td>
+<td>72.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wyoming">Wyoming</a></td>
+<td>15.1%</td>
+<td>3.1%</td>
+<td>18.2%</td>
+<td>10.4%</td>
+<td>68.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oregon">Oregon</a></td>
+<td>16.1%</td>
+<td>2.1%</td>
+<td>18.2%</td>
+<td>7.6%</td>
+<td>70.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arizona">Arizona</a></td>
+<td>15.7%</td>
+<td>2.3%</td>
+<td>18.0%</td>
+<td>8.7%</td>
+<td>71.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/utah">Utah</a></td>
+<td>15.9%</td>
+<td>2.1%</td>
+<td>18.0%</td>
+<td>7.6%</td>
+<td>70.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/nevada">Nevada</a></td>
+<td>15.7%</td>
+<td>2.1%</td>
+<td>17.9%</td>
+<td>9.4%</td>
+<td>69.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/connecticut">Connecticut</a></td>
+<td>15.1%</td>
+<td>2.7%</td>
+<td>17.8%</td>
+<td>8.0%</td>
+<td>72.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/missouri">Missouri</a></td>
+<td>14.8%</td>
+<td>2.7%</td>
+<td>17.6%</td>
+<td>8.6%</td>
+<td>71.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-hampshire">New Hampshire</a></td>
+<td>15.1%</td>
+<td>2.4%</td>
+<td>17.5%</td>
+<td>8.0%</td>
+<td>72.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/delaware">Delaware</a></td>
+<td>13.4%</td>
+<td>4.0%</td>
+<td>17.4%</td>
+<td>10.7%</td>
+<td>69.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maine">Maine</a></td>
+<td>15.7%</td>
+<td>1.6%</td>
+<td>17.3%</td>
+<td>8.9%</td>
+<td>71.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-york">New York</a></td>
+<td>13.2%</td>
+<td>4.1%</td>
+<td>17.2%</td>
+<td>10.6%</td>
+<td>69.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/massachusetts">Massachusetts</a></td>
+<td>14.6%</td>
+<td>2.6%</td>
+<td>17.2%</td>
+<td>7.1%</td>
+<td>74.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/michigan">Michigan</a></td>
+<td>13.6%</td>
+<td>3.3%</td>
+<td>16.9%</td>
+<td>12.9%</td>
+<td>67.3%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/vermont">Vermont</a></td>
+<td>14.3%</td>
+<td>2.5%</td>
+<td>16.8%</td>
+<td>7.7%</td>
+<td>73.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-dakota">South Dakota</a></td>
+<td>15.2%</td>
+<td>1.3%</td>
+<td>16.4%</td>
+<td>7.4%</td>
+<td>74.8%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/indiana">Indiana</a></td>
+<td>13.5%</td>
+<td>2.4%</td>
+<td>15.9%</td>
+<td>9.7%</td>
+<td>71.5%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/idaho">Idaho</a></td>
+<td>13.8%</td>
+<td>1.9%</td>
+<td>15.7%</td>
+<td>6.5%</td>
+<td>73.4%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/pennsylvania">Pennsylvania</a></td>
+<td>13.1%</td>
+<td>2.6%</td>
+<td>15.7%</td>
+<td>8.7%</td>
+<td>73.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/kansas">Kansas</a></td>
+<td>13.6%</td>
+<td>2.1%</td>
+<td>15.7%</td>
+<td>8.1%</td>
+<td>73.7%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/nebraska">Nebraska</a></td>
+<td>13.2%</td>
+<td>1.3%</td>
+<td>14.6%</td>
+<td>6.3%</td>
+<td>77.2%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-dakota">North Dakota</a></td>
+<td>12.9%</td>
+<td>1.6%</td>
+<td>14.5%</td>
+<td>6.1%</td>
+<td>78.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/minnesota">Minnesota</a></td>
+<td>12.3%</td>
+<td>1.7%</td>
+<td>13.9%</td>
+<td>6.9%</td>
+<td>77.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wisconsin">Wisconsin</a></td>
+<td>11.5%</td>
+<td>1.6%</td>
+<td>13.1%</td>
+<td>7.5%</td>
+<td>76.6%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/iowa">Iowa</a></td>
+<td>11.2%</td>
+<td>1.3%</td>
+<td>12.5%</td>
+<td>7.5%</td>
+<td>77.9%</td>
+</tr>
+</tbody>
+</table>
+<h2>A checklist so your application gets to a decision</h2>
+<p>Most lenders ask for the same things. Having them ready before you apply is the easiest way to keep a file from closing as incomplete.</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pay stubs for the last 30 days</td>
+<td>Current income</td>
+</tr>
+<tr>
+<td>W-2s for the last two years</td>
+<td>Income history</td>
+</tr>
+<tr>
+<td>Two years of tax returns (if self-employed, paid by commission or with rental income)</td>
+<td>Income that pay stubs don't show</td>
+</tr>
+<tr>
+<td>Two months of statements for every bank and investment account</td>
+<td>Down payment and reserves</td>
+</tr>
+<tr>
+<td>A signed gift letter, plus proof of the transfer</td>
+<td>Gift money used for the down payment</td>
+</tr>
+<tr>
+<td>A short letter explaining any large deposit or credit problem</td>
+<td>Anything underwriting will ask about</td>
+</tr>
+<tr>
+<td>Photo ID, and divorce or bankruptcy papers if they apply</td>
+<td>Identity and obligations</td>
+</tr>
+</tbody>
+</table>
+<p>Then:</p>
 <ol>
-<li>Gather two years of tax returns, recent pay stubs and two months of bank statements before you apply.</li>
-<li>Apply with two or three lenders in the same short window so you can compare written offers (<a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score">shopping and your credit score</a>).</li>
-<li>Don't make big purchases or open new credit between application and closing. One buyer's story: <a href="/stories/paid-off-a-car-loan-to-get-approved-for-a-mortgage">paying off a car loan to get approved</a>.</li>
+<li><strong>Get pre-approved, not just pre-qualified,</strong> so the lender has checked your documents before you make an offer.</li>
+<li><strong>Apply with two or three lenders in the same short window</strong> and compare written Loan Estimates line by line.</li>
+<li><strong>Don't change anything between application and closing:</strong> no new credit cards, no car loan, no job switch if you can avoid it. One buyer <a href="/stories/paid-off-a-car-loan-to-get-approved-for-a-mortgage">paid off a car loan to get approved</a>.</li>
+<li><strong>Answer document requests the same day.</strong> Lenders work to tight closing dates and a slow reply is the most common way a file stalls.</li>
 </ol>
+<h2>How we measured</h2>
+<p>Figures come from the public Home Mortgage Disclosure Act (HMDA) records for 2025: every home purchase application that reached a final action that year, all loan types and property types, first and second liens. Shares are of all applications with a final action. One buyer can appear more than once if they applied with several lenders. Full method: <a href="/methodology">how we get our numbers</a>.</p>
 <h2>The data</h2>
 <p>How every 2025 application ended, by state, purpose and loan type: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-approval-denial-rates-by-state-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-approval-denial-rates-by-state-2025</a> (CC BY 4.0).</p>

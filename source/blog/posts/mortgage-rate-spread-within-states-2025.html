@@ -54,24 +54,693 @@
       "loanrates.fyi, US mortgage rates by state, county and lender (HMDA 2025), CC BY 4.0",
       "https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025"
     ]
+  ],
+  "faq": [
+    [
+      "Why do people in the same state get different mortgage rates?",
+      "Credit score, down payment, debt-to-income, points paid, builder buydowns and the choice of lender all move the rate. In 2025 the cheapest and most expensive tenth of buyers in a typical state were about 1.25 points apart."
+    ],
+    [
+      "How much does a 0.25% lower mortgage rate save?",
+      "On a $335,000 30-year loan, about $55 a month, or roughly $19,935 over the full term."
+    ],
+    [
+      "Why do builder lenders have such low rates?",
+      "Builder-owned mortgage companies often buy the rate down to help sell new homes. The cost is usually built into the home price or comes out of incentives, so compare the total cost, not just the rate."
+    ],
+    [
+      "How many mortgage quotes should I get?",
+      "At least three written Loan Estimates for the same loan on the same day. Mortgage inquiries within a short window count as one for most credit scores."
+    ]
   ]
 }
 </script>
 
-<p>People talk about "today's mortgage rate" as if there were one. The 2025 public mortgage records show something else: inside every state, buyers with the same kind of loan paid very different rates.</p>
-<p>We took 30-year fixed conventional home purchase loans from the 2025 HMDA records and compared the rate paid by the cheapest 10% of buyers in each state with the rate paid by the most expensive 10%.</p>
-<h2>The gap was over 1.1 points everywhere</h2>
+<p>People talk about "today's mortgage rate" as if there were one. The 2025 public mortgage records show something else: inside every state, buyers with the same kind of loan paid very different rates. The gap between the lucky and the unlucky is bigger than most of the rate moves that make the news.</p>
+<p>We took 30-year fixed conventional home purchase loans from the 2025 records and compared, state by state, the rate paid by the cheapest 10% of buyers with the rate paid by the most expensive 10%.</p>
+<h2>The short answer</h2>
 <ul>
-<li>In the typical state, the cheapest 10% paid <strong>5.875%</strong> or less and the most expensive 10% paid <strong>7.125%</strong> or more: a gap of <strong>1.25 points</strong>.</li>
-<li>The narrowest gap was 1.12 points (North Dakota). The widest was 2.12 points in <a href="/mortgage-rates/nevada">Nevada</a>, where the cheapest tenth paid 5.125% or less.</li>
+<li>In the typical state, the cheapest tenth of buyers paid <strong>5.875%</strong> or less, and the most expensive tenth paid <strong>7.125%</strong> or more: a gap of <strong>1.25 points</strong>.</li>
+<li>Even the middle half of buyers were spread across about 0.75 points.</li>
+<li>The narrowest gap was 1.12 points (North Dakota). The widest was 2.12 points in <a href="/mortgage-rates/nevada">Nevada</a>.</li>
+<li>Among the 15 biggest lenders in each state, typical rates were usually more than half a point apart (median gap 0.875 points).</li>
 </ul>
 <figure class="chart"><img src="/blog/charts/mortgage-rate-spread-within-states-2025.png" alt="Rate range by state. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="1100" loading="lazy"><figcaption>Rate range by state. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
-<h2>What a 1.25-point gap costs</h2>
-<p>On the typical state's loan of $335,000, the payment at 5.875% is $1,982 a month; at 7.125% it is $2,257. Over 30 years that is about <strong>$99,110</strong> more interest, for the same house and the same loan type.</p>
+<h2>What the gap costs</h2>
+<p>On the middle state's typical loan of $335,000 over 30 years:</p>
+<table>
+<thead>
+<tr>
+<th>Rate gap</th>
+<th>Extra per month</th>
+<th>Extra over 30 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25 points</td>
+<td>$55</td>
+<td>$19,935</td>
+</tr>
+<tr>
+<td>0.50 points</td>
+<td>$111</td>
+<td>$40,081</td>
+</tr>
+<tr>
+<td>1.00 points</td>
+<td>$225</td>
+<td>$80,979</td>
+</tr>
+<tr>
+<td>1.25 points</td>
+<td>$283</td>
+<td>$101,719</td>
+</tr>
+</tbody>
+</table>
+<p>A quarter point, the kind of gap you can often close with one extra quote, is worth about $19,935 over the life of the loan.</p>
 <h2>Why rates differ so much</h2>
-<p>Some of the gap is earned: credit score, down payment and debt-to-income all move the price. Some is bought: buyers who pay points get a lower rate. And some of the lowest rates, especially in fast-growing Nevada, Arizona, Texas and Florida, are builder buydowns, where a home builder's own lender cuts the rate to sell a new house.</p>
-<p>But a lot of the gap comes from which lender the buyer picked. In our state-by-state lender tables, the typical rates of the 15 biggest lenders in a state were usually more than half a point apart (the middle state: 0.875 points between the cheapest and dearest). Our explainer on <a href="/learn/how-do-lenders-decide-your-interest-rate">how lenders decide your rate</a> covers what you can change.</p>
-<h2>The one habit that closes the gap</h2>
-<p>Get at least three written Loan Estimates on the same day, for the same loan, and compare rate and points together. Rate shopping within a short window counts as one credit check (<a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score">does shopping hurt your credit?</a>).</p>
+<p><strong>Some of the gap is earned.</strong> Credit score, down payment and debt-to-income all move the price. Fannie Mae and Freddie Mac charge loan-level price adjustments that rise as credit scores fall and as the down payment shrinks, and lenders pass them on.</p>
+<p><strong>Some is bought.</strong> Buyers who pay points get a lower rate, and buyers who take a lender credit get a higher one. The rate alone doesn't show which was which, which is why the <a href="/blog/mortgage-closing-costs-by-state-2025">closing costs</a> matter as much as the rate.</p>
+<p><strong>Some comes from home builders.</strong> The lowest rates in the records are often builder buydowns: a builder's own mortgage company cuts the rate to sell a new home, and the cost is built into the price. That is why Nevada, Arizona, Texas, Florida and California, where new-home building is heaviest, have the lowest bottom-tenth rates.</p>
+<p><strong>A lot comes from the lender the buyer picked.</strong> Here are the biggest lenders in three large states, from the same records:</p>
+<h3>California</h3>
+<table>
+<thead>
+<tr>
+<th>Lender</th>
+<th>Loans</th>
+<th>Typical rate</th>
+<th>Typical costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United Wholesale Mortgage</td>
+<td>17,164</td>
+<td>6.625%</td>
+<td>$9,000</td>
+</tr>
+<tr>
+<td>Rocket Mortgage, LLC</td>
+<td>10,862</td>
+<td>6.625%</td>
+<td>$7,200</td>
+</tr>
+<tr>
+<td>Wells Fargo Bank, National Association</td>
+<td>5,355</td>
+<td>5.750%</td>
+<td>$8,200</td>
+</tr>
+<tr>
+<td>Jpmorgan Chase Bank, National Association</td>
+<td>4,698</td>
+<td>6.250%</td>
+<td>$6,100</td>
+</tr>
+<tr>
+<td>U.S. Bank National Association</td>
+<td>4,389</td>
+<td>6.125%</td>
+<td>$7,200</td>
+</tr>
+<tr>
+<td>Lennar Mortgage, LLC</td>
+<td>3,988</td>
+<td>4.990%</td>
+<td>$6,600</td>
+</tr>
+<tr>
+<td>Crosscountry Mortgage, Inc.</td>
+<td>3,926</td>
+<td>6.825%</td>
+<td>$8,800</td>
+</tr>
+<tr>
+<td>Bank Of America, National Association</td>
+<td>3,363</td>
+<td>5.750%</td>
+<td>$7,500</td>
+</tr>
+</tbody>
+</table>
+<h3>Texas</h3>
+<table>
+<thead>
+<tr>
+<th>Lender</th>
+<th>Loans</th>
+<th>Typical rate</th>
+<th>Typical costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United Wholesale Mortgage</td>
+<td>12,430</td>
+<td>6.610%</td>
+<td>$7,800</td>
+</tr>
+<tr>
+<td>Rocket Mortgage, LLC</td>
+<td>6,906</td>
+<td>6.625%</td>
+<td>$6,900</td>
+</tr>
+<tr>
+<td>Jpmorgan Chase Bank, National Association</td>
+<td>5,182</td>
+<td>6.375%</td>
+<td>$5,500</td>
+</tr>
+<tr>
+<td>Cmg Mortgage, Inc.</td>
+<td>3,329</td>
+<td>6.625%</td>
+<td>$7,800</td>
+</tr>
+<tr>
+<td>Lennar Mortgage, LLC</td>
+<td>2,975</td>
+<td>4.750%</td>
+<td>$4,000</td>
+</tr>
+<tr>
+<td>Fairway Independent Mortgage Corporation</td>
+<td>2,872</td>
+<td>6.750%</td>
+<td>$7,600</td>
+</tr>
+<tr>
+<td>Primelending, A Plainscapital Company</td>
+<td>2,858</td>
+<td>6.375%</td>
+<td>$8,000</td>
+</tr>
+<tr>
+<td>Crosscountry Mortgage, Inc.</td>
+<td>2,825</td>
+<td>6.825%</td>
+<td>$10,000</td>
+</tr>
+</tbody>
+</table>
+<h3>Florida</h3>
+<table>
+<thead>
+<tr>
+<th>Lender</th>
+<th>Loans</th>
+<th>Typical rate</th>
+<th>Typical costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United Wholesale Mortgage</td>
+<td>16,817</td>
+<td>6.624%</td>
+<td>$8,600</td>
+</tr>
+<tr>
+<td>Rocket Mortgage, LLC</td>
+<td>6,207</td>
+<td>6.625%</td>
+<td>$7,100</td>
+</tr>
+<tr>
+<td>Crosscountry Mortgage, Inc.</td>
+<td>4,370</td>
+<td>6.875%</td>
+<td>$7,900</td>
+</tr>
+<tr>
+<td>Lennar Mortgage, LLC</td>
+<td>3,738</td>
+<td>4.990%</td>
+<td>$5,100</td>
+</tr>
+<tr>
+<td>Jpmorgan Chase Bank, National Association</td>
+<td>2,920</td>
+<td>6.490%</td>
+<td>$5,600</td>
+</tr>
+<tr>
+<td>Pennymac Loan Services, LLC</td>
+<td>2,771</td>
+<td>6.624%</td>
+<td>$8,800</td>
+</tr>
+<tr>
+<td>Pulte Mortgage LLC</td>
+<td>2,584</td>
+<td>5.750%</td>
+<td>$2,000</td>
+</tr>
+<tr>
+<td>Dhi Mortgage Company, Ltd.</td>
+<td>2,420</td>
+<td>5.375%</td>
+<td>$3,600</td>
+</tr>
+</tbody>
+</table>
+<p>A few patterns stand out. Builder-owned lenders (Lennar Mortgage, DHI Mortgage, Pulte Mortgage) show the lowest rates because of buydowns. Big banks such as Wells Fargo, Bank of America and JPMorgan Chase often show lower rates than the large non-bank lenders, partly because they lend more to high-balance, high-credit customers and offer relationship discounts. The largest non-bank lenders sit close to the state median. None of this says one lender will be cheapest for you, but it shows how much the choice matters. Our <a href="/mortgage-lenders">mortgage lender comparison</a> has the full tables.</p>
+<h2>Every state</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Cheapest 10% paid under</th>
+<th>25th percentile</th>
+<th>Median</th>
+<th>75th percentile</th>
+<th>Most expensive 10% paid over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/mortgage-rates/nevada">Nevada</a></td>
+<td>5.125%</td>
+<td>5.990%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/california">California</a></td>
+<td>5.500%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/florida">Florida</a></td>
+<td>5.500%</td>
+<td>6.087%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arizona">Arizona</a></td>
+<td>5.375%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/texas">Texas</a></td>
+<td>5.490%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.150%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/hawaii">Hawaii</a></td>
+<td>5.625%</td>
+<td>6.000%</td>
+<td>6.499%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/colorado">Colorado</a></td>
+<td>5.500%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-carolina">North Carolina</a></td>
+<td>5.500%</td>
+<td>6.000%</td>
+<td>6.490%</td>
+<td>6.750%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-mexico">New Mexico</a></td>
+<td>5.750%</td>
+<td>6.125%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/washington">Washington</a></td>
+<td>5.625%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-carolina">South Carolina</a></td>
+<td>5.625%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/idaho">Idaho</a></td>
+<td>5.625%</td>
+<td>5.999%</td>
+<td>6.490%</td>
+<td>6.750%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/utah">Utah</a></td>
+<td>5.625%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/georgia">Georgia</a></td>
+<td>5.750%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/district-of-columbia">District of Columbia</a></td>
+<td>5.625%</td>
+<td>6.000%</td>
+<td>6.375%</td>
+<td>6.750%</td>
+<td>6.990%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maine">Maine</a></td>
+<td>5.950%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.990%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/mississippi">Mississippi</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.250%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alabama">Alabama</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/illinois">Illinois</a></td>
+<td>5.990%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.990%</td>
+<td>7.240%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/west-virginia">West Virginia</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oregon">Oregon</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.587%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oklahoma">Oklahoma</a></td>
+<td>5.875%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/virginia">Virginia</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-jersey">New Jersey</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.624%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/montana">Montana</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/minnesota">Minnesota</a></td>
+<td>5.875%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/indiana">Indiana</a></td>
+<td>5.875%</td>
+<td>6.365%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/connecticut">Connecticut</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/tennessee">Tennessee</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/maryland">Maryland</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.600%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/massachusetts">Massachusetts</a></td>
+<td>5.750%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.750%</td>
+<td>6.999%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/alaska">Alaska</a></td>
+<td>5.750%</td>
+<td>6.000%</td>
+<td>6.490%</td>
+<td>6.750%</td>
+<td>6.990%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/iowa">Iowa</a></td>
+<td>5.750%</td>
+<td>6.000%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.990%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/vermont">Vermont</a></td>
+<td>5.750%</td>
+<td>6.000%</td>
+<td>6.500%</td>
+<td>6.750%</td>
+<td>6.990%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/arkansas">Arkansas</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wyoming">Wyoming</a></td>
+<td>5.990%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/louisiana">Louisiana</a></td>
+<td>5.990%</td>
+<td>6.320%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/kentucky">Kentucky</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/delaware">Delaware</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/wisconsin">Wisconsin</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.575%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-hampshire">New Hampshire</a></td>
+<td>5.990%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/ohio">Ohio</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/pennsylvania">Pennsylvania</a></td>
+<td>5.990%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/rhode-island">Rhode Island</a></td>
+<td>5.999%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/michigan">Michigan</a></td>
+<td>5.999%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/nebraska">Nebraska</a></td>
+<td>5.875%</td>
+<td>6.250%</td>
+<td>6.500%</td>
+<td>6.875%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/missouri">Missouri</a></td>
+<td>6.000%</td>
+<td>6.375%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.125%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/new-york">New York</a></td>
+<td>5.875%</td>
+<td>6.125%</td>
+<td>6.500%</td>
+<td>6.750%</td>
+<td>7.000%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/kansas">Kansas</a></td>
+<td>6.000%</td>
+<td>6.250%</td>
+<td>6.625%</td>
+<td>6.875%</td>
+<td>7.124%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/south-dakota">South Dakota</a></td>
+<td>5.875%</td>
+<td>6.050%</td>
+<td>6.500%</td>
+<td>6.750%</td>
+<td>6.999%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/north-dakota">North Dakota</a></td>
+<td>5.875%</td>
+<td>6.000%</td>
+<td>6.375%</td>
+<td>6.750%</td>
+<td>6.990%</td>
+</tr>
+</tbody>
+</table>
+<h2>How to land in the cheaper half</h2>
+<ol>
+<li><strong>Get at least three written Loan Estimates on the same day</strong>, for the same loan amount, term and lock period, and compare rate and points together. A <a href="/stories/got-four-mortgage-quotes-and-found-0-375-points">rate-shopping story</a> shows what four quotes found.</li>
+<li><strong>Shop within a short window.</strong> Credit scoring models count mortgage inquiries within a short period as one (<a href="/learn/does-shopping-for-a-loan-hurt-your-credit-score">does shopping hurt your credit?</a>).</li>
+<li><strong>Fix what moves the price before you apply:</strong> a higher credit score, a bigger down payment, a lower DTI. Our explainer on <a href="/learn/how-do-lenders-decide-your-interest-rate">how lenders decide your rate</a> covers each.</li>
+<li><strong>Ask a builder's lender what the buydown costs.</strong> A low rate paid for by a higher house price is not free.</li>
+<li><strong>Check your quote against what buyers in your county paid.</strong> Every <a href="/mortgage-rates">state and county page</a> shows the full range.</li>
+</ol>
+<h2>How we measured</h2>
+<p>Every number here comes from the public Home Mortgage Disclosure Act (HMDA) records for 2025, which almost every US mortgage lender must file. Unless we say otherwise we use first-lien, 30-year fixed, conventional home purchase loans for an owner-occupied, site-built, single-unit home, with an interest rate between 1% and 15%. Medians are the middle loan in each group: half of buyers paid more, half paid less. HMDA rounds loan amounts and property values to the middle of each $10,000 band, so dollar figures are approximate. Full method: <a href="/methodology">how we get our numbers</a>. Lender rows use each state's 15 largest lenders with at least 50 loans in the sample, named as they file with HMDA. A lender's typical rate reflects its mix of borrowers as well as its pricing.</p>
 <h2>The data</h2>
-<p>Rate percentiles for every state and 1,400 counties, plus the 15 biggest lenders per state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-rates-hmda-2025</a> (CC BY 4.0). See where your state sits on <a href="/mortgage-rates">loanrates.fyi/mortgage-rates</a>.</p>
+<p>Rate percentiles for every state and 1,400 counties, plus the biggest lenders per state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-rates-hmda-2025</a> (CC BY 4.0).</p>
