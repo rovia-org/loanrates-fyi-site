@@ -42,6 +42,22 @@
     [
       "Is box spread interest deductible?",
       "It is treated differently. On SPX options the cost generally shows up as a Section 1256 capital loss, which can offset capital gains without itemizing. If you have no gains, only $3,000 a year can be used against other income."
+    ],
+    [
+      "Does unused margin interest deduction carry forward?",
+      "Yes. Investment interest that exceeds your net investment income carries forward to later years with no expiry. You use it in the first year you itemize and have enough net investment income."
+    ],
+    [
+      "Does margin interest reduce the 3.8% net investment income tax?",
+      "Investment interest that you deduct as an itemized deduction also reduces the net investment income that the 3.8% tax is applied to, so higher earners can save slightly more than their bracket rate."
+    ],
+    [
+      "Can I deduct margin interest if I used the money to buy a house or a car?",
+      "No. Interest follows the use of the money. A car or other personal spending makes it personal interest, which isn't deductible. A home purchase doesn't qualify as mortgage interest because the home doesn't secure the margin loan."
+    ],
+    [
+      "Do I always need Form 4952?",
+      "Not always. You can skip it if your interest and ordinary dividend income exceeds your investment interest, you have no other deductible investment expenses, and you have no carryover from an earlier year."
     ]
   ],
   "lessons": [
@@ -107,6 +123,10 @@
     [
       "IRS, Topic no. 409: Capital gains and losses",
       "https://www.irs.gov/taxtopics/tc409"
+    ],
+    [
+      "IRS, Instructions for Form 8960: Net investment income tax",
+      "https://www.irs.gov/instructions/i8960"
     ]
   ]
 }
@@ -131,6 +151,22 @@
 <tr><td>Your business</td><td>May be deductible as business interest, under separate rules</td></tr></tbody></table>
 <p>If one loan paid for several things, you split the interest between them. That is much easier if you never mix. A practical approach is to keep investment borrowing and personal borrowing in separate accounts. The rules also let you treat spending within 30 days before or after you receive the loan as paid for by it, even from a different account.</p>
 
+<h3>How tracing works in practice</h3>
+<p>The tracing rules can feel abstract, so here is how they apply to the most common situations.</p>
+<ul>
+<li><strong>You buy shares on margin.</strong> The loan went straight into investments. All of that interest is investment interest.</li>
+<li><strong>You withdraw margin cash to your bank account and spend it.</strong> The interest follows the spending. If it paid for a kitchen, it is personal.</li>
+<li><strong>You withdraw cash and it sits in checking with other money.</strong> The rules generally treat the borrowed money as spent first. You can also choose to match it to any spending made within 30 days before or after the borrowing.</li>
+<li><strong>You already have a margin balance from personal spending and then buy shares.</strong> The account now carries two loans for tax purposes, and the interest is split in proportion.</li>
+<li><strong>You pay some of it back.</strong> Repayments are treated as paying off the personal part first. That works in your favor: the deductible part survives longest.</li>
+</ul>
+<div class="box tip"><p class="bt">Keep it clean</p><p>Use one brokerage account for borrowing to invest and never withdraw from it. If you need a loan for spending, take it from a different account or product. Your records then match the tax categories with no arithmetic.</p></div>
+<h3>Interest that never qualifies</h3>
+<ul>
+<li>Interest on money used to buy or carry tax-exempt investments, such as municipal bonds or muni funds. If your margin account holds both munis and taxable securities, part of the interest may be disallowed.</li>
+<li>Interest on money invested in a passive activity, such as a limited partnership you don't help run. That falls under the passive loss rules.</li>
+<li>Interest that has been added to your balance but not actually paid.</li>
+</ul>
 <h2>The net investment income limit</h2>
 <p>You can deduct investment interest only up to your net investment income: broadly, investment income minus certain investment expenses.</p>
 <table><thead><tr><th>Counts toward the limit</th><th>Doesn't count, unless you elect it</th></tr></thead><tbody>
@@ -143,9 +179,36 @@
 <h3>The election on line 4g</h3>
 <p>Form 4952 lets you choose to count some or all of your qualified dividends and long-term gains as investment income. In exchange, that amount is taxed at your ordinary rate instead of the lower one. Each extra dollar you deduct saves tax at your ordinary rate, but that same dollar of income is now taxed at that rate too. So you come out ahead by roughly the capital gains tax you would have paid on it, and you use up interest you could have carried forward. It is worth doing the sum both ways, or asking a tax preparer to.</p>
 
+<div class="box ex"><p class="bt">The election, with numbers</p>
+<p>You paid $8,000 of margin interest. You have no taxable interest, but $10,000 of qualified dividends. You are in the 32% bracket and pay 15% on qualified dividends.</p>
+<ul><li><strong>Without the election:</strong> net investment income is $0. You deduct nothing and carry $8,000 forward.</li>
+<li><strong>With the election on $8,000:</strong> you deduct $8,000, saving $2,560. But $8,000 of dividends is now taxed at 32% and not 15%, costing $1,360 more.</li>
+<li><strong>Net benefit this year:</strong> $1,200, which is 15% of $8,000.</li></ul>
+<p>If you expect plenty of ordinary investment income next year, carrying the $8,000 forward could save the full $2,560 then. If you don't, taking $1,200 now is better than a carryforward you never use.</p></div>
+<h2>Three investors, three results</h2>
+<table><thead><tr><th></th><th>Bond and CD holder</th><th>Index fund investor</th><th>Mixed-use borrower</th></tr></thead><tbody>
+<tr><td>Margin interest paid</td><td>$6,000</td><td>$6,000</td><td>$6,000</td></tr>
+<tr><td>What the loan paid for</td><td>More taxable investments</td><td>More index funds</td><td>Half investments, half a car</td></tr>
+<tr><td>Investment interest</td><td>$6,000</td><td>$6,000</td><td>$3,000</td></tr>
+<tr><td>Net investment income (ordinary)</td><td>$9,000 of interest</td><td>$400 of non-qualified dividends</td><td>$2,000</td></tr>
+<tr><td>Itemizes?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Deduction this year</td><td>$6,000</td><td>$400, or more with the election</td><td>$0</td></tr>
+<tr><td>Carried forward</td><td>$0</td><td>$5,600</td><td>$3,000, usable in a year they itemize</td></tr>
+</tbody></table>
+<p>The first investor gets everything. The second, who looks similar on paper, gets almost nothing without the election because index funds pay mostly qualified dividends. The third loses half to the tracing rules and the rest, for now, to the standard deduction.</p>
 <h2>The itemizing hurdle</h2>
 <p>Margin interest goes on Schedule A, with mortgage interest, state and local taxes and charitable gifts. It helps only if the total beats your standard deduction, which for tax year 2027 is $16,600 for single filers and $33,200 for married couples filing jointly. For 2026 a married couple's is $32,200. Someone with no mortgage and $6,000 of margin interest will usually get nothing from it.</p>
 
+<p>Itemizing has become more common again in high-tax states. The cap on the deduction for state and local taxes was raised from $10,000 to $40,000 starting in 2025 for most households, with a reduction at high incomes. If property and state income taxes already take you near the standard deduction, margin interest may now count in full.</p>
+<h2>Three smaller rules worth knowing</h2>
+<h3>It also reduces the 3.8% investment income tax</h3>
+<p>If your income is above $200,000 (single) or $250,000 (married filing jointly), you pay an extra 3.8% on net investment income. Investment interest that you deduct on Schedule A also reduces the income that this tax applies to. For someone in that position, each deductible dollar saves their bracket rate plus up to 3.8%.</p>
+<h3>You can sometimes skip Form 4952</h3>
+<p>The IRS doesn't require the form if all three of these are true: your investment income from interest and ordinary dividends, not counting qualified dividends, is more than your investment interest; you have no other deductible investment expenses; and you have no carryover from last year. You still claim the deduction on Schedule A.</p>
+<h3>The carryforward doesn't expire</h3>
+<p>Investment interest you couldn't deduct because of the income limit carries forward indefinitely. It is used in the first later year in which you itemize and have enough net investment income. A year in which you sell short-term winners, or hold more cash and bonds, can release several years' worth at once.</p>
+<h3>Traders and short sellers</h3>
+<p>People who qualify as traders in securities, running trading as a business, deduct margin interest as a business expense without itemizing. The bar for that status is high: frequent, continuous trading as a main activity. Separately, payments you make to cover dividends on shares you have sold short can count as investment interest if the short position stays open long enough, generally more than 45 days.</p>
 <h2>How to claim it</h2>
 <ol class="flow">
 <li><b>Find the interest you paid</b>Your broker's year-end tax package lists margin interest for the year.</li>
@@ -154,6 +217,20 @@
 <li><b>Move it to Schedule A</b>The deductible amount goes on line 9.</li>
 <li><b>Keep the form</b>You need line 7 next year to claim what carried over.</li></ol>
 
+<h2>Does the deduction make borrowing to invest worthwhile?</h2>
+<p>The deduction lowers the hurdle. It doesn't remove it. This is the return your investments must earn, before their own taxes, just to cover the interest.</p>
+<table><thead><tr><th>Margin rate</th><th>No deduction</th><th>Deductible at 24%</th><th>At 32%</th><th>At 37% plus 3.8%</th></tr></thead><tbody><tr><td>5.0%</td><td>5.00%</td><td>3.80%</td><td>3.40%</td><td>2.96%</td></tr><tr><td>6.15%</td><td>6.15%</td><td>4.67%</td><td>4.18%</td><td>3.64%</td></tr><tr><td>10.825%</td><td>10.82%</td><td>8.23%</td><td>7.36%</td><td>6.41%</td></tr><tr><td>12.325%</td><td>12.32%</td><td>9.37%</td><td>8.38%</td><td>7.30%</td></tr></tbody></table><p class="cap">Our calculation, assuming every dollar of interest is deductible in the year paid.</p>
+<p>At a low-cost broker and a high bracket, the after-tax cost is around 3%, a hurdle a diversified portfolio has usually cleared over long periods, though never reliably in any one year. At a full-price broker with no deduction, the hurdle is above 10%, which few investments clear consistently. And leverage makes losses bigger whatever the tax treatment. See <a href="/blog/margin-loan">how margin changes gains and losses</a>.</p>
+
+<h2>Records to keep</h2>
+<ul>
+<li>Your broker's year-end statement showing margin interest charged and paid.</li>
+<li>Trade confirmations showing what the borrowed money bought.</li>
+<li>For any cash withdrawn: where it went and when.</li>
+<li>Last year's Form 4952, for the carryover on line 7.</li>
+<li>Forms 1099-INT and 1099-DIV, which separate ordinary from qualified dividends.</li>
+<li>If you made the election: a note of how much, since it also changes your capital gains worksheet.</li>
+</ul>
 <h2>Margin interest vs box spread cost</h2>
 <table><thead><tr><th></th><th>Margin interest</th><th>SPX box spread</th></tr></thead><tbody>
 <tr><td>Type of deduction</td><td>Investment interest</td><td>Capital loss, 60% long-term and 40% short-term</td></tr>

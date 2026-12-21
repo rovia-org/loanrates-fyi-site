@@ -42,6 +42,22 @@
     [
       "Does buy, borrow, die avoid estate tax?",
       "No. It avoids capital gains tax. Estates above the federal exclusion, $15 million per person in 2026, can still owe estate tax of up to 40%, and some states tax much smaller estates."
+    ],
+    [
+      "Who came up with buy, borrow, die?",
+      "The phrase is credited to Edward McCaffery, a tax law professor at the University of Southern California. It became widely known after ProPublica's 2021 reporting on how the wealthiest Americans use loans against their assets."
+    ],
+    [
+      "Does buy, borrow, die avoid estate tax?",
+      "No. The step-up in basis removes capital gains tax on the appreciation. Estate tax is separate and applies above the exclusion, $15 million per person in 2026. The outstanding loan does reduce the taxable estate."
+    ],
+    [
+      "What is the break-even interest rate for buy, borrow, die?",
+      "It depends on how much of the value is gain and how long the loan runs. In our example with 6% portfolio growth, a gain equal to 60% of the value and 15 years, borrowing beats selling only below a loan rate of roughly 7%. The longer the loan runs, the closer the break-even falls toward the portfolio's growth rate."
+    ],
+    [
+      "What is an exchange fund?",
+      "It is a pooled fund that lets investors contribute a concentrated stock and receive a share of a diversified portfolio without selling. It defers the capital gains tax but usually requires holding for about seven years, and is open only to wealthy investors."
     ]
   ],
   "lessons": [
@@ -111,6 +127,10 @@
     [
       "FINRA, Securities-backed lines of credit explained",
       "https://www.finra.org/investors/insights/securities-backed-lines-credit"
+    ],
+    [
+      "ProPublica, The Secret IRS Files (June 8, 2021)",
+      "https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax"
     ]
   ]
 }
@@ -123,6 +143,15 @@
 <li><b>Borrow</b>When you need cash, take a loan against them. Borrowed money isn't income, so there's no tax on it.</li>
 <li><b>Die</b>Your heirs inherit the assets with a new tax basis: the market value on the date of death. The gain built up in your lifetime is never taxed. The estate repays the loan.</li></ol>
 
+<h2>Where the idea comes from</h2>
+<p>The phrase was coined by Edward McCaffery, a tax law professor at the University of Southern California, to describe how the tax code treats wealth held in appreciating assets. It reached a wide audience in June 2021, when ProPublica published an investigation based on leaked IRS records. Among its examples:</p>
+<ul>
+<li>Oracle disclosed in 2014 that Larry Ellison had a credit line secured by about $10 billion of his shares.</li>
+<li>Tesla reported that Elon Musk had pledged about 92 million shares, worth about $57.7 billion in May 2021, as collateral for personal loans.</li>
+<li>Carl Icahn had a $1.2 billion loan outstanding with Bank of America, and told reporters, "I do borrow a lot of money."</li>
+</ul>
+<p>ProPublica calculated that the 25 richest Americans paid $13.6 billion in federal income tax from 2014 to 2018 while their wealth grew by $401 billion, which it called a "true tax rate" of 3.4%. Whatever you think of that measure, it shows the mechanism: wealth that is never sold is never taxed as income.</p>
+<p>Those borrowers have two things most people don't. Their loans are tiny next to their holdings, so a margin call is remote. And banks compete to lend to them at rates close to the banks' own funding cost. The rest of this guide is about what happens without those advantages.</p>
 <h2>The tax rules that make it work</h2>
 <h3>Loans aren't income</h3>
 <p>You have to pay a loan back, so the IRS doesn't treat it as money you earned. Selling $300,000 of stock can create a large tax bill. Borrowing $300,000 creates none.</p>
@@ -148,6 +177,15 @@
 <p>The tax you avoid is paid once. The interest compounds every year. When the loan costs more than the portfolio earns, time works against you, and living longer makes it worse. That is the reverse of how the strategy is usually sold.</p>
 <div data-calc="buy-borrow-die"></div>
 
+<h3>Time doesn't rescue an expensive loan</h3>
+<p>The same example again, changing how long the loan runs.</p>
+<table><thead><tr><th>Years until death</th><th>5</th><th>10</th><th>15</th><th>25</th><th>35</th></tr></thead><tbody><tr><td>Loan at 5.00%</td><td>+$85,000</td><td>+$138,000</td><td>+$215,000</td><td>+$486,000</td><td>+$1,035,000</td></tr><tr><td>Loan at 6.50%</td><td>+$57,000</td><td>+$64,000</td><td>+$67,000</td><td>+$54,000</td><td>−$29,000</td></tr><tr><td>Loan at 8.54%</td><td>+$16,000</td><td>−$54,000</td><td>−$187,000</td><td>−$825,000</td><td>−$2,592,000</td></tr></tbody></table><p class="cap">Borrowing compared with selling: $2 million portfolio, $800,000 cost, $300,000 needed, 6% growth, 23.8% tax. Our calculation, rounded to the nearest $1,000.</p>
+<p>When the loan rate is below the portfolio's growth rate, borrowing wins by more every year. When it is above, the early advantage (the tax you didn't pay) is slowly eaten, then reversed. At 6.50% against 6% growth, borrowing is still ahead after 15 years but behind after 35.</p>
+<h3>The break-even loan rate</h3>
+<p>For any holding period there is a loan rate at which the two choices tie. Below it, borrow; above it, sell.</p>
+<table><thead><tr><th>Years until death</th><th>Break-even loan rate, gain is 60% of value</th><th>Gain is 90% of value</th><th>Gain is 30% of value</th></tr></thead><tbody><tr><td>5</td><td>9.32%</td><td>11.24%</td><td>7.58%</td></tr><tr><td>10</td><td>7.65%</td><td>8.59%</td><td>6.79%</td></tr><tr><td>15</td><td>7.09%</td><td>7.72%</td><td>6.52%</td></tr><tr><td>25</td><td>6.66%</td><td>7.03%</td><td>6.31%</td></tr><tr><td>35</td><td>6.47%</td><td>6.73%</td><td>6.22%</td></tr></tbody></table><p class="cap">Same assumptions: 6% growth, 23.8% tax. Our calculation.</p>
+<p>Three things follow. The break-even is always above the portfolio's growth rate, because avoiding tax is worth something. It falls toward the growth rate as the years pass. And it is much higher when nearly all of the value is gain. A founder with almost no cost basis and ten years to live can justify a rate that would be ruinous for a saver whose funds have merely doubled.</p>
+<p>The calculator above lets you set every one of these inputs.</p>
 <h2>The risks people leave out</h2>
 <ul><li><strong>Margin calls.</strong> The strategy needs you never to sell. A lender can force you to, after a fall, and then you owe the capital gains tax too. See <a href="/blog/margin-call">how margin calls work</a>.</li>
 <li><strong>Variable rates.</strong> Most portfolio loans follow the Fed. A plan that worked at 3% can fail at 7%.</li>
@@ -155,6 +193,41 @@
 <li><strong>Concentrated stock.</strong> The people with the biggest untaxed gains often own one company. Most single stocks do worse than the index, and lenders advance less against them.</li>
 <li><strong>Changes in the law.</strong> The step-up in basis has been a target for reform for years.</li></ul>
 
+<h2>Estate tax, spouses and what doesn't get a step-up</h2>
+<h3>Estate tax is separate</h3>
+<p>The step-up wipes out capital gains tax. It does nothing about estate tax, which applies to the net value of what you leave above the exclusion: $15 million per person for 2026 and $15.48 million for 2027, double for a married couple. Debts are subtracted, so the loan reduces the taxable estate by the amount owed. For estates under the exclusion, which is nearly all of them, only the capital gains side matters.</p>
+<h3>Married couples</h3>
+<p>Assets can pass to a surviving spouse free of estate tax, and jointly owned assets generally get a step-up on the half belonging to the spouse who died. In community property states, both halves of community property are stepped up at the first death. That can let a surviving spouse sell and repay the loan with no capital gains tax, decades before the second death.</p>
+<h3>Assets that don't qualify</h3>
+<table><thead><tr><th>Asset</th><th>At death</th></tr></thead><tbody>
+<tr><td>Stocks, funds, property in taxable accounts</td><td>Basis steps up to market value</td></tr>
+<tr><td>Traditional IRAs and 401(k)s</td><td>No step-up. Heirs pay income tax on withdrawals.</td></tr>
+<tr><td>Annuities, unpaid wages and similar income</td><td>No step-up</td></tr>
+<tr><td>Gifts made during life</td><td>The recipient keeps your basis</td></tr>
+<tr><td>Assets in many irrevocable trusts</td><td>Often no step-up. Ask the attorney who drafted it.</td></tr>
+</tbody></table>
+<p>Retirement accounts can't be pledged for loans in any case, so the strategy only ever applies to taxable holdings.</p>
+
+<h2>Will the law change?</h2>
+<p>The step-up has been in the tax code for about a century, and it has survived several attempts to end it.</p>
+<ul>
+<li>In 1976 Congress replaced it with "carryover basis", under which heirs would keep the original owner's cost. The change was postponed and then repealed in 1980 before it ever took effect.</li>
+<li>For deaths in 2010, when the estate tax briefly lapsed, estates could choose a limited carryover-basis regime. The step-up returned in full in 2011.</li>
+<li>In 2021 the Biden administration proposed taxing unrealized gains at death above $1 million per person, and senators proposed an annual tax on billionaires' unrealized gains. Neither became law.</li>
+</ul>
+<p>A plan that depends on a rule staying the same for 30 years carries political risk as well as market risk. The cautious assumption is that any future change would hit the largest estates first, and that you would get some notice.</p>
+
+<h2>Other ways to deal with a large unrealized gain</h2>
+<p>Borrowing is one answer to "I have a big gain and need money or diversification". These are the others, and several can be combined.</p>
+<table><thead><tr><th>Approach</th><th>How it works</th><th>Main catch</th></tr></thead><tbody>
+<tr><td>Sell gradually in low-income years</td><td>Use the 0% and 15% brackets year by year</td><td>Takes time; needs flexible income</td></tr>
+<tr><td>Harvest losses</td><td>Sell losers to offset gains; direct-indexing accounts do this systematically</td><td>Losses dry up as the account ages</td></tr>
+<tr><td>Give appreciated shares to charity</td><td>You deduct the market value and nobody pays tax on the gain; a donor-advised fund spreads the giving over years</td><td>Only helps money you meant to give away</td></tr>
+<tr><td>Exchange fund</td><td>Contribute a concentrated stock to a pooled fund with other investors and receive a diversified share, without a sale</td><td>Long lock-up, commonly seven years; high minimums; fees; limited to wealthy investors</td></tr>
+<tr><td>Prepaid variable forward</td><td>A bank pays you most of the stock's value now; you deliver shares or cash at a set later date. Tax is deferred until then, and the contract limits both loss and gain</td><td>Complex, closely watched by the IRS, and only for large positions</td></tr>
+<tr><td>Charitable remainder trust</td><td>The trust sells tax-free, pays you income for life or a term, and the remainder goes to charity</td><td>Irrevocable; setup and running costs</td></tr>
+</tbody></table>
+<p>None of these is risk-free or simple, but several remove the two things that make buy, borrow, die fragile: variable interest and margin calls.</p>
 <h2>Who it suits</h2>
 <div class="pc"><div><b>It can work if</b><ul><li>Your gain is a large share of the portfolio's value</li><li>You are older, so the loan has less time to grow</li><li>You can borrow at or below your expected return</li><li>The loan stays under 15% to 20% of the portfolio</li></ul></div><div><b>Selling may be better if</b><ul><li>You are in the 0% or 15% bracket</li><li>You have shares with little gain, or losses to use</li><li>Your loan rate is above 7%</li><li>You would lose sleep over a margin call</li></ul></div></div>
 <p>There is plenty of room between "never sell" and "sell it all". In 2027 a married couple can have up to $102,100 of taxable income and pay 0% federal tax on long-term gains. Selling some shares each year in a low-income period, starting with the highest-cost lots, can cost very little and leaves no debt behind.</p>
