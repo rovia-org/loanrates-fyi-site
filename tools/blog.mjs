@@ -15,7 +15,7 @@ export const CATS = [
   ['types', 'Every type of loan', 'How each kind of loan works, what it costs and who it suits.'],
   ['taking', 'Taking a loan', 'Everything around borrowing: credit, costs, rights and what to do when things go wrong.'],
   ['invest', 'Borrowing against your portfolio', 'Margin loans, securities-backed lines of credit and box spreads: today\'s rates, the rules, the taxes and what can go wrong.'],
-  ['data', 'From the data', 'Short reads built on public loan records: what US borrowers actually paid in 2025, and what it means for you.'],
+  ['data', 'From the data', 'Data stories built on public loan records: what US borrowers actually paid in 2025, state by state and county by county, and what it means for you.'],
 ];
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
