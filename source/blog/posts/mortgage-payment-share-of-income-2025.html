@@ -1,0 +1,110 @@
+<script type="application/json">
+{
+  "order": 110,
+  "cat": "data",
+  "kicker": "Data story",
+  "title": "Utah buyers spent the biggest share of income on the mortgage in 2025",
+  "short": "Mortgage payment vs income by state",
+  "seo": "Mortgage payment as a share of income by state, 2025",
+  "desc": "The typical 2025 home buyer spent 20.7% of gross income on principal and interest. Utah was highest at 26%, Iowa and Oklahoma lowest at 17.9%. Every state from the public mortgage records.",
+  "meta": "How much of a buyer's income went to the mortgage in every state in 2025, from public loan records.",
+  "dek": "Prices alone don't say where buying is hardest. Here is the typical payment against the typical buyer's income, state by state.",
+  "pub": "2026-12-21",
+  "check": "mortgage",
+  "takeaways": [
+    "The middle state's 2025 buyer spent 20.7% of gross income on principal and interest.",
+    "Utah was highest at 26.0%, then Hawaii (25.2%) and Washington and Idaho (24.1%). Iowa and Oklahoma were lowest at 17.9%.",
+    "California isn't at the top: its buyers had the biggest loans but also the highest incomes."
+  ],
+  "lessons": [
+    [
+      "How much house can I afford?",
+      "/learn/how-much-house-can-i-afford"
+    ],
+    [
+      "What is a debt-to-income ratio, and what is a good one?",
+      "/learn/what-is-a-debt-to-income-ratio-and-what-is-a-good-one"
+    ]
+  ],
+  "tools": [
+    [
+      "Monthly payment calculator",
+      "/calculators/monthly-payment"
+    ],
+    [
+      "Check my rate",
+      "/check/mortgage"
+    ]
+  ],
+  "related": [
+    "mortgages-complete-guide",
+    "true-cost-of-a-loan",
+    "how-to-get-a-loan"
+  ],
+  "sources": [
+    [
+      "FFIEC, HMDA Data Browser, 2025 snapshot national loan-level dataset",
+      "https://ffiec.cfpb.gov/data-browser/"
+    ],
+    [
+      "loanrates.fyi, US mortgage payment vs income by state 2025, CC BY 4.0",
+      "https://huggingface.co/datasets/LoanRates/us-mortgage-payment-vs-income-by-state-2025"
+    ]
+  ]
+}
+</script>
+
+<p>Home prices alone don't tell you where buying is hardest. What matters is the payment compared with what buyers earn. The 2025 public mortgage records report both, so we can compute it directly for people who actually bought.</p>
+<p>For each state we took the typical 30-year fixed conventional home purchase loan, the typical rate and the typical buyer's income, then worked out the principal and interest payment as a share of gross income.</p>
+<h2>The results</h2>
+<p>The middle state's buyer spent <strong>20.7%</strong> of gross income on principal and interest.</p>
+<table>
+<thead>
+<tr>
+<th>Highest share</th>
+<th>Share</th>
+<th>Lowest share</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/mortgage-rates/utah">Utah</a></td>
+<td>26.0%</td>
+<td><a href="/mortgage-rates/iowa">Iowa</a></td>
+<td>17.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/hawaii">Hawaii</a></td>
+<td>25.2%</td>
+<td><a href="/mortgage-rates/oklahoma">Oklahoma</a></td>
+<td>17.9%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/washington">Washington</a></td>
+<td>24.1%</td>
+<td><a href="/mortgage-rates/texas">Texas</a></td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/idaho">Idaho</a></td>
+<td>24.1%</td>
+<td><a href="/mortgage-rates/louisiana">Louisiana</a></td>
+<td>18.1%</td>
+</tr>
+<tr>
+<td><a href="/mortgage-rates/oregon">Oregon</a></td>
+<td>24.1%</td>
+<td><a href="/mortgage-rates/arkansas">Arkansas</a></td>
+<td>18.3%</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="/blog/charts/mortgage-payment-share-of-income-2025.png" alt="Payment as a share of income by state. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="1100" loading="lazy"><figcaption>Payment as a share of income by state. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
+<p>California is not at the top. Its buyers took the biggest loans, but they also had the highest incomes. Utah ranks first because its home prices are high relative to what local buyers earn. Texas buyers spent among the smallest shares, helped by incomes above the national middle and homes near it.</p>
+<h2>The number leaves things out</h2>
+<p>Principal and interest is only part of the cost. Property tax, homeowners insurance and mortgage insurance come on top, and in Texas property taxes are among the highest in the country. These shares also describe people who managed to buy; buyers priced out of a state don't appear at all.</p>
+<h2>Use it as a check on your own budget</h2>
+<p>Lenders look at your total debt-to-income ratio, including the full housing payment and other debts. Many buyers aim to keep housing under about 28% of gross income. <a href="/learn/how-much-house-can-i-afford">How much house can I afford?</a> shows the math, and the <a href="/calculators/monthly-payment">monthly payment calculator</a> adds taxes and insurance.</p>
+<h2>The data</h2>
+<p>Payment, income, rate and loan size for every state: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-payment-vs-income-by-state-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-payment-vs-income-by-state-2025</a> (CC BY 4.0). Interactive version with a state picker: <a href="https://observablehq.com/@loanratesfyi/how-much-of-a-buyers-income-goes-to-the-mortgage-state-by-state-2025" target="_blank" rel="noopener">Observable notebook</a>.</p>

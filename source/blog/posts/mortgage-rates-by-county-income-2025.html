@@ -1,0 +1,98 @@
+<script type="application/json">
+{
+  "order": 108,
+  "cat": "data",
+  "kicker": "Data story",
+  "title": "Buyers in richer counties paid lower mortgage rates in 2025",
+  "short": "County income and mortgage rates",
+  "seo": "Mortgage rates by county in 2025: richer counties paid less",
+  "desc": "Across 786 US counties, buyers in higher-income counties paid lower typical mortgage rates in 2025: 6.5% in the top income fifth vs 6.625% in the bottom. Santa Clara County had the lowest at 5.99%.",
+  "meta": "Buyers in higher-income counties paid lower mortgage rates in 2025. County-level data from the public loan records.",
+  "dek": "Rates are set nationally, but where you buy still moves what you pay. The 2025 county data shows a clear income pattern.",
+  "pub": "2026-12-21",
+  "check": "mortgage",
+  "takeaways": [
+    "Counties in the top fifth by buyer income had a typical rate of 6.5%; the bottom two fifths, 6.625%.",
+    "Santa Clara County, California had the lowest typical rate of any county (5.99%). Several counties in Indiana, New Mexico and Texas sat at 6.875%.",
+    "Inside California alone, typical county rates ran 0.63 points apart."
+  ],
+  "lessons": [
+    [
+      "Why do mortgage rates differ by state?",
+      "/learn/why-do-mortgage-rates-differ-by-state"
+    ],
+    [
+      "How do lenders decide your interest rate?",
+      "/learn/how-do-lenders-decide-your-interest-rate"
+    ]
+  ],
+  "tools": [
+    [
+      "Check my rate",
+      "/check/mortgage"
+    ]
+  ],
+  "related": [
+    "mortgages-complete-guide",
+    "true-cost-of-a-loan",
+    "how-to-get-a-loan"
+  ],
+  "sources": [
+    [
+      "FFIEC, HMDA Data Browser, 2025 snapshot national loan-level dataset",
+      "https://ffiec.cfpb.gov/data-browser/"
+    ],
+    [
+      "loanrates.fyi, US mortgage rates by state, county and lender (HMDA 2025), CC BY 4.0",
+      "https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025"
+    ]
+  ]
+}
+</script>
+
+<p>Mortgage rates are set nationally, so you might expect every county to pay about the same. The 2025 public mortgage records show a clear pattern instead: the higher the typical buyer's income in a county, the lower the typical rate.</p>
+<h2>The pattern</h2>
+<p>We took the 786 counties with at least 300 30-year fixed conventional home purchase loans in 2025 and split them into five equal groups by typical buyer income.</p>
+<table>
+<thead>
+<tr>
+<th>County group</th>
+<th>Typical rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowest-income fifth</td>
+<td>6.625%</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>6.625%</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>6.575%</td>
+</tr>
+<tr>
+<td>Fourth</td>
+<td>6.500%</td>
+</tr>
+<tr>
+<td>Highest-income fifth</td>
+<td>6.500%</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="/blog/charts/mortgage-rates-by-county-income-2025.png" alt="Typical rate vs typical buyer income, by county. Chart by loanrates.fyi from 2025 HMDA records." width="1200" height="675" loading="lazy"><figcaption>Typical rate vs typical buyer income, by county. Source: FFIEC HMDA 2025 public loan records.</figcaption></figure>
+<p>The correlation between county income and rate is -0.39: modest but consistent. At the extremes, <a href="/mortgage-rates/california/santa-clara-county">Santa Clara County, California</a> had a typical rate of 5.99%, the lowest of any county, while several counties in Indiana, New Mexico and rural Texas sat at 6.875%.</p>
+<h2>Even inside one state</h2>
+<p>California shows how big the county effect can be. Among its counties with 500+ loans, the typical rate ran from 5.99% in Santa Clara to 6.625% in <a href="/mortgage-rates/california/shasta-county">Shasta County</a>, a 0.63-point gap.</p>
+<h2>Why</h2>
+<ul>
+<li><strong>Bigger loans, bigger discounts.</strong> Large banks compete hard for high-balance borrowers and often discount rates for customers who also bring deposits or investments.</li>
+<li><strong>Stronger files.</strong> Higher-income areas have higher credit scores and bigger down payments on average.</li>
+<li><strong>Less competition.</strong> Smaller and rural counties are served by fewer lenders, and borrowers there shop less.</li>
+</ul>
+<p>The lesson for everyone else: a typical rate in your county is a floor for comparison, not a ceiling. If your quote is above it, ask why. Our explainer: <a href="/learn/why-do-mortgage-rates-differ-by-state">why mortgage rates differ by state</a>.</p>
+<h2>The data</h2>
+<p>Rates, incomes and costs for 1,400 counties: <a href="https://huggingface.co/datasets/LoanRates/us-mortgage-rates-hmda-2025" target="_blank" rel="noopener">LoanRates/us-mortgage-rates-hmda-2025</a> (CC BY 4.0). Look up your county from <a href="/mortgage-rates">loanrates.fyi/mortgage-rates</a>.</p>
