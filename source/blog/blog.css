@@ -248,3 +248,7 @@ article.prose > .flow li{padding-left:60px}
 .pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
 .pvid figcaption b{color:#26334B}
 @media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+.stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:8px 0 24px;font-size:15px;line-height:1.5}
+.stl a{color:#5C6879}
+.stl a:hover{color:#9D7A33}
+@media (max-width:560px){.stl{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}}
