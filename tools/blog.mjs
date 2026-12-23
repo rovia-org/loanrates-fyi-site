@@ -40,7 +40,7 @@ export function loadPosts() {
     const toc = [];
     body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t); toc.push([id, strip(t)]); return `<h2 id="${id}">${t}</h2>`; });
     body = body.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, t) => `<h3 id="${slugify(t)}">${t}</h3>`);
-    body = body.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+    body = body.replace(/<table( class="fit")?>/g, '<div class="tw"><table$1>').replace(/<\/table>/g, '</table></div>');
     const words = strip(body).split(' ').length;
     const slug = f.replace(/\.html$/, '');
     return { slug, ...meta, body, toc, words, mins: Math.max(1, Math.round(words / 230)), video: loadVideos()[slug] };
@@ -104,14 +104,26 @@ const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map
 
 // Data pages each guide links to, so guides and the rate data reinforce each other in search.
 const R = ['Today\'s lender rates', '/rates'], MR = ['Mortgage rates by state', '/mortgage-rates'], ML = ['Mortgage lenders compared', '/mortgage-lenders'],
-  AL = ['Car loan rates by state and credit score', '/auto-loans'], REP = ['What borrowing costs in America', '/report'], RC = ['Borrowing cost calculator by state', '/report/calculator'];
+  AL = ['Car loan rates by state and credit score', '/auto-loans'], REP = ['What borrowing costs in America', '/report'], RC = ['Borrowing cost calculator by state', '/report/calculator'], IGS = ['All our infographics', '/infographics'];
 const DATA = {
   'mortgages-complete-guide': [MR, ML, R, REP], 'refinancing-your-mortgage': [MR, ML, R], 'borrowing-against-your-home': [R, MR, REP],
   'auto-loans': [AL, R, RC], 'personal-loans': [R, RC], 'student-loans': [R, RC], 'credit-cards': [REP, RC],
   'borrowing-against-investments': [R, RC], 'payday-loans-bnpl-and-alternatives': [RC, REP], 'small-business-loans': [R],
   'how-to-get-a-loan': [R, MR, AL, RC], 'credit-scores-for-borrowers': [AL, RC], 'true-cost-of-a-loan': [REP, RC, R],
+  'what-a-30000-car-really-costs-by-state': [AL, RC, IGS], 'credit-card-rates-near-30-year-high': [R, REP, IGS], 'what-people-owe-besides-the-mortgage-by-state': [REP, RC, IGS],
+  'which-mortgage-lenders-had-the-lowest-rates-2025': [ML, MR, IGS], 'how-many-years-of-pay-does-a-home-cost': [MR, RC, IGS], 'fha-vs-regular-mortgage-who-gets-turned-down': [MR, ML, IGS],
   'debt-consolidation': [R, REP], 'cant-make-your-payments': [REP], 'borrower-rights-and-loan-scams': [ML, REP],
 };
+
+// "Find your state" box: <div class="fy" data-label data-t="In {0} ..."> reads the table in the next details.more, where {n} is
+// column n of the chosen row. Without JavaScript the box stays hidden and the table is still there.
+const PICKER = `<script>
+document.querySelectorAll('.fy').forEach(function(b,n){var d=b.nextElementSibling;while(d&&!d.matches('details.more'))d=d.nextElementSibling;if(!d)return;
+var rows=[].map.call(d.querySelectorAll('table')[0].tBodies[0].rows,function(r){return [].map.call(r.cells,function(c){return c.textContent})}).sort(function(x,y){return x[0]<y[0]?-1:1});
+var l=document.createElement('label'),s=document.createElement('select'),o=document.createElement('p');l.textContent=b.dataset.label;l.htmlFor=s.id='fy'+n;o.setAttribute('aria-live','polite');
+s.add(new Option('Choose a state',''));rows.forEach(function(r,i){s.add(new Option(r[0],i))});
+s.onchange=function(){o.innerHTML=s.value===''?'':b.dataset.t.replace(/\\{(\\d)\\}/g,function(_,i){return rows[s.value][i]})};b.append(l,s,o);b.classList.add('on')});
+</script>`;
 
 function postPage(p, posts, gtm) {
   const url = `${SITE}/blog/${p.slug}`;
@@ -166,7 +178,7 @@ var m={};a.forEach(function(x){m[x.getAttribute('href').slice(1)]=x});
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){a.forEach(function(x){x.classList.remove('on')});var l=m[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
 document.querySelectorAll('.prose h2[id]').forEach(function(h){o.observe(h)});
 document.querySelectorAll('.toc-m a').forEach(function(x){x.addEventListener('click',function(){x.closest('details').open=false})});})();
-</script>
+</script>${body.includes('class="fy"') ? '\n' + PICKER : ''}
 </body>
 </html>
 `;
