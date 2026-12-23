@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>(function (w, d) {
+try {
+var K = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var L = w.location, nav = w.navigator || {};
+var bot = !!nav.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|pinterest|vkshare|quora link|ia_archiver/i.test(nav.userAgent || '');
+var u = new URL(L.href), got = {}, n = 0, S = null, F = null, cur = null;
+K.forEach(function (k) { var v = (u.searchParams.get(k) || '').trim().slice(0, 100); if (v) { got[k] = v; n++; } });
+try { S = w.sessionStorage; F = w.localStorage; cur = JSON.parse(S.getItem('lr_attr') || 'null'); } catch (e) {}
+var ref = '';
+try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.host !== L.host) ref = r.host.replace(/^www\./, ''); } catch (e) {}
+var same = cur && cur.p && n && K.every(function (k) { return (got[k] || '') === (cur.p[k] || ''); });
+var fresh = false, now = new Date().toISOString();
+if (n && !same) { cur = { p: got, ref: ref, land: L.pathname, at: now }; fresh = true; }
+else if (!cur || !cur.p) { cur = { p: { utm_source: 'org', utm_medium: 'org', utm_campaign: 'org' }, ref: ref, land: L.pathname, at: now }; fresh = true; }
+var isOrg = cur.p.utm_source === 'org';
+try { S.setItem('lr_attr', JSON.stringify(cur)); if (!F.getItem('lr_first')) F.setItem('lr_first', JSON.stringify(cur)); } catch (e) {}
+var SKIP = /^\/(api|og|ds|js|css|_vercel)\/|\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|xml|txt|json|js|css|webmanifest|zip|mp4|woff2?)$/i;
+function clean(href) { try { var x = new URL(href, L.href); K.forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return href; } }
+function decorate(href) {
+try {
+if (href == null || href === '' || /^(#|mailto:|tel:|sms:|javascript:)/i.test(String(href))) return href;
+var x = new URL(href, L.href);
+if (x.origin !== L.origin || SKIP.test(x.pathname)) return href;
+K.forEach(function (k) { x.searchParams.delete(k); });
+K.forEach(function (k) { if (cur.p[k]) x.searchParams.set(k, cur.p[k]); });
+return x.href;
+} catch (e) { return href; }
+}
+function first() { try { return JSON.parse(F.getItem('lr_first') || 'null'); } catch (e) { return null; } }
+function label(a) { var p = a && a.p || {}; return p.utm_source === 'org' ? 'org (came on their own)' : [p.utm_source || '(no source)', p.utm_medium || '(no medium)', p.utm_campaign || '(no campaign)'].concat(p.utm_content ? [p.utm_content] : [], p.utm_term ? [p.utm_term] : []).join(' / '); }
+function lines() {
+var f = first(), out = ['', '--- Where this person came from ---',
+'Channel (this visit): ' + label(cur),
+'Came from website: ' + (cur.ref || 'none (typed, app or bookmark)'),
+'First page this visit: ' + cur.land + ' at ' + cur.at];
+if (f && f.at !== cur.at) out.push('First ever visit: ' + label(f) + ', from ' + (f.ref || 'no website') + ' on ' + String(f.at).slice(0, 10));
+return out.join('\n');
+}
+function params() { return { lr_source: cur.p.utm_source || '', lr_medium: cur.p.utm_medium || '', lr_campaign: cur.p.utm_campaign || '', lr_referrer: cur.ref || '' }; }
+w.lrAttr = { get: function () { return cur; }, first: first, decorate: decorate, clean: clean, lines: lines, params: params,
+gaLoc: (fresh && !isOrg) ? L.href : clean(L.href) };
+if (!bot) {
+var want = decorate(L.href);
+if (want !== L.href) try { history.replaceState(history.state, '', want); } catch (e) {}
+['pushState', 'replaceState'].forEach(function (m) {
+var o = history[m];
+if (o) history[m] = function (s, t, url) { return o.call(this, s, t, url == null ? url : decorate(String(url))); };
+});
+var onClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a || a.hasAttribute('download')) return;
+var raw = a.getAttribute('href') || '', nv = decorate(a.href);
+if (raw.charAt(0) !== '#' && nv !== a.href) a.href = nv;
+};
+d.addEventListener('click', onClick, true);
+d.addEventListener('auxclick', onClick, true);
+}
+var of = w.fetch;
+if (of) w.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+if (/api\.emailjs\.com\/api\/v1\.0\/email\/send/.test(url) && init && typeof init.body === 'string') {
+var b = JSON.parse(init.body), tp = b.template_params || {};
+if (typeof tp.message === 'string' && /loanrates\.fyi/.test(tp.message) && tp.message.indexOf('Where this person came from') < 0) {
+tp.message += '\n' + lines();
+init = Object.assign({}, init, { body: JSON.stringify(b) });
+var kind = /follow-up/i.test(tp.from_name || '') ? 'follow_up' : 'rate_check';
+var loan = String(tp.from_name || '').replace(/^.*?:\s*/, '');
+var p = of.call(w, input, init);
+p.then(function (res) { if (res && res.ok && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', Object.assign({ form: kind, loan_type: loan }, params())); }, function () {});
+return p;
+}
+}
+if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === 'string' && init.body.charAt(0) === '{') {
+var j = JSON.parse(init.body); j.channel = label(cur); j.referrer = cur.ref || '';
+init = Object.assign({}, init, { body: JSON.stringify(j) });
+}
+} catch (e) {}
+return of.call(w, input, init);
+};
+} catch (e) {}
+})(window, document);</script>
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long it takes to pay off $5,000 on a card | loanrates.fyi</title>
+<meta name="description" content="How long $5,000 of card debt lasts at five different monthly payments. Free to share.">
+<link rel="canonical" href="https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="How long it takes to pay off $5,000 on a card | loanrates.fyi">
+<meta property="og:description" content="How long $5,000 of card debt lasts at five different monthly payments. Free to share.">
+<meta property="og:url" content="https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card">
+<meta property="og:image" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta property="og:image:secure_url" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loan rates, in the open. Built on public data and borrower inputs, by and for the community.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta name="twitter:image:alt" content="Loan rates, in the open. Built on public data and borrower inputs, by and for the community.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<link rel="stylesheet" href="/css/data-pages.css">
+<style>.sp{padding-top:40px;padding-bottom:72px;max-width:760px}.sp h1{margin:0 0 14px}.sp .dek{font-size:19px;line-height:1.55;color:#5C6879;margin:0 0 28px}
+.sp h2{font-family:'Canela Deck',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;color:#26334B;margin:36px 0 10px}
+.sp p,.sp li{font-size:17px;line-height:1.65;color:#3D4A61}.sp p{margin:0 0 14px}.sp ul{padding-left:20px;margin:0 0 14px}.sp li{margin-bottom:6px}
+.sp .links{display:flex;flex-wrap:wrap;gap:8px}.sp .links a{border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px}.sp .links a:hover{border-color:#D7C397}
+.sp .crumbs{font-size:13px;color:#8A847A;margin-bottom:18px;display:flex;gap:6px;flex-wrap:wrap}.sp .crumbs a{color:#8A847A}
+.sp .who{display:flex;gap:18px;align-items:center;margin:0 0 24px}.sp .who img{border-radius:50%}
+.sp .muted{font-size:14px;color:#8A847A}
+@media (max-width:560px){.sp{padding-top:28px}.sp h2{font-size:24px}.sp p,.sp li{font-size:16px}.sp .dek{font-size:17px}}.ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 28px}.ig-card{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:18px;overflow:hidden;text-decoration:none;color:#26334B}.ig-card:hover{border-color:#D7C397}
+.ig-card .th{height:300px;overflow:hidden;border-bottom:1px solid #E6EAF0}.ig-card .th img{width:100%;height:auto;display:block}.ig-card b{display:block;padding:16px 18px 4px;font-size:18px;line-height:1.3}.ig-card span{display:block;padding:0 18px 18px;font-size:14px;color:#5C6879;line-height:1.5}
+.ig-img{display:block;width:100%;height:auto;border:1px solid #E6EAF0;border-radius:14px;margin:8px 0 24px;background:#fff}
+.ig-embed{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,monospace;color:#3D4A61;border:1px solid #DCE4EF;border-radius:12px;padding:12px;background:#fff}
+@media (max-width:560px){.ig-grid{grid-template-columns:1fr}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card","url":"https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card","name":"How long it takes to pay off $5,000 on a card | loanrates.fyi","description":"How long $5,000 of card debt lasts at five different monthly payments. Free to share.","inLanguage":"en-US","dateModified":"2026-12-23","publisher":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/"},"isPartOf":{"@id":"https://loanrates.fyi/#site"},"primaryImageOfPage":{"@id":"https://loanrates.fyi/infographics/img/how-long-to-pay-off-a-credit-card.png"}},{"@type":"ImageObject","@id":"https://loanrates.fyi/infographics/img/how-long-to-pay-off-a-credit-card.png","contentUrl":"https://loanrates.fyi/infographics/img/how-long-to-pay-off-a-credit-card.png","url":"https://loanrates.fyi/infographics/img/how-long-to-pay-off-a-credit-card.png","name":"How long it takes to pay off $5,000 on a card","description":"How long $5,000 of card debt lasts at five different monthly payments. Free to share.","width":1080,"height":1350,"creditText":"loanrates.fyi","copyrightNotice":"loanrates.fyi","creator":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/"},"acquireLicensePage":"https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://loanrates.fyi/"},{"@type":"ListItem","position":2,"name":"Infographics","item":"https://loanrates.fyi/infographics"},{"@type":"ListItem","position":3,"name":"How long it takes to pay off $5,000 on a card","item":"https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card"}]}]}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+<main class="wrap sp">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/infographics">Infographics</a><span>/</span><span>How long it takes to pay off $5,000 on a card</span></nav>
+<h1>How long it takes to pay off $5,000 on a card</h1>
+<p class="dek">A small change in what you pay each month makes a very big difference. Here is $5,000 of card debt, paid five ways.</p>
+<h2>Key findings</h2>
+<ul><li>Pay only the minimum and it takes about 16 years, with $7,811 in interest.</li><li>Pay $150 a month and it is gone in 4 years and 5 months.</li><li>Pay $200 a month and it takes 2 years and 10 months.</li><li>Pick a fixed amount and don’t let it shrink.</li></ul>
+<img class="ig-img" src="/infographics/img/how-long-to-pay-off-a-credit-card.png" alt="How long it takes to pay off $5,000 on a card: How long $5,000 of card debt lasts at five different monthly payments. Free to share." width="1080" height="1350">
+<h2>Share or embed this infographic</h2>
+<p>You're welcome to use this infographic on your site, in a newsletter or in a story. Please keep it unchanged and credit loanrates.fyi with a link to this page. Copy the code below to embed it.</p>
+<textarea class="ig-embed" readonly onclick="this.select()" aria-label="Embed code">&lt;a href=&quot;https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card&quot;>&lt;img src=&quot;https://loanrates.fyi/infographics/img/how-long-to-pay-off-a-credit-card.png&quot; alt=&quot;How long it takes to pay off $5,000 on a card&quot; width=&quot;1080&quot; style=&quot;max-width:100%;height:auto&quot;>&lt;/a>
+&lt;p>Infographic by &lt;a href=&quot;https://loanrates.fyi/infographics/how-long-to-pay-off-a-credit-card&quot;>loanrates.fyi&lt;/a>&lt;/p></textarea>
+<p class="muted"><a href="/infographics/img/how-long-to-pay-off-a-credit-card.png" download>Download the full-size image (PNG, 1080×1350)</a></p>
+<h2>Data and method</h2>
+<p>The rate is 22.36%, the Federal Reserve’s average for cards charged interest in September 2026. Nothing new is bought. The minimum is 1% of the balance plus interest, and at least $35. Your card may use a different rule.</p>
+<p>Read <a href="/methodology">how we get our numbers</a> for every source we use.</p>
+<h2>Related</h2>
+<div class="links"><a href="/blog/how-long-to-pay-off-a-credit-card">Five ways to be done sooner</a><a href="/blog/credit-cards">Credit card guide</a><a href="/check/credit-card">Check my card rate</a></div>
+<p class="muted" style="margin-top:28px">Published December 23, 2026. For information only; check your own rate with a lender before you decide.</p>
+</main>
+<footer><div class="wrap">
+<div class="foot-links">
+ <div><b>Rates</b><a href="/rates">Today's lender rates</a><a href="/mortgage-rates">Mortgage rates by state</a><a href="/auto-loans">Car loan rates by state</a></div>
+ <div><b>Learn</b><a href="/blog">Guides</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
+ <div><b>Tools</b><a href="/calculators">Calculators</a><a href="/report">Borrowing cost report</a><a href="/check">Check my rate</a></div>
+ <div><b>About</b><a href="/about">About us</a><a href="/methodology">How we get our numbers</a><a href="/infographics">Infographics</a><a href="/authors/shivang-badaya">Our author</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</div>
+loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers.</div></footer>
+</body>
+</html>

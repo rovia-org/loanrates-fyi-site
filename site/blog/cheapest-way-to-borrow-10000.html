@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>(function (w, d) {
+try {
+var K = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var L = w.location, nav = w.navigator || {};
+var bot = !!nav.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|pinterest|vkshare|quora link|ia_archiver/i.test(nav.userAgent || '');
+var u = new URL(L.href), got = {}, n = 0, S = null, F = null, cur = null;
+K.forEach(function (k) { var v = (u.searchParams.get(k) || '').trim().slice(0, 100); if (v) { got[k] = v; n++; } });
+try { S = w.sessionStorage; F = w.localStorage; cur = JSON.parse(S.getItem('lr_attr') || 'null'); } catch (e) {}
+var ref = '';
+try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.host !== L.host) ref = r.host.replace(/^www\./, ''); } catch (e) {}
+var same = cur && cur.p && n && K.every(function (k) { return (got[k] || '') === (cur.p[k] || ''); });
+var fresh = false, now = new Date().toISOString();
+if (n && !same) { cur = { p: got, ref: ref, land: L.pathname, at: now }; fresh = true; }
+else if (!cur || !cur.p) { cur = { p: { utm_source: 'org', utm_medium: 'org', utm_campaign: 'org' }, ref: ref, land: L.pathname, at: now }; fresh = true; }
+var isOrg = cur.p.utm_source === 'org';
+try { S.setItem('lr_attr', JSON.stringify(cur)); if (!F.getItem('lr_first')) F.setItem('lr_first', JSON.stringify(cur)); } catch (e) {}
+var SKIP = /^\/(api|og|ds|js|css|_vercel)\/|\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|xml|txt|json|js|css|webmanifest|zip|mp4|woff2?)$/i;
+function clean(href) { try { var x = new URL(href, L.href); K.forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return href; } }
+function decorate(href) {
+try {
+if (href == null || href === '' || /^(#|mailto:|tel:|sms:|javascript:)/i.test(String(href))) return href;
+var x = new URL(href, L.href);
+if (x.origin !== L.origin || SKIP.test(x.pathname)) return href;
+K.forEach(function (k) { x.searchParams.delete(k); });
+K.forEach(function (k) { if (cur.p[k]) x.searchParams.set(k, cur.p[k]); });
+return x.href;
+} catch (e) { return href; }
+}
+function first() { try { return JSON.parse(F.getItem('lr_first') || 'null'); } catch (e) { return null; } }
+function label(a) { var p = a && a.p || {}; return p.utm_source === 'org' ? 'org (came on their own)' : [p.utm_source || '(no source)', p.utm_medium || '(no medium)', p.utm_campaign || '(no campaign)'].concat(p.utm_content ? [p.utm_content] : [], p.utm_term ? [p.utm_term] : []).join(' / '); }
+function lines() {
+var f = first(), out = ['', '--- Where this person came from ---',
+'Channel (this visit): ' + label(cur),
+'Came from website: ' + (cur.ref || 'none (typed, app or bookmark)'),
+'First page this visit: ' + cur.land + ' at ' + cur.at];
+if (f && f.at !== cur.at) out.push('First ever visit: ' + label(f) + ', from ' + (f.ref || 'no website') + ' on ' + String(f.at).slice(0, 10));
+return out.join('\n');
+}
+function params() { return { lr_source: cur.p.utm_source || '', lr_medium: cur.p.utm_medium || '', lr_campaign: cur.p.utm_campaign || '', lr_referrer: cur.ref || '' }; }
+w.lrAttr = { get: function () { return cur; }, first: first, decorate: decorate, clean: clean, lines: lines, params: params,
+gaLoc: (fresh && !isOrg) ? L.href : clean(L.href) };
+if (!bot) {
+var want = decorate(L.href);
+if (want !== L.href) try { history.replaceState(history.state, '', want); } catch (e) {}
+['pushState', 'replaceState'].forEach(function (m) {
+var o = history[m];
+if (o) history[m] = function (s, t, url) { return o.call(this, s, t, url == null ? url : decorate(String(url))); };
+});
+var onClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a || a.hasAttribute('download')) return;
+var raw = a.getAttribute('href') || '', nv = decorate(a.href);
+if (raw.charAt(0) !== '#' && nv !== a.href) a.href = nv;
+};
+d.addEventListener('click', onClick, true);
+d.addEventListener('auxclick', onClick, true);
+}
+var of = w.fetch;
+if (of) w.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+if (/api\.emailjs\.com\/api\/v1\.0\/email\/send/.test(url) && init && typeof init.body === 'string') {
+var b = JSON.parse(init.body), tp = b.template_params || {};
+if (typeof tp.message === 'string' && /loanrates\.fyi/.test(tp.message) && tp.message.indexOf('Where this person came from') < 0) {
+tp.message += '\n' + lines();
+init = Object.assign({}, init, { body: JSON.stringify(b) });
+var kind = /follow-up/i.test(tp.from_name || '') ? 'follow_up' : 'rate_check';
+var loan = String(tp.from_name || '').replace(/^.*?:\s*/, '');
+var p = of.call(w, input, init);
+p.then(function (res) { if (res && res.ok && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', Object.assign({ form: kind, loan_type: loan }, params())); }, function () {});
+return p;
+}
+}
+if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === 'string' && init.body.charAt(0) === '{') {
+var j = JSON.parse(init.body); j.channel = label(cur); j.referrer = cur.ref || '';
+init = Object.assign({}, init, { body: JSON.stringify(j) });
+}
+} catch (e) {}
+return of.call(w, input, init);
+};
+} catch (e) {}
+})(window, document);</script>
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the cheapest way to borrow $10,000?</title>
+<meta name="description" content="$10,000 over three years costs $3,816 in interest on a credit card and $2,028 with an average personal loan. See five ways compared.">
+<link rel="canonical" href="https://loanrates.fyi/blog/cheapest-way-to-borrow-10000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="What is the cheapest way to borrow $10,000?">
+<meta property="og:description" content="$10,000 over three years costs $3,816 in interest on a credit card and $2,028 with an average personal loan. See five ways compared.">
+<meta property="og:url" content="https://loanrates.fyi/blog/cheapest-way-to-borrow-10000">
+<meta property="og:image" content="https://loanrates.fyi/og/p/blog/cheapest-way-to-borrow-10000.jpg?v=d8c84667">
+<meta property="og:image:secure_url" content="https://loanrates.fyi/og/p/blog/cheapest-way-to-borrow-10000.jpg?v=d8c84667">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What the numbers say. What is the cheapest way to borrow $10,000? Card, personal loan, home equity or stocks? The same $10,000, five very different bills.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loanrates.fyi/og/p/blog/cheapest-way-to-borrow-10000.jpg?v=d8c84667">
+<meta name="twitter:image:alt" content="What the numbers say. What is the cheapest way to borrow $10,000? Card, personal loan, home equity or stocks? The same $10,000, five very different bills.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="What is the cheapest way to borrow $10,000?">
+<meta name="twitter:description" content="$10,000 over three years costs $3,816 in interest on a credit card and $2,028 with an average personal loan. See five ways compared.">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="Shivang Badaya">
+<meta property="article:section" content="From the data">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What is the cheapest way to borrow $10,000?","description":"Five common ways to borrow $10,000, what each costs over three years, what you need and what you risk.","url":"https://loanrates.fyi/blog/cheapest-way-to-borrow-10000","mainEntityOfPage":"https://loanrates.fyi/blog/cheapest-way-to-borrow-10000","author":{"@type":"Person","@id":"https://loanrates.fyi/authors/shivang-badaya#person","name":"Shivang Badaya","jobTitle":"Author, Borrowing 101","url":"https://loanrates.fyi/authors/shivang-badaya","image":"https://loanrates.fyi/ds/brand/assets/shivang-badaya.jpg"},"publisher":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/","logo":"https://loanrates.fyi/icon-512.png"},"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://loanrates.fyi/og/p/blog/cheapest-way-to-borrow-10000.jpg?v=d8c84667","articleSection":"From the data","wordCount":1463,"inLanguage":"en-US"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is the monthly payment on a $10,000 loan?","acceptedAnswer":{"@type":"Answer","text":"Over three years, about $334 a month at 12.41%, and $384 at the average card rate of 22.36%."}},{"@type":"Question","name":"What credit score do I need to borrow $10,000?","acceptedAnswer":{"@type":"Answer","text":"Many lenders want about 600 or more for a personal loan. The best rates usually go to scores above 740. Credit unions can be more flexible."}},{"@type":"Question","name":"Is a personal loan better than a credit card?","acceptedAnswer":{"@type":"Answer","text":"If you need more than a few months to pay it back, usually yes. The average personal loan costs about half as much interest, and it has an end date."}},{"@type":"Question","name":"Should I use my home to borrow $10,000?","acceptedAnswer":{"@type":"Answer","text":"Usually not for an amount this small. Fees can eat the savings, many lenders want you to borrow more, and you could lose the home if you fall behind."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://loanrates.fyi/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://loanrates.fyi/blog"},{"@type":"ListItem","position":3,"name":"The cheapest way to borrow $10,000","item":"https://loanrates.fyi/blog/cheapest-way-to-borrow-10000"}]}]}</script>
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#26334B;font-family:'TWKLausanne',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;padding:12px 24px;font-size:16px;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(96,81,52,.04)}
+.btn-gold:hover{background:#DCC99A;color:#26334B}
+header.hd{border-bottom:1px solid #ECEAE3;background:#FAF9F6}
+header.hd .wrap{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
+nav.mn{display:flex;gap:2px;flex:1}nav.mn a{padding:10px 12px;font-size:16px;font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 16px;background:linear-gradient(180deg,#26334B,#3E4F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:19px;line-height:1.5;color:#5C6879;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.card{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat .l{font-size:14px;line-height:1.45;color:#5C6879;margin-top:8px}
+.stat .s{font-size:12px;color:#8A847A;margin-top:10px}
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;line-height:1.1}
+.sh .rule{min-width:24px}
+.sh .rule{flex:1;height:1px;background:#E2DCCB}
+.lede{font-size:17px;line-height:1.55;color:#5C6879;max-width:720px;margin:6px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.tab[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:8px;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;padding:0;transition:transform .15s}
+.tile small{font-size:9px;font-weight:500;opacity:.85}
+.tile:hover{transform:scale(1.06)}
+.tile[aria-pressed="true"]{outline:2px solid #9D7A33;outline-offset:2px}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A847A;margin-top:14px;flex-wrap:wrap}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.detail h3{font-size:28px;margin:0 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.kv b{font-weight:600;text-align:right}
+.kv:first-of-type{border-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#26334B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:#F1ECDF;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:#26334B}
+.bar .t i.g{background:#C8AB64}
+.bar b{text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font-weight:500;color:#8A847A;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 10px}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 0;border-top:1px solid #F0EDE5;text-align:right}
+.big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;line-height:1.55;color:#8A847A;margin-top:14px}
+.callout{background:#26334B;color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:72px 0 0}
+.callout h2{color:#fff;font-size:32px;margin:0 0 6px}
+.callout p{margin:0;color:#C9D1DE;font-size:16px}
+.src{font-size:14px;line-height:1.7;color:#5C6879;padding-left:18px}
+.src a{color:#5C6879;text-decoration:underline;text-decoration-color:#D7C397}
+footer{border-top:1px solid #ECEAE3;padding:40px 0;margin-top:72px;font-size:13px;line-height:1.6;color:#8A847A}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapgrid,.two{grid-template-columns:minmax(0,1fr)}
+ nav.mn{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ header.hd .wrap{gap:12px;justify-content:space-between}
+ .hd .btn-gold{padding:9px 16px;font-size:15px}
+ .stats{gap:10px}.card{padding:18px;border-radius:16px}
+ .stat .n{font-size:26px}
+ .map{gap:2px}.tile{border-radius:5px;font-size:10px}.tile small{display:none}
+ .bar{grid-template-columns:84px minmax(0,1fr) 76px;font-size:13px;gap:8px}
+ .big{font-size:36px}
+ .callout{padding:26px}.callout h2{font-size:26px}
+ table.t{font-size:13px}
+ .rank{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Blog pages (/blog and /blog/<slug>). Loaded after source/report/report.css, which has the header, buttons and cards. */
+.crumbs{font-size:13px;color:#8A847A;padding-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:#8A847A}.crumbs a:hover{color:#9D7A33}
+.post-hd{max-width:820px;padding-top:18px}
+.post-hd h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;margin:12px 0 16px}
+.byline{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:14px;color:#5C6879;line-height:1.45}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#ECEAE3}
+.byline b{color:#26334B;font-weight:600}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start;margin-top:36px}
+.toc{position:sticky;top:24px;font-size:14px;line-height:1.45}
+.toc .eyebrow{margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid #E2DCCB}
+.toc li a{display:block;padding:6px 0 6px 14px;color:#5C6879;margin-left:-1px;border-left:2px solid transparent}
+.toc li a:hover,.toc li a.on{color:#26334B;border-left-color:#C8AB64}
+.toc .btn-gold{margin-top:22px;font-size:15px;padding:10px 20px}
+.toc-m{display:none}
+.takeaways{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:24px 26px;margin:0 0 8px}
+.takeaways ul{margin:12px 0 0;padding-left:20px}
+.takeaways li{font-size:16px;line-height:1.55;margin:8px 0}
+article.prose{font-size:18px;line-height:1.7;color:#2E3A52;max-width:720px}
+.prose h2{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,36px);line-height:1.15;letter-spacing:-.01em;color:#26334B;margin:56px 0 14px;scroll-margin-top:20px}
+.prose h3{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#26334B;margin:34px 0 8px;scroll-margin-top:20px}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 20px;padding-left:24px}
+.prose li{margin:7px 0}
+.prose a{color:#26334B;text-decoration:underline;text-decoration-color:#D7C397;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.prose a:hover{color:#9D7A33}
+.prose strong{font-weight:600;color:#26334B}
+.prose .tw{overflow-x:auto;margin:8px 0 24px;border:1px solid #E6EAF0;border-radius:16px;background:#fff;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:520px}
+.prose th{text-align:left;font-weight:600;color:#26334B;background:#F7F4EC;padding:12px 14px;font-size:14px;vertical-align:bottom}
+.prose td{padding:12px 14px;border-top:1px solid #F0EDE5;vertical-align:top}
+.prose .cap{font-size:13px;color:#8A847A;margin:-14px 0 24px;line-height:1.5}
+.box{border-radius:16px;padding:18px 22px;margin:8px 0 24px;font-size:16px;line-height:1.6}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box .bt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:block}
+.box.tip{background:#F7F4EC;border:1px solid #E9DFC6}.box.tip .bt{color:#9D7A33}
+.box.warn{background:#FBF1EE;border:1px solid #F0D6CE}.box.warn .bt{color:#A2482F}
+.box.ex{background:#fff;border:1px solid #E6EAF0}.box.ex .bt{color:#5C6879}
+.cta{background:#26334B;color:#fff;border-radius:20px;padding:24px 26px;margin:32px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta b{font-size:19px;font-weight:600;display:block;margin-bottom:4px}
+.cta span{color:#C9D1DE;font-size:15px;line-height:1.5}
+.prose .cta a.btn-gold{text-decoration:none;color:#26334B;flex:none}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.prose .links a{text-decoration:none}
+.links a{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;font-weight:500}
+.links a small{display:block;font-size:12px;color:#8A847A;letter-spacing:.06em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
+.links a:hover{border-color:#D7C397}
+.faq details{border-top:1px solid #ECEAE3;padding:4px 0}
+.faq details:last-child{border-bottom:1px solid #ECEAE3}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#26334B;padding:14px 28px 14px 0;list-style:none;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:22px;font-weight:400;color:#9D7A33}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{margin:0 0 16px;font-size:16px;line-height:1.65}
+.sources{font-size:14px;line-height:1.6;color:#5C6879;padding-left:20px}
+.sources li{margin:6px 0;word-break:break-word}
+.prose .sources a{color:#5C6879}
+.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;margin-top:12px;font-size:15px;line-height:1.6;color:#5C6879}
+.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.author b{color:#26334B;font-size:17px}
+.disc{font-size:13px;line-height:1.6;color:#8A847A;margin-top:18px}
+/* Index */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;min-height:100%}
+.bcard:hover{border-color:#D7C397;color:#26334B}
+.bcard h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:8px 0 8px}
+.bcard p{font-size:15px;line-height:1.5;color:#5C6879;margin:0 0 14px;flex:1}
+.bcard .m{font-size:13px;color:#8A847A}
+.bcard.soon{opacity:.55;pointer-events:none}
+@media (max-width:1000px){
+ .post-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{display:none}
+ .toc-m{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:16px;margin:16px 0 8px}
+ .toc-m summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;list-style:none}
+ .toc-m summary::-webkit-details-marker{display:none}
+ .toc-m summary::after{content:' \25BE';color:#9D7A33}
+ .toc-m ol{margin:0;padding:0 18px 14px 38px;font-size:15px;line-height:1.5}
+ .toc-m li{margin:6px 0}
+ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ article.prose{font-size:17px;line-height:1.68}
+ .prose h2{margin-top:44px}
+ .links,.bgrid{grid-template-columns:minmax(0,1fr)}
+ .takeaways{padding:20px}
+ .box{padding:16px 18px}
+ .cta{padding:22px}
+ .author{flex-direction:column}
+}
+/* Infographics: plain HTML/CSS so they read on phones and screen readers. */
+.ig{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px 24px;margin:12px 0 28px}
+.ig .igt{font-size:16px;font-weight:600;color:#26334B;line-height:1.35;margin:0 0 4px}
+.ig .igs{font-size:14px;color:#5C6879;margin:0 0 18px;line-height:1.5}
+.ig figcaption{font-size:12.5px;line-height:1.5;color:#8A847A;margin-top:16px}
+.hb{display:flex;flex-direction:column;gap:12px}
+.hb .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px;line-height:1.3}
+.hb .r i{display:block;height:14px;border-radius:7px;background:#F1ECDF;position:relative;overflow:hidden}
+.hb .r i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,#26334B);border-radius:7px}
+.hb .r b{font-weight:600;color:#26334B;text-align:right;white-space:nowrap}
+.hb .r.g i::after{background:#C8AB64}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tiles>div{background:#F7F4EC;border-radius:14px;padding:16px}
+.tiles b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;color:#26334B;line-height:1.1}
+.tiles span{display:block;font-size:13.5px;line-height:1.45;color:#5C6879;margin-top:6px}
+.flow,.prose .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;background:#F7F4EC;border-radius:14px;padding:14px 14px 16px;font-size:13.5px;line-height:1.45;color:#5C6879;margin:0}
+.flow li::before{content:counter(f);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#26334B;color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.flow li b{display:block;color:#26334B;font-size:14.5px;margin-bottom:3px}
+.stack{display:flex;height:38px;border-radius:10px;overflow:hidden;gap:2px}
+.stack i{display:flex;align-items:center;justify-content:center;width:var(--w);background:var(--c);color:#fff;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:#5C6879}
+.legend2 span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:0}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 24px}
+.pc>div{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.pc>div:first-child{background:#EFF5EE;border:1px solid #D6E6D3}
+.pc>div:last-child{background:#FBF1EE;border:1px solid #F0D6CE}
+.pc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.pc ul{margin:0;padding-left:18px}.pc li{margin:5px 0}
+@media (max-width:640px){
+ .ig{padding:18px}
+ .hb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ .hb .r i{grid-column:1/-1;grid-row:2}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .flow li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:start}
+ .flow li::before{margin:0;grid-row:span 2}
+ .pc{grid-template-columns:minmax(0,1fr)}
+ .stack i{font-size:10.5px}
+}
+
+/* ===== Design pass 2 (Dec 2026): richer laptop presentation. Overrides the rules above. ===== */
+:root{--navy:#26334B;--navy2:#3F5680;--ink:#2E3A52;--muted:#5C6879;--gold:#C8AB64;--gold2:#9D7A33;--sand:#F7F4EC;--line:#E6EAF0}
+@media (min-width:1001px){.post-grid{grid-template-columns:minmax(0,760px) 248px;gap:72px;justify-content:space-between}}
+article.prose{max-width:760px;color:var(--ink)}
+.post-hd .eyebrow{display:inline-block;background:#F1E8D2;color:var(--gold2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:11.5px}
+.post-hd .dek{font-size:21px;line-height:1.55;color:var(--muted);max-width:720px}
+.prose h2{position:relative;padding-top:22px;margin-top:64px}
+.prose h2::before{content:'';position:absolute;top:0;left:0;width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#D7C397,var(--gold))}
+.prose h3{font-size:20px}
+.prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:20px;line-height:1.65;color:var(--navy)}
+
+/* Key takeaways: navy panel with gold checks */
+.takeaways{background:linear-gradient(160deg,#26334B 0%,#2F4163 100%);border:0;color:#E8ECF3;padding:28px 30px;border-radius:22px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.takeaways .eyebrow{color:#D7C397;font-weight:600}
+.takeaways ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}
+.takeaways li{position:relative;padding-left:32px;margin:0;color:#E8ECF3;font-size:16.5px}
+.takeaways li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(215,195,151,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23D7C397' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.takeaways strong,.takeaways b{color:#fff}
+
+/* Infographic frame */
+.ig{border:1px solid #E8E3D6;border-radius:22px;padding:26px 28px 22px;margin:20px 0 32px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+.ig .igt{font-size:18.5px;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.ig .igt::before{content:'';flex:none;width:8px;height:22px;border-radius:3px;background:linear-gradient(180deg,#D7C397,var(--gold))}
+.ig .igt + *:not(.igs){margin-top:18px}
+.ig figcaption{border-top:1px solid #F0ECE2;padding-top:12px;margin-top:20px}
+
+/* Bar charts: label and value on one line, full-width bar underneath */
+.hb{gap:16px}
+.hb .r{grid-template-columns:minmax(0,1fr) auto;gap:7px 16px;font-size:15px}
+.hb .r span{color:var(--ink)}
+.hb .r i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:#F3EFE5}
+.hb .r i::after{border-radius:6px;background:linear-gradient(90deg,#26334B,#3F5680)}
+.hb .r.g i::after{background:linear-gradient(90deg,#D7C397,#B8964A)}
+.hb .r b{font-size:15.5px;font-variant-numeric:tabular-nums}
+.hb .r.g b{color:var(--gold2)}
+
+/* Stat tiles: flex so the last row stretches instead of leaving an orphan */
+.tiles{display:flex;flex-wrap:wrap;gap:14px}
+.tiles>div{flex:1 1 150px;background:#fff;border:1px solid #ECE6D8;border-top:3px solid var(--gold);border-radius:16px;padding:18px 18px 16px}
+.tiles b{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.01em;color:var(--navy);font-variant-numeric:tabular-nums}
+.tiles span{font-size:14px;margin-top:8px}
+
+/* Step flows: a connected vertical timeline (works at every width, no orphan cards) */
+.flow,.prose .flow{display:block;counter-reset:f;margin:16px 0 28px;padding:0;position:relative}
+.flow li{position:relative;display:block;background:none;border:0;border-radius:0;padding:0 0 22px 60px;margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:-2px;margin:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#2F4163,#26334B);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff,0 6px 14px -6px rgba(38,51,75,.6);z-index:1}
+.flow li::after{content:'';position:absolute;left:18px;top:36px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,#D7C397 0 6px,transparent 6px 11px)}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:linear-gradient(150deg,#D7C397,#B8964A);color:var(--navy)}
+.flow li b{display:block;font-size:17.5px;line-height:1.35;color:var(--navy);margin:5px 0 3px;font-weight:600}
+.flow li span{display:block}
+article.prose > .flow{background:#fff;border:1px solid #E8E3D6;border-radius:22px;padding:28px 28px 26px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+article.prose > .flow li{padding-left:60px}
+
+
+/* Tables */
+.prose .tw{border:1px solid #E3DDCE;border-radius:18px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 14px 30px -22px rgba(38,51,75,.25);margin:14px 0 28px}
+.prose table{font-size:15.5px}
+.prose th{background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:14px 16px}
+.prose th:first-child{border-top-left-radius:17px}.prose th:last-child{border-top-right-radius:17px}
+.prose td{padding:14px 16px;border-top:1px solid #EFEBE1;color:var(--ink)}
+.prose tbody tr:nth-child(even) td{background:#FBF9F4}
+.prose tbody tr:hover td{background:#F6F0E1}
+.prose td:first-child{font-weight:600;color:var(--navy)}
+.prose .cap{margin-top:-18px}
+
+/* Callouts: accent bar and a label */
+.box{position:relative;border:0;border-radius:16px;padding:20px 24px 20px 26px;font-size:16.5px;overflow:hidden}
+.box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.box.ex{background:#F3F5F9}.box.ex::before{background:var(--navy2)}
+.box.tip{background:#F8F3E6}.box.tip::before{background:var(--gold)}
+.box.warn{background:#FCF0EC}.box.warn::before{background:#C2603F}
+.box.warn strong:first-child{color:#8E3B22}
+.box > p:first-child > strong:first-child{display:block;font-size:17px;margin-bottom:4px}
+
+/* Pros and cons */
+.pc{gap:16px}
+.pc>div{border:0;padding:20px 22px;border-radius:18px}
+.pc>div:first-child{background:#EEF5EE}.pc>div:last-child{background:#FCF0EC}
+.pc ul{list-style:none;padding:0}
+.pc li{position:relative;padding-left:26px;margin:8px 0}
+.pc>div:first-child li::before{content:'\2713';position:absolute;left:0;top:0;color:#3E7B4B;font-weight:700}
+.pc>div:last-child li::before{content:'\2715';position:absolute;left:0;top:0;color:#B0492A;font-weight:700}
+.pc>div:first-child b{color:#3E7B4B}.pc>div:last-child b{color:#B0492A}
+
+/* Stacked bar */
+.stack{height:44px;border-radius:12px}
+.stack i{font-size:12.5px}
+
+/* CTA and links */
+.cta{background:linear-gradient(140deg,#26334B,#34476C);box-shadow:0 20px 40px -26px rgba(38,51,75,.7);padding:28px 30px}
+.links a{position:relative;padding-right:38px;transition:border-color .15s,box-shadow .15s}
+.links a::after{content:'\2192';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--gold2)}
+.links a:hover{box-shadow:0 10px 24px -18px rgba(38,51,75,.45)}
+
+@media (max-width:640px){
+ .ig{padding:20px 18px 18px}
+ .takeaways{padding:22px 20px}
+ .tiles>div{flex-basis:130px}
+ .tiles b{font-size:28px}
+ .flow li{padding-left:52px;font-size:15.5px}
+ article.prose > .flow{padding:22px 18px}
+ article.prose > .flow li{padding-left:52px}
+ .flow li::before{width:34px;height:34px;font-size:14px}
+ .flow li::after{left:16px;top:32px}
+ .post-hd .dek{font-size:18px}
+ .prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:18px}
+}
+.flow li,.flow li>*{min-width:0;overflow-wrap:anywhere}
+
+/* Guide explainer video (source/blog/videos.json) */
+.pvid{margin:0 0 28px}
+.pvid video{display:block;width:100%;aspect-ratio:16/9;background:#26334B;border-radius:18px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.pvbox{position:relative}
+.pvgo{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;border-radius:18px;cursor:pointer;transition:background .2s}
+.pvgo:hover{background:rgba(255,255,255,.05)}.pvgo:focus-visible{outline:3px solid #C9A24D;outline-offset:3px}
+.pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
+.pvid figcaption b{color:#26334B}
+@media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+
+/* Charts in data stories (cat: data) */
+.prose figure.chart{margin:8px 0 28px}
+.prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
+.prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
+
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+<main class="wrap">
+ <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>From the data</span></div>
+ <div class="post-hd">
+  <div class="eyebrow">What the numbers say</div>
+  <h1>What is the cheapest way to borrow $10,000?</h1>
+  <p class="dek">Card, personal loan, home equity or stocks? The same $10,000, five very different bills.</p>
+  <div class="byline"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="" width="44" height="44"><div><b><a href="/authors/shivang-badaya" rel="author">Shivang Badaya</a></b>, Author, Borrowing 101<br>Updated <time datetime="2026-12-23">December 23, 2026</time> · 6 min read</div></div>
+ </div>
+ <div class="post-grid">
+  <article class="prose">
+   
+   <div class="takeaways"><div class="eyebrow">Key takeaways</div><ul><li>On an average card, $10,000 costs $3,816 in interest over three years. An average personal loan costs $2,028.</li><li>The cheapest loans use your home or your stocks as a promise, so you can lose them.</li><li>Compare the APR, not the rate. It includes the fee.</li></ul></div>
+   <details class="toc-m"><summary>In this guide</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#five-ways-to-borrow-side-by-side">Five ways to borrow, side by side</a></li><li><a href="#what-you-need-and-what-you-risk">What you need, and what you risk</a></li><li><a href="#which-one-fits-you">Which one fits you?</a></li><li><a href="#what-the-same-loan-costs-with-good-and-bad-credit">What the same loan costs with good and bad credit</a></li><li><a href="#three-people-three-answers">Three people, three answers</a></li><li><a href="#watch-the-fee-not-only-the-rate">Watch the fee, not only the rate</a></li><li><a href="#more-time-means-more-interest">More time means more interest</a></li><li><a href="#loans-to-stay-away-from">Loans to stay away from</a></li><li><a href="#before-you-borrow-at-all">Before you borrow at all</a></li><li><a href="#a-note-on-0-cards">A note on 0% cards</a></li><li><a href="#could-you-save-up-instead">Could you save up instead?</a></li><li><a href="#questions-to-ask-any-lender">Questions to ask any lender</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol></details>
+   <p>The roof leaks. The car dies. The hospital sends a bill. You need $10,000 and you don't have it in savings. Where should you get it?</p>
+<p>The answer can change what you pay by thousands of dollars. We took five common ways to borrow and worked out what $10,000 costs with each, if you pay it back over three years.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<ul>
+<li>On an average <strong>credit card</strong>, $10,000 costs about <strong>$3,816</strong> in interest over three years.</li>
+<li>With an average <strong>personal loan</strong> it's about <strong>$2,028</strong>.</li>
+<li>With a <strong>home equity line</strong> it's about <strong>$1,195</strong>, but your house is on the line if you can't pay.</li>
+</ul>
+<p>The cheapest choice isn't always the best one. Some cheap loans can cost you your home or your savings if things go wrong. We'll go through both sides.</p>
+<figure class="chart"><a href="/infographics/cost-to-borrow-10000"><img src="/infographics/img/cost-to-borrow-10000.png" alt="What it costs to borrow $10,000 for three years in five different ways" width="1080" height="1350" loading="lazy"></a><figcaption><a href="/infographics/cost-to-borrow-10000">Save, share or embed this picture</a></figcaption></figure>
+<h2 id="five-ways-to-borrow-side-by-side">Five ways to borrow, side by side</h2>
+<div class="tw"><table class="fit">
+<thead><tr><th></th><th>Rate</th><th>Each month</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>Credit card<small>Average for people who carry a balance</small></td><td>22.36%</td><td>$384</td><td><strong>$3,816</strong></td></tr>
+<tr><td>Personal loan<small>Average offer</small></td><td>12.41%</td><td>$334</td><td><strong>$2,028</strong></td></tr>
+<tr><td>Borrowing against stocks<small>Big broker, larger balances</small></td><td>10.57%</td><td>$325</td><td><strong>$1,714</strong></td></tr>
+<tr><td>Personal loan, credit union<small>Lowest rate at Navy Federal</small></td><td>8.74%</td><td>$317</td><td><strong>$1,404</strong></td></tr>
+<tr><td>Home equity line<small>Average</small></td><td>7.48%</td><td>$311</td><td><strong>$1,195</strong></td></tr>
+</tbody>
+</table></div>
+<p class="cap">Paid back in equal payments over 36 months. Rates from late 2026. Fees not included.</p>
+<h2 id="what-you-need-and-what-you-risk">What you need, and what you risk</h2>
+<div class="tw"><table class="fit">
+<thead><tr><th></th><th>What you need</th><th>What happens if you can’t pay</th></tr></thead>
+<tbody>
+<tr><td>Credit card</td><td>Nothing. You swipe.</td><td>Late fees, a lower credit score, calls from collectors</td></tr>
+<tr><td>Personal loan</td><td>Fair to good credit and steady pay</td><td>The same. Nobody can take your house or car without going to court first.</td></tr>
+<tr><td>Home equity line</td><td>A home worth more than you owe on it</td><td><strong>You can lose your home</strong></td></tr>
+<tr><td>Borrowing against stocks</td><td>Stocks or funds in your own account</td><td>If prices fall, the broker can sell your stocks, sometimes without asking</td></tr>
+</tbody>
+</table></div>
+<h2 id="which-one-fits-you">Which one fits you?</h2>
+<h3 id="you-can-pay-it-back-in-a-month-or-two">You can pay it back in a month or two</h3>
+<p>Use the card. If you pay the full bill by the due date you normally pay no interest at all. A small amount of interest for a month or two is cheaper than most loan fees.</p>
+<h3 id="you-need-a-year-or-more-and-your-credit-is-decent">You need a year or more, and your credit is decent</h3>
+<p>A personal loan is usually the simplest answer. The payment is the same every month and there's an end date. Get at least three offers. Most lenders can show you a rate without hurting your score.</p>
+<h3 id="your-credit-is-poor">Your credit is poor</h3>
+<p>Personal loans can go up to about 36%. At that rate, $10,000 over three years costs $6,489 in interest. That's more than a normal credit card. Try a credit union first. Many offer small loans at capped rates to members.</p>
+<h3 id="you-own-a-home-and-need-more-than-10-000">You own a home and need more than $10,000</h3>
+<p>A home equity line can make sense for a big repair. For $10,000 it may not. Some lenders charge fees to open the line, and many won't lend less than $25,000. The rate also moves up and down.</p>
+<h3 id="you-have-stocks-or-funds-in-a-normal-account">You have stocks or funds in a normal account</h3>
+<p>Some brokers let you borrow against them without selling. The rate depends a lot on the broker. For balances of $100,000 or more, big names charged over 10% in December 2026, and a few online brokers charged under 5%. Smaller balances often cost more. If the market drops, you may have to add money fast. Read <a href="/blog/borrowing-against-investments">how it works</a> first.</p>
+<h2 id="what-the-same-loan-costs-with-good-and-bad-credit">What the same loan costs with good and bad credit</h2>
+<p>Personal loans have the widest range of prices of any common loan. The same $10,000 over three years can cost very little or a small fortune.</p><div class="tw"><table class="fit">
+<thead><tr><th>Your rate</th><th>Each month</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>6%</td><td>$304</td><td><strong>$952</strong></td></tr>
+<tr><td>9%</td><td>$318</td><td><strong>$1,448</strong></td></tr>
+<tr><td>12.41%</td><td>$334</td><td><strong>$2,028</strong></td></tr>
+<tr><td>18%</td><td>$362</td><td><strong>$3,015</strong></td></tr>
+<tr><td>25%</td><td>$398</td><td><strong>$4,314</strong></td></tr>
+<tr><td>36%</td><td>$458</td><td><strong>$6,489</strong></td></tr>
+</tbody>
+</table></div><p>Someone offered 25% pays $2,286 more than someone with the average rate. If you're offered more than your card charges, say no. Ask a credit union, ask for a smaller loan, or ask someone with better credit to sign with you. That person has to pay if you don't, so only do it with someone you'd never let down.</p><h2 id="three-people-three-answers">Three people, three answers</h2>
+<h3 id="dan-needs-a-new-transmission">Dan needs a new transmission</h3>
+<p>The bill is $4,000 and Dan can pay about $700 a month. That's six months. On a card it costs around $269 in interest. A personal loan with a $200 fee would save almost nothing. Dan uses the card and clears it.</p><h3 id="priya-has-a-10-000-hospital-bill">Priya has a $10,000 hospital bill</h3>
+<p>The hospital first says to put it on a card. Priya asks for a payment plan and gets 24 months with no interest. That is $417 a month and no loan at all. Always ask before you borrow for a medical bill.</p><h3 id="luis-and-ana-need-a-30-000-roof">Luis and Ana need a $30,000 roof</h3>
+<p>They own half of their home and plan to stay. Over ten years, a home equity loan at 7.65% costs $358 a month. A personal loan at 12.41% over five years costs $674 a month. They pick the home equity loan because the payment fits, and they pay extra when they can. It's cheaper, but they know the house is the promise.</p><p><em>These people are made up. The math is real.</em></p>
+<h2 id="watch-the-fee-not-only-the-rate">Watch the fee, not only the rate</h2>
+<p>Some personal loans take a fee out of the money before you get it. It's often between 1% and 10%. Say you borrow $10,000 with a 6% fee. You get $9,400 but pay back the full $10,000 plus interest.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th></th><th>Loan A</th><th>Loan B</th></tr></thead>
+<tbody>
+<tr><td>Rate</td><td>11%</td><td>13%</td></tr>
+<tr><td>Fee taken out</td><td>$600</td><td>None</td></tr>
+<tr><td>Money you get</td><td>$9,400</td><td>$10,000</td></tr>
+<tr><td>Interest over 3 years</td><td>$1,786</td><td>$2,130</td></tr>
+<tr><td>Fee plus interest</td><td>$2,386</td><td><strong>$2,130</strong></td></tr>
+</tbody>
+</table></div>
+<p>Loan A has the lower rate. Loan B is cheaper, and you get more cash. That's what the <strong>APR</strong> is for. It rolls the fee and the rate into one number, so compare APR with APR.</p>
+<h2 id="more-time-means-more-interest">More time means more interest</h2>
+<p>A longer loan makes each payment smaller. It also costs more in the end. Here's a $10,000 personal loan at 12.41%.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th>Pay it back in</th><th>Each month</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>2 years</td><td>$473</td><td>$1,344</td></tr>
+<tr><td>3 years</td><td>$334</td><td>$2,028</td></tr>
+<tr><td>4 years</td><td>$265</td><td>$2,737</td></tr>
+<tr><td>5 years</td><td>$225</td><td>$3,471</td></tr>
+<tr><td>7 years</td><td>$179</td><td>$5,013</td></tr>
+</tbody>
+</table></div>
+<p>Going from three years to seven cuts the payment by $155 a month and adds $2,985 to the cost. Pick the shortest one you can pay without stress.</p>
+<h2 id="loans-to-stay-away-from">Loans to stay away from</h2>
+<ul>
+<li><strong>Payday loans.</strong> A normal two-week loan costs about $15 for every $100. That works out to a rate of almost 400% a year.</li>
+<li><strong>Car title loans.</strong> They cost about as much, and you can lose your car.</li>
+<li><strong>Card cash advances.</strong> There is a fee, the rate is often higher, and interest starts the same day.</li>
+<li><strong>Anyone who asks for money first.</strong> A real lender never asks you to pay before you get the loan. That is a scam.</li>
+</ul>
+<h2 id="before-you-borrow-at-all">Before you borrow at all</h2>
+<figure class="ig"><p class="igt">Try these first</p><ol class="flow">
+<li><b>Ask for time</b>Hospitals, dentists and repair shops often have payment plans, and many charge no interest.</li>
+<li><b>Ask for less</b>Ask a hospital about help for people on lower pay, and for a bill that lists every charge.</li>
+<li><b>Check your insurance</b>A leaking roof or a broken pipe may be covered.</li>
+<li><b>Borrow only the gap</b>If you have $3,000 you can spare, borrow $7,000. Keep a little back for the next surprise.</li>
+</ol></figure>
+<h2 id="a-note-on-0-cards">A note on 0% cards</h2>
+<p>Some cards charge no interest for the first 12 to 21 months. If you can get one and clear the whole balance in time, it's the cheapest choice here. Divide the amount by the number of months. For $10,000 over 18 months that's $556 a month. If you can't pay that much, the rest starts costing the normal card rate when the offer ends.</p>
+<h2 id="could-you-save-up-instead">Could you save up instead?</h2>
+<p>If it can wait, saving is the cheapest way of all. Putting away $334 a month, the same as the personal loan payment, gets you to $10,000 in about 30 months instead of 36, because none of it goes on interest.</p>
+<p>A mix works too. If the kitchen can wait six months, save for six months and borrow the rest. Every $1,000 you don't borrow saves about $203 with a personal loan and about $382 on a card.</p>
+<h2 id="questions-to-ask-any-lender">Questions to ask any lender</h2>
+<ul>
+<li>What is the APR, with all fees in it?</li>
+<li>How much money will land in my account?</li>
+<li>Can the rate change?</li>
+<li>Is there a fee if I pay it off early?</li>
+<li>What is the total I will have paid at the end?</li>
+</ul>
+<p>A good lender answers all five without a fuss, and the answers should match the papers you sign.</p>
+<div class="cta"><div><b>Got an offer already?</b><span>See if the rate is a good one before you sign.</span></div><a class="btn-gold" href="/check/personal-loan">Check my rate</a></div>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>The card rate is the Federal Reserve's average for accounts that were charged interest in September 2026. The personal loan and home equity line rates are Bankrate's averages from December 2026. The credit union rate is the lowest Navy Federal listed, for its best customers. The stock rate is what Charles Schwab listed for loans of $100,000 to $249,999. We used the same three-year payback for all five so you can compare them. In real life home equity lines and stock loans don't have a fixed end date.</p>
+
+   <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/personal-loan-vs-credit-card-which-is-cheaper"><small>Borrowing 101</small>Personal loan vs credit card: which is cheaper?</a><a href="/learn/heloc-vs-home-equity-loan-vs-cash-out-refinance"><small>Borrowing 101</small>Home equity line, home equity loan or cash-out refinance?</a><a href="/learn/what-is-apr-apr-vs-interest-rate-explained"><small>Borrowing 101</small>What is APR?</a><a href="/check/personal-loan"><small>Tool</small>Check my personal loan rate</a><a href="/rates"><small>Tool</small>Compare current rates</a><a href="/rates"><small>Data</small>Today's lender rates</a><a href="/report"><small>Data</small>What borrowing costs in America</a><a href="/infographics"><small>Data</small>All our infographics</a></div>
+   <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>How much is the monthly payment on a $10,000 loan?</summary><p>Over three years, about $334 a month at 12.41%, and $384 at the average card rate of 22.36%.</p></details><details><summary>What credit score do I need to borrow $10,000?</summary><p>Many lenders want about 600 or more for a personal loan. The best rates usually go to scores above 740. Credit unions can be more flexible.</p></details><details><summary>Is a personal loan better than a credit card?</summary><p>If you need more than a few months to pay it back, usually yes. The average personal loan costs about half as much interest, and it has an end date.</p></details><details><summary>Should I use my home to borrow $10,000?</summary><p>Usually not for an amount this small. Fees can eat the savings, many lenders want you to borrow more, and you could lose the home if you fall behind.</p></details></div>
+   <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/personal-loans"><small>Guide</small>Personal loans: how they work, who qualifies and how to get a low rate</a><a href="/blog/credit-card-rates-near-30-year-high"><small>Guide</small>Credit card rates are near a 30-year high. What it costs you</a><a href="/blog/borrowing-against-your-home"><small>Guide</small>Borrowing against your home: HELOCs, home equity loans and cash-out refinancing</a></div>
+   <h2 id="sources">Sources</h2>
+   <ol class="sources"><li><a href="https://www.federalreserve.gov/releases/g19/current/default.htm" rel="nofollow noopener" target="_blank">Federal Reserve, G.19 Consumer Credit: average interest rates</a></li><li><a href="https://www.bankrate.com/loans/personal-loans/average-personal-loan-rates/" rel="nofollow noopener" target="_blank">Bankrate personal loan index, Dec 9, 2026</a></li><li><a href="https://www.bankrate.com/home-equity/heloc-rates" rel="nofollow noopener" target="_blank">Bankrate, average home equity line rate, December 2, 2026</a></li><li><a href="https://www.schwab.com/margin-rates" rel="nofollow noopener" target="_blank">Charles Schwab, margin rates</a></li><li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-payday-loan-en-1567/" rel="nofollow noopener" target="_blank">CFPB, What is a payday loan?</a></li></ol>
+   <div class="author"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="Shivang Badaya" width="64" height="64"><div><b>About the author</b><br>Shivang Badaya writes Borrowing 101 and the loanrates.fyi guides. Shivang has worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology. <a href="/authors/shivang-badaya">More from Shivang</a> · <a href="/methodology">How we get our numbers</a></div></div>
+   <p class="disc">This guide explains how borrowing works in the United States. It is general education, not financial, tax or legal advice, and it is not an offer of credit. Figures are as of the dates shown and change often; confirm current terms with a lender before you apply. loanrates.fyi is not a lender and is not paid by any lender named here.</p>
+  </article>
+  <aside class="toc" aria-label="In this guide"><div class="eyebrow">In this guide</div><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#five-ways-to-borrow-side-by-side">Five ways to borrow, side by side</a></li><li><a href="#what-you-need-and-what-you-risk">What you need, and what you risk</a></li><li><a href="#which-one-fits-you">Which one fits you?</a></li><li><a href="#what-the-same-loan-costs-with-good-and-bad-credit">What the same loan costs with good and bad credit</a></li><li><a href="#three-people-three-answers">Three people, three answers</a></li><li><a href="#watch-the-fee-not-only-the-rate">Watch the fee, not only the rate</a></li><li><a href="#more-time-means-more-interest">More time means more interest</a></li><li><a href="#loans-to-stay-away-from">Loans to stay away from</a></li><li><a href="#before-you-borrow-at-all">Before you borrow at all</a></li><li><a href="#a-note-on-0-cards">A note on 0% cards</a></li><li><a href="#could-you-save-up-instead">Could you save up instead?</a></li><li><a href="#questions-to-ask-any-lender">Questions to ask any lender</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol><a class="btn-gold" href="/check/personal-loan">Check my rate</a></aside>
+ </div>
+</main>
+<footer><div class="wrap">
+ <div class="bgrid" style="gap:24px;margin-bottom:24px;font-size:14px;line-height:1.9">
+  <div><div class="eyebrow" style="margin-bottom:6px">Guides</div><a href="/blog/mortgages-complete-guide" style="display:block;color:#5C6879">Mortgages</a><a href="/blog/refinancing-your-mortgage" style="display:block;color:#5C6879">Mortgage refinancing</a><a href="/blog/borrowing-against-your-home" style="display:block;color:#5C6879">Home equity borrowing</a><a href="/blog/auto-loans" style="display:block;color:#5C6879">Auto loans</a><a href="/blog/personal-loans" style="display:block;color:#5C6879">Personal loans</a><a href="/blog/student-loans" style="display:block;color:#5C6879">Student loans</a><a href="/blog/credit-cards" style="display:block;color:#5C6879">Credit card debt</a><a href="/blog/borrowing-against-investments" style="display:block;color:#5C6879">Borrowing against investments</a><a href="/blog/payday-loans-bnpl-and-alternatives" style="display:block;color:#5C6879">Payday loans and BNPL</a><a href="/blog/small-business-loans" style="display:block;color:#5C6879">Small business loans</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">Taking a loan</div><a href="/blog/how-to-get-a-loan" style="display:block;color:#5C6879">How to get a loan</a><a href="/blog/credit-scores-for-borrowers" style="display:block;color:#5C6879">Credit scores</a><a href="/blog/true-cost-of-a-loan" style="display:block;color:#5C6879">True cost of a loan</a><a href="/blog/debt-consolidation" style="display:block;color:#5C6879">Debt consolidation</a><a href="/blog/cant-make-your-payments" style="display:block;color:#5C6879">Can't make your payments</a><a href="/blog/borrower-rights-and-loan-scams" style="display:block;color:#5C6879">Borrower rights and scams</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">loanrates.fyi</div><a href="/rates" style="display:block;color:#5C6879">Loan rates</a><a href="/check" style="display:block;color:#5C6879">Check my rate</a><a href="/calculators" style="display:block;color:#5C6879">Calculators</a><a href="/learn" style="display:block;color:#5C6879">Borrowing 101</a><a href="/stories" style="display:block;color:#5C6879">Borrower stories</a><a href="/report" style="display:block;color:#5C6879">Borrowing cost report</a><a href="/mortgage-rates" style="display:block;color:#5C6879">Mortgage rates by state</a><a href="/auto-loans" style="display:block;color:#5C6879">Car loan rates by state</a><a href="/about" style="display:block;color:#5C6879">About us</a><a href="/methodology" style="display:block;color:#5C6879">How we get our numbers</a><a href="/privacy" style="display:block;color:#5C6879">Privacy</a><a href="/terms" style="display:block;color:#5C6879">Terms</a></div>
+ </div>
+ loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers. United States only.
+</div></footer>
+<script>
+(function(){var a=[].slice.call(document.querySelectorAll('.toc a'));if(!a.length||!('IntersectionObserver' in window))return;
+var m={};a.forEach(function(x){m[x.getAttribute('href').slice(1)]=x});
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){a.forEach(function(x){x.classList.remove('on')});var l=m[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){o.observe(h)});
+document.querySelectorAll('.toc-m a').forEach(function(x){x.addEventListener('click',function(){x.closest('details').open=false})});})();
+</script>
+</body>
+</html>

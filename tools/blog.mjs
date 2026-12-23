@@ -112,6 +112,9 @@ const DATA = {
   'how-to-get-a-loan': [R, MR, AL, RC], 'credit-scores-for-borrowers': [AL, RC], 'true-cost-of-a-loan': [REP, RC, R],
   'what-a-30000-car-really-costs-by-state': [AL, RC, IGS], 'credit-card-rates-near-30-year-high': [R, REP, IGS], 'what-people-owe-besides-the-mortgage-by-state': [REP, RC, IGS],
   'which-mortgage-lenders-had-the-lowest-rates-2025': [ML, MR, IGS], 'how-many-years-of-pay-does-a-home-cost': [MR, RC, IGS], 'fha-vs-regular-mortgage-who-gets-turned-down': [MR, ML, IGS],
+  'property-tax-by-state': [MR, RC, IGS], 'what-your-credit-score-costs-on-a-mortgage': [MR, ML, IGS], 'cheapest-way-to-borrow-10000': [R, REP, IGS], 'car-loans-bigger-and-longer': [AL, R, IGS],
+  'home-prices-by-state-2026': [MR, RC, IGS], '15-year-vs-30-year-mortgage': [R, MR, IGS], 'where-american-debt-goes': [REP, RC, IGS], 'what-2000-a-month-buys-by-state': [MR, RC, IGS],
+  'how-long-to-pay-off-a-credit-card': [R, REP, IGS], 'cheapest-places-to-buy-a-home': [MR, RC, IGS],
   'debt-consolidation': [R, REP], 'cant-make-your-payments': [REP], 'borrower-rights-and-loan-scams': [ML, REP],
 };
 

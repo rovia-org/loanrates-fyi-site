@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>(function (w, d) {
+try {
+var K = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var L = w.location, nav = w.navigator || {};
+var bot = !!nav.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|pinterest|vkshare|quora link|ia_archiver/i.test(nav.userAgent || '');
+var u = new URL(L.href), got = {}, n = 0, S = null, F = null, cur = null;
+K.forEach(function (k) { var v = (u.searchParams.get(k) || '').trim().slice(0, 100); if (v) { got[k] = v; n++; } });
+try { S = w.sessionStorage; F = w.localStorage; cur = JSON.parse(S.getItem('lr_attr') || 'null'); } catch (e) {}
+var ref = '';
+try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.host !== L.host) ref = r.host.replace(/^www\./, ''); } catch (e) {}
+var same = cur && cur.p && n && K.every(function (k) { return (got[k] || '') === (cur.p[k] || ''); });
+var fresh = false, now = new Date().toISOString();
+if (n && !same) { cur = { p: got, ref: ref, land: L.pathname, at: now }; fresh = true; }
+else if (!cur || !cur.p) { cur = { p: { utm_source: 'org', utm_medium: 'org', utm_campaign: 'org' }, ref: ref, land: L.pathname, at: now }; fresh = true; }
+var isOrg = cur.p.utm_source === 'org';
+try { S.setItem('lr_attr', JSON.stringify(cur)); if (!F.getItem('lr_first')) F.setItem('lr_first', JSON.stringify(cur)); } catch (e) {}
+var SKIP = /^\/(api|og|ds|js|css|_vercel)\/|\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|xml|txt|json|js|css|webmanifest|zip|mp4|woff2?)$/i;
+function clean(href) { try { var x = new URL(href, L.href); K.forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return href; } }
+function decorate(href) {
+try {
+if (href == null || href === '' || /^(#|mailto:|tel:|sms:|javascript:)/i.test(String(href))) return href;
+var x = new URL(href, L.href);
+if (x.origin !== L.origin || SKIP.test(x.pathname)) return href;
+K.forEach(function (k) { x.searchParams.delete(k); });
+K.forEach(function (k) { if (cur.p[k]) x.searchParams.set(k, cur.p[k]); });
+return x.href;
+} catch (e) { return href; }
+}
+function first() { try { return JSON.parse(F.getItem('lr_first') || 'null'); } catch (e) { return null; } }
+function label(a) { var p = a && a.p || {}; return p.utm_source === 'org' ? 'org (came on their own)' : [p.utm_source || '(no source)', p.utm_medium || '(no medium)', p.utm_campaign || '(no campaign)'].concat(p.utm_content ? [p.utm_content] : [], p.utm_term ? [p.utm_term] : []).join(' / '); }
+function lines() {
+var f = first(), out = ['', '--- Where this person came from ---',
+'Channel (this visit): ' + label(cur),
+'Came from website: ' + (cur.ref || 'none (typed, app or bookmark)'),
+'First page this visit: ' + cur.land + ' at ' + cur.at];
+if (f && f.at !== cur.at) out.push('First ever visit: ' + label(f) + ', from ' + (f.ref || 'no website') + ' on ' + String(f.at).slice(0, 10));
+return out.join('\n');
+}
+function params() { return { lr_source: cur.p.utm_source || '', lr_medium: cur.p.utm_medium || '', lr_campaign: cur.p.utm_campaign || '', lr_referrer: cur.ref || '' }; }
+w.lrAttr = { get: function () { return cur; }, first: first, decorate: decorate, clean: clean, lines: lines, params: params,
+gaLoc: (fresh && !isOrg) ? L.href : clean(L.href) };
+if (!bot) {
+var want = decorate(L.href);
+if (want !== L.href) try { history.replaceState(history.state, '', want); } catch (e) {}
+['pushState', 'replaceState'].forEach(function (m) {
+var o = history[m];
+if (o) history[m] = function (s, t, url) { return o.call(this, s, t, url == null ? url : decorate(String(url))); };
+});
+var onClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a || a.hasAttribute('download')) return;
+var raw = a.getAttribute('href') || '', nv = decorate(a.href);
+if (raw.charAt(0) !== '#' && nv !== a.href) a.href = nv;
+};
+d.addEventListener('click', onClick, true);
+d.addEventListener('auxclick', onClick, true);
+}
+var of = w.fetch;
+if (of) w.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+if (/api\.emailjs\.com\/api\/v1\.0\/email\/send/.test(url) && init && typeof init.body === 'string') {
+var b = JSON.parse(init.body), tp = b.template_params || {};
+if (typeof tp.message === 'string' && /loanrates\.fyi/.test(tp.message) && tp.message.indexOf('Where this person came from') < 0) {
+tp.message += '\n' + lines();
+init = Object.assign({}, init, { body: JSON.stringify(b) });
+var kind = /follow-up/i.test(tp.from_name || '') ? 'follow_up' : 'rate_check';
+var loan = String(tp.from_name || '').replace(/^.*?:\s*/, '');
+var p = of.call(w, input, init);
+p.then(function (res) { if (res && res.ok && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', Object.assign({ form: kind, loan_type: loan }, params())); }, function () {});
+return p;
+}
+}
+if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === 'string' && init.body.charAt(0) === '{') {
+var j = JSON.parse(init.body); j.channel = label(cur); j.referrer = cur.ref || '';
+init = Object.assign({}, init, { body: JSON.stringify(j) });
+}
+} catch (e) {}
+return of.call(w, input, init);
+};
+} catch (e) {}
+})(window, document);</script>
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cheapest places to buy a home in the US, by county</title>
+<meta name="description" content="In 90 US counties the typical home bought in 2025 cost under $200,000. See the cheapest places, the monthly cost and what to check first.">
+<link rel="canonical" href="https://loanrates.fyi/blog/cheapest-places-to-buy-a-home">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="The cheapest places to buy a home in the US, by county">
+<meta property="og:description" content="In 90 US counties the typical home bought in 2025 cost under $200,000. See the cheapest places, the monthly cost and what to check first.">
+<meta property="og:url" content="https://loanrates.fyi/blog/cheapest-places-to-buy-a-home">
+<meta property="og:image" content="https://loanrates.fyi/og/p/blog/cheapest-places-to-buy-a-home.jpg?v=678c9904">
+<meta property="og:image:secure_url" content="https://loanrates.fyi/og/p/blog/cheapest-places-to-buy-a-home.jpg?v=678c9904">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What the numbers say. The cheapest places to buy a home in America. In 90 counties the typical home cost under $200,000. Here is where they are.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loanrates.fyi/og/p/blog/cheapest-places-to-buy-a-home.jpg?v=678c9904">
+<meta name="twitter:image:alt" content="What the numbers say. The cheapest places to buy a home in America. In 90 counties the typical home cost under $200,000. Here is where they are.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="The cheapest places to buy a home in the US, by county">
+<meta name="twitter:description" content="In 90 US counties the typical home bought in 2025 cost under $200,000. See the cheapest places, the monthly cost and what to check first.">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="Shivang Badaya">
+<meta property="article:section" content="From the data">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"The cheapest places to buy a home in America","description":"The counties where a typical home cost the least in 2025, from small towns to places with a city nearby, with monthly payments and a checklist.","url":"https://loanrates.fyi/blog/cheapest-places-to-buy-a-home","mainEntityOfPage":"https://loanrates.fyi/blog/cheapest-places-to-buy-a-home","author":{"@type":"Person","@id":"https://loanrates.fyi/authors/shivang-badaya#person","name":"Shivang Badaya","jobTitle":"Author, Borrowing 101","url":"https://loanrates.fyi/authors/shivang-badaya","image":"https://loanrates.fyi/ds/brand/assets/shivang-badaya.jpg"},"publisher":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/","logo":"https://loanrates.fyi/icon-512.png"},"datePublished":"2026-12-23","dateModified":"2026-12-23","image":"https://loanrates.fyi/og/p/blog/cheapest-places-to-buy-a-home.jpg?v=678c9904","articleSection":"From the data","wordCount":1465,"inLanguage":"en-US"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the cheapest place to buy a house in the US?","acceptedAnswer":{"@type":"Answer","text":"Among counties with enough home loans to measure, Fulton County, Illinois. A typical home bought there in 2025 cost about $115,000."}},{"@type":"Question","name":"What is the cheapest larger place to buy a home?","acceptedAnswer":{"@type":"Answer","text":"Peoria County, Illinois, where the typical home cost about $195,000 in 2025. Lansing in Michigan and Youngstown in Ohio were next."}},{"@type":"Question","name":"Can I buy a house on a $50,000 salary?","acceptedAnswer":{"@type":"Answer","text":"In some places, yes. A $125,000 home with 20% down needs pay of roughly $41,000 a year, if you have few other debts."}},{"@type":"Question","name":"Is it hard to get a small mortgage?","acceptedAnswer":{"@type":"Answer","text":"It can be. Some lenders have a lowest amount. Local banks and credit unions are the best place to ask."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://loanrates.fyi/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://loanrates.fyi/blog"},{"@type":"ListItem","position":3,"name":"Cheapest places to buy a home","item":"https://loanrates.fyi/blog/cheapest-places-to-buy-a-home"}]}]}</script>
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#26334B;font-family:'TWKLausanne',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;padding:12px 24px;font-size:16px;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(96,81,52,.04)}
+.btn-gold:hover{background:#DCC99A;color:#26334B}
+header.hd{border-bottom:1px solid #ECEAE3;background:#FAF9F6}
+header.hd .wrap{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
+nav.mn{display:flex;gap:2px;flex:1}nav.mn a{padding:10px 12px;font-size:16px;font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 16px;background:linear-gradient(180deg,#26334B,#3E4F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:19px;line-height:1.5;color:#5C6879;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.card{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat .l{font-size:14px;line-height:1.45;color:#5C6879;margin-top:8px}
+.stat .s{font-size:12px;color:#8A847A;margin-top:10px}
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;line-height:1.1}
+.sh .rule{min-width:24px}
+.sh .rule{flex:1;height:1px;background:#E2DCCB}
+.lede{font-size:17px;line-height:1.55;color:#5C6879;max-width:720px;margin:6px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.tab[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:8px;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;padding:0;transition:transform .15s}
+.tile small{font-size:9px;font-weight:500;opacity:.85}
+.tile:hover{transform:scale(1.06)}
+.tile[aria-pressed="true"]{outline:2px solid #9D7A33;outline-offset:2px}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A847A;margin-top:14px;flex-wrap:wrap}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.detail h3{font-size:28px;margin:0 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.kv b{font-weight:600;text-align:right}
+.kv:first-of-type{border-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#26334B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:#F1ECDF;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:#26334B}
+.bar .t i.g{background:#C8AB64}
+.bar b{text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font-weight:500;color:#8A847A;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 10px}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 0;border-top:1px solid #F0EDE5;text-align:right}
+.big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;line-height:1.55;color:#8A847A;margin-top:14px}
+.callout{background:#26334B;color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:72px 0 0}
+.callout h2{color:#fff;font-size:32px;margin:0 0 6px}
+.callout p{margin:0;color:#C9D1DE;font-size:16px}
+.src{font-size:14px;line-height:1.7;color:#5C6879;padding-left:18px}
+.src a{color:#5C6879;text-decoration:underline;text-decoration-color:#D7C397}
+footer{border-top:1px solid #ECEAE3;padding:40px 0;margin-top:72px;font-size:13px;line-height:1.6;color:#8A847A}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapgrid,.two{grid-template-columns:minmax(0,1fr)}
+ nav.mn{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ header.hd .wrap{gap:12px;justify-content:space-between}
+ .hd .btn-gold{padding:9px 16px;font-size:15px}
+ .stats{gap:10px}.card{padding:18px;border-radius:16px}
+ .stat .n{font-size:26px}
+ .map{gap:2px}.tile{border-radius:5px;font-size:10px}.tile small{display:none}
+ .bar{grid-template-columns:84px minmax(0,1fr) 76px;font-size:13px;gap:8px}
+ .big{font-size:36px}
+ .callout{padding:26px}.callout h2{font-size:26px}
+ table.t{font-size:13px}
+ .rank{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Blog pages (/blog and /blog/<slug>). Loaded after source/report/report.css, which has the header, buttons and cards. */
+.crumbs{font-size:13px;color:#8A847A;padding-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:#8A847A}.crumbs a:hover{color:#9D7A33}
+.post-hd{max-width:820px;padding-top:18px}
+.post-hd h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;margin:12px 0 16px}
+.byline{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:14px;color:#5C6879;line-height:1.45}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#ECEAE3}
+.byline b{color:#26334B;font-weight:600}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start;margin-top:36px}
+.toc{position:sticky;top:24px;font-size:14px;line-height:1.45}
+.toc .eyebrow{margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid #E2DCCB}
+.toc li a{display:block;padding:6px 0 6px 14px;color:#5C6879;margin-left:-1px;border-left:2px solid transparent}
+.toc li a:hover,.toc li a.on{color:#26334B;border-left-color:#C8AB64}
+.toc .btn-gold{margin-top:22px;font-size:15px;padding:10px 20px}
+.toc-m{display:none}
+.takeaways{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:24px 26px;margin:0 0 8px}
+.takeaways ul{margin:12px 0 0;padding-left:20px}
+.takeaways li{font-size:16px;line-height:1.55;margin:8px 0}
+article.prose{font-size:18px;line-height:1.7;color:#2E3A52;max-width:720px}
+.prose h2{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,36px);line-height:1.15;letter-spacing:-.01em;color:#26334B;margin:56px 0 14px;scroll-margin-top:20px}
+.prose h3{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#26334B;margin:34px 0 8px;scroll-margin-top:20px}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 20px;padding-left:24px}
+.prose li{margin:7px 0}
+.prose a{color:#26334B;text-decoration:underline;text-decoration-color:#D7C397;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.prose a:hover{color:#9D7A33}
+.prose strong{font-weight:600;color:#26334B}
+.prose .tw{overflow-x:auto;margin:8px 0 24px;border:1px solid #E6EAF0;border-radius:16px;background:#fff;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:520px}
+.prose th{text-align:left;font-weight:600;color:#26334B;background:#F7F4EC;padding:12px 14px;font-size:14px;vertical-align:bottom}
+.prose td{padding:12px 14px;border-top:1px solid #F0EDE5;vertical-align:top}
+.prose .cap{font-size:13px;color:#8A847A;margin:-14px 0 24px;line-height:1.5}
+.box{border-radius:16px;padding:18px 22px;margin:8px 0 24px;font-size:16px;line-height:1.6}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box .bt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:block}
+.box.tip{background:#F7F4EC;border:1px solid #E9DFC6}.box.tip .bt{color:#9D7A33}
+.box.warn{background:#FBF1EE;border:1px solid #F0D6CE}.box.warn .bt{color:#A2482F}
+.box.ex{background:#fff;border:1px solid #E6EAF0}.box.ex .bt{color:#5C6879}
+.cta{background:#26334B;color:#fff;border-radius:20px;padding:24px 26px;margin:32px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta b{font-size:19px;font-weight:600;display:block;margin-bottom:4px}
+.cta span{color:#C9D1DE;font-size:15px;line-height:1.5}
+.prose .cta a.btn-gold{text-decoration:none;color:#26334B;flex:none}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.prose .links a{text-decoration:none}
+.links a{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;font-weight:500}
+.links a small{display:block;font-size:12px;color:#8A847A;letter-spacing:.06em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
+.links a:hover{border-color:#D7C397}
+.faq details{border-top:1px solid #ECEAE3;padding:4px 0}
+.faq details:last-child{border-bottom:1px solid #ECEAE3}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#26334B;padding:14px 28px 14px 0;list-style:none;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:22px;font-weight:400;color:#9D7A33}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{margin:0 0 16px;font-size:16px;line-height:1.65}
+.sources{font-size:14px;line-height:1.6;color:#5C6879;padding-left:20px}
+.sources li{margin:6px 0;word-break:break-word}
+.prose .sources a{color:#5C6879}
+.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;margin-top:12px;font-size:15px;line-height:1.6;color:#5C6879}
+.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.author b{color:#26334B;font-size:17px}
+.disc{font-size:13px;line-height:1.6;color:#8A847A;margin-top:18px}
+/* Index */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;min-height:100%}
+.bcard:hover{border-color:#D7C397;color:#26334B}
+.bcard h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:8px 0 8px}
+.bcard p{font-size:15px;line-height:1.5;color:#5C6879;margin:0 0 14px;flex:1}
+.bcard .m{font-size:13px;color:#8A847A}
+.bcard.soon{opacity:.55;pointer-events:none}
+@media (max-width:1000px){
+ .post-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{display:none}
+ .toc-m{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:16px;margin:16px 0 8px}
+ .toc-m summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;list-style:none}
+ .toc-m summary::-webkit-details-marker{display:none}
+ .toc-m summary::after{content:' \25BE';color:#9D7A33}
+ .toc-m ol{margin:0;padding:0 18px 14px 38px;font-size:15px;line-height:1.5}
+ .toc-m li{margin:6px 0}
+ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ article.prose{font-size:17px;line-height:1.68}
+ .prose h2{margin-top:44px}
+ .links,.bgrid{grid-template-columns:minmax(0,1fr)}
+ .takeaways{padding:20px}
+ .box{padding:16px 18px}
+ .cta{padding:22px}
+ .author{flex-direction:column}
+}
+/* Infographics: plain HTML/CSS so they read on phones and screen readers. */
+.ig{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px 24px;margin:12px 0 28px}
+.ig .igt{font-size:16px;font-weight:600;color:#26334B;line-height:1.35;margin:0 0 4px}
+.ig .igs{font-size:14px;color:#5C6879;margin:0 0 18px;line-height:1.5}
+.ig figcaption{font-size:12.5px;line-height:1.5;color:#8A847A;margin-top:16px}
+.hb{display:flex;flex-direction:column;gap:12px}
+.hb .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px;line-height:1.3}
+.hb .r i{display:block;height:14px;border-radius:7px;background:#F1ECDF;position:relative;overflow:hidden}
+.hb .r i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,#26334B);border-radius:7px}
+.hb .r b{font-weight:600;color:#26334B;text-align:right;white-space:nowrap}
+.hb .r.g i::after{background:#C8AB64}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tiles>div{background:#F7F4EC;border-radius:14px;padding:16px}
+.tiles b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;color:#26334B;line-height:1.1}
+.tiles span{display:block;font-size:13.5px;line-height:1.45;color:#5C6879;margin-top:6px}
+.flow,.prose .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;background:#F7F4EC;border-radius:14px;padding:14px 14px 16px;font-size:13.5px;line-height:1.45;color:#5C6879;margin:0}
+.flow li::before{content:counter(f);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#26334B;color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.flow li b{display:block;color:#26334B;font-size:14.5px;margin-bottom:3px}
+.stack{display:flex;height:38px;border-radius:10px;overflow:hidden;gap:2px}
+.stack i{display:flex;align-items:center;justify-content:center;width:var(--w);background:var(--c);color:#fff;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:#5C6879}
+.legend2 span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:0}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 24px}
+.pc>div{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.pc>div:first-child{background:#EFF5EE;border:1px solid #D6E6D3}
+.pc>div:last-child{background:#FBF1EE;border:1px solid #F0D6CE}
+.pc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.pc ul{margin:0;padding-left:18px}.pc li{margin:5px 0}
+@media (max-width:640px){
+ .ig{padding:18px}
+ .hb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ .hb .r i{grid-column:1/-1;grid-row:2}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .flow li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:start}
+ .flow li::before{margin:0;grid-row:span 2}
+ .pc{grid-template-columns:minmax(0,1fr)}
+ .stack i{font-size:10.5px}
+}
+
+/* ===== Design pass 2 (Dec 2026): richer laptop presentation. Overrides the rules above. ===== */
+:root{--navy:#26334B;--navy2:#3F5680;--ink:#2E3A52;--muted:#5C6879;--gold:#C8AB64;--gold2:#9D7A33;--sand:#F7F4EC;--line:#E6EAF0}
+@media (min-width:1001px){.post-grid{grid-template-columns:minmax(0,760px) 248px;gap:72px;justify-content:space-between}}
+article.prose{max-width:760px;color:var(--ink)}
+.post-hd .eyebrow{display:inline-block;background:#F1E8D2;color:var(--gold2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:11.5px}
+.post-hd .dek{font-size:21px;line-height:1.55;color:var(--muted);max-width:720px}
+.prose h2{position:relative;padding-top:22px;margin-top:64px}
+.prose h2::before{content:'';position:absolute;top:0;left:0;width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#D7C397,var(--gold))}
+.prose h3{font-size:20px}
+.prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:20px;line-height:1.65;color:var(--navy)}
+
+/* Key takeaways: navy panel with gold checks */
+.takeaways{background:linear-gradient(160deg,#26334B 0%,#2F4163 100%);border:0;color:#E8ECF3;padding:28px 30px;border-radius:22px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.takeaways .eyebrow{color:#D7C397;font-weight:600}
+.takeaways ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}
+.takeaways li{position:relative;padding-left:32px;margin:0;color:#E8ECF3;font-size:16.5px}
+.takeaways li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(215,195,151,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23D7C397' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.takeaways strong,.takeaways b{color:#fff}
+
+/* Infographic frame */
+.ig{border:1px solid #E8E3D6;border-radius:22px;padding:26px 28px 22px;margin:20px 0 32px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+.ig .igt{font-size:18.5px;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.ig .igt::before{content:'';flex:none;width:8px;height:22px;border-radius:3px;background:linear-gradient(180deg,#D7C397,var(--gold))}
+.ig .igt + *:not(.igs){margin-top:18px}
+.ig figcaption{border-top:1px solid #F0ECE2;padding-top:12px;margin-top:20px}
+
+/* Bar charts: label and value on one line, full-width bar underneath */
+.hb{gap:16px}
+.hb .r{grid-template-columns:minmax(0,1fr) auto;gap:7px 16px;font-size:15px}
+.hb .r span{color:var(--ink)}
+.hb .r i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:#F3EFE5}
+.hb .r i::after{border-radius:6px;background:linear-gradient(90deg,#26334B,#3F5680)}
+.hb .r.g i::after{background:linear-gradient(90deg,#D7C397,#B8964A)}
+.hb .r b{font-size:15.5px;font-variant-numeric:tabular-nums}
+.hb .r.g b{color:var(--gold2)}
+
+/* Stat tiles: flex so the last row stretches instead of leaving an orphan */
+.tiles{display:flex;flex-wrap:wrap;gap:14px}
+.tiles>div{flex:1 1 150px;background:#fff;border:1px solid #ECE6D8;border-top:3px solid var(--gold);border-radius:16px;padding:18px 18px 16px}
+.tiles b{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.01em;color:var(--navy);font-variant-numeric:tabular-nums}
+.tiles span{font-size:14px;margin-top:8px}
+
+/* Step flows: a connected vertical timeline (works at every width, no orphan cards) */
+.flow,.prose .flow{display:block;counter-reset:f;margin:16px 0 28px;padding:0;position:relative}
+.flow li{position:relative;display:block;background:none;border:0;border-radius:0;padding:0 0 22px 60px;margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:-2px;margin:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#2F4163,#26334B);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff,0 6px 14px -6px rgba(38,51,75,.6);z-index:1}
+.flow li::after{content:'';position:absolute;left:18px;top:36px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,#D7C397 0 6px,transparent 6px 11px)}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:linear-gradient(150deg,#D7C397,#B8964A);color:var(--navy)}
+.flow li b{display:block;font-size:17.5px;line-height:1.35;color:var(--navy);margin:5px 0 3px;font-weight:600}
+.flow li span{display:block}
+article.prose > .flow{background:#fff;border:1px solid #E8E3D6;border-radius:22px;padding:28px 28px 26px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+article.prose > .flow li{padding-left:60px}
+
+
+/* Tables */
+.prose .tw{border:1px solid #E3DDCE;border-radius:18px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 14px 30px -22px rgba(38,51,75,.25);margin:14px 0 28px}
+.prose table{font-size:15.5px}
+.prose th{background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:14px 16px}
+.prose th:first-child{border-top-left-radius:17px}.prose th:last-child{border-top-right-radius:17px}
+.prose td{padding:14px 16px;border-top:1px solid #EFEBE1;color:var(--ink)}
+.prose tbody tr:nth-child(even) td{background:#FBF9F4}
+.prose tbody tr:hover td{background:#F6F0E1}
+.prose td:first-child{font-weight:600;color:var(--navy)}
+.prose .cap{margin-top:-18px}
+
+/* Callouts: accent bar and a label */
+.box{position:relative;border:0;border-radius:16px;padding:20px 24px 20px 26px;font-size:16.5px;overflow:hidden}
+.box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.box.ex{background:#F3F5F9}.box.ex::before{background:var(--navy2)}
+.box.tip{background:#F8F3E6}.box.tip::before{background:var(--gold)}
+.box.warn{background:#FCF0EC}.box.warn::before{background:#C2603F}
+.box.warn strong:first-child{color:#8E3B22}
+.box > p:first-child > strong:first-child{display:block;font-size:17px;margin-bottom:4px}
+
+/* Pros and cons */
+.pc{gap:16px}
+.pc>div{border:0;padding:20px 22px;border-radius:18px}
+.pc>div:first-child{background:#EEF5EE}.pc>div:last-child{background:#FCF0EC}
+.pc ul{list-style:none;padding:0}
+.pc li{position:relative;padding-left:26px;margin:8px 0}
+.pc>div:first-child li::before{content:'\2713';position:absolute;left:0;top:0;color:#3E7B4B;font-weight:700}
+.pc>div:last-child li::before{content:'\2715';position:absolute;left:0;top:0;color:#B0492A;font-weight:700}
+.pc>div:first-child b{color:#3E7B4B}.pc>div:last-child b{color:#B0492A}
+
+/* Stacked bar */
+.stack{height:44px;border-radius:12px}
+.stack i{font-size:12.5px}
+
+/* CTA and links */
+.cta{background:linear-gradient(140deg,#26334B,#34476C);box-shadow:0 20px 40px -26px rgba(38,51,75,.7);padding:28px 30px}
+.links a{position:relative;padding-right:38px;transition:border-color .15s,box-shadow .15s}
+.links a::after{content:'\2192';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--gold2)}
+.links a:hover{box-shadow:0 10px 24px -18px rgba(38,51,75,.45)}
+
+@media (max-width:640px){
+ .ig{padding:20px 18px 18px}
+ .takeaways{padding:22px 20px}
+ .tiles>div{flex-basis:130px}
+ .tiles b{font-size:28px}
+ .flow li{padding-left:52px;font-size:15.5px}
+ article.prose > .flow{padding:22px 18px}
+ article.prose > .flow li{padding-left:52px}
+ .flow li::before{width:34px;height:34px;font-size:14px}
+ .flow li::after{left:16px;top:32px}
+ .post-hd .dek{font-size:18px}
+ .prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:18px}
+}
+.flow li,.flow li>*{min-width:0;overflow-wrap:anywhere}
+
+/* Guide explainer video (source/blog/videos.json) */
+.pvid{margin:0 0 28px}
+.pvid video{display:block;width:100%;aspect-ratio:16/9;background:#26334B;border-radius:18px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.pvbox{position:relative}
+.pvgo{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;border-radius:18px;cursor:pointer;transition:background .2s}
+.pvgo:hover{background:rgba(255,255,255,.05)}.pvgo:focus-visible{outline:3px solid #C9A24D;outline-offset:3px}
+.pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
+.pvid figcaption b{color:#26334B}
+@media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+
+/* Charts in data stories (cat: data) */
+.prose figure.chart{margin:8px 0 28px}
+.prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
+.prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
+
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+<main class="wrap">
+ <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>From the data</span></div>
+ <div class="post-hd">
+  <div class="eyebrow">What the numbers say</div>
+  <h1>The cheapest places to buy a home in America</h1>
+  <p class="dek">In 90 counties the typical home cost under $200,000. Here is where they are.</p>
+  <div class="byline"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="" width="44" height="44"><div><b><a href="/authors/shivang-badaya" rel="author">Shivang Badaya</a></b>, Author, Borrowing 101<br>Updated <time datetime="2026-12-23">December 23, 2026</time> · 6 min read</div></div>
+ </div>
+ <div class="post-grid">
+  <article class="prose">
+   
+   <div class="takeaways"><div class="eyebrow">Key takeaways</div><ul><li>In 90 counties, the typical home bought in 2025 cost less than $200,000. Most are in the Midwest, Pennsylvania and New York State.</li><li>Peoria, Lansing, Youngstown and Toledo are among the cheapest larger places.</li><li>Check the house, the jobs and the property tax before you fall for the price.</li></ul></div>
+   <details class="toc-m"><summary>In this guide</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#cheapest-places-with-a-city-nearby">Cheapest places with a city nearby</a></li><li><a href="#the-20-cheapest-counties-of-any-size">The 20 cheapest counties of any size</a></li><li><a href="#which-states-have-the-most">Which states have the most?</a></li><li><a href="#and-the-other-end">And the other end</a></li><li><a href="#what-do-you-need-to-earn">What do you need to earn?</a></li><li><a href="#cheap-can-cost-more-what-to-check">Cheap can cost more: what to check</a></li><li><a href="#putting-less-down">Putting less down</a></li><li><a href="#buying-cheap-or-renting">Buying cheap or renting?</a></li><li><a href="#small-loans-can-be-harder-to-get">Small loans can be harder to get</a></li><li><a href="#a-checklist-for-your-first-visit">A checklist for your first visit</a></li><li><a href="#be-careful-with-very-cheap-houses-online">Be careful with very cheap houses online</a></li><li><a href="#you-may-not-have-to-move-far">You may not have to move far</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol></details>
+   <p>You've probably seen the headlines: nobody can afford a home any more. That's true in a lot of places. But not everywhere.</p>
+<p>We looked at what people paid for homes in 1,400 counties in 2025. In 90 of them, the typical home cost <strong>less than $200,000</strong>. Here's where they are, what they'd cost you each month, and what to check before you pack.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<ul>
+<li>The cheapest was <strong>Fulton County, Illinois</strong>, where a typical home cost about $115,000.</li>
+<li>Most of the cheapest places are in <strong>Illinois, Pennsylvania, Ohio, Indiana and New York State</strong>.</li>
+<li>You don't have to live far from everything. <strong>Peoria, Lansing, Toledo and Cedar Rapids</strong> are among the larger places where a typical home cost under $240,000.</li>
+</ul>
+<figure class="chart"><a href="/infographics/cheapest-places-to-buy-a-home"><img src="/infographics/img/cheapest-places-to-buy-a-home.png" alt="Larger US counties where a typical home cost the least in 2025" width="1080" height="1350" loading="lazy"></a><figcaption><a href="/infographics/cheapest-places-to-buy-a-home">Save, share or embed this picture</a></figcaption></figure>
+<h2 id="cheapest-places-with-a-city-nearby">Cheapest places with a city nearby</h2>
+<p>Very small counties can be cheap because there's little work there. So we first looked only at larger ones, with at least 1,000 of the home loans we studied. These have hospitals, colleges, shops and jobs.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th>County</th><th>Main town</th><th>Typical home</th><th>Loan, per month</th></tr></thead>
+<tbody>
+<tr><td><a href="/mortgage-rates/illinois/peoria-county">Peoria County, IL</a></td><td>Peoria</td><td><strong>$195,000</strong></td><td>$1,054</td></tr>
+<tr><td><a href="/mortgage-rates/michigan/ingham-county">Ingham County, MI</a></td><td>Lansing</td><td><strong>$215,000</strong></td><td>$1,162</td></tr>
+<tr><td><a href="/mortgage-rates/ohio/mahoning-county">Mahoning County, OH</a></td><td>Youngstown</td><td><strong>$215,000</strong></td><td>$1,162</td></tr>
+<tr><td><a href="/mortgage-rates/ohio/lucas-county">Lucas County, OH</a></td><td>Toledo</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/winnebago-county">Winnebago County, IL</a></td><td>Rockford</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/madison-county">Madison County, IL</a></td><td>Edwardsville and Alton, near St. Louis</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/sangamon-county">Sangamon County, IL</a></td><td>Springfield</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/erie-county">Erie County, PA</a></td><td>Erie</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/iowa/black-hawk-county">Black Hawk County, IA</a></td><td>Waterloo and Cedar Falls</td><td><strong>$225,000</strong></td><td>$1,216</td></tr>
+<tr><td><a href="/mortgage-rates/iowa/linn-county">Linn County, IA</a></td><td>Cedar Rapids</td><td><strong>$235,000</strong></td><td>$1,270</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/luzerne-county">Luzerne County, PA</a></td><td>Wilkes-Barre</td><td><strong>$235,000</strong></td><td>$1,270</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/st-clair-county">St. Clair County, IL</a></td><td>Belleville, near St. Louis</td><td><strong>$235,000</strong></td><td>$1,270</td></tr>
+</tbody>
+</table></div>
+<p class="cap">Loan payment with 20% down at 7.15%. Property tax and insurance come on top.</p>
+<p>In Peoria County, 20% down is $39,000. The loan payment comes to about $1,054 a month. In many big cities that won't rent you a one-bedroom apartment.</p>
+<h2 id="the-20-cheapest-counties-of-any-size">The 20 cheapest counties of any size</h2>
+<div class="tw"><table class="fit">
+<thead><tr><th>County</th><th>Typical home</th><th>Typical buyer earns</th></tr></thead>
+<tbody>
+<tr><td><a href="/mortgage-rates/illinois/fulton-county">Fulton County, IL</a></td><td>$115,000</td><td>$60,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/knox-county">Knox County, IL</a></td><td>$135,000</td><td>$69,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/vermilion-county">Vermilion County, IL</a></td><td>$135,000</td><td>$64,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/franklin-county">Franklin County, IL</a></td><td>$135,000</td><td>$65,000</td></tr>
+<tr><td><a href="/mortgage-rates/iowa/des-moines-county">Des Moines County, IA</a></td><td>$145,000</td><td>$64,000</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/jefferson-county">Jefferson County, PA</a></td><td>$145,000</td><td>$65,000</td></tr>
+<tr><td><a href="/mortgage-rates/indiana/randolph-county">Randolph County, IN</a></td><td>$145,000</td><td>$64,000</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/cambria-county">Cambria County, PA</a></td><td>$155,000</td><td>$69,000</td></tr>
+<tr><td><a href="/mortgage-rates/new-york/st-lawrence-county">St. Lawrence County, NY</a></td><td>$155,000</td><td>$84,000</td></tr>
+<tr><td><a href="/mortgage-rates/iowa/webster-county">Webster County, IA</a></td><td>$155,000</td><td>$75,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/stephenson-county">Stephenson County, IL</a></td><td>$155,000</td><td>$71,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/whiteside-county">Whiteside County, IL</a></td><td>$155,000</td><td>$69,000</td></tr>
+<tr><td><a href="/mortgage-rates/iowa/wapello-county">Wapello County, IA</a></td><td>$155,000</td><td>$67,000</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/warren-county">Warren County, PA</a></td><td>$155,000</td><td>$67,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/logan-county">Logan County, IL</a></td><td>$155,000</td><td>$71,000</td></tr>
+<tr><td><a href="/mortgage-rates/pennsylvania/elk-county">Elk County, PA</a></td><td>$155,000</td><td>$66,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/marion-county">Marion County, IL</a></td><td>$155,000</td><td>$65,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/christian-county">Christian County, IL</a></td><td>$155,000</td><td>$73,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/bureau-county">Bureau County, IL</a></td><td>$155,000</td><td>$67,000</td></tr>
+<tr><td><a href="/mortgage-rates/illinois/macon-county">Macon County, IL</a></td><td>$165,000</td><td>$77,000</td></tr>
+</tbody>
+</table></div>
+<p>Look at the last column. These aren't only places for people on high pay. The typical buyer earned between $60,000 and $84,000 a year.</p>
+<h2 id="which-states-have-the-most">Which states have the most?</h2>
+<figure class="ig"><p class="igt">Counties where a typical home cost under $200,000</p><p class="igs">Number of counties, 2025</p><div class="hb">
+<div class="r"><span>Illinois</span><i style="--w:100%"></i><b>22</b></div>
+<div class="r"><span>Pennsylvania</span><i style="--w:64%"></i><b>14</b></div>
+<div class="r"><span>Ohio</span><i style="--w:50%"></i><b>11</b></div>
+<div class="r"><span>Indiana</span><i style="--w:45%"></i><b>10</b></div>
+<div class="r"><span>New York</span><i style="--w:41%"></i><b>9</b></div>
+<div class="r"><span>Iowa</span><i style="--w:27%"></i><b>6</b></div>
+<div class="r"><span>Michigan</span><i style="--w:27%"></i><b>6</b></div>
+<div class="r"><span>Kansas</span><i style="--w:18%"></i><b>4</b></div>
+<div class="r"><span>West Virginia</span><i style="--w:14%"></i><b>3</b></div>
+</div><figcaption>Out of 1,400 counties with enough home loans to measure.</figcaption></figure>
+<p>Illinois is far ahead. Chicago is expensive, but much of the rest of the state isn't. One warning: Illinois also has the highest property tax rate in the country, so part of what you save on the price goes to the county.</p>
+<h2 id="and-the-other-end">And the other end</h2>
+<div class="tw"><table class="fit">
+<thead><tr><th>County</th><th>Typical home</th><th>Loan, per month</th></tr></thead>
+<tbody>
+<tr><td><a href="/mortgage-rates/california/san-mateo-county">San Mateo County, CA</a></td><td>$1,705,000</td><td>$9,213</td></tr>
+<tr><td><a href="/mortgage-rates/california/santa-clara-county">Santa Clara County, CA</a></td><td>$1,685,000</td><td>$9,104</td></tr>
+<tr><td><a href="/mortgage-rates/california/marin-county">Marin County, CA</a></td><td>$1,425,000</td><td>$7,700</td></tr>
+<tr><td><a href="/mortgage-rates/california/san-francisco-county">San Francisco County, CA</a></td><td>$1,325,000</td><td>$7,159</td></tr>
+<tr><td><a href="/mortgage-rates/utah/summit-county">Summit County, UT</a></td><td>$1,275,000</td><td>$6,889</td></tr>
+</tbody>
+</table></div>
+<p>For the price of one typical home in San Mateo County, near San Francisco, you could buy about 15 in Fulton County, Illinois.</p>
+<h2 id="what-do-you-need-to-earn">What do you need to earn?</h2>
+<p>Here's a rough guide. It counts the loan with 20% down, property tax of 1.5% of the home's value and $125 a month for insurance, and keeps all of it at 28% of your pay before tax.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th>Home price</th><th>Full monthly cost</th><th>Pay you need</th></tr></thead>
+<tbody>
+<tr><td>$125,000</td><td>$957</td><td><strong>$41,000</strong></td></tr>
+<tr><td>$150,000</td><td>$1,123</td><td><strong>$48,000</strong></td></tr>
+<tr><td>$175,000</td><td>$1,289</td><td><strong>$55,000</strong></td></tr>
+<tr><td>$200,000</td><td>$1,456</td><td><strong>$62,000</strong></td></tr>
+<tr><td>$250,000</td><td>$1,788</td><td><strong>$77,000</strong></td></tr>
+</tbody>
+</table></div>
+<h2 id="cheap-can-cost-more-what-to-check">Cheap can cost more: what to check</h2>
+<p>A low price usually has a reason. Sometimes the reason is fine for you. Sometimes it isn't.</p>
+<h3 id="the-house-itself">The house itself</h3>
+<p>Many of these towns were built up a hundred years ago. Ask about the roof, the furnace, the wiring, the pipes and the basement. Always pay for an inspection. A $150,000 house that needs $40,000 of work is a $190,000 house.</p>
+<h3 id="jobs">Jobs</h3>
+<p>Some of these places lost big employers. If you work from home, that may not matter, though check the internet speed at the exact address. If you don't, look for work before you look for a home.</p>
+<h3 id="property-tax">Property tax</h3>
+<p>Several of these states have high rates. On a $150,000 home, the tax could be $2,940 a year at the Illinois average and only $810 at the West Virginia average. See <a href="/blog/property-tax-by-state">your state's rate</a>.</p>
+<h3 id="selling-later">Selling later</h3>
+<p>Where few people are buying, a home can take months to sell, and it may not rise much in value. Plan to stay a while.</p>
+<h3 id="doctors-schools-and-distance">Doctors, schools and distance</h3>
+<p>How far is the nearest hospital? The airport? Your family? Cheap housing can turn into a lot of gas and plane tickets.</p>
+<div class="box tip"><span class="bt">Rent before you buy</span><p>If you are thinking about a new area, rent there for three to six months first, and make sure one of those months is in winter.</p></div>
+<h2 id="putting-less-down">Putting less down</h2>
+<p>Twenty percent of $150,000 is $30,000. That is still a lot to save. Here is the same home with smaller down payments.</p><div class="tw"><table class="fit">
+<thead><tr><th>Down payment</th><th>Cash</th><th>Loan payment</th></tr></thead>
+<tbody>
+<tr><td>3%</td><td>$4,500</td><td>$983 a month</td></tr>
+<tr><td>5%</td><td>$7,500</td><td>$962 a month</td></tr>
+<tr><td>10%</td><td>$15,000</td><td>$912 a month</td></tr>
+<tr><td>20%</td><td>$30,000</td><td>$810 a month</td></tr>
+</tbody>
+</table></div><p>Going from 20% to 5% adds only $152 a month to the loan payment on a home this price, plus mortgage insurance. In a cheap area that can beat waiting years to save more. Just keep some cash back for repairs.</p><h2 id="buying-cheap-or-renting">Buying cheap or renting?</h2>
+<p>In places like these, owning can cost less each month than renting a similar home. A $175,000 home with 20% down costs about $946 for the loan. Add tax at 1.5% ($219), insurance ($125) and a repair fund ($146), and you get about $1,435 a month. Look up what a three-bedroom house rents for in the same town. If rent is higher and you plan to stay five years, buying looks good.</p>
+<h2 id="small-loans-can-be-harder-to-get">Small loans can be harder to get</h2>
+<p>This one surprises people. Lenders do about the same work for a $90,000 loan as for a $400,000 one, but earn less on it. So some won't make small loans, and others charge more. Closing costs also take a bigger share of a small loan.</p>
+<figure class="ig"><p class="igt">How to get a good deal on a small loan</p><ol class="flow">
+<li><b>Start with local banks and credit unions</b>They know the area and are often happy to make small loans.</li>
+<li><b>Ask about the smallest loan they make</b>Do it on the first call, before you fill in any forms.</li>
+<li><b>Compare the fees in dollars</b>On a small loan, $1,500 less in fees can matter more than a lower rate.</li>
+<li><b>Look at USDA loans</b>In many rural areas they need no down payment, if your income is under the limit.</li>
+<li><b>Ask your state’s housing agency</b>Many help first-time buyers with the down payment.</li>
+</ol></figure>
+<p>Watch the fees here. A quarter of a point off the rate saves only about $17 a month on a $100,000 loan. A $1,500 fee would take 7 years to earn back.</p>
+<h2 id="a-checklist-for-your-first-visit">A checklist for your first visit</h2>
+<ul>
+<li>Drive the street in the morning, in the evening and on a weekend.</li>
+<li>Count the empty houses on the block. One is normal. Many is a warning.</li>
+<li>Talk to two neighbors. Ask what they would change.</li>
+<li>Check your phone signal inside the house.</li>
+<li>Ask the city about unpaid water bills or fines on the property. In some places they pass to the new owner.</li>
+<li>Look up the flood map for the address. Flood damage is not in normal home insurance.</li>
+<li>Get an insurance quote. Some companies will not cover very old roofs or wiring.</li>
+</ul><h2 id="be-careful-with-very-cheap-houses-online">Be careful with very cheap houses online</h2>
+<p>You'll see houses listed for $20,000 or even $1,000. Most need far more work than they're worth, and banks won't lend on a home that isn't safe to live in. City programs that sell homes for a dollar usually make you fix the home within a set time. Never send money for a house nobody has seen, and always pay for a title search. It shows whether the seller really owns it and whether anyone else has a claim on it.</p>
+<h2 id="you-may-not-have-to-move-far">You may not have to move far</h2>
+<p>You don't need to cross the country. Look up <a href="/mortgage-rates">the counties in your own state</a> and see what buyers paid. A 40-minute drive can change the price by a third. Add the cost of the drive, and see if it's still worth it.</p>
+<div class="cta"><div><b>Found a place?</b><span>See what rate buyers in your state are getting.</span></div><a class="btn-gold" href="/check/mortgage">Check my rate</a></div>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>We used the public list of home loans made in 2025: 30-year loans with a fixed rate, for homes people live in, without FHA or VA loans. We kept counties with at least 100 of these loans. "Typical" is the one in the middle, with half above and half below. Home values are rounded in the public records, so they're close, not exact. Homes bought with cash aren't counted, and in cheap areas there are many of those, so real prices may be even lower. The cheapest homes of all are often in smaller counties we left out because there were too few loans to measure.</p>
+
+   <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/how-much-house-can-i-afford"><small>Borrowing 101</small>How much house can I afford?</a><a href="/learn/why-do-mortgage-rates-differ-by-state"><small>Borrowing 101</small>Why do mortgage rates differ by state?</a><a href="/calculators/monthly-payment"><small>Tool</small>Monthly payment calculator</a><a href="/check/mortgage"><small>Tool</small>Check my mortgage rate</a><a href="/mortgage-rates"><small>Data</small>Mortgage rates by state</a><a href="/report/calculator"><small>Data</small>Borrowing cost calculator by state</a><a href="/infographics"><small>Data</small>All our infographics</a></div>
+   <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>Where is the cheapest place to buy a house in the US?</summary><p>Among counties with enough home loans to measure, Fulton County, Illinois. A typical home bought there in 2025 cost about $115,000.</p></details><details><summary>What is the cheapest larger place to buy a home?</summary><p>Peoria County, Illinois, where the typical home cost about $195,000 in 2025. Lansing in Michigan and Youngstown in Ohio were next.</p></details><details><summary>Can I buy a house on a $50,000 salary?</summary><p>In some places, yes. A $125,000 home with 20% down needs pay of roughly $41,000 a year, if you have few other debts.</p></details><details><summary>Is it hard to get a small mortgage?</summary><p>It can be. Some lenders have a lowest amount. Local banks and credit unions are the best place to ask.</p></details></div>
+   <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/how-many-years-of-pay-does-a-home-cost"><small>Guide</small>How many years of pay does a home cost where you live?</a><a href="/blog/what-2000-a-month-buys-by-state"><small>Guide</small>How much house does $2,000 a month buy in your state?</a><a href="/blog/property-tax-by-state"><small>Guide</small>Property tax by state: what a typical homeowner pays each month</a></div>
+   <h2 id="sources">Sources</h2>
+   <ol class="sources"><li><a href="https://ffiec.cfpb.gov/data-browser/" rel="nofollow noopener" target="_blank">FFIEC, public home loan records for 2025 (HMDA Data Browser)</a></li><li><a href="https://www.freddiemac.com/pmms" rel="nofollow noopener" target="_blank">Freddie Mac, average mortgage rates, December 17, 2026</a></li><li><a href="https://www.fool.com/research/property-tax-rates-by-state/" rel="nofollow noopener" target="_blank">US Census Bureau, American Community Survey 2024, property tax rates by state (via The Motley Fool)</a></li><li><a href="https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-guaranteed-loan-program" rel="nofollow noopener" target="_blank">USDA, home loans with no down payment</a></li></ol>
+   <div class="author"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="Shivang Badaya" width="64" height="64"><div><b>About the author</b><br>Shivang Badaya writes Borrowing 101 and the loanrates.fyi guides. Shivang has worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology. <a href="/authors/shivang-badaya">More from Shivang</a> · <a href="/methodology">How we get our numbers</a></div></div>
+   <p class="disc">This guide explains how borrowing works in the United States. It is general education, not financial, tax or legal advice, and it is not an offer of credit. Figures are as of the dates shown and change often; confirm current terms with a lender before you apply. loanrates.fyi is not a lender and is not paid by any lender named here.</p>
+  </article>
+  <aside class="toc" aria-label="In this guide"><div class="eyebrow">In this guide</div><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#cheapest-places-with-a-city-nearby">Cheapest places with a city nearby</a></li><li><a href="#the-20-cheapest-counties-of-any-size">The 20 cheapest counties of any size</a></li><li><a href="#which-states-have-the-most">Which states have the most?</a></li><li><a href="#and-the-other-end">And the other end</a></li><li><a href="#what-do-you-need-to-earn">What do you need to earn?</a></li><li><a href="#cheap-can-cost-more-what-to-check">Cheap can cost more: what to check</a></li><li><a href="#putting-less-down">Putting less down</a></li><li><a href="#buying-cheap-or-renting">Buying cheap or renting?</a></li><li><a href="#small-loans-can-be-harder-to-get">Small loans can be harder to get</a></li><li><a href="#a-checklist-for-your-first-visit">A checklist for your first visit</a></li><li><a href="#be-careful-with-very-cheap-houses-online">Be careful with very cheap houses online</a></li><li><a href="#you-may-not-have-to-move-far">You may not have to move far</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol><a class="btn-gold" href="/check/mortgage">Check my rate</a></aside>
+ </div>
+</main>
+<footer><div class="wrap">
+ <div class="bgrid" style="gap:24px;margin-bottom:24px;font-size:14px;line-height:1.9">
+  <div><div class="eyebrow" style="margin-bottom:6px">Guides</div><a href="/blog/mortgages-complete-guide" style="display:block;color:#5C6879">Mortgages</a><a href="/blog/refinancing-your-mortgage" style="display:block;color:#5C6879">Mortgage refinancing</a><a href="/blog/borrowing-against-your-home" style="display:block;color:#5C6879">Home equity borrowing</a><a href="/blog/auto-loans" style="display:block;color:#5C6879">Auto loans</a><a href="/blog/personal-loans" style="display:block;color:#5C6879">Personal loans</a><a href="/blog/student-loans" style="display:block;color:#5C6879">Student loans</a><a href="/blog/credit-cards" style="display:block;color:#5C6879">Credit card debt</a><a href="/blog/borrowing-against-investments" style="display:block;color:#5C6879">Borrowing against investments</a><a href="/blog/payday-loans-bnpl-and-alternatives" style="display:block;color:#5C6879">Payday loans and BNPL</a><a href="/blog/small-business-loans" style="display:block;color:#5C6879">Small business loans</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">Taking a loan</div><a href="/blog/how-to-get-a-loan" style="display:block;color:#5C6879">How to get a loan</a><a href="/blog/credit-scores-for-borrowers" style="display:block;color:#5C6879">Credit scores</a><a href="/blog/true-cost-of-a-loan" style="display:block;color:#5C6879">True cost of a loan</a><a href="/blog/debt-consolidation" style="display:block;color:#5C6879">Debt consolidation</a><a href="/blog/cant-make-your-payments" style="display:block;color:#5C6879">Can't make your payments</a><a href="/blog/borrower-rights-and-loan-scams" style="display:block;color:#5C6879">Borrower rights and scams</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">loanrates.fyi</div><a href="/rates" style="display:block;color:#5C6879">Loan rates</a><a href="/check" style="display:block;color:#5C6879">Check my rate</a><a href="/calculators" style="display:block;color:#5C6879">Calculators</a><a href="/learn" style="display:block;color:#5C6879">Borrowing 101</a><a href="/stories" style="display:block;color:#5C6879">Borrower stories</a><a href="/report" style="display:block;color:#5C6879">Borrowing cost report</a><a href="/mortgage-rates" style="display:block;color:#5C6879">Mortgage rates by state</a><a href="/auto-loans" style="display:block;color:#5C6879">Car loan rates by state</a><a href="/about" style="display:block;color:#5C6879">About us</a><a href="/methodology" style="display:block;color:#5C6879">How we get our numbers</a><a href="/privacy" style="display:block;color:#5C6879">Privacy</a><a href="/terms" style="display:block;color:#5C6879">Terms</a></div>
+ </div>
+ loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers. United States only.
+</div></footer>
+<script>
+(function(){var a=[].slice.call(document.querySelectorAll('.toc a'));if(!a.length||!('IntersectionObserver' in window))return;
+var m={};a.forEach(function(x){m[x.getAttribute('href').slice(1)]=x});
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){a.forEach(function(x){x.classList.remove('on')});var l=m[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){o.observe(h)});
+document.querySelectorAll('.toc-m a').forEach(function(x){x.addEventListener('click',function(){x.closest('details').open=false})});})();
+</script>
+</body>
+</html>
