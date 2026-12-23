@@ -253,3 +253,22 @@ article.prose > .flow li{padding-left:60px}
 .prose figure.chart{margin:8px 0 28px}
 .prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
 .prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
