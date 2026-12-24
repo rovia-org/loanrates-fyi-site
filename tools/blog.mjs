@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STATES } from './programmatic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://loanrates.fyi';
@@ -118,6 +119,20 @@ const DATA = {
   'debt-consolidation': [R, REP], 'cant-make-your-payments': [REP], 'borrower-rights-and-loan-scams': [ML, REP],
 };
 
+// Guides that get a link to every state's data page, so the state pages (and the county pages under them)
+// are one click from the guides people land on.
+const STATE_LINKS = {
+  'mortgages-complete-guide': ['Mortgage rates in your state', '/mortgage-rates/', 'mortgage rates'],
+  'refinancing-your-mortgage': ['Mortgage rates in your state', '/mortgage-rates/', 'mortgage rates'],
+  'borrowing-against-your-home': ['Mortgage rates in your state', '/mortgage-rates/', 'mortgage rates'],
+  'auto-loans': ['Car loan rates in your state', '/auto-loans/', 'car loan rates'],
+  'credit-scores-for-borrowers': ['Car loan rates in your state', '/auto-loans/', 'car loan rates'],
+};
+const stSlug = (st) => STATES[st].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const stateLinks = (slug) => {
+  const x = STATE_LINKS[slug]; if (!x) return '';
+  return `<h2 id="by-state">${x[0]}</h2><p>What borrowers actually paid, state by state. Each page also breaks the numbers down further.</p><div class="stl">${Object.keys(STATES).map((st) => `<a href="${x[1]}${stSlug(st)}" title="${esc(STATES[st])} ${x[2]}">${esc(STATES[st])}</a>`).join('')}</div>`;
+};
 // "Find your state" box: <div class="fy" data-label data-t="In {0} ..."> reads the table in the next details.more, where {n} is
 // column n of the chosen row. Without JavaScript the box stays hidden and the table is still there.
 const PICKER = `<script>
@@ -164,6 +179,7 @@ ${header()}
    <details class="toc-m"><summary>In this guide</summary><ol>${tocList}</ol></details>
    ${body}
    ${lessons.length || tools.length || data.length ? `<h2 id="keep-learning">Keep learning</h2><div class="links">${lessons.map(([t, h]) => `<a href="${h}"><small>Borrowing 101</small>${esc(t)}</a>`).join('')}${tools.map(([t, h]) => `<a href="${h}"><small>Tool</small>${esc(t)}</a>`).join('')}${data.map(([t, h]) => `<a href="${h}"><small>Data</small>${esc(t)}</a>`).join('')}</div>` : ''}
+   ${stateLinks(p.slug)}
    ${p.faq && p.faq.length ? `<h2 id="faq">Frequently asked questions</h2><div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>` : ''}
    ${related.length ? `<h2 id="related-guides">Related guides</h2><div class="links">${related.map((r) => `<a href="/blog/${r.slug}"><small>Guide</small>${esc(r.title)}</a>`).join('')}</div>` : ''}
    <h2 id="sources">Sources</h2>

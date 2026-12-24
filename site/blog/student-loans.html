@@ -456,11 +456,34 @@ article.prose > .flow li{padding-left:60px}
 .pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
 .pvid figcaption b{color:#26334B}
 @media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+.stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:8px 0 24px;font-size:15px;line-height:1.5}
+.stl a{color:#5C6879}
+.stl a:hover{color:#9D7A33}
+@media (max-width:560px){.stl{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}}
 
 /* Charts in data stories (cat: data) */
 .prose figure.chart{margin:8px 0 28px}
 .prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
 .prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
 
 </style>
 </head>
@@ -664,6 +687,7 @@ article.prose > .flow li{padding-left:60px}
 </ul>
 
    <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/should-you-refinance-your-student-loans"><small>Borrowing 101</small>Should you refinance your student loans?</a><a href="/learn/fixed-vs-variable-rate-which-is-better"><small>Borrowing 101</small>Fixed vs variable rate: which is better?</a><a href="/learn/what-credit-score-do-you-need-for-a-loan"><small>Borrowing 101</small>What credit score do you need for a loan?</a><a href="/learn/how-does-loan-amortization-work"><small>Borrowing 101</small>How does loan amortization work?</a><a href="/calculators/monthly-payment"><small>Tool</small>Monthly payment calculator</a><a href="/calculators/refinance"><small>Tool</small>Refinance calculator</a><a href="/rates"><small>Tool</small>Student loan refinance rates</a><a href="/check/student-loan"><small>Tool</small>Check my student loan rate</a><a href="/rates"><small>Data</small>Today's lender rates</a><a href="/report/calculator"><small>Data</small>Borrowing cost calculator by state</a></div>
+   
    <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>What are federal student loan interest rates for 2026-27?</summary><p>For loans first disbursed between July 1, 2026 and June 30, 2027: 6.52% for undergraduate Direct Loans, 8.07% for graduate and professional Direct Unsubsidized Loans and 9.07% for Direct PLUS Loans. The rates are fixed for the life of each loan.</p></details><details><summary>What is the Repayment Assistance Plan (RAP)?</summary><p>RAP is the income-driven plan created by the 2025 law. Payments are 1% to 10% of adjusted gross income depending on income, with a $10 minimum and $50 off per dependent each month. If your payment doesn't cover the interest, the rest is waived, and the government adds up to $50 a month toward principal. Remaining balances are forgiven after 30 years.</p></details><details><summary>Can I still get Public Service Loan Forgiveness?</summary><p>Yes. PSLF still forgives remaining Direct Loan balances after 120 qualifying payments while working full time for a qualifying government or nonprofit employer, and payments under RAP count. Parent PLUS loans made from July 2026 onward aren't eligible for RAP, which limits their PSLF options.</p></details><details><summary>Should I refinance my student loans?</summary><p>Refinancing private loans at a lower rate is usually a good idea. Refinancing federal loans is a bigger decision, because the new private loan loses income-driven repayment, forgiveness and federal hardship options for good. It mostly makes sense for borrowers with high, stable incomes, strong credit and federal loans at high rates.</p></details><details><summary>What happens if I default on a federal student loan?</summary><p>A federal loan is usually in default after 270 days without a payment. The government can then take your tax refunds and part of your Social Security benefits, and can garnish up to 15% of your disposable pay without a court order. The Education Department restarted collections in 2025. Rehabilitation or consolidation can get a loan out of default.</p></details><details><summary>Are student loans discharged in bankruptcy?</summary><p>Rarely, but it's more possible than it used to be. You have to show 'undue hardship' in a separate court proceeding. Since late 2022 the Justice Department has used a simpler process for federal loans, and more borrowers have succeeded. Talk to a bankruptcy attorney.</p></details></div>
    <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/credit-scores-for-borrowers"><small>Guide</small>Credit scores for borrowers: how they work, what counts as good and how to raise yours</a><a href="/blog/cant-make-your-payments"><small>Guide</small>Can't make your loan payments? Your options, your rights and what happens next</a><a href="/blog/borrower-rights-and-loan-scams"><small>Guide</small>Your rights as a borrower, and how to spot a loan scam</a><a href="/blog/personal-loans"><small>Guide</small>Personal loans: how they work, who qualifies and how to get a low rate</a><a href="/blog/mortgages-complete-guide"><small>Guide</small>Mortgages: the complete guide for US home buyers</a></div>
    <h2 id="sources">Sources</h2>

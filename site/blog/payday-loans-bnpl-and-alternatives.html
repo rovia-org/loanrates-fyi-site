@@ -456,11 +456,34 @@ article.prose > .flow li{padding-left:60px}
 .pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
 .pvid figcaption b{color:#26334B}
 @media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+.stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:8px 0 24px;font-size:15px;line-height:1.5}
+.stl a{color:#5C6879}
+.stl a:hover{color:#9D7A33}
+@media (max-width:560px){.stl{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}}
 
 /* Charts in data stories (cat: data) */
 .prose figure.chart{margin:8px 0 28px}
 .prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
 .prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
 
 </style>
 </head>
@@ -595,6 +618,7 @@ article.prose > .flow li{padding-left:60px}
 <div class="box warn"><span class="bt">Watch out: fake loan offers</span><p>A "lender" that guarantees approval and then asks you to pay a fee, buy a gift card or send money by wire or payment app before you get the loan is running a scam. Legitimate lenders take fees out of the loan or charge them with your payments. Report scams to the FTC at ReportFraud.ftc.gov.</p></div>
 
    <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/personal-loan-vs-credit-card-which-is-cheaper"><small>Borrowing 101</small>Personal loan vs credit card: which is cheaper?</a><a href="/learn/what-is-apr-apr-vs-interest-rate-explained"><small>Borrowing 101</small>What is APR? APR vs interest rate explained</a><a href="/learn/what-do-lenders-look-at-for-a-personal-loan"><small>Borrowing 101</small>What do lenders look at for a personal loan?</a><a href="/learn/how-to-improve-your-credit-score-before-applying-for-a-loan"><small>Borrowing 101</small>How to improve your credit score before applying for a loan</a><a href="/calculators/monthly-payment"><small>Tool</small>Monthly payment calculator</a><a href="/calculators/savings-vs-other-loans"><small>Tool</small>Compare savings vs other loans</a><a href="/rates"><small>Tool</small>Personal loan rates</a><a href="/check/personal-loan"><small>Tool</small>Check my rate</a><a href="/report/calculator"><small>Data</small>Borrowing cost calculator by state</a><a href="/report"><small>Data</small>What borrowing costs in America</a></div>
+   
    <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>How much does a payday loan really cost?</summary><p>A common fee is $15 for every $100 borrowed for two weeks. On $400, that's $60, an APR of about 390%. If you can't repay and roll it over, you pay another $60 every two weeks and still owe the $400.</p></details><details><summary>Can a payday lender take money from my bank account?</summary><p>If you gave it permission to debit your account, yes. Under a CFPB rule in force since March 2025, a lender that fails twice in a row to withdraw a payment because of insufficient funds must stop and get your new authorization before trying again. You can also revoke authorization by contacting the lender and your bank in writing.</p></details><details><summary>Does buy now pay later affect my credit score?</summary><p>It can. Some BNPL providers run soft credit checks and some report payments to credit bureaus. FICO has developed scores that can include BNPL data. Missed payments sent to collections can hurt your score regardless.</p></details><details><summary>What is a payday alternative loan?</summary><p>A small loan offered by many federal credit unions under NCUA rules: $200 to $2,000, repaid over 1 to 12 months, with an APR no higher than 28% and an application fee of no more than $20. You must be a member, and for the smaller PAL type, a member for at least a month.</p></details><details><summary>Are paycheck advance apps a good alternative?</summary><p>Earned wage access apps can be cheaper than payday loans, but 'optional' tips and express fees add up. A $5 fee on a $100 advance repaid in a week is the equivalent of a very high APR. Use them occasionally, not every pay period.</p></details><details><summary>Can I go to jail for not paying a payday loan?</summary><p>No. Failing to repay a debt is a civil matter, not a crime, and threats of arrest are illegal under federal debt collection law. A lender can sue you, and if it wins a judgment, may be able to garnish wages depending on your state.</p></details></div>
    <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/personal-loans"><small>Guide</small>Personal loans: how they work, who qualifies and how to get a low rate</a><a href="/blog/credit-cards"><small>Guide</small>Credit cards as borrowing: APR, balance transfers and getting out of card debt</a><a href="/blog/cant-make-your-payments"><small>Guide</small>Can't make your loan payments? Your options, your rights and what happens next</a><a href="/blog/borrower-rights-and-loan-scams"><small>Guide</small>Your rights as a borrower, and how to spot a loan scam</a><a href="/blog/credit-scores-for-borrowers"><small>Guide</small>Credit scores for borrowers: how they work, what counts as good and how to raise yours</a></div>
    <h2 id="sources">Sources</h2>

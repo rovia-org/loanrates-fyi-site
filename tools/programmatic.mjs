@@ -557,7 +557,7 @@ function buildMortgage(out, head, body) {
         + sec(`What buying in ${name} costs`, sc.html, sc.lede)
         + sec(`How ${name} compares`, rankSec(s, stKeys.map((k) => H.states[k].state), 'states', `<div class="kv"><span>Versus the US typical rate</span><b>${pct(N.rate[2])}</b></div>`))
         + sec(`About ${name} buyers`, moreTabs(s, name))
-        + (counties.length ? sec(`${name} counties`, `<div class="card"><input class="filter" type="search" placeholder="Search ${counties.length} counties" data-filter="cty-${st}" aria-label="Search counties"><div class="rows" id="cty-${st}" data-collapse="6">${counties.map(([c, x]) => `<a class="row" href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}"><div><div class="n">${esc(countyName(CN[c]))}</div><div class="m">Typical home ${usdK(x.pv)}</div></div><div class="rr"><div class="r">${pct(x.rate[2])}</div><div class="m">typical rate</div></div></a>`).join('')}</div></div>`, `Largest first.`) : '')
+        + (counties.length ? sec(`${name} counties`, `<div class="card"><input class="filter" type="search" placeholder="Search ${counties.length} counties" data-filter="cty-${st}" aria-label="Search counties"><div class="rows" id="cty-${st}" data-collapse="6">${counties.map(([c, x]) => `<a class="row" href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}"><div><div class="n">${esc(countyName(CN[c]))}</div><div class="m">Typical home ${usdK(x.pv)}</div></div><div class="rr"><div class="r">${pct(x.rate[2])}</div><div class="m">typical rate</div></div></a>`).join('')}</div></div>`, `Largest first.`, 'counties') : '')
         + callout(`Did you get a good rate?`, `See how your mortgage compares with ${name} buyers. Free, about a minute.`, cta, 'Check my mortgage')
         + faqBlock(faq)
         + sec('More', `<div class="chips wrap"><a class="chip" href="/auto-loans/${ss}">${name} car loans</a><a class="chip" href="/mortgage-rates">All states</a><a class="chip" href="/calculators/refinance">Refinance calculator</a><a class="chip" href="/rates">Today’s lender rates</a></div>`)
@@ -579,7 +579,11 @@ function buildMortgage(out, head, body) {
         [`What income do you need to buy in ${cname}?`, `About ${usd(cc.incNeed)} a year keeps the principal and interest on the typical loan at 28% of gross income, a common lender guideline. Taxes, insurance and other debts raise that.`]);
       const kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
       const cmp = `<div class="eyebrow" style="margin-top:18px">Compared with ${name}</div>` + kv('Typical rate', `${pct(x.rate[2])} vs ${pct(s.rate[2])}`) + kv('Home price', `${usdK(x.pv)} vs ${usdK(s.pv)}`);
-      const near = counties.filter(([k]) => k !== c).slice(0, 10);
+      // Other counties: the 4 biggest plus up to 8 of similar size (just above and below this one by number of
+      // loans), so every county page is linked from several siblings, not only from its state page.
+      const ci = counties.findIndex(([k]) => k === c), big = counties.slice(0, 4).filter(([k]) => k !== c);
+      const sim = []; for (let o = 1; sim.length < 8 && (ci - o >= 0 || ci + o < counties.length); o++) for (const j of [ci - o, ci + o]) if (j >= 0 && j < counties.length && sim.length < 8 && !big.some(([k]) => k === counties[j][0])) sim.push(counties[j]);
+      const near = [...big, ...sim.sort((a, b) => b[1].n - a[1].n)];
       const cp = { path: `/mortgage-rates/${ss}/${cs}`, crumbs, mod, cta,
         title: T(`${cname}, ${st} mortgage rates: what buyers paid in ${Y}`, `${cname}, ${st} mortgage rates in ${Y}`, `${cname}, ${st} mortgage rates`),
         desc: DS(`Half of buyers in ${cname}, ${name} paid ${pct(x.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(x.rate)}. Home prices and closing costs.`, `Half of buyers in ${cname}, ${st} paid ${pct(x.rate[2])} or less on a 30-year fixed mortgage in ${Y}; most paid ${range(x.rate)}.`),
@@ -591,7 +595,7 @@ function buildMortgage(out, head, body) {
           + (lenders.length ? sec(`Biggest lenders in ${name}`, lenderTable(lenders.slice(0, 10), st, { collapse: 4 }), `Statewide; most also lend in ${esc(cname)}.`) : '')
           + callout('Did you get a good rate?', `See how your mortgage compares. Free, about a minute.`, cta, 'Check my mortgage')
           + faqBlock(faq)
-          + (near.length ? sec(`Nearby in ${name}`, `<div class="chips" style="flex-wrap:wrap">${near.map(([k]) => `<a class="chip" href="/mortgage-rates/${ss}/${slug(countyName(CN[k]))}">${esc(countyName(CN[k]))}</a>`).join('')}<a class="chip" href="/mortgage-rates/${ss}">All of ${name}</a></div>`) : '')
+          + (near.length ? sec(`Other counties in ${name}`, `<div class="chips" style="flex-wrap:wrap">${near.map(([k]) => `<a class="chip" href="/mortgage-rates/${ss}/${slug(countyName(CN[k]))}">${esc(countyName(CN[k]))}</a>`).join('')}<a class="chip" href="/mortgage-rates/${ss}#counties">All ${counties.length} ${name} counties</a><a class="chip" href="/auto-loans/${ss}">${name} car loans</a></div>`) : '')
           + sources(SRCS, METHOD) };
       cp.ld = [pageLd(cp), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, cp);

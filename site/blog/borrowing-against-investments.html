@@ -456,11 +456,34 @@ article.prose > .flow li{padding-left:60px}
 .pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
 .pvid figcaption b{color:#26334B}
 @media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+.stl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:8px 0 24px;font-size:15px;line-height:1.5}
+.stl a{color:#5C6879}
+.stl a:hover{color:#9D7A33}
+@media (max-width:560px){.stl{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}}
 
 /* Charts in data stories (cat: data) */
 .prose figure.chart{margin:8px 0 28px}
 .prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
 .prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
 
 </style>
 </head>
@@ -626,6 +649,7 @@ article.prose > .flow li{padding-left:60px}
 </ul>
 
    <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/what-is-a-margin-loan-or-securities-based-line-of-credit"><small>Borrowing 101</small>What is a margin loan or securities-based line of credit?</a><a href="/learn/what-is-a-box-spread-loan"><small>Borrowing 101</small>What is a box spread loan?</a><a href="/learn/should-you-sell-stock-or-borrow-against-it"><small>Borrowing 101</small>Should you sell stock or borrow against it?</a><a href="/learn/fixed-vs-variable-rate-which-is-better"><small>Borrowing 101</small>Fixed vs variable rate: which is better?</a><a href="/calculators/borrow-against-investments"><small>Tool</small>Borrow against investments calculator</a><a href="/calculators/savings-vs-other-loans"><small>Tool</small>Compare savings vs other loans</a><a href="/rates"><small>Tool</small>Margin rates by broker</a><a href="/check/margin-loan"><small>Tool</small>Check my margin loan rate</a><a href="/rates"><small>Data</small>Today's lender rates</a><a href="/report/calculator"><small>Data</small>Borrowing cost calculator by state</a></div>
+   
    <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>How much can I borrow against my stocks?</summary><p>Under federal Regulation T, a margin loan to buy stocks can be up to 50% of the purchase price. For other borrowing, brokers and banks typically lend 50% to 70% of the value of diversified stocks and funds, more against Treasuries and less (or nothing) against concentrated or volatile positions. Borrowing far less than the maximum is safer.</p></details><details><summary>What is a margin call?</summary><p>If your portfolio falls so that your equity drops below the broker's maintenance requirement (FINRA's minimum is 25%, and many brokers use 30% to 40%), you must add cash or securities. If you don't, or if the market moves fast, the broker can sell your holdings without asking, at whatever price the market gives.</p></details><details><summary>Is margin interest tax-deductible?</summary><p>Interest on money borrowed to buy taxable investments is generally deductible as investment interest expense, up to your net investment income, if you itemize. Interest on money used for personal spending, or to buy tax-exempt investments, isn't deductible. IRS Form 4952 and Publication 550 have the rules.</p></details><details><summary>Can I use a securities-based line of credit to buy a house?</summary><p>Yes. Most SBLOCs can be used for any purpose except buying or carrying securities, and some buyers use one for a down payment or a bridge loan. But a mortgage lender will count the SBLOC payment and balance in your debts, and a market fall could force you to repay at the same time you're closing on a home.</p></details><details><summary>Is a 401(k) loan a good idea?</summary><p>It can be for a short-term need if you have a stable job. You pay interest to yourself and there's no credit check. The costs are lost investment growth while the money is out, double taxation of the interest, and the risk that leaving your job makes the balance due and possibly taxable with a 10% penalty.</p></details><details><summary>What is a box spread loan?</summary><p>A box spread combines four S&P 500 index options so that the payoff at expiration is fixed. Selling one gives you cash today and a known amount to repay at expiration, which works like a zero-coupon loan. The implied rate is usually close to Treasury yields.</p></details></div>
    <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/borrowing-against-your-home"><small>Guide</small>Borrowing against your home: HELOCs, home equity loans and cash-out refinancing</a><a href="/blog/personal-loans"><small>Guide</small>Personal loans: how they work, who qualifies and how to get a low rate</a><a href="/blog/true-cost-of-a-loan"><small>Guide</small>The true cost of a loan: APR, fees, interest and the numbers lenders don't lead with</a><a href="/blog/mortgages-complete-guide"><small>Guide</small>Mortgages: the complete guide for US home buyers</a><a href="/blog/debt-consolidation"><small>Guide</small>Debt consolidation: every option compared, with the math</a></div>
    <h2 id="sources">Sources</h2>
