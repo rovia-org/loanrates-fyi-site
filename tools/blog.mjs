@@ -116,6 +116,10 @@ const DATA = {
   'property-tax-by-state': [MR, RC, IGS], 'what-your-credit-score-costs-on-a-mortgage': [MR, ML, IGS], 'cheapest-way-to-borrow-10000': [R, REP, IGS], 'car-loans-bigger-and-longer': [AL, R, IGS],
   'home-prices-by-state-2026': [MR, RC, IGS], '15-year-vs-30-year-mortgage': [R, MR, IGS], 'where-american-debt-goes': [REP, RC, IGS], 'what-2000-a-month-buys-by-state': [MR, RC, IGS],
   'how-long-to-pay-off-a-credit-card': [R, REP, IGS], 'cheapest-places-to-buy-a-home': [MR, RC, IGS],
+  'income-needed-to-buy-a-home-by-state': [MR, RC, IGS], 'cash-needed-to-buy-a-home-by-state': [MR, ML, IGS], 'mortgage-payment-at-every-rate': [R, MR, IGS],
+  'extra-mortgage-payments': [R, MR, IGS], 'new-or-used-car-loan': [AL, R, IGS], 'borrow-against-home-with-a-low-rate-mortgage': [R, MR, IGS],
+  'where-people-fall-behind-on-credit-cards': [REP, RC, IGS], 'student-loan-payments': [R, RC, IGS], 'is-a-balance-transfer-worth-it': [R, REP, IGS],
+  'which-home-loan-do-people-use': [MR, ML, IGS],
   'debt-consolidation': [R, REP], 'cant-make-your-payments': [REP], 'borrower-rights-and-loan-scams': [ML, REP],
 };
 

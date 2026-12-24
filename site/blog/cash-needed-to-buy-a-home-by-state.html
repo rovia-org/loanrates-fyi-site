@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>(function (w, d) {
+try {
+var K = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var L = w.location, nav = w.navigator || {};
+var bot = !!nav.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|pinterest|vkshare|quora link|ia_archiver/i.test(nav.userAgent || '');
+var u = new URL(L.href), got = {}, n = 0, S = null, F = null, cur = null;
+K.forEach(function (k) { var v = (u.searchParams.get(k) || '').trim().slice(0, 100); if (v) { got[k] = v; n++; } });
+try { S = w.sessionStorage; F = w.localStorage; cur = JSON.parse(S.getItem('lr_attr') || 'null'); } catch (e) {}
+var ref = '';
+try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.host !== L.host) ref = r.host.replace(/^www\./, ''); } catch (e) {}
+var same = cur && cur.p && n && K.every(function (k) { return (got[k] || '') === (cur.p[k] || ''); });
+var fresh = false, now = new Date().toISOString();
+if (n && !same) { cur = { p: got, ref: ref, land: L.pathname, at: now }; fresh = true; }
+else if (!cur || !cur.p) { cur = { p: { utm_source: 'org', utm_medium: 'org', utm_campaign: 'org' }, ref: ref, land: L.pathname, at: now }; fresh = true; }
+var isOrg = cur.p.utm_source === 'org';
+try { S.setItem('lr_attr', JSON.stringify(cur)); if (!F.getItem('lr_first')) F.setItem('lr_first', JSON.stringify(cur)); } catch (e) {}
+var SKIP = /^\/(api|og|ds|js|css|_vercel)\/|\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|xml|txt|json|js|css|webmanifest|zip|mp4|woff2?)$/i;
+function clean(href) { try { var x = new URL(href, L.href); K.forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return href; } }
+function decorate(href) {
+try {
+if (href == null || href === '' || /^(#|mailto:|tel:|sms:|javascript:)/i.test(String(href))) return href;
+var x = new URL(href, L.href);
+if (x.origin !== L.origin || SKIP.test(x.pathname)) return href;
+K.forEach(function (k) { x.searchParams.delete(k); });
+K.forEach(function (k) { if (cur.p[k]) x.searchParams.set(k, cur.p[k]); });
+return x.href;
+} catch (e) { return href; }
+}
+function first() { try { return JSON.parse(F.getItem('lr_first') || 'null'); } catch (e) { return null; } }
+function label(a) { var p = a && a.p || {}; return p.utm_source === 'org' ? 'org (came on their own)' : [p.utm_source || '(no source)', p.utm_medium || '(no medium)', p.utm_campaign || '(no campaign)'].concat(p.utm_content ? [p.utm_content] : [], p.utm_term ? [p.utm_term] : []).join(' / '); }
+function lines() {
+var f = first(), out = ['', '--- Where this person came from ---',
+'Channel (this visit): ' + label(cur),
+'Came from website: ' + (cur.ref || 'none (typed, app or bookmark)'),
+'First page this visit: ' + cur.land + ' at ' + cur.at];
+if (f && f.at !== cur.at) out.push('First ever visit: ' + label(f) + ', from ' + (f.ref || 'no website') + ' on ' + String(f.at).slice(0, 10));
+return out.join('\n');
+}
+function params() { return { lr_source: cur.p.utm_source || '', lr_medium: cur.p.utm_medium || '', lr_campaign: cur.p.utm_campaign || '', lr_referrer: cur.ref || '' }; }
+w.lrAttr = { get: function () { return cur; }, first: first, decorate: decorate, clean: clean, lines: lines, params: params,
+gaLoc: (fresh && !isOrg) ? L.href : clean(L.href) };
+if (!bot) {
+var want = decorate(L.href);
+if (want !== L.href) try { history.replaceState(history.state, '', want); } catch (e) {}
+['pushState', 'replaceState'].forEach(function (m) {
+var o = history[m];
+if (o) history[m] = function (s, t, url) { return o.call(this, s, t, url == null ? url : decorate(String(url))); };
+});
+var onClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a || a.hasAttribute('download')) return;
+var raw = a.getAttribute('href') || '', nv = decorate(a.href);
+if (raw.charAt(0) !== '#' && nv !== a.href) a.href = nv;
+};
+d.addEventListener('click', onClick, true);
+d.addEventListener('auxclick', onClick, true);
+}
+var of = w.fetch;
+if (of) w.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+if (/api\.emailjs\.com\/api\/v1\.0\/email\/send/.test(url) && init && typeof init.body === 'string') {
+var b = JSON.parse(init.body), tp = b.template_params || {};
+if (typeof tp.message === 'string' && /loanrates\.fyi/.test(tp.message) && tp.message.indexOf('Where this person came from') < 0) {
+tp.message += '\n' + lines();
+init = Object.assign({}, init, { body: JSON.stringify(b) });
+var kind = /follow-up/i.test(tp.from_name || '') ? 'follow_up' : 'rate_check';
+var loan = String(tp.from_name || '').replace(/^.*?:\s*/, '');
+var p = of.call(w, input, init);
+p.then(function (res) { if (res && res.ok && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', Object.assign({ form: kind, loan_type: loan }, params())); }, function () {});
+return p;
+}
+}
+if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === 'string' && init.body.charAt(0) === '{') {
+var j = JSON.parse(init.body); j.channel = label(cur); j.referrer = cur.ref || '';
+init = Object.assign({}, init, { body: JSON.stringify(j) });
+}
+} catch (e) {}
+return of.call(w, input, init);
+};
+} catch (e) {}
+})(window, document);</script>
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much cash do you need to buy a house? Every state</title>
+<meta name="description" content="Down payment plus closing costs for a typical home: about $13,100 in West Virginia and $51,500 in Hawaii with 5% down. Find your state.">
+<link rel="canonical" href="https://loanrates.fyi/blog/cash-needed-to-buy-a-home-by-state">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="How much cash do you need to buy a house? Every state">
+<meta property="og:description" content="Down payment plus closing costs for a typical home: about $13,100 in West Virginia and $51,500 in Hawaii with 5% down. Find your state.">
+<meta property="og:url" content="https://loanrates.fyi/blog/cash-needed-to-buy-a-home-by-state">
+<meta property="og:image" content="https://loanrates.fyi/og/p/blog/cash-needed-to-buy-a-home-by-state.jpg?v=9c1dce41">
+<meta property="og:image:secure_url" content="https://loanrates.fyi/og/p/blog/cash-needed-to-buy-a-home-by-state.jpg?v=9c1dce41">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What the numbers say. How much cash you need to buy a home in every state. Down payment plus closing costs, added up for your state.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loanrates.fyi/og/p/blog/cash-needed-to-buy-a-home-by-state.jpg?v=9c1dce41">
+<meta name="twitter:image:alt" content="What the numbers say. How much cash you need to buy a home in every state. Down payment plus closing costs, added up for your state.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="How much cash do you need to buy a house? Every state">
+<meta name="twitter:description" content="Down payment plus closing costs for a typical home: about $13,100 in West Virginia and $51,500 in Hawaii with 5% down. Find your state.">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:author" content="Shivang Badaya">
+<meta property="article:section" content="From the data">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How much cash you need to buy a home in every state","description":"Down payment and closing costs added up for a typical home in all 50 states and DC, how long it takes to save, and ways to need less.","url":"https://loanrates.fyi/blog/cash-needed-to-buy-a-home-by-state","mainEntityOfPage":"https://loanrates.fyi/blog/cash-needed-to-buy-a-home-by-state","author":{"@type":"Person","@id":"https://loanrates.fyi/authors/shivang-badaya#person","name":"Shivang Badaya","jobTitle":"Author, Borrowing 101","url":"https://loanrates.fyi/authors/shivang-badaya","image":"https://loanrates.fyi/ds/brand/assets/shivang-badaya.jpg"},"publisher":{"@type":"Organization","@id":"https://loanrates.fyi/#org","name":"loanrates.fyi","url":"https://loanrates.fyi/","logo":"https://loanrates.fyi/icon-512.png"},"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://loanrates.fyi/og/p/blog/cash-needed-to-buy-a-home-by-state.jpg?v=9c1dce41","articleSection":"From the data","wordCount":1323,"inLanguage":"en-US"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much cash do I need to buy a $300,000 house?","acceptedAnswer":{"@type":"Answer","text":"With 5% down you need $15,000 plus closing costs, which are often $4,000 to $7,000. With 20% down you need $60,000 plus closing costs."}},{"@type":"Question","name":"Can I buy a house with no money down?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a VA loan if you served in the military, or a USDA loan in many smaller towns. You still need cash for some fees unless the seller pays them."}},{"@type":"Question","name":"Are closing costs part of the down payment?","acceptedAnswer":{"@type":"Answer","text":"No. The down payment goes toward the price of the home. Closing costs are separate fees for getting the loan and moving the home into your name."}},{"@type":"Question","name":"Do I have to put 20% down?","acceptedAnswer":{"@type":"Answer","text":"No. Regular loans can start at 3% down. With less than 20%, you will usually pay mortgage insurance until you own 20% of the home."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://loanrates.fyi/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://loanrates.fyi/blog"},{"@type":"ListItem","position":3,"name":"Cash needed to buy a home","item":"https://loanrates.fyi/blog/cash-needed-to-buy-a-home-by-state"}]}]}</script>
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F6;color:#26334B;font-family:'TWKLausanne',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#26334B;text-decoration:none}a:hover{color:#9D7A33}
+.serif{font-family:'CanelaDeck',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn-gold{background:#E5D5AE;border:1px solid #D7C397;color:#26334B;border-radius:999px;font-weight:500;padding:12px 24px;font-size:16px;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(96,81,52,.04)}
+.btn-gold:hover{background:#DCC99A;color:#26334B}
+header.hd{border-bottom:1px solid #ECEAE3;background:#FAF9F6}
+header.hd .wrap{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em}.logo span{color:#9D7A33}
+nav.mn{display:flex;gap:2px;flex:1}nav.mn a{padding:10px 12px;font-size:16px;font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A847A}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:14px 0 16px;background:linear-gradient(180deg,#26334B,#3E4F6E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:19px;line-height:1.5;color:#5C6879;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.card{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.stat .l{font-size:14px;line-height:1.45;color:#5C6879;margin-top:8px}
+.stat .s{font-size:12px;color:#8A847A;margin-top:10px}
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sh h2{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;line-height:1.1}
+.sh .rule{min-width:24px}
+.sh .rule{flex:1;height:1px;background:#E2DCCB}
+.lede{font-size:17px;line-height:1.55;color:#5C6879;max-width:720px;margin:6px 0 28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:#26334B;cursor:pointer}
+.tab[aria-pressed="true"]{background:#26334B;border-color:#26334B;color:#fff}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:8px;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;padding:0;transition:transform .15s}
+.tile small{font-size:9px;font-weight:500;opacity:.85}
+.tile:hover{transform:scale(1.06)}
+.tile[aria-pressed="true"]{outline:2px solid #9D7A33;outline-offset:2px}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A847A;margin-top:14px;flex-wrap:wrap}
+.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.detail h3{font-size:28px;margin:0 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15px}
+.kv b{font-weight:600;text-align:right}
+.kv:first-of-type{border-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#26334B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:#F1ECDF;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:#26334B}
+.bar .t i.g{background:#C8AB64}
+.bar b{text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font-weight:500;color:#8A847A;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 10px}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:12px 0;border-top:1px solid #F0EDE5;text-align:right}
+.big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;line-height:1.55;color:#8A847A;margin-top:14px}
+.callout{background:#26334B;color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:72px 0 0}
+.callout h2{color:#fff;font-size:32px;margin:0 0 6px}
+.callout p{margin:0;color:#C9D1DE;font-size:16px}
+.src{font-size:14px;line-height:1.7;color:#5C6879;padding-left:18px}
+.src a{color:#5C6879;text-decoration:underline;text-decoration-color:#D7C397}
+footer{border-top:1px solid #ECEAE3;padding:40px 0;margin-top:72px;font-size:13px;line-height:1.6;color:#8A847A}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapgrid,.two{grid-template-columns:minmax(0,1fr)}
+ nav.mn{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ header.hd .wrap{gap:12px;justify-content:space-between}
+ .hd .btn-gold{padding:9px 16px;font-size:15px}
+ .stats{gap:10px}.card{padding:18px;border-radius:16px}
+ .stat .n{font-size:26px}
+ .map{gap:2px}.tile{border-radius:5px;font-size:10px}.tile small{display:none}
+ .bar{grid-template-columns:84px minmax(0,1fr) 76px;font-size:13px;gap:8px}
+ .big{font-size:36px}
+ .callout{padding:26px}.callout h2{font-size:26px}
+ table.t{font-size:13px}
+ .rank{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Blog pages (/blog and /blog/<slug>). Loaded after source/report/report.css, which has the header, buttons and cards. */
+.crumbs{font-size:13px;color:#8A847A;padding-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:#8A847A}.crumbs a:hover{color:#9D7A33}
+.post-hd{max-width:820px;padding-top:18px}
+.post-hd h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;margin:12px 0 16px}
+.byline{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:14px;color:#5C6879;line-height:1.45}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#ECEAE3}
+.byline b{color:#26334B;font-weight:600}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start;margin-top:36px}
+.toc{position:sticky;top:24px;font-size:14px;line-height:1.45}
+.toc .eyebrow{margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid #E2DCCB}
+.toc li a{display:block;padding:6px 0 6px 14px;color:#5C6879;margin-left:-1px;border-left:2px solid transparent}
+.toc li a:hover,.toc li a.on{color:#26334B;border-left-color:#C8AB64}
+.toc .btn-gold{margin-top:22px;font-size:15px;padding:10px 20px}
+.toc-m{display:none}
+.takeaways{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:24px 26px;margin:0 0 8px}
+.takeaways ul{margin:12px 0 0;padding-left:20px}
+.takeaways li{font-size:16px;line-height:1.55;margin:8px 0}
+article.prose{font-size:18px;line-height:1.7;color:#2E3A52;max-width:720px}
+.prose h2{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,36px);line-height:1.15;letter-spacing:-.01em;color:#26334B;margin:56px 0 14px;scroll-margin-top:20px}
+.prose h3{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#26334B;margin:34px 0 8px;scroll-margin-top:20px}
+.prose p{margin:0 0 18px}
+.prose ul,.prose ol{margin:0 0 20px;padding-left:24px}
+.prose li{margin:7px 0}
+.prose a{color:#26334B;text-decoration:underline;text-decoration-color:#D7C397;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.prose a:hover{color:#9D7A33}
+.prose strong{font-weight:600;color:#26334B}
+.prose .tw{overflow-x:auto;margin:8px 0 24px;border:1px solid #E6EAF0;border-radius:16px;background:#fff;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:520px}
+.prose th{text-align:left;font-weight:600;color:#26334B;background:#F7F4EC;padding:12px 14px;font-size:14px;vertical-align:bottom}
+.prose td{padding:12px 14px;border-top:1px solid #F0EDE5;vertical-align:top}
+.prose .cap{font-size:13px;color:#8A847A;margin:-14px 0 24px;line-height:1.5}
+.box{border-radius:16px;padding:18px 22px;margin:8px 0 24px;font-size:16px;line-height:1.6}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box .bt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:block}
+.box.tip{background:#F7F4EC;border:1px solid #E9DFC6}.box.tip .bt{color:#9D7A33}
+.box.warn{background:#FBF1EE;border:1px solid #F0D6CE}.box.warn .bt{color:#A2482F}
+.box.ex{background:#fff;border:1px solid #E6EAF0}.box.ex .bt{color:#5C6879}
+.cta{background:#26334B;color:#fff;border-radius:20px;padding:24px 26px;margin:32px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta b{font-size:19px;font-weight:600;display:block;margin-bottom:4px}
+.cta span{color:#C9D1DE;font-size:15px;line-height:1.5}
+.prose .cta a.btn-gold{text-decoration:none;color:#26334B;flex:none}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.prose .links a{text-decoration:none}
+.links a{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;font-weight:500}
+.links a small{display:block;font-size:12px;color:#8A847A;letter-spacing:.06em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
+.links a:hover{border-color:#D7C397}
+.faq details{border-top:1px solid #ECEAE3;padding:4px 0}
+.faq details:last-child{border-bottom:1px solid #ECEAE3}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#26334B;padding:14px 28px 14px 0;list-style:none;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:22px;font-weight:400;color:#9D7A33}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{margin:0 0 16px;font-size:16px;line-height:1.65}
+.sources{font-size:14px;line-height:1.6;color:#5C6879;padding-left:20px}
+.sources li{margin:6px 0;word-break:break-word}
+.prose .sources a{color:#5C6879}
+.author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;margin-top:12px;font-size:15px;line-height:1.6;color:#5C6879}
+.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.author b{color:#26334B;font-size:17px}
+.disc{font-size:13px;line-height:1.6;color:#8A847A;margin-top:18px}
+/* Index */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px;min-height:100%}
+.bcard:hover{border-color:#D7C397;color:#26334B}
+.bcard h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:8px 0 8px}
+.bcard p{font-size:15px;line-height:1.5;color:#5C6879;margin:0 0 14px;flex:1}
+.bcard .m{font-size:13px;color:#8A847A}
+.bcard.soon{opacity:.55;pointer-events:none}
+@media (max-width:1000px){
+ .post-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{display:none}
+ .toc-m{display:block;background:#fff;border:1px solid #E6EAF0;border-radius:16px;margin:16px 0 8px}
+ .toc-m summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;list-style:none}
+ .toc-m summary::-webkit-details-marker{display:none}
+ .toc-m summary::after{content:' \25BE';color:#9D7A33}
+ .toc-m ol{margin:0;padding:0 18px 14px 38px;font-size:15px;line-height:1.5}
+ .toc-m li{margin:6px 0}
+ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ article.prose{font-size:17px;line-height:1.68}
+ .prose h2{margin-top:44px}
+ .links,.bgrid{grid-template-columns:minmax(0,1fr)}
+ .takeaways{padding:20px}
+ .box{padding:16px 18px}
+ .cta{padding:22px}
+ .author{flex-direction:column}
+}
+/* Infographics: plain HTML/CSS so they read on phones and screen readers. */
+.ig{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px 24px;margin:12px 0 28px}
+.ig .igt{font-size:16px;font-weight:600;color:#26334B;line-height:1.35;margin:0 0 4px}
+.ig .igs{font-size:14px;color:#5C6879;margin:0 0 18px;line-height:1.5}
+.ig figcaption{font-size:12.5px;line-height:1.5;color:#8A847A;margin-top:16px}
+.hb{display:flex;flex-direction:column;gap:12px}
+.hb .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px;line-height:1.3}
+.hb .r i{display:block;height:14px;border-radius:7px;background:#F1ECDF;position:relative;overflow:hidden}
+.hb .r i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,#26334B);border-radius:7px}
+.hb .r b{font-weight:600;color:#26334B;text-align:right;white-space:nowrap}
+.hb .r.g i::after{background:#C8AB64}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tiles>div{background:#F7F4EC;border-radius:14px;padding:16px}
+.tiles b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;color:#26334B;line-height:1.1}
+.tiles span{display:block;font-size:13.5px;line-height:1.45;color:#5C6879;margin-top:6px}
+.flow,.prose .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;background:#F7F4EC;border-radius:14px;padding:14px 14px 16px;font-size:13.5px;line-height:1.45;color:#5C6879;margin:0}
+.flow li::before{content:counter(f);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#26334B;color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.flow li b{display:block;color:#26334B;font-size:14.5px;margin-bottom:3px}
+.stack{display:flex;height:38px;border-radius:10px;overflow:hidden;gap:2px}
+.stack i{display:flex;align-items:center;justify-content:center;width:var(--w);background:var(--c);color:#fff;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:#5C6879}
+.legend2 span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:0}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 24px}
+.pc>div{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.pc>div:first-child{background:#EFF5EE;border:1px solid #D6E6D3}
+.pc>div:last-child{background:#FBF1EE;border:1px solid #F0D6CE}
+.pc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.pc ul{margin:0;padding-left:18px}.pc li{margin:5px 0}
+@media (max-width:640px){
+ .ig{padding:18px}
+ .hb .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ .hb .r i{grid-column:1/-1;grid-row:2}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .flow li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:start}
+ .flow li::before{margin:0;grid-row:span 2}
+ .pc{grid-template-columns:minmax(0,1fr)}
+ .stack i{font-size:10.5px}
+}
+
+/* ===== Design pass 2 (Dec 2026): richer laptop presentation. Overrides the rules above. ===== */
+:root{--navy:#26334B;--navy2:#3F5680;--ink:#2E3A52;--muted:#5C6879;--gold:#C8AB64;--gold2:#9D7A33;--sand:#F7F4EC;--line:#E6EAF0}
+@media (min-width:1001px){.post-grid{grid-template-columns:minmax(0,760px) 248px;gap:72px;justify-content:space-between}}
+article.prose{max-width:760px;color:var(--ink)}
+.post-hd .eyebrow{display:inline-block;background:#F1E8D2;color:var(--gold2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:11.5px}
+.post-hd .dek{font-size:21px;line-height:1.55;color:var(--muted);max-width:720px}
+.prose h2{position:relative;padding-top:22px;margin-top:64px}
+.prose h2::before{content:'';position:absolute;top:0;left:0;width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#D7C397,var(--gold))}
+.prose h3{font-size:20px}
+.prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:20px;line-height:1.65;color:var(--navy)}
+
+/* Key takeaways: navy panel with gold checks */
+.takeaways{background:linear-gradient(160deg,#26334B 0%,#2F4163 100%);border:0;color:#E8ECF3;padding:28px 30px;border-radius:22px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.takeaways .eyebrow{color:#D7C397;font-weight:600}
+.takeaways ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}
+.takeaways li{position:relative;padding-left:32px;margin:0;color:#E8ECF3;font-size:16.5px}
+.takeaways li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(215,195,151,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23D7C397' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.takeaways strong,.takeaways b{color:#fff}
+
+/* Infographic frame */
+.ig{border:1px solid #E8E3D6;border-radius:22px;padding:26px 28px 22px;margin:20px 0 32px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+.ig .igt{font-size:18.5px;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.ig .igt::before{content:'';flex:none;width:8px;height:22px;border-radius:3px;background:linear-gradient(180deg,#D7C397,var(--gold))}
+.ig .igt + *:not(.igs){margin-top:18px}
+.ig figcaption{border-top:1px solid #F0ECE2;padding-top:12px;margin-top:20px}
+
+/* Bar charts: label and value on one line, full-width bar underneath */
+.hb{gap:16px}
+.hb .r{grid-template-columns:minmax(0,1fr) auto;gap:7px 16px;font-size:15px}
+.hb .r span{color:var(--ink)}
+.hb .r i{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:#F3EFE5}
+.hb .r i::after{border-radius:6px;background:linear-gradient(90deg,#26334B,#3F5680)}
+.hb .r.g i::after{background:linear-gradient(90deg,#D7C397,#B8964A)}
+.hb .r b{font-size:15.5px;font-variant-numeric:tabular-nums}
+.hb .r.g b{color:var(--gold2)}
+
+/* Stat tiles: flex so the last row stretches instead of leaving an orphan */
+.tiles{display:flex;flex-wrap:wrap;gap:14px}
+.tiles>div{flex:1 1 150px;background:#fff;border:1px solid #ECE6D8;border-top:3px solid var(--gold);border-radius:16px;padding:18px 18px 16px}
+.tiles b{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.01em;color:var(--navy);font-variant-numeric:tabular-nums}
+.tiles span{font-size:14px;margin-top:8px}
+
+/* Step flows: a connected vertical timeline (works at every width, no orphan cards) */
+.flow,.prose .flow{display:block;counter-reset:f;margin:16px 0 28px;padding:0;position:relative}
+.flow li{position:relative;display:block;background:none;border:0;border-radius:0;padding:0 0 22px 60px;margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:-2px;margin:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#2F4163,#26334B);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff,0 6px 14px -6px rgba(38,51,75,.6);z-index:1}
+.flow li::after{content:'';position:absolute;left:18px;top:36px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,#D7C397 0 6px,transparent 6px 11px)}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:linear-gradient(150deg,#D7C397,#B8964A);color:var(--navy)}
+.flow li b{display:block;font-size:17.5px;line-height:1.35;color:var(--navy);margin:5px 0 3px;font-weight:600}
+.flow li span{display:block}
+article.prose > .flow{background:#fff;border:1px solid #E8E3D6;border-radius:22px;padding:28px 28px 26px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 16px 36px -22px rgba(38,51,75,.22)}
+article.prose > .flow li{padding-left:60px}
+
+
+/* Tables */
+.prose .tw{border:1px solid #E3DDCE;border-radius:18px;box-shadow:0 1px 2px rgba(38,51,75,.04),0 14px 30px -22px rgba(38,51,75,.25);margin:14px 0 28px}
+.prose table{font-size:15.5px}
+.prose th{background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:14px 16px}
+.prose th:first-child{border-top-left-radius:17px}.prose th:last-child{border-top-right-radius:17px}
+.prose td{padding:14px 16px;border-top:1px solid #EFEBE1;color:var(--ink)}
+.prose tbody tr:nth-child(even) td{background:#FBF9F4}
+.prose tbody tr:hover td{background:#F6F0E1}
+.prose td:first-child{font-weight:600;color:var(--navy)}
+.prose .cap{margin-top:-18px}
+
+/* Callouts: accent bar and a label */
+.box{position:relative;border:0;border-radius:16px;padding:20px 24px 20px 26px;font-size:16.5px;overflow:hidden}
+.box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.box.ex{background:#F3F5F9}.box.ex::before{background:var(--navy2)}
+.box.tip{background:#F8F3E6}.box.tip::before{background:var(--gold)}
+.box.warn{background:#FCF0EC}.box.warn::before{background:#C2603F}
+.box.warn strong:first-child{color:#8E3B22}
+.box > p:first-child > strong:first-child{display:block;font-size:17px;margin-bottom:4px}
+
+/* Pros and cons */
+.pc{gap:16px}
+.pc>div{border:0;padding:20px 22px;border-radius:18px}
+.pc>div:first-child{background:#EEF5EE}.pc>div:last-child{background:#FCF0EC}
+.pc ul{list-style:none;padding:0}
+.pc li{position:relative;padding-left:26px;margin:8px 0}
+.pc>div:first-child li::before{content:'\2713';position:absolute;left:0;top:0;color:#3E7B4B;font-weight:700}
+.pc>div:last-child li::before{content:'\2715';position:absolute;left:0;top:0;color:#B0492A;font-weight:700}
+.pc>div:first-child b{color:#3E7B4B}.pc>div:last-child b{color:#B0492A}
+
+/* Stacked bar */
+.stack{height:44px;border-radius:12px}
+.stack i{font-size:12.5px}
+
+/* CTA and links */
+.cta{background:linear-gradient(140deg,#26334B,#34476C);box-shadow:0 20px 40px -26px rgba(38,51,75,.7);padding:28px 30px}
+.links a{position:relative;padding-right:38px;transition:border-color .15s,box-shadow .15s}
+.links a::after{content:'\2192';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--gold2)}
+.links a:hover{box-shadow:0 10px 24px -18px rgba(38,51,75,.45)}
+
+@media (max-width:640px){
+ .ig{padding:20px 18px 18px}
+ .takeaways{padding:22px 20px}
+ .tiles>div{flex-basis:130px}
+ .tiles b{font-size:28px}
+ .flow li{padding-left:52px;font-size:15.5px}
+ article.prose > .flow{padding:22px 18px}
+ article.prose > .flow li{padding-left:52px}
+ .flow li::before{width:34px;height:34px;font-size:14px}
+ .flow li::after{left:16px;top:32px}
+ .post-hd .dek{font-size:18px}
+ .prose .takeaways + p,.prose .takeaways + .toc-m + p{font-size:18px}
+}
+.flow li,.flow li>*{min-width:0;overflow-wrap:anywhere}
+
+/* Guide explainer video (source/blog/videos.json) */
+.pvid{margin:0 0 28px}
+.pvid video{display:block;width:100%;aspect-ratio:16/9;background:#26334B;border-radius:18px;box-shadow:0 18px 40px -24px rgba(38,51,75,.55)}
+.pvbox{position:relative}
+.pvgo{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;border-radius:18px;cursor:pointer;transition:background .2s}
+.pvgo:hover{background:rgba(255,255,255,.05)}.pvgo:focus-visible{outline:3px solid #C9A24D;outline-offset:3px}
+.pvid figcaption{font-size:14px;line-height:1.5;color:#5A6474;margin-top:10px}
+.pvid figcaption b{color:#26334B}
+@media (max-width:600px){.pvid{margin:0 -4px 22px}.pvid video,.pvgo{border-radius:10px}}
+
+/* Charts in data stories (cat: data) */
+.prose figure.chart{margin:8px 0 28px}
+.prose figure.chart img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E6EAF0;background:#FAF9F6}
+.prose figure.chart figcaption{font-size:13px;color:#8A847A;margin-top:8px;line-height:1.5}
+
+/* Folded full tables and the "Find your state" box (plain-English data stories) */
+.prose details.more{border:1px solid #E3DDCE;border-radius:16px;background:#fff;margin:14px 0 28px;overflow:hidden}
+.prose details.more summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:16px;color:#26334B;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.prose details.more summary::-webkit-details-marker{display:none}
+.prose details.more summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:#9D7A33}
+.prose details.more[open] summary::after{content:'\2212'}
+.prose details.more .tw{border:0;border-top:1px solid #E3DDCE;border-radius:0;box-shadow:none;margin:0;max-height:560px;overflow:auto}
+.prose details.more th{position:sticky;top:0}
+.prose details.more>p{margin:0;padding:4px 20px 16px;font-size:15px}
+.fy{display:none}
+.fy.on{display:block;background:#F7F4EC;border:1px solid #E9DFC6;border-radius:20px;padding:22px 24px;margin:14px 0 16px}
+.fy label{display:block;font-weight:600;color:#26334B;margin-bottom:10px;font-size:17px}
+.fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
+.prose .fy p:empty{display:none}
+.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+/* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
+@media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
+
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
+ <a href="/check" class="btn-gold">Check my rate</a>
+</div></header>
+<main class="wrap">
+ <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>From the data</span></div>
+ <div class="post-hd">
+  <div class="eyebrow">What the numbers say</div>
+  <h1>How much cash you need to buy a home in every state</h1>
+  <p class="dek">Down payment plus closing costs, added up for your state.</p>
+  <div class="byline"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="" width="44" height="44"><div><b><a href="/authors/shivang-badaya" rel="author">Shivang Badaya</a></b>, Author, Borrowing 101<br>Updated <time datetime="2026-12-24">December 24, 2026</time> · 6 min read</div></div>
+ </div>
+ <div class="post-grid">
+  <article class="prose">
+   
+   <div class="takeaways"><div class="eyebrow">Key takeaways</div><ul><li>With 5% down, a typical home takes about $13,100 in cash in West Virginia and $51,500 in Hawaii.</li><li>$20,000 is enough in 16 states.</li><li>You don’t need 20% down, but keep some savings back for repairs.</li></ul></div>
+   <details class="toc-m"><summary>In this guide</summary><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#find-your-state">Find your state</a></li><li><a href="#what-the-cash-is-for">What the cash is for</a></li><li><a href="#closing-costs-depend-on-your-state">Closing costs depend on your state</a></li><li><a href="#how-long-does-it-take-to-save">How long does it take to save?</a></li><li><a href="#5-down-or-20-down">5% down or 20% down?</a></li><li><a href="#loans-that-need-less-cash">Loans that need less cash</a></li><li><a href="#what-you-pay-and-when">What you pay, and when</a></li><li><a href="#six-ways-to-get-there-faster">Six ways to get there faster</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol></details>
+   <p>The monthly payment gets all the attention. But for many people the hard part comes earlier: having enough cash to buy at all.</p>
+<p>You need money for two things. One is the down payment. The other is closing costs, the fees you pay to get the loan. We added them up for every state.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<ul>
+<li>With 5% down, you need the least cash in <strong>West Virginia</strong>: about <strong>$13,100</strong>.</li>
+<li>You need the most in <strong>Hawaii</strong>: about <strong>$51,500</strong>.</li>
+<li>In <strong>16 states</strong>, $20,000 is enough for a typical home.</li>
+<li>You don't need 20% down. Regular loans start at 3%, and some loans need nothing down.</li>
+</ul>
+<figure class="chart"><a href="/infographics/cash-needed-to-buy-a-home"><img src="/infographics/img/cash-needed-to-buy-a-home.png" alt="Map of the cash needed to buy a typical home in every state with 5 percent down" width="1080" height="1350" loading="lazy"></a><figcaption><a href="/infographics/cash-needed-to-buy-a-home">Save, share or embed this picture</a></figcaption></figure>
+<h2 id="find-your-state">Find your state</h2>
+<div class="fy" data-label="Pick your state" data-t="In &lt;b&gt;{0}&lt;/b&gt;, you need about &lt;b&gt;{1}&lt;/b&gt; with 5% down, closing costs included. Saving $500 a month, that takes &lt;b&gt;{2}&lt;/b&gt;. With 20% down you need &lt;b&gt;{3}&lt;/b&gt;."></div>
+<details class="more"><summary>See all 50 states and DC in one table</summary>
+<div class="tw"><table class="fit">
+<thead><tr><th>State</th><th>Cash, 5% down</th><th>Time to save it</th><th>Cash, 20% down</th></tr></thead>
+<tbody>
+<tr><td>West Virginia</td><td>$13,100</td><td>2 years and 3 months</td><td>$39,500</td></tr>
+<tr><td>Mississippi</td><td>$14,100</td><td>2 years and 5 months</td><td>$42,900</td></tr>
+<tr><td>Iowa</td><td>$14,100</td><td>2 years and 5 months</td><td>$49,400</td></tr>
+<tr><td>Arkansas</td><td>$15,000</td><td>2 years and 6 months</td><td>$48,100</td></tr>
+<tr><td>Kentucky</td><td>$15,400</td><td>2 years and 7 months</td><td>$49,700</td></tr>
+<tr><td>Louisiana</td><td>$15,500</td><td>2 years and 8 months</td><td>$47,300</td></tr>
+<tr><td>Kansas</td><td>$15,600</td><td>2 years and 8 months</td><td>$52,300</td></tr>
+<tr><td>Oklahoma</td><td>$15,900</td><td>2 years and 8 months</td><td>$48,900</td></tr>
+<tr><td>Indiana</td><td>$16,100</td><td>2 years and 9 months</td><td>$54,500</td></tr>
+<tr><td>Alabama</td><td>$16,300</td><td>2 years and 9 months</td><td>$52,000</td></tr>
+<tr><td>Ohio</td><td>$16,800</td><td>2 years and 10 months</td><td>$53,600</td></tr>
+<tr><td>Missouri</td><td>$16,900</td><td>2 years and 10 months</td><td>$56,500</td></tr>
+<tr><td>Nebraska</td><td>$16,900</td><td>2 years and 10 months</td><td>$58,300</td></tr>
+<tr><td>Michigan</td><td>$17,100</td><td>2 years and 11 months</td><td>$56,200</td></tr>
+<tr><td>North Dakota</td><td>$19,300</td><td>3 years and 3 months</td><td>$62,600</td></tr>
+<tr><td>Wisconsin</td><td>$19,900</td><td>3 years and 4 months</td><td>$70,000</td></tr>
+<tr><td>Pennsylvania</td><td>$20,200</td><td>3 years and 5 months</td><td>$63,100</td></tr>
+<tr><td>South Carolina</td><td>$20,300</td><td>3 years and 5 months</td><td>$65,800</td></tr>
+<tr><td>South Dakota</td><td>$20,500</td><td>3 years and 5 months</td><td>$67,800</td></tr>
+<tr><td>Illinois</td><td>$20,900</td><td>3 years and 6 months</td><td>$65,200</td></tr>
+<tr><td>New Mexico</td><td>$21,000</td><td>3 years and 6 months</td><td>$68,000</td></tr>
+<tr><td>North Carolina</td><td>$21,300</td><td>3 years and 7 months</td><td>$70,800</td></tr>
+<tr><td>Texas</td><td>$21,600</td><td>3 years and 8 months</td><td>$65,800</td></tr>
+<tr><td>Tennessee</td><td>$21,800</td><td>3 years and 8 months</td><td>$71,200</td></tr>
+<tr><td>Minnesota</td><td>$22,400</td><td>3 years and 9 months</td><td>$74,100</td></tr>
+<tr><td>Georgia</td><td>$22,700</td><td>3 years and 10 months</td><td>$71,800</td></tr>
+<tr><td>Wyoming</td><td>$24,100</td><td>4 years and 1 month</td><td>$79,200</td></tr>
+<tr><td>Vermont</td><td>$24,400</td><td>4 years and 1 month</td><td>$82,700</td></tr>
+<tr><td>Maine</td><td>$24,600</td><td>4 years and 2 months</td><td>$85,400</td></tr>
+<tr><td>Alaska</td><td>$25,400</td><td>4 years and 3 months</td><td>$84,700</td></tr>
+<tr><td>Florida</td><td>$25,600</td><td>4 years and 4 months</td><td>$81,800</td></tr>
+<tr><td>Virginia</td><td>$26,100</td><td>4 years and 5 months</td><td>$87,700</td></tr>
+<tr><td>Delaware</td><td>$26,300</td><td>4 years and 5 months</td><td>$86,900</td></tr>
+<tr><td>Arizona</td><td>$27,200</td><td>4 years and 7 months</td><td>$89,400</td></tr>
+<tr><td>Maryland</td><td>$27,400</td><td>4 years and 7 months</td><td>$90,900</td></tr>
+<tr><td>Nevada</td><td>$28,100</td><td>4 years and 9 months</td><td>$93,800</td></tr>
+<tr><td>Connecticut</td><td>$28,100</td><td>4 years and 9 months</td><td>$94,900</td></tr>
+<tr><td>New Hampshire</td><td>$29,800</td><td>5 years</td><td>$105,800</td></tr>
+<tr><td>Montana</td><td>$29,900</td><td>5 years</td><td>$99,400</td></tr>
+<tr><td>Rhode Island</td><td>$30,200</td><td>5 years and 1 month</td><td>$106,100</td></tr>
+<tr><td>Colorado</td><td>$30,800</td><td>5 years and 2 months</td><td>$109,600</td></tr>
+<tr><td>Oregon</td><td>$30,900</td><td>5 years and 2 months</td><td>$104,200</td></tr>
+<tr><td>Idaho</td><td>$30,900</td><td>5 years and 2 months</td><td>$101,800</td></tr>
+<tr><td>New York</td><td>$32,100</td><td>5 years and 5 months</td><td>$110,500</td></tr>
+<tr><td>Utah</td><td>$32,800</td><td>5 years and 6 months</td><td>$112,000</td></tr>
+<tr><td>New Jersey</td><td>$35,400</td><td>5 years and 11 months</td><td>$121,600</td></tr>
+<tr><td>District of Columbia</td><td>$35,500</td><td>6 years</td><td>$120,600</td></tr>
+<tr><td>Washington</td><td>$35,500</td><td>6 years</td><td>$122,700</td></tr>
+<tr><td>Massachusetts</td><td>$37,900</td><td>6 years and 4 months</td><td>$135,900</td></tr>
+<tr><td>California</td><td>$45,900</td><td>7 years and 8 months</td><td>$160,000</td></tr>
+<tr><td>Hawaii</td><td>$51,500</td><td>8 years and 7 months</td><td>$176,400</td></tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="what-the-cash-is-for">What the cash is for</h2>
+<p>Here's a typical home in Ohio, bought with 5% down.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th>What you pay</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Down payment, 5% of $244,978</td><td>$12,200</td></tr>
+<tr><td>Closing costs</td><td>$4,600</td></tr>
+<tr><td><strong>Cash needed</strong></td><td><strong>$16,800</strong></td></tr>
+</tbody>
+</table></div>
+<p><strong>The down payment</strong> is your own share of the price. It isn't a fee. The money goes into your home and is still yours.</p>
+<p><strong>Closing costs</strong> are fees. They pay the lender, the company that checks who owns the home, the person who values it, and sometimes state taxes. That money is gone.</p>
+<h2 id="closing-costs-depend-on-your-state">Closing costs depend on your state</h2>
+<p>These are what a typical buyer paid in 2025. The gap is wide, because some states tax home loans and some don't.</p>
+<figure class="ig"><p class="igt">Closing costs for a typical buyer</p><div class="hb">
+<div class="r"><span>Iowa</span><i style="--w:24%"></i><b>$2,400</b></div>
+<div class="r"><span>Nebraska</span><i style="--w:32%"></i><b>$3,100</b></div>
+<div class="r"><span>Wisconsin</span><i style="--w:33%"></i><b>$3,200</b></div>
+<div class="r"><span>Kansas</span><i style="--w:34%"></i><b>$3,300</b></div>
+<div class="r g"><span>District of Columbia</span><i style="--w:73%"></i><b>$7,200</b></div>
+<div class="r g"><span>Idaho</span><i style="--w:74%"></i><b>$7,300</b></div>
+<div class="r g"><span>California</span><i style="--w:81%"></i><b>$7,900</b></div>
+<div class="r g"><span>Hawaii</span><i style="--w:100%"></i><b>$9,800</b></div>
+</div><figcaption>Public home loan records for 2025, regular 30-year loans.</figcaption></figure>
+<p>Our guide to <a href="/blog/mortgage-closing-costs-by-state-2025">closing costs by state</a> has more. Plan for a bit extra too. At closing you'll often pay the first year of home insurance and a few months of property tax in advance. Those aren't in the figures here, and they can add a few thousand dollars.</p>
+<h2 id="how-long-does-it-take-to-save">How long does it take to save?</h2>
+<p>Say you put away $500 a month and start from zero.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th>State</th><th>5% down</th><th>20% down</th></tr></thead>
+<tbody>
+<tr><td>West Virginia</td><td>2 years and 3 months</td><td>6 years and 7 months</td></tr>
+<tr><td>Ohio</td><td>2 years and 10 months</td><td>9 years</td></tr>
+<tr><td>Texas</td><td>3 years and 8 months</td><td>11 years</td></tr>
+<tr><td>Washington</td><td>6 years</td><td>20 years and 6 months</td></tr>
+<tr><td>California</td><td>7 years and 8 months</td><td>26 years and 9 months</td></tr>
+</tbody>
+</table></div>
+<p>This is why waiting for 20% isn't always the right plan. In Texas it's the difference between about 4 and 11 years. Prices and rent can move a lot in that time.</p>
+<h2 id="5-down-or-20-down">5% down or 20% down?</h2>
+<p>A smaller down payment gets you in sooner, but you pay more each month. Here's a $300,000 home at 7.15%.</p>
+<div class="tw"><table class="fit">
+<thead><tr><th></th><th>5% down</th><th>20% down</th></tr></thead>
+<tbody>
+<tr><td>Down payment</td><td>$15,000</td><td>$60,000</td></tr>
+<tr><td>You borrow</td><td>$285,000</td><td>$240,000</td></tr>
+<tr><td>Loan payment</td><td>$1,925 a month</td><td>$1,621 a month</td></tr>
+<tr><td>Mortgage insurance</td><td>Yes, for now</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p>The payment is $304 a month higher with 5% down, before mortgage insurance. But you keep $45,000 in your pocket. On a regular loan, you can ask to drop the <a href="/learn/what-is-pmi-and-how-do-you-get-rid-of-it">mortgage insurance</a> once you own 20% of the home.</p>
+<div class="box tip"><span class="bt">Don't spend your last dollar</span><p>Moving costs money, and things break in the first year. Try to have three months of bills left after you buy. If you can't, a smaller down payment or a cheaper home is usually safer than an empty bank account.</p></div>
+<h2 id="loans-that-need-less-cash">Loans that need less cash</h2>
+<div class="tw"><table class="fit">
+<thead><tr><th>Loan</th><th>Smallest down payment</th><th>Who it is for</th></tr></thead>
+<tbody>
+<tr><td>VA loan</td><td>$0</td><td>Veterans and service members</td></tr>
+<tr><td>USDA loan</td><td>$0</td><td>Homes in smaller towns, with limits on pay</td></tr>
+<tr><td>Regular loan</td><td>3%</td><td>Mostly first-time buyers</td></tr>
+<tr><td>FHA loan</td><td>3.5%</td><td>Credit scores from 580</td></tr>
+</tbody>
+</table></div>
+<p>Each one has its own fees. We compare them in <a href="/blog/which-home-loan-do-people-use">which home loan do people use</a>.</p>
+<h2 id="what-you-pay-and-when">What you pay, and when</h2>
+<p>You don’t hand over all the money on one day. It goes out in steps, and it helps to know them.</p><div class="tw"><table class="fit">
+<thead><tr><th>When</th><th>What you pay</th><th>Usual amount</th></tr></thead>
+<tbody>
+<tr><td>When your offer is accepted</td><td>A deposit that shows you’re serious. It counts toward the price.</td><td>1% to 3% of the price</td></tr>
+<tr><td>Next two weeks</td><td>A home inspection</td><td>$300 to $600</td></tr>
+<tr><td>Before closing</td><td>Someone values the home for the lender</td><td>$400 to $800</td></tr>
+<tr><td>Closing day</td><td>The rest of the down payment and the fees</td><td>The big one</td></tr>
+</tbody>
+</table></div><p>Three days before closing day, the lender must send you a form with the exact amount. It’s called the Closing Disclosure. Compare it with the first quote you got. If a fee has jumped, ask why.</p><div class="box warn"><span class="bt">Watch for this scam</span><p>Thieves send emails that look like they’re from your title company, with new bank details for your down payment. Always call a number you already have before you send money. Never use the number in the email.</p></div>
+<h2 id="six-ways-to-get-there-faster">Six ways to get there faster</h2>
+<h3 id="look-for-help-in-your-state">Look for help in your state</h3>
+<p>Every state has a housing agency, and many offer grants or cheap second loans for the down payment. Some are for first-time buyers only, and "first-time" often means you haven't owned a home in three years. A free housing counselor approved by the government can tell you what you qualify for.</p>
+<h3 id="ask-the-seller-to-pay-some-closing-costs">Ask the seller to pay some closing costs</h3>
+<p>It's normal to ask, most of all if the home has been for sale a while. On a typical Texas home, getting closing costs covered saves you $6,900 in cash.</p>
+<h3 id="compare-lender-fees">Compare lender fees</h3>
+<p>Ask three lenders for a Loan Estimate on the same day. It's a three-page form that looks the same everywhere, so you can put them side by side. Look at page 2 for the fees.</p>
+<h3 id="trade-a-higher-rate-for-lower-fees">Trade a higher rate for lower fees</h3>
+<p>Many lenders will pay some of your closing costs if you accept a slightly higher rate. It helps if you're short on cash or won't keep the loan long.</p>
+<h3 id="use-a-gift">Use a gift</h3>
+<p>Family can give you money for a down payment. You'll need a short letter that says it's a gift and not a loan.</p>
+<h3 id="save-it-where-it-grows">Save it where it grows</h3>
+<p>Keep the money in a savings account that pays interest, apart from your daily account. Set up a transfer for the day you get paid. Don't put money you need within a few years in the stock market. It can drop right when you need it.</p>
+<div class="cta"><div><b>See what your loan could cost</b><span>Check today’s rates before you set your savings goal.</span></div><a class="btn-gold" href="/check/mortgage">Check my rate</a></div>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Typical home values are from Zillow for October 2026. Closing costs are the middle amount paid by buyers with regular 30-year loans in each state in 2025, from public home loan records. Your own costs depend on the price, the lender and the town. The time to save assumes no interest and no change in prices. Cash figures are rounded to the nearest $100.</p>
+
+   <h2 id="keep-learning">Keep learning</h2><div class="links"><a href="/learn/what-is-pmi-and-how-do-you-get-rid-of-it"><small>Borrowing 101</small>What is mortgage insurance, and how do you get rid of it?</a><a href="/learn/how-much-house-can-i-afford"><small>Borrowing 101</small>How much house can I afford?</a><a href="/calculators/monthly-payment"><small>Tool</small>Monthly payment calculator</a><a href="/check/mortgage"><small>Tool</small>Check my mortgage rate</a><a href="/mortgage-rates"><small>Data</small>Mortgage rates by state</a><a href="/mortgage-lenders"><small>Data</small>Mortgage lenders compared</a><a href="/infographics"><small>Data</small>All our infographics</a></div>
+   <h2 id="faq">Frequently asked questions</h2><div class="faq"><details><summary>How much cash do I need to buy a $300,000 house?</summary><p>With 5% down you need $15,000 plus closing costs, which are often $4,000 to $7,000. With 20% down you need $60,000 plus closing costs.</p></details><details><summary>Can I buy a house with no money down?</summary><p>Yes, with a VA loan if you served in the military, or a USDA loan in many smaller towns. You still need cash for some fees unless the seller pays them.</p></details><details><summary>Are closing costs part of the down payment?</summary><p>No. The down payment goes toward the price of the home. Closing costs are separate fees for getting the loan and moving the home into your name.</p></details><details><summary>Do I have to put 20% down?</summary><p>No. Regular loans can start at 3% down. With less than 20%, you will usually pay mortgage insurance until you own 20% of the home.</p></details></div>
+   <h2 id="related-guides">Related guides</h2><div class="links"><a href="/blog/income-needed-to-buy-a-home-by-state"><small>Guide</small>How much you need to earn to buy a typical home in every state</a><a href="/blog/mortgage-closing-costs-by-state-2025"><small>Guide</small>Closing a mortgage cost $2,400 in Iowa and $9,800 in Hawaii</a><a href="/blog/which-home-loan-do-people-use"><small>Guide</small>Regular, FHA, VA or USDA: which home loan do people use?</a></div>
+   <h2 id="sources">Sources</h2>
+   <ol class="sources"><li><a href="https://www.zillow.com/research/data/" rel="nofollow noopener" target="_blank">Zillow Home Value Index, typical home by state, October 2026</a></li><li><a href="https://ffiec.cfpb.gov/data-browser/" rel="nofollow noopener" target="_blank">FFIEC, public home loan records for 2025 (HMDA Data Browser)</a></li><li><a href="https://www.freddiemac.com/pmms" rel="nofollow noopener" target="_blank">Freddie Mac, average mortgage rates, December 17, 2026</a></li><li><a href="https://www.consumerfinance.gov/owning-a-home/closing-disclosure/" rel="nofollow noopener" target="_blank">CFPB, Closing Disclosure explainer</a></li><li><a href="https://www.hud.gov/findacounselor" rel="nofollow noopener" target="_blank">HUD, Find a housing counselor</a></li></ol>
+   <div class="author"><img src="/ds/brand/assets/shivang-badaya.jpg" alt="Shivang Badaya" width="64" height="64"><div><b>About the author</b><br>Shivang Badaya writes Borrowing 101 and the loanrates.fyi guides. Shivang has worked in strategy and growth at Zolve, a cross-border banking platform, and earlier as an investor covering financial services and technology. <a href="/authors/shivang-badaya">More from Shivang</a> · <a href="/methodology">How we get our numbers</a></div></div>
+   <p class="disc">This guide explains how borrowing works in the United States. It is general education, not financial, tax or legal advice, and it is not an offer of credit. Figures are as of the dates shown and change often; confirm current terms with a lender before you apply. loanrates.fyi is not a lender and is not paid by any lender named here.</p>
+  </article>
+  <aside class="toc" aria-label="In this guide"><div class="eyebrow">In this guide</div><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#find-your-state">Find your state</a></li><li><a href="#what-the-cash-is-for">What the cash is for</a></li><li><a href="#closing-costs-depend-on-your-state">Closing costs depend on your state</a></li><li><a href="#how-long-does-it-take-to-save">How long does it take to save?</a></li><li><a href="#5-down-or-20-down">5% down or 20% down?</a></li><li><a href="#loans-that-need-less-cash">Loans that need less cash</a></li><li><a href="#what-you-pay-and-when">What you pay, and when</a></li><li><a href="#six-ways-to-get-there-faster">Six ways to get there faster</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li></ol><a class="btn-gold" href="/check/mortgage">Check my rate</a></aside>
+ </div>
+</main>
+<footer><div class="wrap">
+ <div class="bgrid" style="gap:24px;margin-bottom:24px;font-size:14px;line-height:1.9">
+  <div><div class="eyebrow" style="margin-bottom:6px">Guides</div><a href="/blog/mortgages-complete-guide" style="display:block;color:#5C6879">Mortgages</a><a href="/blog/refinancing-your-mortgage" style="display:block;color:#5C6879">Mortgage refinancing</a><a href="/blog/borrowing-against-your-home" style="display:block;color:#5C6879">Home equity borrowing</a><a href="/blog/auto-loans" style="display:block;color:#5C6879">Auto loans</a><a href="/blog/personal-loans" style="display:block;color:#5C6879">Personal loans</a><a href="/blog/student-loans" style="display:block;color:#5C6879">Student loans</a><a href="/blog/credit-cards" style="display:block;color:#5C6879">Credit card debt</a><a href="/blog/borrowing-against-investments" style="display:block;color:#5C6879">Borrowing against investments</a><a href="/blog/payday-loans-bnpl-and-alternatives" style="display:block;color:#5C6879">Payday loans and BNPL</a><a href="/blog/small-business-loans" style="display:block;color:#5C6879">Small business loans</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">Taking a loan</div><a href="/blog/how-to-get-a-loan" style="display:block;color:#5C6879">How to get a loan</a><a href="/blog/credit-scores-for-borrowers" style="display:block;color:#5C6879">Credit scores</a><a href="/blog/true-cost-of-a-loan" style="display:block;color:#5C6879">True cost of a loan</a><a href="/blog/debt-consolidation" style="display:block;color:#5C6879">Debt consolidation</a><a href="/blog/cant-make-your-payments" style="display:block;color:#5C6879">Can't make your payments</a><a href="/blog/borrower-rights-and-loan-scams" style="display:block;color:#5C6879">Borrower rights and scams</a></div>
+  <div><div class="eyebrow" style="margin-bottom:6px">loanrates.fyi</div><a href="/rates" style="display:block;color:#5C6879">Loan rates</a><a href="/check" style="display:block;color:#5C6879">Check my rate</a><a href="/calculators" style="display:block;color:#5C6879">Calculators</a><a href="/learn" style="display:block;color:#5C6879">Borrowing 101</a><a href="/stories" style="display:block;color:#5C6879">Borrower stories</a><a href="/report" style="display:block;color:#5C6879">Borrowing cost report</a><a href="/mortgage-rates" style="display:block;color:#5C6879">Mortgage rates by state</a><a href="/auto-loans" style="display:block;color:#5C6879">Car loan rates by state</a><a href="/about" style="display:block;color:#5C6879">About us</a><a href="/methodology" style="display:block;color:#5C6879">How we get our numbers</a><a href="/privacy" style="display:block;color:#5C6879">Privacy</a><a href="/terms" style="display:block;color:#5C6879">Terms</a></div>
+ </div>
+ loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers. United States only.
+</div></footer>
+<script>
+(function(){var a=[].slice.call(document.querySelectorAll('.toc a'));if(!a.length||!('IntersectionObserver' in window))return;
+var m={};a.forEach(function(x){m[x.getAttribute('href').slice(1)]=x});
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){a.forEach(function(x){x.classList.remove('on')});var l=m[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){o.observe(h)});
+document.querySelectorAll('.toc-m a').forEach(function(x){x.addEventListener('click',function(){x.closest('details').open=false})});})();
+</script>
+<script>
+document.querySelectorAll('.fy').forEach(function(b,n){var d=b.nextElementSibling;while(d&&!d.matches('details.more'))d=d.nextElementSibling;if(!d)return;
+var rows=[].map.call(d.querySelectorAll('table')[0].tBodies[0].rows,function(r){return [].map.call(r.cells,function(c){return c.textContent})}).sort(function(x,y){return x[0]<y[0]?-1:1});
+var l=document.createElement('label'),s=document.createElement('select'),o=document.createElement('p');l.textContent=b.dataset.label;l.htmlFor=s.id='fy'+n;o.setAttribute('aria-live','polite');
+s.add(new Option('Choose a state',''));rows.forEach(function(r,i){s.add(new Option(r[0],i))});
+s.onchange=function(){o.innerHTML=s.value===''?'':b.dataset.t.replace(/\{(\d)\}/g,function(_,i){return rows[s.value][i]})};b.append(l,s,o);b.classList.add('on')});
+</script>
+</body>
+</html>
