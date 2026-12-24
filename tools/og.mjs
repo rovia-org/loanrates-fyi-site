@@ -44,7 +44,7 @@ for (const p of posts) {
   const m = p.title.match(/^([^:?]+\??):?\s*(.*)$/);
   const head = m && m[2] && m[1].length <= 46 ? m[1] : p.title;
   const rest = m && m[2] && m[1].length <= 46 ? m[2][0].toUpperCase() + m[2].slice(1) : '';
-  list.push(['p/blog/' + p.slug, { kicker: p.kicker || 'Complete guide', head, foot: rest || (p.cat === 'data' ? p.dek : 'A complete guide, with sources.') }]);
+  list.push(['p/blog/' + p.slug, { kicker: p.kicker || 'Complete guide', head, foot: rest || (p.cat === 'data' ? p.dek : p.kicker ? 'With today\'s numbers, and every source linked.' : 'A complete guide, with sources.') }]);
 }
 for (const f of htmlFiles(path.join(site, 'learn'))) list.push(['p/learn/' + f.slice(0, -5), { kicker: 'Borrowing 101 · Lesson', head: ogTitle(path.join(site, 'learn', f)) }]);
 for (const f of htmlFiles(path.join(site, 'calculators'))) list.push(['p/calculators/' + f.slice(0, -5), { kicker: 'Free calculator', head: ogTitle(path.join(site, 'calculators', f)), foot: 'Run your own numbers in seconds.' }]);

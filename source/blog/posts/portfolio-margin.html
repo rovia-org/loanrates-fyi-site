@@ -1,0 +1,247 @@
+<script type="application/json">
+{
+  "order": 39,
+  "cat": "invest",
+  "kicker": "In-depth guide",
+  "title": "Portfolio margin vs Reg T: requirements, minimums and risks",
+  "short": "Portfolio margin",
+  "seo": "Portfolio margin vs Reg T: requirements and minimums",
+  "desc": "How portfolio margin works, how it differs from Regulation T margin, minimum equity at Schwab and Interactive Brokers, the stress tests behind it, and why it can lead to faster margin calls.",
+  "meta": "How portfolio margin works, how it differs from Reg T, the minimum equity at Schwab and Interactive Brokers, and why calls can come faster.",
+  "dek": "Portfolio margin sets your borrowing limit by testing how much your whole portfolio could lose, instead of applying a fixed percentage to each position. For diversified accounts that means more borrowing power, and much less room for error.",
+  "pub": "2026-12-21",
+  "check": "margin-loan",
+  "takeaways": [
+    "Standard Regulation T margin uses fixed percentages: 50% to open a stock position and at least 25% to keep it.",
+    "Portfolio margin runs stress tests, typically a 15% move in single stocks and a fall of 8% or rise of 6% in large broad indexes, and sets the requirement at the worst result.",
+    "You need at least $100,000 to keep it. Schwab asks for $125,000 to start and Interactive Brokers $110,000.",
+    "It suits hedged options positions best. For someone who only wants to borrow cash, the main effect is a higher limit.",
+    "The interest rate usually doesn't change. Portfolio margin changes how much you can borrow, not what it costs."
+  ],
+  "faq": [
+    [
+      "What is portfolio margin?",
+      "A way of setting margin requirements based on the risk of your whole account. The broker models how your positions would do across a range of market moves and requires you to hold enough equity to cover the worst loss."
+    ],
+    [
+      "What is the minimum for portfolio margin?",
+      "The regulatory floor is generally $100,000 of equity, and brokers ask for more to open: $125,000 at Schwab and $110,000 at Interactive Brokers. If you fall below $100,000 you may be limited to closing trades."
+    ],
+    [
+      "Is portfolio margin better than Reg T?",
+      "It is better for hedged or multi-leg options positions, where Reg T can demand far more than the real risk. For an unhedged stock portfolio it mostly lets you borrow more, which isn't an advantage unless you are disciplined."
+    ],
+    [
+      "Does portfolio margin lower my interest rate?",
+      "Not usually. Your rate depends on the broker and the size of your loan. Compare rates separately."
+    ],
+    [
+      "How long do I have to meet a portfolio margin call?",
+      "Less time than with a standard account. Schwab says maintenance and minimum equity calls are typically due by the end of the second business day, and concentration calls the same day."
+    ],
+    [
+      "Can I have portfolio margin in an IRA?",
+      "No. Retirement accounts can't borrow, so portfolio margin is for taxable accounts."
+    ],
+    [
+      "How much leverage does portfolio margin allow?",
+      "With a requirement of about 15% on diversified stocks, an account can hold roughly $6.67 of positions for each $1 of equity, compared with $2 to open and $4 to hold under Regulation T. Broad index positions can be tested at smaller moves, allowing more."
+    ],
+    [
+      "What happens if my portfolio margin account falls below $100,000?",
+      "You are generally limited to trades that reduce risk. If the equity isn't restored within a few days, the broker converts the account back to Regulation T margin, which can leave existing positions well over the limit."
+    ],
+    [
+      "Does portfolio margin apply to IRAs?",
+      "No. Retirement accounts can't borrow and aren't eligible for portfolio margin."
+    ],
+    [
+      "Is portfolio margin good for a box spread loan?",
+      "It raises the ceiling, because the box is treated as nearly riskless and the limit comes from the stress test on your other holdings. That makes it possible to borrow far more than under Regulation T, which is also the main danger."
+    ]
+  ],
+  "lessons": [
+    [
+      "What is a margin loan or securities-based line of credit?",
+      "/learn/what-is-a-margin-loan-or-securities-based-line-of-credit"
+    ],
+    [
+      "What is a box spread loan?",
+      "/learn/what-is-a-box-spread-loan"
+    ]
+  ],
+  "tools": [
+    [
+      "Borrow against investments calculator",
+      "/calculators/borrow-against-investments"
+    ],
+    [
+      "Margin rates by broker, updated daily",
+      "/rates"
+    ],
+    [
+      "Check my margin loan rate",
+      "/check/margin-loan"
+    ]
+  ],
+  "related": [
+    "margin-call",
+    "margin-loan",
+    "margin-loan-rates",
+    "box-spread-loan",
+    "borrowing-against-investments"
+  ],
+  "sources": [
+    [
+      "Charles Schwab, Portfolio margin",
+      "https://www.schwab.com/margin/portfolio-margin"
+    ],
+    [
+      "Interactive Brokers, Portfolio margin vs Reg T margin",
+      "https://www.interactivebrokers.com/support/faq/content/key-differences-between-portfolio-margin-691854061"
+    ],
+    [
+      "Wikipedia, Portfolio margin (stress ranges, citing FINRA notices)",
+      "https://en.wikipedia.org/wiki/Portfolio_margin"
+    ],
+    [
+      "FINRA Rule 4210: Margin requirements",
+      "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
+    ],
+    [
+      "FINRA, Regulatory Notice 26-10: new intraday margin standards",
+      "https://www.finra.org/rules-guidance/notices/26-10"
+    ],
+    [
+      "Electronic Code of Federal Regulations, 12 CFR part 220 (Regulation T)",
+      "https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220"
+    ],
+    [
+      "Cboe, Long-dated box spreads: a better way to buy a home",
+      "https://www.cboe.com/insights/posts/long-dated-box-spreads-a-better-way-to-buy-a-home-updated"
+    ],
+    [
+      "Kitces, Box spreads as a borrowing alternative to margin loans and SBLOCs",
+      "https://www.kitces.com/blog/box-spreads-borrowing-alternative-margin-loans-sblocs-heloc/"
+    ],
+    [
+      "Cboe, Margin Manual (box spread requirements)",
+      "https://cdn.cboe.com/resources/membership/Margin_Manual.pdf"
+    ]
+  ]
+}
+</script>
+<p>Two people with identical portfolios at the same broker can have very different borrowing limits. The reason is usually the type of margin account. Most have standard Regulation T margin. Experienced investors with larger accounts can apply for portfolio margin instead.</p>
+
+<h2>Portfolio margin vs Reg T at a glance</h2>
+<table><thead><tr><th></th><th>Regulation T margin</th><th>Portfolio margin</th></tr></thead><tbody>
+<tr><td>How requirements are set</td><td>Fixed percentage of each position</td><td>Stress test of the whole portfolio</td></tr>
+<tr><td>To open a stock position</td><td>50%</td><td>From about 15%</td></tr>
+<tr><td>To keep it</td><td>25% minimum, often 30% to 40%</td><td>From about 15%, more if concentrated</td></tr>
+<tr><td>Minimum equity</td><td>$2,000</td><td>$100,000, more to open</td></tr>
+<tr><td>Hedges reduce the requirement</td><td>Only for certain recognized strategies</td><td>Yes, across related positions</td></tr>
+<tr><td>Options approval</td><td>Not needed</td><td>Usually the highest level</td></tr>
+<tr><td>Time to meet a call</td><td>Often several days</td><td>Typically two business days or less</td></tr></tbody></table>
+
+<h2>How the stress test works</h2>
+<p>Every day the broker reprices your account as if the market had moved, at ten or more points up and down. Gains and losses on related positions offset each other. The largest loss becomes your requirement.</p>
+<table><thead><tr><th>What you hold</th><th>Moves tested</th></tr></thead><tbody>
+<tr><td>Large broad-based indexes, such as the S&amp;P 500</td><td>−8% to +6%</td></tr>
+<tr><td>Other broad-based indexes</td><td>−10% to +10%</td></tr>
+<tr><td>Single stocks and sector indexes</td><td>−15% to +15%</td></tr>
+<tr><td>Leveraged ETFs</td><td>The same moves, multiplied by the fund's leverage</td></tr></tbody></table>
+<div class="box ex"><span class="bt">Example: $300,000 of assorted large-company stocks</span><ul>
+<li><strong>Reg T:</strong> you need $150,000 of equity to open the positions and at least $75,000 to keep them.</li>
+<li><strong>Portfolio margin:</strong> a 15% fall is a $45,000 loss, so the requirement could be about $45,000.</li></ul>
+<p>Brokers add their own house rules on top, so the real figure is often higher.</p></div>
+
+<p>The model behind the test is run by the Options Clearing Corporation and is known as TIMS. Regulators introduced portfolio margin for customers as a pilot in the mid-2000s and made it permanent in 2008. The idea was to bring retail margin closer to how professional firms had long been treated: by the risk of the whole book, not a fixed charge on each line.</p>
+<h3>Why hedged positions benefit most</h3>
+<p>Regulation T looks at each position largely by itself. Portfolio margin lets a hedge reduce the requirement on what it protects.</p>
+<table><thead><tr><th>Position on $100,000 of one stock</th><th>Regulation T, to open</th><th>Portfolio margin, roughly</th></tr></thead><tbody>
+<tr><td>Stock alone</td><td>$50,000</td><td>$15,000: the loss in a 15% fall</td></tr>
+<tr><td>Stock plus a put 10% below the price</td><td>$50,000, plus the cost of the put</td><td>About $10,000: the put caps the loss beyond a 10% fall</td></tr>
+<tr><td>Stock plus a put at the current price</td><td>$50,000, plus the cost of the put</td><td>Close to the minimum charge: almost no loss is possible</td></tr>
+<tr><td>Short SPX box spread</td><td>The full repayment amount</td><td>Close to the minimum charge: the value is fixed</td></tr>
+</tbody></table>
+<p class="cap">Simplified illustrations that ignore option time value, minimum per-contract charges and each broker's own add-ons.</p>
+<p>FINRA's rules set a floor of $0.375 per option contract times its multiplier, which is $37.50 for a standard contract, however well hedged the position is. Brokers then add their own tests: bigger price moves for concentrated or small-company positions, changes in option volatility, and limits on how much any one holding can represent.</p>
+<h3>How much leverage it allows</h3>
+<table><thead><tr><th></th><th>Requirement</th><th>Largest position per $100,000 of your own money</th></tr></thead><tbody>
+<tr><td>Regulation T, to open</td><td>50%</td><td>$200,000</td></tr>
+<tr><td>Regulation T, to hold</td><td>25%</td><td>$400,000</td></tr>
+<tr><td>Portfolio margin, diversified stocks</td><td>About 15%</td><td>About $667,000</td></tr>
+<tr><td>Portfolio margin, S&amp;P 500 index fund</td><td>About 8%</td><td>About $1.25 million</td></tr>
+</tbody></table>
+<p>At the last row, a 4% fall in the index wipes out half of your equity and an 8% fall wipes out all of it. Those limits exist so that market makers and hedged traders aren't tied up with idle capital. They aren't designed around what a household can survive.</p>
+<h2>Who can get it</h2>
+<ul><li><strong>Schwab:</strong> $125,000 to start, and approval to trade uncovered options. Below $100,000 you are limited to closing trades, and portfolio margin is switched off after about three days.</li>
+<li><strong>Interactive Brokers:</strong> $110,000 to apply, and you must stay above $100,000.</li>
+<li>Regulatory guidelines set $100,000 where the firm monitors accounts in real time, $150,000 where it doesn't, and $500,000 for some prime brokerage customers.</li></ul>
+<p>Under FINRA's new intraday margin standards, in force since June 4, 2026, portfolio margin accounts with less than $5 million in equity must also hold enough margin for risk taken during the day. Brokers have until October 2027 to phase this in.</p>
+
+<h2>The danger: more borrowing, less room</h2>
+<p>Suppose you use the higher limit to borrow 70% of a portfolio's value.</p>
+<figure class="ig"><p class="igt">Fall in the portfolio before a margin call</p><div class="hb">
+<div class="r"><span>Borrow 30%, Reg T with a 30% requirement</span><i style="--w:57%"></i><b>57%</b></div>
+<div class="r"><span>Borrow 50%, Reg T with a 30% requirement</span><i style="--w:29%"></i><b>29%</b></div>
+<div class="r g"><span>Borrow 50%, portfolio margin at 15%</span><i style="--w:41%"></i><b>41%</b></div>
+<div class="r g"><span>Borrow 70%, portfolio margin at 15%</span><i style="--w:18%"></i><b>18%</b></div>
+</div><figcaption>Our calculation: 1 − loan share ÷ (1 − requirement). Assumes the requirement stays at 15%. Brokers can raise it, and often do in volatile markets.</figcaption></figure>
+<p>For the same loan, portfolio margin gives you <em>more</em> room: 41% against 29%. The trouble starts when people use the extra capacity. An 18% fall happens every few years. With two business days or less to respond, that is often a forced sale.</p>
+<p>Work out your own trigger with the calculator. Use 15% for portfolio margin and then 25% to see what happens if your broker tightens.</p>
+<div data-calc="margin-call"></div>
+
+<h2>How a portfolio margin account unravels</h2>
+<div class="box ex"><p class="bt">$300,000 of equity, used to hold $1 million of diversified stocks</p>
+<ol><li><strong>Start.</strong> Loan $700,000. Requirement at 15% is $150,000. You have $150,000 of spare equity and feel comfortable.</li>
+<li><strong>Stocks fall 10%.</strong> Portfolio $900,000, equity $200,000. Requirement $135,000. Still fine.</li>
+<li><strong>The broker raises its stress test to 20%</strong> because volatility has jumped. Requirement is now $180,000. Your spare equity is $20,000.</li>
+<li><strong>Stocks fall another 3%.</strong> Portfolio $873,000, equity $173,000, requirement about $175,000. You have a call, typically due within two business days.</li>
+<li><strong>You sell to meet it.</strong> A small sale clears the call for the moment and leaves you one bad day from the next. To have the requirement covered with $50,000 to spare, you would need to sell about $258,000 of stock into a falling market.</li></ol>
+<p>Our illustration. A 12.7% fall produced a margin call, and the investor has lost 42% of their own money.</p></div>
+<p>Two things did the damage: the size of the loan, and the requirement changing during the fall. Under Regulation T the same portfolio could never have been built, which is the point of the lower limit.</p>
+<h3>Falling below the minimum</h3>
+<p>Portfolio margin has an equity floor as well as a risk test. If losses or withdrawals take the account under the broker's minimum, usually $100,000, you are restricted to trades that reduce risk. If you don't restore it within a few days, the account goes back to Regulation T rules, and positions that were fine under the stress test can suddenly be far over the limit. An account that hovers near the minimum is the worst place to be.</p>
+<h3>What it doesn't change</h3>
+<ul>
+<li><strong>Your interest rate.</strong> The loan is priced on the broker's usual margin schedule. See <a href="/blog/margin-loan-rates">margin rates by broker</a>.</li>
+<li><strong>The broker's right to sell.</strong> If anything, sales come faster, and some brokers liquidate in real time without a call.</li>
+<li><strong>Tax.</strong> Nothing about gains, losses or the interest deduction is different.</li>
+<li><strong>Retirement accounts.</strong> IRAs aren't eligible.</li>
+</ul>
+<h2>When portfolio margin is worth having</h2>
+<div class="pc"><div><b>Good reasons</b><ul><li>You run hedged or multi-leg options positions</li><li>You want a bigger cushion on a modest loan</li><li>You use index options, where offsets are recognized</li></ul></div><div><b>Poor reasons</b><ul><li>You have reached your Reg T limit and want to borrow more</li><li>You hold one or two large positions</li><li>You are hoping for a lower interest rate</li></ul></div></div>
+<p>It comes up often with <a href="/blog/box-spread-loan">box spread loans</a>. A Cboe article on financing a home this way says Reg T typically lets you take out about 50% of the portfolio, while portfolio margin may allow about 85%. The higher number is a ceiling for professionals. It is not a target for a household.</p>
+<div class="cta"><div><b>Portfolio margin doesn't lower your rate</b><span>Moving to a cheaper broker might. Compare your margin rate with published ones.</span></div><a class="btn-gold" href="/check/margin-loan">Check my rate</a></div>
+<h2>Does portfolio margin help if you only want to borrow?</h2>
+<p>Many people look at portfolio margin not to trade options but to take a larger or safer loan against a stock portfolio. Compare the same borrower under both systems.</p>
+<div class="box ex"><p class="bt">$1 million of diversified funds, $300,000 borrowed</p>
+<ul><li><strong>Regulation T with a 30% house requirement:</strong> a call when the portfolio falls to about $428,600, a fall of 57%.</li>
+<li><strong>Portfolio margin at 15%:</strong> a call at about $352,900, a fall of 65%.</li>
+<li><strong>Portfolio margin after the broker tightens to 30%:</strong> the same 57% as Regulation T.</li></ul></div>
+<p>For a moderate loan, the benefit is a few extra points of room that can disappear when markets get rough, in exchange for faster deadlines and a $100,000 floor. If your loan is under about a third of a diversified portfolio, portfolio margin changes little. Its real effect is on people who want to borrow more than half, and that is the group it is most dangerous for.</p>
+<h3>Options positions: where the difference is largest</h3>
+<table><thead><tr><th>Position</th><th>Regulation T approach</th><th>Portfolio margin approach</th></tr></thead><tbody>
+<tr><td>Covered call</td><td>Margin on the stock as usual; no extra for the call</td><td>Loss of the combined position in the stress test, slightly less than the stock alone</td></tr>
+<tr><td>Short put on a stock</td><td>A formula: roughly 20% of the stock's value, adjusted for how far out of the money the put is, plus the premium</td><td>The modeled loss if the stock falls 15%</td></tr>
+<tr><td>Short strangle on an index</td><td>The larger of the put or call requirement, plus the other premium</td><td>The worst loss across the index test range</td></tr>
+<tr><td>Vertical spread</td><td>The maximum loss</td><td>The maximum loss or the stress loss, whichever is lower, subject to the per-contract minimum</td></tr>
+</tbody></table>
+<p>Sellers of options often see requirements fall by half or more, which is why active options traders seek out portfolio margin. The risk is the same as with borrowing: a lower requirement invites a larger position, and losses on short options grow faster as prices move against you.</p>
+<h2>Questions to ask before you apply</h2>
+<ul>
+<li>What minimum equity must I keep, and what exactly happens the day I fall below it?</li>
+<li>What price moves do you test for my largest holdings, and when did you last change them?</li>
+<li>Do you add charges for concentration, and at what share of the account?</li>
+<li>Do you issue calls, or liquidate automatically?</li>
+<li>Can I see my Regulation T and portfolio margin requirements side by side before switching?</li>
+<li>Can I switch back, and how long does that take?</li>
+</ul>
+<h2>How to switch</h2>
+<ol class="flow">
+<li><b>Check the minimum</b>Leave a buffer above $100,000 so an ordinary dip doesn't knock you out.</li>
+<li><b>Get options approval</b>Most brokers require the highest level, even if you never plan to use it.</li>
+<li><b>Compare requirements first</b>Some brokers show both calculations side by side. A concentrated account can be worse off.</li>
+<li><b>Set your own limit</b>Decide the most you will borrow before you see the new number.</li></ol>
+<p>New to margin? Start with <a href="/blog/margin-loan">margin loans and margin accounts</a> and <a href="/blog/margin-call">how margin calls work</a>.</p>

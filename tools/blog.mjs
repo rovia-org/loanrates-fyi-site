@@ -4,6 +4,7 @@
 // Called from build.mjs after site/ is written. Run alone with: node tools/blog.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { STATES } from './programmatic.mjs';
 
@@ -14,6 +15,7 @@ const AUTHOR_BIO = 'Shivang Badaya writes Borrowing 101 and the loanrates.fyi gu
 export const CATS = [
   ['types', 'Every type of loan', 'How each kind of loan works, what it costs and who it suits.'],
   ['taking', 'Taking a loan', 'Everything around borrowing: credit, costs, rights and what to do when things go wrong.'],
+  ['invest', 'Borrowing against your portfolio', 'Margin loans, securities-backed lines of credit and box spreads: today\'s rates, the rules, the taxes and what can go wrong.'],
   ['data', 'From the data', 'Data stories built on public loan records: what US borrowers actually paid in 2025, state by state and county by county, and what it means for you.'],
 ];
 
@@ -29,6 +31,23 @@ function loadVideos() {
 }
 const isoDur = (s) => `PT${Math.floor(s / 60)}M${Math.round(s % 60)}S`;
 
+// Calculators inside guides (source/blog/calcs.js). The default result is printed at build time, then the page script keeps it live.
+const CALC_SRC = fs.readFileSync(path.join(root, 'source/blog/calcs.js'), 'utf8');
+const CALCS = vm.runInNewContext(CALC_SRC + ';LRCALC');
+const calcRows = (rows) => rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+function calcHtml(name) {
+  const c = CALCS[name];
+  if (!c) throw new Error('blog: unknown calculator ' + name);
+  const vals = Object.fromEntries(c.fields.map(([id, , d]) => [id, d]));
+  return `<form class="calc" data-calc="${name}" onsubmit="return false"><p class="ct">${esc(c.title)}</p><div class="cf">${c.fields.map(([id, label, d, unit]) =>
+    `<label for="${name}-${id}"><span>${esc(label)}</span><span class="ci">${unit === '$' ? '<i>$</i>' : ''}<input id="${name}-${id}" name="${id}" type="text" inputmode="decimal" autocomplete="off" value="${d.toLocaleString('en-US', { maximumFractionDigits: 3 })}">${unit === '$' ? '' : `<i>${esc(unit)}</i>`}</span></label>`).join('')}</div><dl aria-live="polite">${calcRows(c.run(vals))}</dl><p class="cn">${esc(c.note)}</p></form>`;
+}
+const CALC_JS = `<script>${CALC_SRC.replace(/^\/\*[\s\S]*?\*\/\s*/, '')}
+document.querySelectorAll('form.calc').forEach(function(f){var c=LRCALC[f.getAttribute('data-calc')],out=f.querySelector('dl');
+f.addEventListener('input',function(){var v={},ok=true;c.fields.forEach(function(x){var n=parseFloat(f.elements[x[0]].value.replace(/[^0-9.]/g,''));if(!isFinite(n))ok=false;v[x[0]]=n});if(!ok)return;
+out.textContent='';c.run(v).forEach(function(r){var d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);out.appendChild(d)})})});
+</script>`;
+
 export function loadPosts() {
   const dir = path.join(root, 'source/blog/posts');
   if (!fs.existsSync(dir)) return [];
@@ -42,9 +61,11 @@ export function loadPosts() {
     body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t); toc.push([id, strip(t)]); return `<h2 id="${id}">${t}</h2>`; });
     body = body.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, t) => `<h3 id="${slugify(t)}">${t}</h3>`);
     body = body.replace(/<table( class="fit")?>/g, '<div class="tw"><table$1>').replace(/<\/table>/g, '</table></div>');
+    const calc = /<div data-calc="/.test(body);
+    body = body.replace(/<div data-calc="([a-z-]+)"><\/div>/g, (_, n) => calcHtml(n));
     const words = strip(body).split(' ').length;
     const slug = f.replace(/\.html$/, '');
-    return { slug, ...meta, body, toc, words, mins: Math.max(1, Math.round(words / 230)), video: loadVideos()[slug] };
+    return { slug, ...meta, body, toc, calc, words, mins: Math.max(1, Math.round(words / 230)), video: loadVideos()[slug] };
   }).sort((a, b) => (a.order || 99) - (b.order || 99));
 }
 
@@ -160,7 +181,7 @@ function postPage(p, posts, gtm) {
   const vmins = p.video ? Math.max(1, Math.round(p.video.secs / 60)) : 0;
   const related = (p.related || []).map((s) => posts.find((x) => x.slug === s)).filter(Boolean);
   const tocList = p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('');
-  const lessons = p.lessons || [], tools = p.tools || [], data = DATA[p.slug] || (p.cat === 'data' ? [MR, ML, REP] : []);
+  const lessons = p.lessons || [], tools = p.tools || [], data = DATA[p.slug] || (p.cat === 'data' ? [MR, ML, REP] : p.cat === 'invest' ? [R, RC] : []);
   // Links to guides that aren't published yet become plain text, so no page links to a 404.
   const have = new Set(posts.map((x) => x.slug));
   const body = p.body.replace(/<a href="\/blog\/([a-z0-9-]+)(#[^"]*)?">([\s\S]*?)<\/a>/g, (m, s, h, t) => have.has(s) ? m : t);
@@ -196,7 +217,7 @@ ${header()}
  </div>
 </main>
 ${footer(posts)}
-<script>
+${p.calc ? CALC_JS : ''}<script>
 (function(){var a=[].slice.call(document.querySelectorAll('.toc a'));if(!a.length||!('IntersectionObserver' in window))return;
 var m={};a.forEach(function(x){m[x.getAttribute('href').slice(1)]=x});
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){a.forEach(function(x){x.classList.remove('on')});var l=m[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
