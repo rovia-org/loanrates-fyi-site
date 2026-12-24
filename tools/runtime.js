@@ -69,7 +69,8 @@
     out.push(h.apply(null, [tag, props].concat(kids(n.childNodes, sc, []))));
   }
 
-  var TPL = document.getElementById('dc-tpl').content;
+  // The page template ships once in /js/tpl.js (cached), not inside every page's HTML.
+  var TPL = (function () { var t = document.createElement('template'); t.innerHTML = window.__dcTpl; return t.content; })();
   function DCLogic(props) { P.Component.call(this, props); }
   DCLogic.prototype = Object.create(P.Component.prototype);
   DCLogic.prototype.constructor = DCLogic;
@@ -106,7 +107,9 @@
         this.__lastPath = want;
       }
       this.__fromPop = false;
-      document.title = R.title(st);
+      // The first view keeps the title written in the page's HTML (tools/pages.mjs), which search engines read.
+      if (this.__titled) document.title = R.title(st);
+      this.__titled = true;
     } else {
       var page = st.page;
       if (page && PAGES[page] && page !== this.__lastPage) {

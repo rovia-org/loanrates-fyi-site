@@ -44,11 +44,12 @@ fs.copyFileSync(path.join(here, "node_modules/preact/dist/preact.min.umd.js"), p
 fs.copyFileSync(path.join(here, 'runtime.js'), path.join(out, 'js/runtime.js'));
 // pdf.js reads uploaded loan documents in the visitor's browser (files are never sent anywhere).
 fs.cpSync(path.join(path.dirname(src), 'vendor/pdfjs'), path.join(out, 'js/pdfjs'), { recursive: true });
+fs.writeFileSync(path.join(out, 'js/tpl.js'), 'window.__dcTpl=' + JSON.stringify(body) + ';\n');
 const LIVE = liveRates();
 fs.writeFileSync(path.join(out, 'js/site.js'), LIVE + unblob(m[1]).replace(/(['"])\.\/ds\//g, '$1/ds/') + '\n;window.__dcMount(Component);\n' + (LIVE ? LIVE_LOADER : ''));
 
 const iso = (d) => { const x = new Date(d + ' 12:00 UTC'); return isNaN(x) ? undefined : x.toISOString().slice(0, 10); };
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png', description: 'Free US loan rate comparisons, public borrowing data and plain-English guides. Not a lender.' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png', description: 'Free US loan rate comparisons, public borrowing data and plain-English guides. Not a lender.', sameAs: ['https://x.com/loanrates_fyi', 'https://instagram.com/loanrates.fyi', 'https://www.youtube.com/@loanrates_fyi', 'https://www.linkedin.com/company/loanrates-fyi'] };
 const AUTHOR = { '@type': 'Person', '@id': SITE + '/authors/shivang-badaya#person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/authors/shivang-badaya' };
 function ldFor(p) {
   const g = [];
@@ -115,9 +116,8 @@ ${helmet.trim()}
 <body>
 ${gtmBody()}
 <div id="root"></div>
-<template id="dc-tpl">${body}</template>
-<noscript><h1>${esc(p.name || p.head || p.title)}</h1><p>${esc(p.desc)}</p><p>loanrates.fyi needs JavaScript turned on.</p></noscript>
 <script src="/js/preact.min.js"></script>
+<script src="/js/tpl.js"></script>
 <script src="/js/runtime.js"></script>
 <script src="/js/site.js"></script>
 ${intercomTag()}</body>
@@ -148,7 +148,7 @@ console.log('built', out, 'from', title);
 // Serve the design-system files from /ds/brand/ (no company name in public URLs) and drop unused logo files.
 fs.renameSync(path.join(out, 'ds/rovia'), path.join(out, 'ds/brand'));
 for (const f of ['assets/rovia_on_white.svg', 'assets/rovia_on_blue.svg']) fs.rmSync(path.join(out, 'ds/brand', f), { force: true });
-for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/site.js']) {
+for (const f of [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file), 'js/site.js', 'js/tpl.js']) {
   const fp = path.join(out, f);
   fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').split('/ds/rovia/').join('/ds/brand/'));
 }

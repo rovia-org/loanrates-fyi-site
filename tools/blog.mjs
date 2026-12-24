@@ -72,6 +72,7 @@ ${gtm}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="loanrates.fyi guides" href="/feed.xml">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="loanrates.fyi">
 <meta property="og:title" content="${esc(title)}">
@@ -99,7 +100,7 @@ ${fs.readFileSync(path.join(root, 'source/blog/blog.css'), 'utf8')}
 </style>
 </head>`;
 
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'loanrates.fyi', url: SITE + '/', logo: SITE + '/icon-512.png', sameAs: ['https://x.com/loanrates_fyi', 'https://instagram.com/loanrates.fyi', 'https://www.youtube.com/@loanrates_fyi', 'https://www.linkedin.com/company/loanrates-fyi'] };
 const AUTHOR = { '@type': 'Person', '@id': SITE + '/authors/shivang-badaya#person', name: 'Shivang Badaya', jobTitle: 'Author, Borrowing 101', url: SITE + '/authors/shivang-badaya', image: SITE + AUTHOR_PHOTO };
 const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) });
 
@@ -246,6 +247,10 @@ export function buildBlog(out, gtmHead = '', gtmBody = '') {
   const ch = path.join(root, 'source/blog/charts');
   if (fs.existsSync(ch)) { fs.mkdirSync(path.join(out, 'blog/charts'), { recursive: true }); for (const f of fs.readdirSync(ch)) fs.copyFileSync(path.join(ch, f), path.join(out, 'blog/charts', f)); }
   for (const p of posts) fs.writeFileSync(path.join(out, 'blog', p.slug + '.html'), postPage(p, posts, gtm));
+  // RSS feed, so feed readers, aggregators and search engines hear about new posts.
+  const day = (d) => new Date(d + 'T12:00:00Z').toUTCString();
+  const items = [...posts].sort((a, b) => (b.pub || '').localeCompare(a.pub || '')).slice(0, 50).map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}</link><guid>${SITE}/blog/${p.slug}</guid><pubDate>${day(p.pub)}</pubDate><description>${esc(p.desc || p.meta || '')}</description></item>`).join('\n');
+  fs.writeFileSync(path.join(out, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>loanrates.fyi guides and data stories</title><link>${SITE}/blog</link><description>Plain-English guides to US loans, with public data.</description><language>en-us</language><atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${items}\n</channel></rss>\n`);
   const sm = path.join(out, 'sitemap.xml');
   if (fs.existsSync(sm)) {
     let x = fs.readFileSync(sm, 'utf8').replace(/\s*<url><loc>https:\/\/loanrates\.fyi\/blog[^<]*<\/loc>[^\n]*<\/url>/g, '');

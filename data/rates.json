@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T11:00:00.000Z",
- "asOf": "Dec 9, 2026, 6:00 AM ET",
+ "updated": "2026-12-24T16:32:00.000Z",
+ "asOf": "Dec 24, 2026, 11:32 AM ET",
  "rows": [
   {
    "key": "penfed/arm76j",
@@ -31,7 +31,7 @@
    "basis": "720 FICO, 20% down, up to the conforming limit",
    "src": "Navy",
    "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 6.323
   },
   {
@@ -47,7 +47,7 @@
    "basis": "720 FICO, 30% down",
    "src": "Navy",
    "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 6.532
   },
   {
@@ -83,6 +83,22 @@
    "value": 6.61
   },
   {
+   "key": "nfcu-mortgage/va30",
+   "cat": "Mortgage",
+   "lender": "Navy Federal Credit Union",
+   "channel": "Credit union",
+   "loan": "30-yr fixed, VA",
+   "type": "Fixed",
+   "rate": "6.500%",
+   "apr": "6.918%",
+   "fees": "0.250 discount points",
+   "basis": "As low as rate for eligible service members and veterans",
+   "src": "Navy",
+   "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
+   "checked": "2026-12-24",
+   "value": 6.918
+  },
+  {
    "key": "nfcu-mortgage/m30",
    "cat": "Mortgage",
    "lender": "Navy Federal Credit Union",
@@ -95,24 +111,8 @@
    "basis": "780 FICO, 25% down, up to the conforming limit",
    "src": "Navy",
    "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 6.924
-  },
-  {
-   "key": "nfcu-mortgage/va30",
-   "cat": "Mortgage",
-   "lender": "Navy Federal Credit Union",
-   "channel": "Credit union",
-   "loan": "30-yr fixed, VA",
-   "type": "Fixed",
-   "rate": "6.500%",
-   "apr": "6.944%",
-   "fees": "0.500 discount points",
-   "basis": "As low as rate for eligible service members and veterans",
-   "src": "Navy",
-   "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
-   "checked": "2026-12-08",
-   "value": 6.944
   },
   {
    "key": "penfed/m30",
@@ -129,6 +129,22 @@
    "url": "https://www.penfed.org/mortgage/mortgage-rates",
    "checked": "2026-12-09",
    "value": 6.952
+  },
+  {
+   "key": "dcu/m15",
+   "cat": "Mortgage",
+   "lender": "Digital Federal Credit Union (DCU)",
+   "channel": "Credit union",
+   "loan": "15-yr fixed, conforming",
+   "type": "Fixed",
+   "rate": "6.875%",
+   "apr": "7.067%",
+   "fees": "Points shown on DCU's page",
+   "basis": "Purchase, conforming loan amount",
+   "src": "DCU",
+   "url": "https://www.dcu.org/about/rates.html",
+   "checked": "2026-12-24",
+   "value": 7.067
   },
   {
    "key": "americafirst/m30",
@@ -175,8 +191,24 @@
    "basis": "As low as rate; strong credit and down payment",
    "src": "Navy",
    "url": "https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates.html",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 7.176
+  },
+  {
+   "key": "dcu/m30",
+   "cat": "Mortgage",
+   "lender": "Digital Federal Credit Union (DCU)",
+   "channel": "Credit union",
+   "loan": "30-yr fixed, conforming",
+   "type": "Fixed",
+   "rate": "7.500%",
+   "apr": "7.622%",
+   "fees": "Points shown on DCU's page",
+   "basis": "Purchase, conforming loan amount",
+   "src": "DCU",
+   "url": "https://www.dcu.org/about/rates.html",
+   "checked": "2026-12-24",
+   "value": 7.622
   },
   {
    "key": "snapshot/thirdfed-heloc",
@@ -211,22 +243,6 @@
    "value": 7
   },
   {
-   "key": "dcu/heloc",
-   "cat": "HELOC",
-   "lender": "Digital Federal Credit Union (DCU)",
-   "channel": "Credit union",
-   "loan": "HELOC",
-   "type": "Variable",
-   "rate": "—",
-   "apr": "7.000%",
-   "fees": "None stated",
-   "basis": "Prime minus 0.00%; floor 3.00%, cap 18%",
-   "src": "Digital",
-   "url": "https://www.dcu.org/about/rates.html",
-   "checked": "2026-12-08",
-   "value": 7
-  },
-  {
    "key": "snapshot/fifththird-heloc",
    "cat": "HELOC",
    "lender": "Fifth Third Bank",
@@ -243,6 +259,22 @@
    "value": 7
   },
   {
+   "key": "dcu/heloc",
+   "cat": "HELOC",
+   "lender": "Digital Federal Credit Union (DCU)",
+   "channel": "Credit union",
+   "loan": "HELOC",
+   "type": "Variable",
+   "rate": "—",
+   "apr": "7.250%",
+   "fees": "None stated",
+   "basis": "Prime minus 0.00%; floor 3.00%, cap 18%",
+   "src": "Digital",
+   "url": "https://www.dcu.org/about/rates.html",
+   "checked": "2026-12-24",
+   "value": 7.25
+  },
+  {
    "key": "nfcu/heloc",
    "cat": "HELOC",
    "lender": "Navy Federal Credit Union",
@@ -255,7 +287,7 @@
    "basis": "As low as APR; lines up to $500,000",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 7.25
   },
   {
@@ -271,7 +303,7 @@
    "basis": "As low as APR; up to $500,000",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 7.65
   },
   {
@@ -282,13 +314,13 @@
    "loan": "New auto, 60 months",
    "type": "Fixed",
    "rate": "—",
-   "apr": "4.25%",
+   "apr": "4.50%",
    "fees": "None stated",
-   "basis": "APR range by credit; lowest shown; range 4.25%–7.50%",
+   "basis": "APR range by credit; lowest shown; range 4.50%–7.50%",
    "src": "State Employees'",
    "url": "https://ncsecu.org/rates-fees/lending-rates",
-   "checked": "2026-12-09",
-   "value": 4.25
+   "checked": "2026-12-24",
+   "value": 4.5
   },
   {
    "key": "secu/auto-used60",
@@ -303,8 +335,8 @@
    "basis": "APR range by credit; lowest shown; range 5.00%–9.00%",
    "src": "State Employees'",
    "url": "https://ncsecu.org/rates-fees/lending-rates",
-   "checked": "2026-12-09",
-   "value": 5
+   "checked": "2026-12-24",
+   "value": 5.0
   },
   {
    "key": "nfcu/auto-new60",
@@ -319,7 +351,7 @@
    "basis": "As low as APR for well-qualified borrowers",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 5.19
   },
   {
@@ -339,6 +371,22 @@
    "value": 5.24
   },
   {
+   "key": "dcu/auto65",
+   "cat": "Auto",
+   "lender": "Digital Federal Credit Union (DCU)",
+   "channel": "Credit union",
+   "loan": "New or used auto, up to 65 months",
+   "type": "Fixed",
+   "rate": "—",
+   "apr": "5.24%",
+   "fees": "None stated",
+   "basis": "As low as APR for well-qualified borrowers",
+   "src": "DCU",
+   "url": "https://www.dcu.org/about/rates.html",
+   "checked": "2026-12-24",
+   "value": 5.24
+  },
+  {
    "key": "nfcu/auto-new72",
    "cat": "Auto",
    "lender": "Navy Federal Credit Union",
@@ -351,7 +399,7 @@
    "basis": "As low as APR for well-qualified borrowers",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 5.49
   },
   {
@@ -403,6 +451,22 @@
    "value": 5.74
   },
   {
+   "key": "dcu/auto72",
+   "cat": "Auto",
+   "lender": "Digital Federal Credit Union (DCU)",
+   "channel": "Credit union",
+   "loan": "New or used auto, up to 72 months",
+   "type": "Fixed",
+   "rate": "—",
+   "apr": "5.74%",
+   "fees": "None stated",
+   "basis": "As low as APR for well-qualified borrowers",
+   "src": "DCU",
+   "url": "https://www.dcu.org/about/rates.html",
+   "checked": "2026-12-24",
+   "value": 5.74
+  },
+  {
    "key": "nfcu/auto-used60",
    "cat": "Auto",
    "lender": "Navy Federal Credit Union",
@@ -415,7 +479,7 @@
    "basis": "As low as APR for well-qualified borrowers",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 6.19
   },
   {
@@ -431,7 +495,7 @@
    "basis": "As low as APR; range up to 18.00%",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 8.74
   },
   {
@@ -460,10 +524,10 @@
    "rate": "—",
    "apr": "9.50%",
    "fees": "None stated",
-   "basis": "APR range by credit; lowest shown; range 9.50%–12.50%",
+   "basis": "APR range by credit; lowest shown; range 9.50%–13.00%",
    "src": "State Employees'",
    "url": "https://ncsecu.org/rates-fees/lending-rates",
-   "checked": "2026-12-09",
+   "checked": "2026-12-24",
    "value": 9.5
   },
   {
@@ -479,7 +543,7 @@
    "basis": "As low as APR with autopay and eStatement discounts; range to 18.49%",
    "src": "Connexus",
    "url": "https://www.connexuscu.org/loans/personal",
-   "checked": "2026-12-09",
+   "checked": "2026-12-24",
    "value": 9.99
   },
   {
@@ -495,7 +559,7 @@
    "basis": "As low as APR",
    "src": "Navy",
    "url": "https://www.navyfederal.org/rates/",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 10.69
   },
   {
@@ -511,7 +575,7 @@
    "basis": "As low as APR",
    "src": "Digital",
    "url": "https://www.dcu.org/about/rates.html",
-   "checked": "2026-12-08",
+   "checked": "2026-12-24",
    "value": 11.99
   },
   {
@@ -537,14 +601,30 @@
    "channel": "Broker",
    "loan": "Margin loan, $100,000–$1 million",
    "type": "Variable",
-   "rate": "4.75%",
+   "rate": "5.00%",
    "apr": "—",
    "fees": "None",
    "basis": "Rate on the full margin balance. Variable.",
    "src": "Robinhood",
    "url": "https://robinhood.com/us/en/support/articles/margin-rates",
-   "checked": "2026-12-09",
-   "value": 4.75
+   "checked": "2026-12-24",
+   "value": 5.0
+  },
+  {
+   "key": "ibkr/mg100",
+   "cat": "Investments",
+   "lender": "Interactive Brokers (IBKR Pro)",
+   "channel": "Broker",
+   "loan": "Margin loan, $100,000–$1 million",
+   "type": "Variable",
+   "rate": "5.140%",
+   "apr": "—",
+   "fees": "None",
+   "basis": "IBKR Pro, USD; benchmark + 1%. Blended across balance tiers.",
+   "src": "Interactive Brokers",
+   "url": "https://www.interactivebrokers.com/en/trading/margin-rates.php",
+   "checked": "2026-12-24",
+   "value": 5.14
   },
   {
    "key": "robinhood/mg50",
@@ -553,14 +633,30 @@
    "channel": "Broker",
    "loan": "Margin loan, up to $50,000",
    "type": "Variable",
-   "rate": "5.25%",
+   "rate": "5.50%",
    "apr": "—",
    "fees": "None",
    "basis": "Rate on the full margin balance. Gold members pay no interest on the first $1,000.",
    "src": "Robinhood",
    "url": "https://robinhood.com/us/en/support/articles/margin-rates",
-   "checked": "2026-12-09",
-   "value": 5.25
+   "checked": "2026-12-24",
+   "value": 5.5
+  },
+  {
+   "key": "ibkr/mg0",
+   "cat": "Investments",
+   "lender": "Interactive Brokers (IBKR Pro)",
+   "channel": "Broker",
+   "loan": "Margin loan, up to $100,000",
+   "type": "Variable",
+   "rate": "5.640%",
+   "apr": "—",
+   "fees": "None",
+   "basis": "IBKR Pro, USD; benchmark + 1.5%. Blended across balance tiers.",
+   "src": "Interactive Brokers",
+   "url": "https://www.interactivebrokers.com/en/trading/margin-rates.php",
+   "checked": "2026-12-24",
+   "value": 5.64
   },
   {
    "key": "schwab/mg100",
@@ -579,22 +675,6 @@
    "value": 10.575
   },
   {
-   "key": "fidelity/mg100",
-   "cat": "Investments",
-   "lender": "Fidelity Investments",
-   "channel": "Broker",
-   "loan": "Margin loan, $100,000–$249,999",
-   "type": "Variable",
-   "rate": "10.575%",
-   "apr": "—",
-   "fees": "None",
-   "basis": "Rate for this debit balance; base rate plus the broker's spread. Variable.",
-   "src": "Fidelity",
-   "url": "https://www.fidelity.com/trading/margin-loans/margin-rates",
-   "checked": "2026-12-09",
-   "value": 10.575
-  },
-  {
    "key": "vanguard/mg100",
    "cat": "Investments",
    "lender": "Vanguard",
@@ -609,6 +689,22 @@
    "url": "https://investor.vanguard.com/client-benefits/margin",
    "checked": "2026-12-08",
    "value": 10.75
+  },
+  {
+   "key": "fidelity/mg100",
+   "cat": "Investments",
+   "lender": "Fidelity Investments",
+   "channel": "Broker",
+   "loan": "Margin loan, $100,000–$249,999",
+   "type": "Variable",
+   "rate": "10.825%",
+   "apr": "—",
+   "fees": "None",
+   "basis": "Rate for this debit balance; base rate plus the broker's spread. Variable.",
+   "src": "Fidelity",
+   "url": "https://www.fidelity.com/trading/margin-loans/margin-rates",
+   "checked": "2026-12-24",
+   "value": 10.825
   },
   {
    "key": "schwab/mg25",
@@ -633,14 +729,14 @@
    "channel": "Broker",
    "loan": "Margin loan, $25,000–$49,999",
    "type": "Variable",
-   "rate": "11.575%",
+   "rate": "11.825%",
    "apr": "—",
    "fees": "None",
    "basis": "Rate for this debit balance; base rate plus the broker's spread. Variable.",
    "src": "Fidelity",
    "url": "https://www.fidelity.com/trading/margin-loans/margin-rates",
-   "checked": "2026-12-09",
-   "value": 11.575
+   "checked": "2026-12-24",
+   "value": 11.825
   },
   {
    "key": "snapshot/sofi-sr5",
@@ -707,15 +803,15 @@
   {
    "key": "m30",
    "label": "30-year fixed mortgage",
-   "value": 7.21,
-   "src": "Freddie Mac PMMS, week of Dec 3, 2026",
+   "value": 7.15,
+   "src": "Freddie Mac PMMS, week of Dec 17, 2026",
    "url": "https://www.freddiemac.com/pmms"
   },
   {
    "key": "m15",
    "label": "15-year fixed mortgage",
-   "value": 6.5,
-   "src": "Freddie Mac PMMS, week of Dec 3, 2026",
+   "value": 6.55,
+   "src": "Freddie Mac PMMS, week of Dec 17, 2026",
    "url": "https://www.freddiemac.com/pmms"
   }
  ]
