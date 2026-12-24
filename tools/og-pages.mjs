@@ -50,8 +50,8 @@ export function ogPages(out, SITE) {
 <meta name="twitter:image" content="${img}">
 <meta name="twitter:image:alt" content="${attr(alt)}">
 `;
-    html = html.replace(/(<meta property="og:url"[^>]*>\n)/, '$1' + tags);
-    if (!html.includes(tags)) html = html.replace('</head>', tags + '</head>');
+    html = html.replace(/<meta property="og:url"[^>]*>\n/, (m) => m + tags);
+    if (!html.includes(tags)) html = html.replace('</head>', () => tags + '</head>');
     // Structured data (Article, WebPage...) names the same image.
     html = html.replace(/https:\/\/loanrates\.fyi\/og\/[a-z0-9/-]+\.(png|jpg)(\?v=[0-9a-f]+)?/g, img);
     fs.writeFileSync(f, html);
