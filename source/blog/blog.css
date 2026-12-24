@@ -288,6 +288,7 @@ article.prose > .flow li{padding-left:60px}
 .fy select{width:100%;max-width:360px;font:inherit;font-size:17px;padding:13px 40px 13px 14px;border:1px solid #CFC5AC;border-radius:12px;color:#26334B;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239D7A33' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .prose .fy p{margin:16px 0 0;font-size:19px;line-height:1.6;color:#26334B}
 .prose .fy p:empty{display:none}
-.prose table.fit td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
+.prose td small{display:block;font-size:13px;font-weight:400;color:#5C6879;margin-top:2px}
 /* Small tables (up to 4 columns) shrink to fit a phone instead of scrolling sideways */
 @media (max-width:560px){.prose table.fit{min-width:0;font-size:14.5px}.prose table.fit th,.prose table.fit td{padding:11px 7px}.prose table.fit th:first-child,.prose table.fit td:first-child{padding-left:12px}.prose table.fit th{font-size:11.5px;letter-spacing:0;text-transform:none;line-height:1.3}}
+.prose .hb+.cap{margin-top:12px}

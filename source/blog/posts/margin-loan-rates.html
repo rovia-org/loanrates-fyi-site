@@ -21,7 +21,7 @@
   "faq": [
     [
       "Which broker has the lowest margin rates?",
-      "On balances of $100,000 to $500,000, the lowest posted rate we found was 4.70% for Webull Premium subscribers, followed by 5.00% at Robinhood and Public. Interactive Brokers Pro is close behind and gets cheaper above $1 million. Webull's page doesn't show a date, so confirm it before you move money."
+      "On balances of $100,000 to $500,000, the lowest posted rate we found was 4.70% for Webull Premium subscribers, followed by 5.00% at Robinhood and Public. Interactive Brokers Pro is close behind. Webull's page doesn't show a date, so confirm it before you move money."
     ],
     [
       "What is Schwab's margin rate?",
@@ -42,10 +42,6 @@
     [
       "Can you negotiate a margin rate?",
       "Often, yes, especially above $100,000 or if you hold a lot of assets at the broker. Some, including Schwab and Fidelity, ask you to call for a rate on balances of $500,000 or more."
-    ],
-    [
-      "How is margin interest calculated?",
-      "Interest accrues every day on your margin balance, usually as the balance times the annual rate divided by 360. The month's total is added to the balance, so unpaid interest compounds. Over a full year you pay slightly more than the posted rate."
     ],
     [
       "What is Vanguard's margin rate?",
@@ -93,11 +89,12 @@
     ]
   ],
   "related": [
+    "schwab-margin-rates",
+    "fidelity-margin-rates",
+    "robinhood-margin-rates",
+    "interactive-brokers-margin-rates",
     "margin-loan",
-    "margin-call",
-    "box-spread-loan",
-    "portfolio-line-of-credit",
-    "margin-interest-tax-deduction"
+    "margin-call"
   ],
   "sources": [
     [
@@ -184,15 +181,19 @@
 <h2>Margin rates at the largest brokers</h2>
 <p>Most searches for margin rates are for one broker. Here is each of the big four in full, from its own published schedule.</p>
 <h3>Charles Schwab margin rates</h3>
+<p>Full detail: <a href="/blog/schwab-margin-rates">Schwab margin rates in dollars</a>.</p>
 <table><thead><tr><th>Margin balance</th><th>Rate</th><th>A year of interest on the top of the tier</th></tr></thead><tbody><tr><td>Under $25,000</td><td>12.325%</td><td>$3,081 on $24,999</td></tr><tr><td>$25,000 to $49,999</td><td>11.825%</td><td>$5,912 on $49,999</td></tr><tr><td>$50,000 to $99,999</td><td>10.875%</td><td>$10,875 on $99,999</td></tr><tr><td>$100,000 to $249,999</td><td>10.825%</td><td>$27,062 on $249,999</td></tr><tr><td>$250,000 to $499,999</td><td>10.575%</td><td>$52,875 on $499,999</td></tr><tr><td>$500,000 and up</td><td>Call for a rate</td><td></td></tr></tbody></table><p class="cap">Schwab, base rate 10.50%, changed December 11, 2026.</p>
 <p>Schwab applies one rate to the whole balance, set by the tier you are in. Above $500,000 the rate is negotiated, and in practice so are many smaller ones for clients with large accounts. If the money isn't for investing, Schwab Bank's <a href="/blog/pledged-asset-line">Pledged Asset Line</a> starts more than two points lower.</p>
 <h3>Fidelity margin rates</h3>
+<p>Full detail: <a href="/blog/fidelity-margin-rates">Fidelity margin rates in dollars</a>.</p>
 <table><thead><tr><th>Margin balance</th><th>Rate</th></tr></thead><tbody><tr><td>Under $25,000</td><td>12.325%</td></tr><tr><td>$25,000 to $49,999</td><td>11.825%</td></tr><tr><td>$50,000 to $99,999</td><td>10.875%</td></tr><tr><td>$100,000 to $249,999</td><td>10.825%</td></tr><tr><td>$250,000 to $499,999</td><td>10.575%</td></tr><tr><td>Larger balances</td><td>Priced by phone</td></tr></tbody></table><p class="cap">Fidelity, base rate 11.075%, effective December 11, 2026.</p>
 <p>Fidelity's schedule is the same as Schwab's to the third decimal place, although the two firms quote different base rates. That is a good illustration of how little the base rate tells you. Fidelity pays a credit to offset the extra tax when shares you hold on margin are lent out (see the <a href="/blog/margin-loan">margin loan guide</a>), which few brokers do.</p>
 <h3>Robinhood margin rates</h3>
+<p>Full detail: <a href="/blog/robinhood-margin-rates">Robinhood margin rates in dollars</a>.</p>
 <table><thead><tr><th>Margin balance</th><th>Rate</th></tr></thead><tbody><tr><td>Up to $50,000</td><td>5.50%</td></tr><tr><td>$50,000 to $100,000</td><td>5.30%</td></tr><tr><td>$100,000 to $1 million</td><td>5.00%</td></tr><tr><td>$1 million to $10 million</td><td>4.75%</td></tr></tbody></table><p class="cap">Robinhood, December 10, 2026.</p>
 <p>Robinhood's posted rates are about half of the big full-service brokers'. The trade-off is service and handling of shortfalls: read its margin disclosures on how and when positions are sold before you rely on it for a large loan.</p>
 <h3>Interactive Brokers margin rates</h3>
+<p>Full detail: <a href="/blog/interactive-brokers-margin-rates">Interactive Brokers margin rates in dollars</a>.</p>
 <p>Interactive Brokers prices from a public benchmark, not a house base rate. IBKR Pro adds 1.5 points on the first $100,000 and 1 point on the next $900,000, with smaller additions above that. IBKR Lite adds 2.5 points at every size. Each slice of your balance is charged its own rate, so the cost of a loan is a blend.</p>
 <table><thead><tr><th>Margin balance</th><th>IBKR Pro, blended</th><th>IBKR Lite</th></tr></thead><tbody><tr><td>$30,000</td><td>5.64%</td><td>6.64%</td></tr><tr><td>$150,000</td><td>5.47%</td><td>6.64%</td></tr><tr><td>$300,000</td><td>5.31%</td><td>6.64%</td></tr></tbody></table><p class="cap">From the Dollars Ahead survey of IBKR's schedule, December 10, 2026.</p>
 <p>Interactive Brokers is also known for liquidating automatically when an account falls short, without a margin call. That keeps its losses, and its rates, low. It is your job to stay above the line.</p>
