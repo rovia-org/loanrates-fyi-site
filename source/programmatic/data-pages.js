@@ -178,4 +178,28 @@
       $$('[data-rk]:not([data-ok])').forEach(function (e) { e.style.display = 'none'; });
     }).catch(function () {});
   }
+
+  // "Mortgage rates today" boxes and a lender's own published mortgage rates: refresh from /api/rates.
+  // The page already holds the numbers from the last build, so nothing changes if this fails.
+  if (document.querySelector('[data-now],[data-mk]')) {
+    fetch('/api/rates').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var isPct = function (v) { return /^\d+(\.\d+)?%$/.test(v || ''); }, bench = {};
+      (d.bench || []).forEach(function (b) { bench[b[0]] = b; });
+      var m30 = bench.m30, m15 = bench.m15;
+      if (m30 && m15 && isPct(m30[2]) && isPct(m15[2])) $$('[data-now]').forEach(function (box) {
+        var set = function (k, v) { var e = box.querySelector('[data-f="' + k + '"]'); if (e) e.textContent = v; }, amt = num(box.getAttribute('data-amt'));
+        set('m30', m30[2]); set('m15', m15[2]);
+        set('wk', String(m30[3]).replace('Freddie Mac PMMS, ', ''));
+        if (amt > 0) set('pay', usd(pmt(num(m30[2]), 360, amt)));
+      });
+      (d.rows || []).forEach(function (r) {
+        if (r[0] !== 'Mortgage' || !isPct(r[5]) || !isPct(r[6])) return;
+        $$('[data-mk]').forEach(function (e) {
+          if (e.getAttribute('data-mk') !== r[1] + '|' + r[3]) return;
+          e.querySelector('.r').textContent = r[5]; e.querySelector('.a').textContent = r[6]; if (r[11]) e.querySelector('.d').textContent = r[11];
+        });
+      });
+    }).catch(function () {});
+  }
 })();

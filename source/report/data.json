@@ -14,9 +14,10 @@
   "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20261110"
  },
  "pmms": {
-  "m30": 7.21,
-  "m15": 6.5,
-  "src": "Freddie Mac PMMS, week of Dec 3, 2026",
+  "m30": 7.15,
+  "m15": 6.55,
+  "checked": "2026-12-24",
+  "src": "Freddie Mac PMMS, week of Dec 17, 2026",
   "url": "https://www.freddiemac.com/pmms"
  },
  "mortgageByScore": {
