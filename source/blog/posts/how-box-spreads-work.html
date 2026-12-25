@@ -1,0 +1,299 @@
+<script type="application/json">
+{
+  "cat": "invest",
+  "pub": "2026-12-25",
+  "check": "margin-loan",
+  "lessons": [
+    [
+      "What is a margin loan or securities-based line of credit?",
+      "/learn/what-is-a-margin-loan-or-securities-based-line-of-credit"
+    ],
+    [
+      "Fixed vs variable rate: which is better?",
+      "/learn/fixed-vs-variable-rate-which-is-better"
+    ],
+    [
+      "Should you sell stock or borrow against it?",
+      "/learn/should-you-sell-stock-or-borrow-against-it"
+    ]
+  ],
+  "tools": [
+    [
+      "Borrow against investments calculator",
+      "/calculators/borrow-against-investments"
+    ],
+    [
+      "Margin rates by broker, updated daily",
+      "/rates"
+    ],
+    [
+      "Check my margin loan rate",
+      "/check/margin-loan"
+    ]
+  ],
+  "order": 61,
+  "kicker": "Box spreads",
+  "title": "How a box spread works: a step-by-step guide using Interactive Brokers",
+  "short": "How a box spread works",
+  "seo": "How a box spread works: step by step at Interactive Brokers",
+  "desc": "How a box spread works as a loan, explained from scratch: the four options, proof that the market cannot change what you owe, where the interest comes from, and every step at Interactive Brokers.",
+  "meta": "How a box spread works, step by step: the four options, why the market cannot change what you owe, the price, and each screen at Interactive Brokers.",
+  "dek": "Four options that add up to a loan at about 5.01% a year. Here is why it works, shown with numbers, and every step from opening the order at Interactive Brokers to repayment day.",
+  "takeaways": [
+    "A box spread is four S&P 500 index options with the same end date: sell the lower call, buy the higher call, buy the lower put, sell the higher put.",
+    "Together they always cost you the gap between the strikes at the end, whatever the market does. That fixed amount is the repayment.",
+    "The cash you receive today is the loan. The difference is the interest: about $4,771 on $100,000 for one year at December 24 estimates.",
+    "At Interactive Brokers you build it as one combined order in Strategy Builder, check it shows Credit, and use a limit price.",
+    "Interactive Brokers holds margin of the strike gap or 1.02 times the cost to close, whichever is larger. A fall in your other holdings can still force sales."
+  ],
+  "faq": [
+    [
+      "How does a box spread work?",
+      "You sell a lower-strike call and a higher-strike put, and buy a higher-strike call and a lower-strike put, all on the same date. The four always settle at the gap between the strikes, so you receive cash now and repay a fixed amount later."
+    ],
+    [
+      "Why does the market not affect a box spread?",
+      "Two parts amount to selling the index at the lower strike and two to buying it at the higher strike. Gains on one pair cancel losses on the other at every index level."
+    ],
+    [
+      "How do I place a box spread at Interactive Brokers?",
+      "Open the SPX option chain, switch on Strategy Builder, add the four parts by clicking bid to sell and ask to buy, confirm the order shows Credit, set a limit price and transmit it as one order."
+    ],
+    [
+      "What margin does Interactive Brokers require for a short box spread?",
+      "The larger of the gap between the strikes or 1.02 times the cost to close the position, in a margin account."
+    ],
+    [
+      "What interest rate does a box spread have?",
+      "There is no posted rate. It comes from the price you accept. Estimates for December 24, 2026 were about 4.61% for three months, 5.01% for one year and 5.10% for two years."
+    ],
+    [
+      "Can I repay a box spread early?",
+      "Yes, by placing the opposite four-part order. You pay the market price that day, which depends on interest rates at the time."
+    ],
+    [
+      "What happens when a box spread expires?",
+      "SPX options settle in cash. The four parts close automatically and the strike gap times $100 is taken from your account."
+    ],
+    [
+      "Why use SPX for a box spread?",
+      "SPX options can only be exercised on the end date and settle in cash. Options on stocks or SPY can be exercised early, which can break the box."
+    ]
+  ],
+  "related": [
+    "box-spread-loan",
+    "box-spread-loan-interactive-brokers",
+    "box-spread-rates",
+    "box-spread-loan-taxes",
+    "margin-call"
+  ],
+  "sources": [
+    [
+      "Interactive Brokers Campus, Unboxing box spreads (Oct 12, 2026)",
+      "https://ibkrcampus.com/campus/traders-insight/ibkr-toolbox/unboxing-box-spreads-a-different-way-to-think-about-borrowing-and-lending/"
+    ],
+    [
+      "Interactive Brokers, How do I create a combo order using TWS Strategy Builder?",
+      "https://www.interactivebrokers.com/support/faq/content/create-combo-order-using-tws-103829343"
+    ],
+    [
+      "Interactive Brokers Campus, IBKR Desktop: Strategy Builder",
+      "https://www.interactivebrokers.com/campus/trading-lessons/ibkr-desktop-strategy-builder/"
+    ],
+    [
+      "Interactive Brokers, US options margin requirements (short box spread)",
+      "https://www.interactivebrokers.com.au/en/trading/marginRequirements/marginUSOptions.php"
+    ],
+    [
+      "Interactive Brokers, Options commissions",
+      "https://www.interactivebrokers.com/en/pricing/commissions-options.php"
+    ],
+    [
+      "Interactive Brokers, How does Interactive Brokers handle margin requirements, deficiencies and violations?",
+      "https://www.interactivebrokers.com/support/faq/content/interactive-brokers-handle-margin-requirements-696232404"
+    ],
+    [
+      "Interactive Brokers, margin rates and benchmark spreads",
+      "https://www.interactivebrokers.com/en/trading/margin-rates.php"
+    ],
+    [
+      "Dollars Ahead, Margin rates by broker (each broker's posted schedule, read Dec 13, 2026)",
+      "https://dollarsahead.com/margin-rates-by-broker/"
+    ],
+    [
+      "Haven, Box spread rates vs. Treasury yields since 2012 (rates to Dec 24, 2026; Haven sells box spread loans)",
+      "https://haven.finance/learn/box-spreads-vs-treasuries"
+    ],
+    [
+      "Cboe, SPX box spreads: what every advisor should know (March 12, 2026)",
+      "https://www.cboe.com/insights/posts/spx-box-spreads-what-every-advisor-should-know"
+    ],
+    [
+      "Charles Schwab, What are box spreads? (example dated Oct 16, 2025)",
+      "https://www.schwab.com/learn/story/what-are-box-spreads"
+    ],
+    [
+      "26 U.S. Code § 1256",
+      "https://www.law.cornell.edu/uscode/text/26/1256"
+    ],
+    [
+      "IRS, Form 6781: Gains and losses from Section 1256 contracts and straddles",
+      "https://www.irs.gov/forms-pubs/about-form-6781"
+    ]
+  ]
+}
+</script>
+
+<p>A box spread is four options that, taken together, behave exactly like a loan. You receive cash today. You pay back a fixed, larger amount on a set date. The stock market can rise or fall in between and the amount you owe does not change by a dollar.</p>
+<p>On December 24, 2026 estimates, borrowing for one year this way cost about 5.01%. On $100,000 that is about $4,771. This guide explains why it works, then walks through every step using Interactive Brokers as the example, from the account you need to the day you repay.</p>
+
+<div class="box warn"><p class="bt">Read this first</p><p>A box spread is safe only when all four parts are entered correctly. One wrong part turns a loan into a bet on the market. If you have never placed an options order, read this guide to understand the idea, and use a <a href="/blog/margin-loan-rates">margin loan</a> or a <a href="/blog/securities-backed-line-of-credit">line of credit</a> to actually borrow.</p></div>
+
+<h2>The idea in plain words</h2>
+<p>Forget options for a moment. Every simple loan has three numbers.</p>
+<table class="fit"><thead><tr><th></th><th>A one-year loan</th><th>The same thing as a box spread</th></tr></thead><tbody><tr><td>Cash you get today</td><td>$95,229</td><td>The price you sell the box for</td></tr><tr><td>Cash you repay</td><td>$100,000</td><td>The gap between two prices, fixed in advance</td></tr><tr><td>Your cost</td><td>$4,771, or 5.01%</td><td>The difference between the two</td></tr></tbody></table>
+<p>A box spread is a way of creating those three numbers on an exchange, with other investors as the lender instead of a bank or broker. Because many investors compete to lend, the rate lands close to what the US government pays on Treasury bills.</p>
+
+<h2>The building blocks: calls and puts</h2>
+<p>You need only two ideas.</p>
+<ul>
+<li><b>A call option</b> pays its owner when the index finishes <b>above</b> a set level, called the strike. A 6,000 call pays one point for every point the index ends above 6,000.</li>
+<li><b>A put option</b> pays its owner when the index finishes <b>below</b> the strike. A 6,000 put pays one point for every point below 6,000.</li>
+</ul>
+<p>You can buy an option (you get paid) or sell one (you do the paying). Each point is worth $100 on S&P 500 index options. That is all the theory this guide needs.</p>
+
+<h2>The four parts of a box</h2>
+<p>Pick two strikes. This guide uses 6,000 and 7,000 purely as an illustration. They are 1,000 points apart, and 1,000 points × $100 = $100,000. That gap is your repayment amount. To borrow, you place these four parts together, one contract each, all with the same end date.</p>
+<table class="fit"><thead><tr><th>Part</th><th>You</th><th>Option</th><th>Strike</th></tr></thead><tbody><tr><td>1</td><td>Sell</td><td>Call</td><td>6,000 (lower)</td></tr><tr><td>2</td><td>Buy</td><td>Call</td><td>7,000 (higher)</td></tr><tr><td>3</td><td>Buy</td><td>Put</td><td>6,000 (lower)</td></tr><tr><td>4</td><td>Sell</td><td>Put</td><td>7,000 (higher)</td></tr></tbody></table>
+<p class="cap">Sell, buy, buy, sell. Calls first, then puts. This is a "short box", the borrowing side.</p>
+<p>Think of it as two promises that cancel out the market:</p>
+<ul>
+<li><b>Parts 1 and 3</b> together mean you have agreed to <b>sell</b> the index at 6,000, wherever it ends up.</li>
+<li><b>Parts 2 and 4</b> together mean you have agreed to <b>buy</b> the index at 7,000, wherever it ends up.</li>
+</ul>
+<p>Buying at 7,000 and selling at 6,000 loses exactly 1,000 points, every time. A guaranteed loss of 1,000 points at the end is a debt of $100,000. Other investors pay you cash today to take the other side of it. That cash is your loan.</p>
+
+<h2>The proof: the market can't change what you owe</h2>
+<p>Here is what each part is worth on the end date, in index points, for five very different markets.</p>
+<table class="fit"><thead><tr><th>Index ends at</th><th>Part 1</th><th>Part 2</th><th>Part 3</th><th>Part 4</th><th>Total</th></tr></thead><tbody><tr><td>4,000</td><td>0</td><td>0</td><td>+2,000</td><td>−3,000</td><td>−1,000</td></tr><tr><td>6,000</td><td>0</td><td>0</td><td>0</td><td>−1,000</td><td>−1,000</td></tr><tr><td>6,500</td><td>−500</td><td>0</td><td>0</td><td>−500</td><td>−1,000</td></tr><tr><td>7,000</td><td>−1,000</td><td>0</td><td>0</td><td>0</td><td>−1,000</td></tr><tr><td>9,000</td><td>−3,000</td><td>+2,000</td><td>0</td><td>0</td><td>−1,000</td></tr></tbody></table>
+<p class="cap">Parts as numbered in the table above. Minus means you pay, plus means you receive. Every row adds up to −1,000 points, which is $100,000. Our calculation.</p>
+<p>Whether the index crashes to 4,000 or soars to 9,000, the four parts always sum to the same number. That is why a box is a loan and not an investment.</p>
+
+<h2>Where the interest comes from</h2>
+<p>Nobody quotes you an interest rate. Instead, the box has a price. If the market pays you 952.29 points today for a box that will cost you 1,000 points in a year, then:</p>
+<div class="box eg"><p class="bt">The sum</p><ul><li>You receive 952.29 × $100 = <b>$95,229</b> today.</li><li>You repay 1,000 × $100 = <b>$100,000</b> in one year.</li><li>The difference, <b>$4,771</b>, is your interest.</li><li>$4,771 ÷ $95,229 = <b>5.01%</b> a year.</li></ul></div>
+<p>A higher price is better for you: more cash today for the same repayment. Here is what the December 24 estimates mean for different lengths of loan.</p>
+<table class="fit"><thead><tr><th>Length</th><th>Estimated rate</th><th>You receive</th><th>Your cost</th><th>Price in points</th></tr></thead><tbody><tr><td>1 month</td><td>4.48%</td><td>$99,635</td><td>$365</td><td>996.35</td></tr><tr><td>3 months</td><td>4.61%</td><td>$98,880</td><td>$1,120</td><td>988.80</td></tr><tr><td>6 months</td><td>4.81%</td><td>$97,678</td><td>$2,322</td><td>976.78</td></tr><tr><td>1 year</td><td>5.01%</td><td>$95,229</td><td>$4,771</td><td>952.29</td></tr><tr><td>2 years</td><td>5.10%</td><td>$90,530</td><td>$9,470</td><td>905.30</td></tr></tbody></table>
+<p class="cap">For a $100,000 repayment (strikes 1,000 points apart). Rates: Haven estimates, December 24, 2026. Your own price will differ. Our calculation.</p>
+<p>For current figures see <a href="/blog/box-spread-rates">box spread rates today</a>.</p>
+
+<h2>Who is lending you the money?</h2>
+<p>Whoever takes the other side of your order. They buy the box from you, pay cash today and collect the fixed amount at the end. Interactive Brokers' own education site calls that side "synthetic lending". For them it works like a short-term bond.</p>
+<p>You never deal with that investor. These options trade on an exchange and are cleared by the Options Clearing Corporation, which stands between the two sides.</p>
+
+<h2>Why it has to be S&P 500 index options (SPX)</h2>
+<table class="fit"><thead><tr><th></th><th>SPX index options</th><th>Options on a stock or on SPY</th></tr></thead><tbody><tr><td>Can be exercised early?</td><td>No. Only on the end date</td><td>Yes, at any time</td></tr><tr><td>Settles in</td><td>Cash</td><td>Shares</td></tr><tr><td>Effect on a box</td><td>The four parts stay together to the end</td><td>One part can be exercised early, which breaks the box</td></tr></tbody></table>
+<p>Use SPX. A box built on anything that can be exercised early is not a fixed loan.</p>
+
+<h2>Step by step at Interactive Brokers</h2>
+<p>Interactive Brokers has no "box spread loan" button. You place the four parts as one combined order. The screen steps below follow Interactive Brokers' own help pages for its Strategy Builder tool. Screens change, so treat the names as a guide.</p>
+
+<h3>Step 1. Have the right account</h3>
+<ul>
+<li><b>A margin account.</b> Interactive Brokers lists the short box as not available in cash accounts.</li>
+<li><b>Permission to trade options spreads,</b> which you request in your account settings.</li>
+<li><b>Other investments in the account.</b> They are the security for the loan.</li>
+</ul>
+
+<h3>Step 2. Decide the amount and the date</h3>
+<p>The amount you repay is set by the gap between strikes. 100 points repays $10,000. 1,000 points repays $100,000. For larger sums you can use more than one contract. The end date of the options is your repayment date.</p>
+
+<h3>Step 3. Choose the two strikes</h3>
+<p>Pick round numbers, the right distance apart, on either side of where the index is that day. Which exact pair you choose matters little, because only the gap sets the repayment.</p>
+
+<h3>Step 4. Work out your price before you open the screen</h3>
+<p>Turn the rate you are aiming for into a price in points. For one year at 5.01% on a 1,000-point box, that is 1,000 ÷ 1.0501 = 952.29.</p>
+<div data-calc="box-spread"></div>
+
+<h3>Step 5. Open the SPX option chain and switch on Strategy Builder</h3>
+<p>In Trader Workstation, Strategy Builder is a button at the bottom of the Option Chain window. In IBKR Desktop, it is a toggle beside the option chain selectors. Make sure both calls and puts are showing, and select your end date.</p>
+
+<h3>Step 6. Add the four parts</h3>
+<p>On Interactive Brokers' chain, clicking a <b>bid</b> price adds a part you sell, and clicking an <b>ask</b> price adds a part you buy. Calls sit on the left, puts on the right.</p>
+<ol class="flow"><li><b>Click the bid on the 6,000 call.</b>That sells the lower call.</li><li><b>Click the ask on the 7,000 call.</b>That buys the higher call.</li><li><b>Click the ask on the 6,000 put.</b>That buys the lower put.</li><li><b>Click the bid on the 7,000 put.</b>That sells the higher put.</li></ol>
+<p>Trader Workstation also has a Strategies list in the Strategy Builder panel that includes "Box" and fills in the remaining parts from your first one. If you use it, check each part against the table above, because it must come out as the borrowing side.</p>
+
+<h3>Step 7. Check that the order is a credit</h3>
+<p>The order row shows the word <b>Credit</b> or <b>Debit</b> beside the price. Borrowing must show Credit, meaning you receive money. Interactive Brokers enters a credit as a <b>negative price</b>, so a box sold for 952.29 appears as −952.29. If it says Debit, the parts are the wrong way round. Stop and rebuild it.</p>
+
+<h3>Step 8. Use a limit price, never a market order</h3>
+<p>Set the order type to Limit and enter your price from Step 4. A market order on four parts at once can fill at a very poor price.</p>
+
+<h3>Step 9. Read the confirmation, then send</h3>
+<p>Interactive Brokers shows an order confirmation with a "C" for credit or "D" for debit beside the limit price. Check four things on each part: buy or sell, call or put, strike, and date. Check the quantity is the same on all four. Then transmit.</p>
+
+<h3>Step 10. If it doesn't fill</h3>
+<p>Box orders often sit for a while. Wait, then accept slightly less cash by moving the price a small step at a time. Each point you give up costs $100 on a single box. Orders tend to fill more easily during the main US trading day.</p>
+
+<h2>How much Interactive Brokers holds against it</h2>
+<p>Interactive Brokers publishes its rule for a short box: the margin required is the larger of the gap between the strikes, or 1.02 times the cost of closing the position.</p>
+<div class="box eg"><p class="bt">For our example</p><ul><li>Strike gap: 1,000 points × $100 = <b>$100,000</b>.</li><li>1.02 × the cost to close on day one, about $95,229 = <b>$97,134</b>.</li><li>The larger is <b>$100,000</b>.</li></ul></div>
+<p>In plain terms, your account has to be able to support the full repayment amount. The box does not let you borrow more than a margin loan would. It only changes the price you pay.</p>
+<p>The risk that matters is the same as with any loan against investments. If your other holdings fall far enough, the account runs short. Interactive Brokers says it generally does not issue margin calls and can sell positions automatically instead. Borrow a small share of the account.</p>
+<table class="fit"><thead><tr><th>You borrow this share of your holdings</th><th>Prices can fall this far before a call, if the floor is 25%</th><th>If the floor is 30%</th></tr></thead><tbody><tr><td>10%</td><td>87%</td><td>86%</td></tr><tr><td>20%</td><td>73%</td><td>71%</td></tr><tr><td>30%</td><td>60%</td><td>57%</td></tr><tr><td>40%</td><td>47%</td><td>43%</td></tr><tr><td>50%</td><td>33%</td><td>29%</td></tr></tbody></table>
+<p class="cap">Our calculation. A call comes when the value of your holdings falls to the loan ÷ (1 − the floor). Floors differ by holding and by account type. Check the requirement shown in your own account.</p>
+<p>More on this in <a href="/blog/margin-call">what a margin call is</a>.</p>
+
+<h2>What you see while the loan runs</h2>
+<ul>
+<li><b>Cash arrives</b> in the account when the order fills.</li>
+<li><b>Four option positions appear.</b> Together they show a negative value, which is what you currently owe.</li>
+<li><b>That value creeps up toward $100,000</b> as the date approaches. This is your interest building up day by day.</li>
+<li><b>There are no monthly payments.</b></li>
+<li><b>The figure can jump around</b> when quotes on the four parts are wide, especially outside trading hours. The amount due at the end does not change.</li>
+</ul>
+<table class="fit"><thead><tr><th>Time left</th><th>Roughly what you owe</th><th>Interest built up so far</th></tr></thead><tbody><tr><td>12 months</td><td>$95,229</td><td>$4,771</td></tr><tr><td>9 months</td><td>$96,400</td><td>$3,600</td></tr><tr><td>6 months</td><td>$97,585</td><td>$2,415</td></tr><tr><td>3 months</td><td>$98,785</td><td>$1,215</td></tr><tr><td>Repayment day</td><td>$100,000</td><td>$0</td></tr></tbody></table>
+<p class="cap">A one-year box opened at 5.01%, assuming rates stay the same. Our calculation.</p>
+
+<h2>Repaying early</h2>
+<p>You can end the loan any day by placing the opposite order on the same strikes and date: buy, sell, sell, buy. You pay the market price of the box that day. If rates have moved since you borrowed, that price moves too.</p>
+<table class="fit"><thead><tr><th>Six months in</th><th>Cost to close</th><th>Interest you paid for six months</th></tr></thead><tbody><tr><td>Rates unchanged at 5.01%</td><td>$97,585</td><td>$2,356</td></tr><tr><td>Rates have fallen to 4%</td><td>$98,058</td><td>$2,829</td></tr><tr><td>Rates have risen to 6%</td><td>$97,129</td><td>$1,900</td></tr></tbody></table>
+<p class="cap">A one-year $100,000 box opened at 5.01% for $95,229. Our calculation, ignoring fees and the gap between buying and selling prices.</p>
+<p>So a box is a fixed rate only if you hold it to the end. Close early after rates have fallen and you pay a little more. Close after they have risen and you pay a little less.</p>
+
+<h2>Repayment day</h2>
+<p>You do nothing. SPX options settle in cash, so the four parts are closed out automatically and $100,000 is taken from your account.</p>
+<ul>
+<li><b>If the cash is there,</b> the loan is over.</li>
+<li><b>If it isn't,</b> the shortfall becomes an ordinary margin loan at Interactive Brokers' posted rate.</li>
+<li><b>To keep borrowing,</b> open a new box for a later date shortly before the old one ends, and use its cash to cover the repayment. This is called rolling. The new box is priced at that day's rates.</li>
+</ul>
+
+<h2>What it costs in fees</h2>
+<p>On IBKR Pro, US options cost about $0.65 a contract with a $1.00 minimum per order, plus small exchange, clearing and regulatory fees. One box is four contracts, so a few dollars to open. Against interest of $4,771, fees are not what decides the cost. The price you accept in Step 8 is.</p>
+
+<h2>Is it worth it at Interactive Brokers?</h2>
+<table class="fit"><thead><tr><th>$100,000 for one year</th><th>Rate</th><th>Cost</th></tr></thead><tbody><tr><td>Box spread</td><td>About 5.01%, fixed</td><td>$4,771</td></tr><tr><td>IBKR Pro margin loan</td><td>About 5.64%, variable</td><td>$5,640</td></tr><tr><td>Difference</td><td></td><td>$869</td></tr></tbody></table>
+<p class="cap">Margin: our calculation from IBKR Pro spreads and a 4.14% benchmark from a December 10, 2026 survey. Box: Haven estimate, December 24, 2026.</p>
+<p>The saving is real but modest, because Interactive Brokers' margin rates are already among the lowest. The gap is far wider against brokers that charge 10% or more. See <a href="/blog/margin-loan-rates">margin rates at 17 brokers</a> and <a href="/blog/interactive-brokers-margin-rates">Interactive Brokers margin rates</a>.</p>
+
+<h2>Tax in one paragraph</h2>
+<p>In the US, SPX options are taxed under Section 1256. The cost of the loan shows up as a capital loss, counted as 60% long-term and 40% short-term, and open boxes are valued at each year end. It is reported on IRS Form 6781. The full walk-through is in <a href="/blog/box-spread-loan-taxes">how box spread loans are taxed</a>. Outside the US, your own country's rules apply.</p>
+
+<h2>If you live outside the United States</h2>
+<p>Interactive Brokers serves customers in many countries, and it publishes the same short box margin rule on its Australian site. Whether your local account can trade SPX options, and how the result is taxed, depends on where you live. The loan is in US dollars, so if you spend it in another currency, exchange rate moves change your real cost.</p>
+
+<h2>Seven mistakes that turn a loan into a loss</h2>
+<ol>
+<li><b>One part the wrong way round.</b> Sell, buy, buy, sell. Check for the word Credit.</li>
+<li><b>Using SPY or a single stock.</b> Early exercise can break the box.</li>
+<li><b>Different dates or quantities</b> across the four parts.</li>
+<li><b>Entering the parts one at a time.</b> The market can move between them. Send them as one combined order.</li>
+<li><b>A market order.</b> Always a limit.</li>
+<li><b>Borrowing near the limit.</b> A fall in your other holdings can force sales.</li>
+<li><b>No plan for repayment day.</b> Know where the $100,000 will come from, or plan to roll.</li>
+</ol>
+
+<div class="cta"><div><b>What are you paying to borrow today?</b><span>Tell us your rate and balance and see how it compares with posted rates. It takes about a minute.</span></div><a class="btn-gold" href="/check/margin-loan">Check my rate</a></div>
+
+<p>Figures here are dated and sourced below. Rates, fees, rules and screens change, so confirm with Interactive Brokers before you trade. This page is information, not advice for your situation.</p>
