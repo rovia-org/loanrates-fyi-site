@@ -1,0 +1,214 @@
+<script type="application/json">
+{
+  "cat": "invest",
+  "pub": "2026-12-25",
+  "check": "margin-loan",
+  "lessons": [
+    [
+      "What is a margin loan or securities-based line of credit?",
+      "/learn/what-is-a-margin-loan-or-securities-based-line-of-credit"
+    ],
+    [
+      "Fixed vs variable rate: which is better?",
+      "/learn/fixed-vs-variable-rate-which-is-better"
+    ],
+    [
+      "Should you sell stock or borrow against it?",
+      "/learn/should-you-sell-stock-or-borrow-against-it"
+    ]
+  ],
+  "tools": [
+    [
+      "Borrow against investments calculator",
+      "/calculators/borrow-against-investments"
+    ],
+    [
+      "Margin rates by broker, updated daily",
+      "/rates"
+    ],
+    [
+      "Check my margin loan rate",
+      "/check/margin-loan"
+    ]
+  ],
+  "order": 59,
+  "kicker": "Box spreads",
+  "title": "How box spread loans are taxed: the 60/40 rule, Form 6781 and worked examples",
+  "short": "Box spread loan taxes",
+  "seo": "Box spread loan taxes: 60/40 rule and Form 6781",
+  "desc": "The cost of a box spread loan is a capital loss, split 60% long-term and 40% short-term and counted each year end. What that saves in dollars, how to report it, and where it stops helping.",
+  "meta": "Box spread loan cost is a capital loss: 60% long-term, 40% short-term, reported on Form 6781. Worked examples, tax saved in dollars, and the limits.",
+  "dek": "The cost of a box spread loan is a capital loss, not interest. It can offset capital gains without itemizing. Here is the rule, the numbers, and the cases where it does not help.",
+  "takeaways": [
+    "The cost of an SPX box spread loan is a capital loss under section 1256, treated as 60% long-term and 40% short-term.",
+    "You do not need to itemize, and it does not matter what you spent the money on.",
+    "Open boxes are counted each December 31, so a one-year loan that spans two tax years is reported in both.",
+    "On a $100,000 one-year box at 5.01%, the loss is about $4,771. Used against gains at 15% and 32%, it saves about $1,040 in federal tax.",
+    "With no capital gains, only $3,000 a year counts against other income. The rest carries forward."
+  ],
+  "faq": [
+    [
+      "Is box spread interest tax deductible?",
+      "The cost is not treated as interest. For SPX boxes it is a capital loss, which can offset capital gains without itemizing and then up to $3,000 a year of other income."
+    ],
+    [
+      "What is the 60/40 rule?",
+      "Gains and losses on section 1256 contracts, which include SPX options, are treated as 60% long-term and 40% short-term regardless of how long the position was held."
+    ],
+    [
+      "Which tax form do I use for a box spread?",
+      "Form 6781, Part I. Your broker reports the yearly total in boxes 8 to 11 of Form 1099-B, and the result flows to Schedule D."
+    ],
+    [
+      "When do I report the loss?",
+      "Each tax year. Section 1256 positions still open at year end are treated as sold at the market price that day, so part of the cost is reported before the loan is repaid."
+    ],
+    [
+      "What if I have no capital gains?",
+      "Only $3,000 a year of net capital loss ($1,500 if married filing separately) can offset other income. The remainder carries forward to later years."
+    ],
+    [
+      "Is the tax treatment of box spread loans settled?",
+      "The section 1256 rules for SPX options are established, but the IRS has not issued guidance written specifically for box spread borrowing. Confirm your own case with a tax professional."
+    ]
+  ],
+  "related": [
+    "box-spread-loan",
+    "box-spread-rates",
+    "margin-interest-tax-deduction",
+    "buy-borrow-die",
+    "sbloc-vs-heloc"
+  ],
+  "sources": [
+    [
+      "26 U.S. Code § 1256: Section 1256 contracts marked to market",
+      "https://www.law.cornell.edu/uscode/text/26/1256"
+    ],
+    [
+      "IRS, About Form 6781: Gains and losses from Section 1256 contracts and straddles",
+      "https://www.irs.gov/forms-pubs/about-form-6781"
+    ],
+    [
+      "IRS, Instructions for Form 1099-B (boxes 8 to 11)",
+      "https://www.irs.gov/instructions/i1099b"
+    ],
+    [
+      "IRS, Topic no. 409: Capital gains and losses",
+      "https://www.irs.gov/taxtopics/tc409"
+    ],
+    [
+      "Kitces, Box spreads as a borrowing alternative to margin loans and SBLOCs",
+      "https://www.kitces.com/blog/box-spreads-borrowing-alternative-margin-loans-sblocs-heloc/"
+    ],
+    [
+      "26 U.S. Code § 1258: Recharacterization of gain from certain financial transactions",
+      "https://www.law.cornell.edu/uscode/text/26/1258"
+    ],
+    [
+      "The Finance Buff, Short box spread vs margin loan at Fidelity (updated March 2024)",
+      "https://thefinancebuff.com/short-box-spread-vs-margin-loan-fidelity.html"
+    ],
+    [
+      "Haven, Box spread rates vs. Treasury yields since 2012 (rates to Dec 24, 2026; Haven sells box spread loans)",
+      "https://haven.finance/learn/box-spreads-vs-treasuries"
+    ],
+    [
+      "IRS, Publication 550: Investment Income and Expenses",
+      "https://www.irs.gov/publications/p550"
+    ],
+    [
+      "IRS, Publication 936: Home Mortgage Interest Deduction",
+      "https://www.irs.gov/publications/p936"
+    ]
+  ]
+}
+</script>
+
+<p>The cost of a box spread loan is not treated as interest. It is treated as a capital loss on options. For a box on the S&P 500 index (SPX), 60% of that loss counts as long-term and 40% as short-term, and you report it on IRS Form 6781.</p>
+<p>That matters because a capital loss can reduce tax on your capital gains without itemizing, whatever you spent the borrowed money on. Ordinary margin interest can't do that. This page explains the rule, works through the numbers, and shows where it stops helping. For the loan itself, see our <a href="/blog/box-spread-loan">box spread loan guide</a>.</p>
+
+<div class="box warn"><p class="bt">Read this first</p><p>What follows is the general rule for these options contracts. The IRS has not published guidance written specifically for box spread borrowing. Your result depends on your gains, your bracket and your state. Check your own case with a tax professional before you rely on it.</p></div>
+
+<h2>The short version</h2>
+<table class="fit"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>What is the cost treated as?</td><td>A capital loss, not interest</td></tr><tr><td>How is it split?</td><td>60% long-term, 40% short-term</td></tr><tr><td>Do I need to itemize?</td><td>No</td></tr><tr><td>Does it matter what I spent the money on?</td><td>No</td></tr><tr><td>What can it offset?</td><td>Capital gains, then up to $3,000 a year of other income</td></tr><tr><td>When is it counted?</td><td>Each December 31, even if the box is still open</td></tr><tr><td>Which form?</td><td>Form 6781, then Schedule D</td></tr></tbody></table>
+<p class="cap">General rule for SPX options under section 1256 of the tax code.</p>
+
+<h2>Why it is a capital loss</h2>
+<p>You never sign a loan. You sell four options for less than you will later pay to settle them. The difference is your cost, and in tax terms it is a loss on an options trade.</p>
+<p>SPX options are "nonequity options", which puts them under section 1256 of the tax code. Two special rules follow.</p>
+<ul>
+<li><b>The 60/40 rule.</b> Any gain or loss is treated as 60% long-term and 40% short-term, however long you held the position.</li>
+<li><b>The year-end rule.</b> Positions still open on the last business day of the year are treated as if you had sold them that day at the market price.</li>
+</ul>
+<p>Boxes built on single stocks or on funds such as SPY don't get this treatment. They also carry the risk of early exercise. That is one more reason people use SPX.</p>
+
+<h2>A worked example</h2>
+<div class="box eg"><p class="bt">Borrowing for one year from July 1</p><ul><li>You sell a box that repays <b>$100,000</b> on June 30 next year, at 5.01%.</li><li>You receive about <b>$95,229</b>. Your total cost is about <b>$4,771</b>.</li><li>On December 31 the box would cost about $97,585 to buy back. You report a loss of about <b>$2,356</b> for the first year.</li><li>The rest, about <b>$2,415</b>, is reported in the second year when the box settles.</li><li>Each year the loss is split 60% long-term and 40% short-term.</li></ul></div>
+<table class="fit"><thead><tr><th></th><th>Year 1</th><th>Year 2</th><th>Total</th></tr></thead><tbody><tr><td>Loss reported</td><td>$2,356</td><td>$2,415</td><td>$4,771</td></tr><tr><td>Long-term part (60%)</td><td>$1,414</td><td>$1,449</td><td>$2,863</td></tr><tr><td>Short-term part (40%)</td><td>$943</td><td>$966</td><td>$1,908</td></tr></tbody></table>
+<p class="cap">Our illustration at 5.01%, assuming rates do not change during the year. Your December 31 figure depends on market prices that day.</p>
+<p>So you can start using the loss before you have repaid anything. If interest rates move during the year, the split between the two years shifts, but the total stays the same.</p>
+
+<h2>What the loss is worth</h2>
+<p>A loss only saves tax if it has something to offset. Say you have enough long-term and short-term gains for the whole $4,771 to be used. The saving depends on your rates.</p>
+<table class="fit"><thead><tr><th>Your long-term and ordinary rates</th><th>Tax saved</th><th>Cost after tax</th><th>Rate after tax</th></tr></thead><tbody><tr><td>15% and 24%</td><td>$887</td><td>$3,884</td><td>4.08%</td></tr><tr><td>15% and 32%</td><td>$1,040</td><td>$3,731</td><td>3.92%</td></tr><tr><td>20% and 37%</td><td>$1,279</td><td>$3,492</td><td>3.67%</td></tr></tbody></table>
+<p class="cap">Our calculation, federal tax only: 60% of the loss at the long-term rate, 40% at the ordinary rate. It assumes gains of both kinds to offset. State tax and the 3.8% net investment income tax are left out.</p>
+<p>In the middle row, a 5.01% loan ends up costing about 3.92% after tax.</p>
+
+<h3>How it mixes with your other gains and losses</h3>
+<p>The two parts of the loss join the rest of your year on Schedule D. Short-term losses are set against short-term gains first. Long-term losses are set against long-term gains first. Whatever is left over on one side is then set against the other.</p>
+<div class="box eg"><p class="bt">An example</p><ul><li>During the year you sell shares for a $10,000 long-term gain and a $2,000 short-term gain.</li><li>Your box produces a $2,863 long-term loss and a $1,908 short-term loss.</li><li>You are taxed on $7,137 of long-term gain and $92 of short-term gain.</li></ul></div>
+
+<h3>If you have no capital gains</h3>
+<p>Then the benefit shrinks. A net capital loss can offset only $3,000 of other income a year, or $1,500 if you are married and file separately. Anything beyond that carries forward to later years. On a large box, most of the loss may wait years to be used.</p>
+<p>A box suits people who realize gains regularly. It helps much less if you rarely sell anything.</p>
+
+<h2>The same loan after tax, in dollars</h2>
+<p>Here is $100,000 for one year, for someone whose long-term rate is 15% and ordinary rate is 32%.</p>
+<table class="fit"><thead><tr><th>Loan</th><th>Cost before tax</th><th>Tax saved</th><th>Cost after tax</th></tr></thead><tbody><tr><td>Box spread at 5.01%, with gains to offset</td><td>$4,771</td><td>$1,040</td><td>$3,731</td></tr><tr><td>Box spread at 5.01%, no gains to offset</td><td>$4,771</td><td>$960 (on $3,000 this year)</td><td>$3,811</td></tr><tr><td>Schwab or Fidelity margin at 10.825%, not deductible</td><td>$10,825</td><td>$0</td><td>$10,825</td></tr><tr><td>Schwab or Fidelity margin at 10.825%, fully deductible</td><td>$10,825</td><td>$3,464</td><td>$7,361</td></tr></tbody></table>
+<p class="cap">Our calculation, federal tax only. Margin interest is deductible only if you itemize, used the money to buy taxable investments, and have enough net investment income. Unused box losses carry forward.</p>
+<p>Even in the best case for the margin loan, the box costs less here. The rate gap does most of the work. The tax treatment adds to it.</p>
+
+<h2>Box spread vs margin interest vs a home equity line</h2>
+<table class="fit"><thead><tr><th></th><th>Box spread</th><th>Margin interest</th><th>Home equity line</th></tr></thead><tbody><tr><td>Treated as</td><td>Capital loss</td><td>Investment interest</td><td>Mortgage interest</td></tr><tr><td>Must itemize?</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Does the use of the money matter?</td><td>No</td><td>Yes. Only money used to buy taxable investments</td><td>Yes. Only money used to buy, build or improve the home</td></tr><tr><td>Offsets</td><td>Capital gains, then $3,000 a year of other income</td><td>Ordinary income, up to your net investment income</td><td>Ordinary income</td></tr><tr><td>Form</td><td>6781</td><td>4952</td><td>Schedule A</td></tr></tbody></table>
+<p>The box is the easiest to claim. But when margin interest does qualify, it offsets ordinary income, which is taxed at a higher rate than long-term gains. Dollar for dollar that deduction is worth more. See <a href="/blog/margin-interest-tax-deduction">is margin interest tax deductible?</a> and <a href="/blog/sbloc-vs-heloc">securities-backed line vs HELOC</a>.</p>
+
+<h2>How to report it</h2>
+<ol class="flow"><li><b>Find the figure on Form 1099-B.</b>Your broker reports section 1256 contracts in boxes 8 to 11. Box 11 is the total profit or loss for the year, including positions still open on December 31.</li><li><b>Enter it on Form 6781, Part I.</b>This is the form for section 1256 contracts. It applies the 60/40 split for you.</li><li><b>Carry the two parts to Schedule D.</b>The short-term part joins your other short-term results. The long-term part joins your long-term results.</li><li><b>Keep your records.</b>Save the trade confirmations for the opening and closing of each box.</li></ol>
+<p>Tax software handles Form 6781. You enter the single total from box 11.</p>
+
+<h2>Four things that catch people out</h2>
+<h3>Boxes that expire in the last days of December</h3>
+<p>The Finance Buff's long-running walkthrough warns that some brokers have mishandled the reporting of contracts expiring in the last two business days of the year. Pick a different date.</p>
+<h3>Expecting a deduction against wages</h3>
+<p>The loss offsets capital gains first. Beyond that, only $3,000 a year counts against other income.</p>
+<h3>Carrying a loss back</h3>
+<p>Section 1256 losses can sometimes be carried back three years, but only against earlier section 1256 gains. A borrower who doesn't trade futures or index options is unlikely to have any.</p>
+<h3>Being on the other side</h3>
+<p>If you buy a box to lend cash, your return is a capital gain under the same 60/40 rule. A separate part of the tax code, section 1258, can treat gains from some transactions that work like loans as ordinary income. It addresses gains, not losses. If you plan to lend this way, ask a tax professional how it applies.</p>
+
+<h2>A two-year box</h2>
+<p>A longer box touches more tax years. Take a box that repays $100,000 two years after you open it on July 1, at 5.10%.</p>
+<table class="fit"><thead><tr><th>Tax year</th><th>What happens</th><th>Loss reported</th></tr></thead><tbody><tr><td>Year 1</td><td>Open on July 1. Counted at the December 31 price</td><td>$2,280</td></tr><tr><td>Year 2</td><td>Still open all year. Counted again on December 31</td><td>$4,733</td></tr><tr><td>Year 3</td><td>Settles on June 30</td><td>$2,456</td></tr><tr><td>Total</td><td></td><td>$9,470</td></tr></tbody></table>
+<p class="cap">Our illustration at 5.10%, assuming rates do not change. Each amount is split 60% long-term and 40% short-term.</p>
+<p>If rates fall after you open the box, it costs more to buy back, so the early years show a larger loss and the later years a smaller one. If rates rise, the pattern reverses and an early year can even show a gain. The total over the life of the box is fixed on day one.</p>
+
+<h2>Closing early or replacing a box</h2>
+<ul>
+<li><b>Closing early.</b> You buy the box back at the market price. Your total loss is the price you pay to close minus what you first received. It is usually smaller than the full cost, because you borrowed for less time.</li>
+<li><b>Replacing an expiring box with a new one.</b> Each box is its own position. The old one settles and its remaining loss is reported. The new one starts fresh.</li>
+</ul>
+
+<h2>If you live outside the United States</h2>
+<p>The 60/40 rule and Form 6781 are US rules for US taxpayers. If you live and pay tax elsewhere, your own country decides how a loss on index options is treated. It may count as a capital loss, as trading income, or in some other way, and exchange rate changes may count too. Get local tax advice before you assume any deduction.</p>
+
+<h2>Does the tax treatment change the decision?</h2>
+<p>Usually it adds to a case that the rate already makes. A box near 5% is far below posted margin rates at large brokers before any tax effect. See <a href="/blog/box-spread-rates">box spread rates today</a>. The tax treatment matters most in two cases.</p>
+<ul>
+<li><b>You have steady capital gains.</b> The loss is used each year, and the after-tax rate falls to about 4%.</li>
+<li><b>You are borrowing for something personal.</b> A house deposit, a tax bill or a car earns no deduction on a margin loan. The box loss still counts.</li>
+</ul>
+<p>It should not be the reason to take on a trade you are not comfortable placing. The risks are the same either way: a <a href="/blog/margin-call">margin call</a> if your holdings fall, and a real loss if the order is entered wrong.</p>
+
+<div class="cta"><div><b>Borrowing against your portfolio already?</b><span>Tell us your rate and balance and see how it compares with posted rates. It takes about a minute.</span></div><a class="btn-gold" href="/check/margin-loan">Check my rate</a></div>
+
+<p>This page describes general federal rules as of December 2026 and is not tax advice. State rules vary. Confirm your own treatment with a tax professional.</p>
