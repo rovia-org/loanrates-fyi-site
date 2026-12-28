@@ -1,6 +1,6 @@
 // Search ad landing pages (/loan-against-equity, /margin-loans, /box-spread-loan and so on), one per ad group.
 // Each one leads with cheaper interest, backs that with a dated rate table, and has its own short form in the hero
-// (amount, portfolio size, email). It is separate from Check my rate on purpose: fewer questions, for ad visitors.
+// (amount, portfolio size, email, optional phone). It is separate from Check my rate on purpose: fewer questions, for ad visitors.
 // They are kept out of search results (noindex) and the sitemap: the /blog guides are the pages meant to rank for these terms.
 // Rates below are typed in from each firm's own page. After a Fed move, re-read the sources and update RATES and READ.
 import fs from 'node:fs';
@@ -219,7 +219,7 @@ header.hd{position:absolute;top:0;left:0;right:0;z-index:5;background:none;borde
 .lp-form{max-width:520px;margin:0 auto;box-sizing:border-box;background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:24px;padding:22px 24px;box-shadow:0 14px 34px rgba(31,63,134,.14)}
 .lp-form fieldset{border:0;margin:0;padding:0;min-width:0}.lp-form legend{width:100%;padding:0;margin:0 0 16px;font-size:18px;font-weight:500;outline:0}.lp-prog{display:flex;gap:6px;margin-bottom:18px}.lp-prog i{flex:1;height:4px;border-radius:4px;background:#DFE6F4}.lp-prog i.on{background:#C9AE6E}
 .lp-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp-opts button{font:inherit;font-size:16px;font-weight:500;line-height:1.3;color:#26334B;background:#fff;border:1px solid #D3DAE7;border-radius:14px;min-height:54px;padding:8px 10px;cursor:pointer}.lp-opts button:hover,.lp-opts button[aria-pressed=true]{border-color:#9D7A33;background:#FCF8EC}.lp-form button:focus-visible,.lp-form input:focus-visible{outline:2px solid #3C5CA8;outline-offset:2px}
-.lp-form input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#26334B;background:#fff;border:1px solid #C3CCDC;border-radius:14px;padding:14px 16px;margin-bottom:12px}.lp-form input[aria-invalid]{border-color:#A2482F}.lp-form .btn-gold{width:100%;font-family:inherit;cursor:pointer}.lp-form .btn-gold:disabled{opacity:.6}.lp-form .lp-hp{position:absolute;left:-9999px}
+.lp-form input[type=email],.lp-form input[type=tel]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#26334B;background:#fff;border:1px solid #C3CCDC;border-radius:14px;padding:14px 16px;margin-bottom:12px}.lp-form input[aria-invalid]{border-color:#A2482F}.lp-form .btn-gold{width:100%;font-family:inherit;cursor:pointer}.lp-form .btn-gold:disabled{opacity:.6}.lp-form .lp-hp{position:absolute;left:-9999px}
 #lp-err{color:#A2482F;font-size:14.5px;margin:10px 0 0}#lp-err:empty{display:none}.lp-ok{font-size:13px;line-height:1.5;color:#59637A;margin:12px 0 0}.lp-ok a{text-decoration:underline}.lp-done{font-size:16px;line-height:1.55;margin:0;overflow-wrap:anywhere}.lp-back{font:inherit;font-size:15px;color:#4A566B;background:none;border:0;padding:12px 16px 4px;cursor:pointer}
 .lp-pts{display:inline-flex;list-style:none;margin:22px 0 0;padding:0;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:0 8px 24px rgba(38,51,75,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .lp-pts li{display:flex;align-items:center;gap:9px;padding:10px 22px;font-size:14.5px;font-weight:500;text-align:left}.lp-pts li+li{border-left:1px solid #D5DBE6}.lp-pts svg{color:#1F3F86;flex:none;width:17px;height:17px}
@@ -280,9 +280,10 @@ const formHtml = (p) => `<form class="lp-form" id="check" data-name="${esc(p.nam
 ${ASK.map(([k, q, opts], i) => `<fieldset data-k="${k}"${i ? ' hidden' : ''}><legend tabindex="-1">${q}</legend><div class="lp-opts">${opts.map((o) => `<button type="button">${o.replace(' million', '&nbsp;million')}</button>`).join('')}</div></fieldset>`).join('\n')}
 <fieldset hidden><legend tabindex="-1">Where should we send your rate?</legend>
 <label class="sr" for="lp-e">Email</label><input id="lp-e" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="lp-err">
+<label class="sr" for="lp-p">Phone (optional)</label><input id="lp-p" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Phone (optional)">
 <input class="lp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="btn-gold">Check my rate ${I.arrow}</button><p id="lp-err" role="alert"></p>
-<p class="lp-ok">By checking, you agree we can email you about this rate and loan options, including from the company that runs this site. <a href="/privacy">Privacy</a></p></fieldset>
+<p class="lp-ok">By checking, you agree we can email you about this rate and loan options, including from the company that runs this site. If you add a phone number, we may call you about it too. <a href="/privacy">Privacy</a></p></fieldset>
 <fieldset hidden><legend tabindex="-1">Thank you. We have your details.</legend><p class="lp-done">We’ll work out what you could pay and email it to <b id="lp-to"></b>.</p></fieldset>
 <button type="button" class="lp-back" hidden>Back</button></form>`;
 const FORM_JS = `(function(){var f=document.getElementById('check'),S=f.querySelectorAll('fieldset'),P=f.querySelectorAll('.lp-prog i'),B=f.querySelector('.lp-back'),E=document.getElementById('lp-e'),X=document.getElementById('lp-err'),G=f.querySelector('[type=submit]'),at=0,ans={},busy=false;
@@ -292,8 +293,8 @@ B.addEventListener('click',function(){go(at-1)});
 f.addEventListener('submit',function(e){e.preventDefault();if(at!==2||busy)return;var m=E.value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)){X.textContent='Enter an email like you@example.com.';E.setAttribute('aria-invalid','true');E.focus();return}
 X.textContent='';E.removeAttribute('aria-invalid');document.getElementById('lp-to').textContent=m;if(f.website.value){go(3);return}
-busy=true;G.disabled=true;var name=f.getAttribute('data-name'),L=['loanrates.fyi rate check from an ad page: '+name,''];for(var k in ans)L.push(k+': '+ans[k]);L.push('','Email: '+m,'Page: '+location.href);
-fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:'service_7zkod5r',template_id:'template_bri60vs',user_id:'IaFmI0mvchoLnhhaG',template_params:{to_name:'Team',from_name:'Ad page rate check: '+name,from_email:m,phone:'',country:'United States',job_title:'',company:'loanrates.fyi',message:L.join('\\n')}})})
+busy=true;G.disabled=true;var name=f.getAttribute('data-name'),L=['loanrates.fyi rate check from an ad page: '+name,''];for(var k in ans)L.push(k+': '+ans[k]);var ph=document.getElementById('lp-p').value.trim();L.push('','Email: '+m,'Phone: '+(ph||'not given'),'Page: '+location.href);
+fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:'service_7zkod5r',template_id:'template_bri60vs',user_id:'IaFmI0mvchoLnhhaG',template_params:{to_name:'Team',from_name:'Ad page rate check: '+name,from_email:m,phone:ph,country:'United States',job_title:'',company:'loanrates.fyi',message:L.join('\\n')}})})
 .then(function(r){if(!r.ok)throw 0;go(3)}).catch(function(){X.textContent='That didn’t send. Please try again.'}).then(function(){busy=false;G.disabled=false})});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#check"]');if(!a)return;e.preventDefault();f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(at===2)E.focus({preventScroll:true});else S[at].querySelector('legend').focus({preventScroll:true})})})();`;
 
