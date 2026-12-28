@@ -168,7 +168,7 @@ function gtmHead() { const GTM_ID = 'GTM-NMJW7SQW';
 <script>${attrJs()}</script>
 <!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>` : '';
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});gtag('config','AW-18662154146');</script>` : '';
 }
 function gtmBody() { const GTM_ID = 'GTM-NMJW7SQW';
   return GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : '';
