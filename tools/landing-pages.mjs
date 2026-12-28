@@ -1,5 +1,6 @@
 // Search ad landing pages (/loan-against-equity, /margin-loans, /box-spread-loan and so on), one per ad group.
-// Each one leads with cheaper interest, backs that with a dated rate table, and sends the visitor to Check my rate.
+// Each one leads with cheaper interest, backs that with a dated rate table, and has its own short form in the hero
+// (amount, portfolio size, email, optional phone). It is separate from Check my rate on purpose: fewer questions, for ad visitors.
 // They are kept out of search results (noindex) and the sitemap: the /blog guides are the pages meant to rank for these terms.
 // Rates below are typed in from each firm's own page. After a Fed move, re-read the sources and update RATES and READ.
 import fs from 'node:fs';
@@ -107,8 +108,8 @@ const Q = {
   tax: ['Do I pay tax when I borrow?', 'Borrowing isn’t a sale, so in the US it doesn’t trigger capital gains tax. You may owe tax later if investments are sold to repay the loan.'],
   ira: ['Can I use my IRA or 401(k)?', 'No. These loans use a regular taxable brokerage account. Pledging an IRA is treated as taking the money out.'],
   lender: ['Is loanrates.fyi a lender?', `No. We compare what lenders and brokers publish. The ${pct(OFFER.net)} estimate comes from a registered investment adviser connected to us, so weigh it against the other rates here.`],
-  check: ['What happens when I check my rate?', 'You enter your loan amount and rate, a few details about you and your email. We compare your rate with published ones and email you what we find. It’s free and takes about a minute.'],
-  noloan: ['I don’t have a loan yet. Can I still check?', 'Yes. Use the amount you want to borrow and the rate your broker has quoted or posted for that size.'],
+  check: ['What happens when I check my rate?', 'You tell us how much you want to borrow, roughly what your investments are worth, and your email. We work out what you could pay and email it to you. It’s free, takes under a minute and doesn’t touch your credit score.'],
+  noloan: ['Do I need to have a loan already?', 'No. You can check whether you want a new loan or a better rate on one you have.'],
 };
 
 const PAGES = [
@@ -215,6 +216,11 @@ header.hd{position:absolute;top:0;left:0;right:0;z-index:5;background:none;borde
 .lp-vs strong{display:block;font-family:'CanelaDeck',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;color:#59637A;font-size:48px;margin:2px 0}.lp-vs>div:first-child strong{font-size:84px;color:#1F3F86}
 .lp .btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:17px;padding:15px 32px}
 .lp-sub{font-size:14px;line-height:1.5;color:#4A566B;margin:14px auto 0;max-width:640px;text-wrap:balance}
+.lp-form{max-width:520px;margin:0 auto;box-sizing:border-box;background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:24px;padding:22px 24px;box-shadow:0 14px 34px rgba(31,63,134,.14)}
+.lp-form fieldset{border:0;margin:0;padding:0;min-width:0}.lp-form legend{width:100%;padding:0;margin:0 0 16px;font-size:18px;font-weight:500;outline:0}.lp-prog{display:flex;gap:6px;margin-bottom:18px}.lp-prog i{flex:1;height:4px;border-radius:4px;background:#DFE6F4}.lp-prog i.on{background:#C9AE6E}
+.lp-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp-opts button{font:inherit;font-size:16px;font-weight:500;line-height:1.3;color:#26334B;background:#fff;border:1px solid #D3DAE7;border-radius:14px;min-height:54px;padding:8px 10px;cursor:pointer}.lp-opts button:hover,.lp-opts button[aria-pressed=true]{border-color:#9D7A33;background:#FCF8EC}.lp-form button:focus-visible,.lp-form input:focus-visible{outline:2px solid #3C5CA8;outline-offset:2px}
+.lp-form input[type=email],.lp-form input[type=tel]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#26334B;background:#fff;border:1px solid #C3CCDC;border-radius:14px;padding:14px 16px;margin-bottom:12px}.lp-form input[aria-invalid]{border-color:#A2482F}.lp-form .btn-gold{width:100%;font-family:inherit;cursor:pointer}.lp-form .btn-gold:disabled{opacity:.6}.lp-form .lp-hp{position:absolute;left:-9999px}
+#lp-err{color:#A2482F;font-size:14.5px;margin:10px 0 0}#lp-err:empty{display:none}.lp-ok{font-size:13px;line-height:1.5;color:#59637A;margin:12px 0 0}.lp-ok a{text-decoration:underline}.lp-done{font-size:16px;line-height:1.55;margin:0;overflow-wrap:anywhere}.lp-back{font:inherit;font-size:15px;color:#4A566B;background:none;border:0;padding:12px 16px 4px;cursor:pointer}
 .lp-pts{display:inline-flex;list-style:none;margin:22px 0 0;padding:0;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:0 8px 24px rgba(38,51,75,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .lp-pts li{display:flex;align-items:center;gap:9px;padding:10px 22px;font-size:14.5px;font-weight:500;text-align:left}.lp-pts li+li{border-left:1px solid #D5DBE6}.lp-pts svg{color:#1F3F86;flex:none;width:17px;height:17px}
 .lp-s{padding-top:104px}.lp-s h2,.lp-end h2{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.16;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
@@ -252,7 +258,7 @@ header.hd{position:absolute;top:0;left:0;right:0;z-index:5;background:none;borde
 footer{margin-top:0;border:0;padding:64px 0;background:#0B1220;color:#98A2B5}footer .foot-links b{color:#fff}footer .foot-links a{color:#C3CAD8}footer .foot-links a:hover{color:#fff}
 .lp-bar{display:none}
 @media (max-width:860px){.lp-pts li{padding:10px 14px;font-size:13.5px}.lp-how{gap:20px 36px}.lp-zero{padding:24px}.lp-zero>div{padding:32px;gap:24px}.lp-faq{grid-template-columns:minmax(0,1fr);gap:12px}.lp-calc{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.lp-in{padding:0 20px}.lp-hero{padding:104px 0 66vw}.lp-hero::before{aspect-ratio:900/1301;bottom:-9vw;background-image:var(--tall)}.lp .dek{font-size:16.5px}
+@media (max-width:560px){.lp-form{padding:18px 16px;border-radius:20px}.lp-prog{margin-bottom:14px}.lp-opts{gap:8px}.lp-opts button{font-size:15px}.lp-in{padding:0 20px}.lp-hero{padding:104px 0 66vw}.lp-hero::before{aspect-ratio:900/1301;bottom:-9vw;background-image:var(--tall)}.lp .dek{font-size:16.5px}
 .lp-vs{margin:22px 0 22px}.lp-vs>div+div{margin-left:18px;padding-left:18px}.lp-vs strong{font-size:33px}.lp-vs>div:first-child strong{font-size:58px}.lp-vs small{font-size:13px}
 .lp .btn-gold{display:flex}.lp-pts{display:block;border-radius:18px;width:100%;box-sizing:border-box;padding:4px 16px}.lp-pts li{padding:11px 4px;font-size:14.5px}.lp-pts li+li{border-left:0;border-top:1px solid #D5DBE6}
 .lp-s{padding-top:76px}.lp-h::before,.lp-h::after{display:none}.lp-s h2.lp-h{margin-bottom:24px}.lp-body h2{margin-top:68px}.lp-calc{gap:16px}.lp-calc>div:first-child{padding:24px 18px;border-radius:22px}.lp-mesh{border-radius:22px}.lp-res{padding:14px}.lp-res>div{padding:22px 20px}
@@ -264,8 +270,36 @@ footer{margin-top:0;border:0;padding:64px 0;background:#0B1220;color:#98A2B5}foo
 footer{padding-bottom:120px}}
 @media (prefers-reduced-motion:reduce){.lp-bar{transition:none}}`;
 
+// The short form. Answers go by email to the same inbox as Check my rate; tools/attribution.js adds the ad's tags to the message.
+const ASK = [
+  ['Amount wanted', 'How much would you like to borrow?', ['Under $50,000', '$50,000 to $250,000', '$250,000 to $1 million', 'Over $1 million']],
+  ['Investments worth', 'Roughly what are your investments worth?', ['Under $100,000', '$100,000 to $500,000', '$500,000 to $2 million', 'Over $2 million']],
+];
+const formHtml = (p) => `<form class="lp-form" id="check" data-name="${esc(p.name)}" novalidate>
+<div class="lp-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+${ASK.map(([k, q, opts], i) => `<fieldset data-k="${k}"${i ? ' hidden' : ''}><legend tabindex="-1">${q}</legend><div class="lp-opts">${opts.map((o) => `<button type="button">${o.replace(' million', '&nbsp;million')}</button>`).join('')}</div></fieldset>`).join('\n')}
+<fieldset hidden><legend tabindex="-1">Where should we send your rate?</legend>
+<label class="sr" for="lp-e">Email</label><input id="lp-e" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="lp-err">
+<label class="sr" for="lp-p">Phone (optional)</label><input id="lp-p" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Phone (optional)">
+<input class="lp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn-gold">Check my rate ${I.arrow}</button><p id="lp-err" role="alert"></p>
+<p class="lp-ok">By checking, you agree we can email you about this rate and loan options, including from the company that runs this site. If you add a phone number, we may call you about it too. <a href="/privacy">Privacy</a></p></fieldset>
+<fieldset hidden><legend tabindex="-1">Thank you. We have your details.</legend><p class="lp-done">We’ll work out what you could pay and email it to <b id="lp-to"></b>.</p></fieldset>
+<button type="button" class="lp-back" hidden>Back</button></form>`;
+const FORM_JS = `(function(){var f=document.getElementById('check'),S=f.querySelectorAll('fieldset'),P=f.querySelectorAll('.lp-prog i'),B=f.querySelector('.lp-back'),E=document.getElementById('lp-e'),X=document.getElementById('lp-err'),G=f.querySelector('[type=submit]'),at=0,ans={},busy=false;
+function go(n){at=n;for(var i=0;i<S.length;i++)S[i].hidden=i!==n;for(i=0;i<P.length;i++)P[i].className=i<=n?'on':'';B.hidden=n===0||n===3;S[n].querySelector('legend').focus({preventScroll:true})}
+f.addEventListener('click',function(e){var b=e.target.closest('.lp-opts button');if(!b)return;var s=S[at];ans[s.getAttribute('data-k')]=b.textContent.replace(/\\u00a0/g,' ');s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});go(at+1)});
+B.addEventListener('click',function(){go(at-1)});
+f.addEventListener('submit',function(e){e.preventDefault();if(at!==2||busy)return;var m=E.value.trim();
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)){X.textContent='Enter an email like you@example.com.';E.setAttribute('aria-invalid','true');E.focus();return}
+X.textContent='';E.removeAttribute('aria-invalid');document.getElementById('lp-to').textContent=m;if(f.website.value){go(3);return}
+busy=true;G.disabled=true;var name=f.getAttribute('data-name'),L=['loanrates.fyi rate check from an ad page: '+name,''];for(var k in ans)L.push(k+': '+ans[k]);var ph=document.getElementById('lp-p').value.trim();L.push('','Email: '+m,'Phone: '+(ph||'not given'),'Page: '+location.href);
+fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:'service_7zkod5r',template_id:'template_bri60vs',user_id:'IaFmI0mvchoLnhhaG',template_params:{to_name:'Team',from_name:'Ad page rate check: '+name,from_email:m,phone:ph,country:'United States',job_title:'',company:'loanrates.fyi',message:L.join('\\n')}})})
+.then(function(r){if(!r.ok)throw 0;go(3)}).catch(function(){X.textContent='That didn’t send. Please try again.'}).then(function(){busy=false;G.disabled=false})});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#check"]');if(!a)return;e.preventDefault();f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(at===2)E.focus({preventScroll:true});else S[at].querySelector('legend').focus({preventScroll:true})})})();`;
+
 function page(p) {
-  const url = '/' + p.slug, cta = '/check/' + p.form;
+  const url = '/' + p.slug, cta = '#check';
   const amt = 100000, rate = p.form === 'portfolio-line-of-credit' ? LINE_HIGH : M('Fidelity'), lr = OFFER.gross[1];
   const b = p.versus;
   const btn = (cls = '') => `<a class="btn-gold${cls}" href="${cta}">Check my rate ${I.arrow}</a>`;
@@ -275,7 +309,7 @@ function page(p) {
 <h1>${esc(p.h1)}</h1>
 <p class="dek">${esc(p.dek)}</p>
 <div class="lp-vs"><div><small>Your net cost, a year</small><strong>${pct(OFFER.net)}<sup>*</sup></strong><small>After tax savings, estimated</small></div><div><small>${esc(b[0])}</small><strong>${pct(b[1])}</strong><small>${esc(b[2])}</small></div></div>
-<div>${btn(' lp-cta')}</div>
+${formHtml(p)}
 <p class="lp-sub">*Not an APR. About ${pct(OFFER.gross[0])} to ${pct(OFFER.gross[1])} before tax savings. Assumes a 4-year box spread loan and the top 37% federal tax rate. The rate beside it is before any tax effect. <a href="#facts">See how it’s worked out</a>${p.note ? '. ' + esc(p.note) : ''}</p>
 <ul class="lp-pts"><li>${I.shares}Keep your investments</li><li>${I.tax}No sale to tax</li><li>${I.date}Rate fixed from day one</li></ul>
 </div></section>
@@ -293,9 +327,9 @@ function page(p) {
 ${p.table()}
 ${p.body}</div></section>
 <section class="lp-s lp-in"><h2 class="lp-h">How checking your rate works</h2>
-${how('Tell us about the loan', 'Your loan amount, your rate and a few details about you.', [['You borrow', usd(amt)], ['Your rate', pct(rate)]])}
-${how('We compare it', 'We set your rate beside what lenders and brokers publish for a loan like yours.', [['Your rate', pct(rate)], ['Fixed, before tax savings', pct(lr)]])}
-${how('You see where you stand', 'We email you what we find. What you do with it is up to you.', [['You pay a year', yr(rate, amt)], ['At the lower rate', yr(lr, amt)]])}
+${how('Tell us what you need', 'Two taps and your email. No documents and no credit check.', [['You want', usd(amt)], ['Investments', '$400,000']])}
+${how('We work out your rate', 'It depends on the amount, the length of the loan and your tax rate.', [['Fixed, before tax savings', pct(lr)], ['After, estimated*', pct(OFFER.net)]])}
+${how('You decide', 'We email you what you could pay. There’s no obligation.', [['You pay now', yr(rate, amt) + ' a year'], ['You could pay', yr(lr, amt) + ' a year']])}
 </section>
 <div class="lp-in"><section class="lp-mesh lp-zero"><div><div class="lp-0" aria-hidden="true">0</div><div><h2><span class="sr">0 </span>shares sold.</h2><p>You raise the cash and stay invested.</p>
 <ul><li><i>${I.shares}</i><span><b>You keep the ups and downs</b>Growth and dividends stay yours, and so do losses</span></li>
@@ -304,7 +338,7 @@ ${how('You see where you stand', 'We email you what we find. What you do with it
 <section class="lp-s lp-in" id="facts"><h2 class="lp-h">The loan in plain facts</h2><div class="lp-body">
 <dl class="lp-facts">${[...F_OFFER, ...p.facts].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 <div class="lp-risk"><b>The risk to understand first</b><p>${esc(p.risk || RISK)}</p></div></div></section>
-<div class="lp-in"><section class="lp-mesh lp-end"><div><h2>Is your rate a good one?</h2><p>See what you could pay instead. Free, about a minute.</p>${btn()}</div></section></div>
+<div class="lp-in"><section class="lp-mesh lp-end"><div><h2>What could you pay?</h2><p>Two taps and your email. Free, with no obligation.</p>${btn()}</div></section></div>
 <section class="lp-s lp-in lp-faq"><h2>Common questions</h2>
 <div>${p.faq.map(([q, t], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(t)}</p></details>`).join('')}</div></section>
 <section class="lp-s lp-in"><div class="lp-body lp-src"><h2>Where these rates come from</h2>
@@ -312,7 +346,8 @@ ${how('You see where you stand', 'We email you what we find. What you do with it
 <p class="note">Broker and bank rates checked by ${READ}. Interest is simple interest for one year on a balance that doesn’t change. Your own rate depends on the lender, the loan size and what you hold. This is general information, not advice or a loan offer.</p>
 <p class="lp-more">Want more detail? Read <a href="${p.guide[1]}">${esc(p.guide[0])}</a>.</p></div></section>
 <div class="lp-bar">${btn()}</div>
-<script>(function(){var l=${lr},$=function(i){return document.getElementById(i)},a=$('lp-a'),r=$('lp-r'),as=$('lp-as'),rs=$('lp-rs'),o=$('lp-d');
+<script>${FORM_JS}
+(function(){var l=${lr},$=function(i){return document.getElementById(i)},a=$('lp-a'),r=$('lp-r'),as=$('lp-as'),rs=$('lp-rs'),o=$('lp-d');
 function n(e){return parseFloat(e.value.replace(/[^0-9.]/g,''))}function u(x){return '$'+Math.round(x).toLocaleString('en-US')}
 function fill(s){s.style.setProperty('--p',(s.value-s.min)/(s.max-s.min)*100+'%')}
 function run(){var A=n(a),R=n(r);if(!isFinite(A)||!isFinite(R))return;var d=Math.round(A*(R-l)/100);
@@ -320,7 +355,7 @@ $('lp-y').textContent=u(A*R/100);$('lp-l').textContent=u(A*l/100);o.textContent=
 a.addEventListener('input',function(){as.value=n(a)||0;run()});r.addEventListener('input',function(){rs.value=n(r)||0;run()});
 as.addEventListener('input',function(){a.value=(+as.value).toLocaleString('en-US');run()});rs.addEventListener('input',function(){r.value=String(+rs.value);run()});
 a.addEventListener('blur',function(){var A=n(a);if(isFinite(A))a.value=A.toLocaleString('en-US')});run();
-var b=document.querySelector('.lp-bar'),c=document.querySelector('.lp-cta');if(window.IntersectionObserver)new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})();</script>` };
+var b=document.querySelector('.lp-bar'),c=document.getElementById('check');if(window.IntersectionObserver)new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})();</script>` };
 }
 
 export function buildLandingPages(out, head, body) {

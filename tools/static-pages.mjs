@@ -137,14 +137,15 @@ function author(posts, lessons, today) {
 // Have a lawyer review both before relying on them.
 const CONTACT = '';
 const LEGAL_DATE = 'December 11, 2026';
+const PRIVACY_DATE = 'December 28, 2026';
 const mail = CONTACT ? `email <a href="mailto:${CONTACT}">${CONTACT}</a>` : 'reply to any email we have sent you, or write to us in the "Anything else" note at the end of <a href="/check">Check my rate</a>';
-function legalPage(url, name, title, desc, today, body) {
+function legalPage(url, name, title, desc, today, body, date = LEGAL_DATE) {
   return { url, title, desc, mod: today,
     ld: [{ '@type': 'WebPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'en-US', dateModified: today, publisher: ORG, isPartOf: { '@id': SITE + '/#site' } }, crumbs([['Home', '/'], [name, url]])],
     main: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>${name}</span></nav>
 <h1>${name}</h1>
 ${body}
-<p class="muted">Effective ${LEGAL_DATE}.</p>` };
+<p class="muted">Effective ${date}.</p>` };
 }
 
 function privacy(today) {
@@ -161,6 +162,7 @@ function privacy(today) {
 <li>Your email address, and any note you add.</li>
 <li>A loan document, if you upload one (for example a Loan Estimate, loan contract or statement). Your browser reads the numbers from a PDF to fill in the form. When you add a document, a copy is saved straight away to a private cloud folder that only our team can open, even if you don't finish the form. Loan documents can contain your name, address, account numbers and other personal details, so only upload one if you're comfortable sharing it.</li>
 </ul>
+<p>Some pages have a shorter form for borrowing against investments. It asks only for the amount you want to borrow, roughly what your investments are worth, your email address and, if you want us to call, your phone number.</p>
 <h2>What we collect automatically</h2>
 <p>We use Google Analytics and Google Tag Manager to understand how the site is used: pages viewed, how visitors arrive, device and browser type, and approximate location. Google sets cookies to do this. Our hosting provider also keeps standard server logs, such as IP addresses and the pages requested, to run and protect the site.</p>
 <h2>How we use it</h2>
@@ -193,7 +195,7 @@ function privacy(today) {
 <h2>Changes</h2>
 <p>If we change this policy, we'll post the new version here with a new effective date.</p>
 <h2>Contact</h2>
-<p>For questions about this policy or your information, ${mail}.</p>`);
+<p>For questions about this policy or your information, ${mail}.</p>`, PRIVACY_DATE);
 }
 
 function terms(today) {
