@@ -29,6 +29,38 @@ const pmt = (r, n, p) => { const i = r / 1200; return i ? p * i / (1 - Math.pow(
 const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
 const fmtDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+// ---------- links from data pages to the guides and charts ----------
+// Data pages are most of what Google crawls, so each set links the plain-English guides that answer a visitor's
+// next question. Labels stay under 40 characters: chips do not wrap inside themselves on phones.
+const READ = {
+  income: ['Income needed to buy a home', '/blog/income-needed-to-buy-a-home-by-state'],
+  incomeCard: ['Income needed, in one chart', '/infographics/income-needed-to-buy-a-home'],
+  cash: ['Cash needed to buy a home', '/blog/cash-needed-to-buy-a-home-by-state'],
+  cashCard: ['Cash needed, in one chart', '/infographics/cash-needed-to-buy-a-home'],
+  two: ['What $2,000 a month buys', '/blog/what-2000-a-month-buys-by-state'],
+  tax: ['Property tax by state', '/blog/property-tax-by-state'],
+  prices: ['Home prices in 2026, by state', '/blog/home-prices-by-state-2026'],
+  close: ['Closing costs by state', '/blog/mortgage-closing-costs-by-state-2025'],
+  down: ['Down payments by state', '/blog/down-payments-by-state-2025'],
+  pay: ['Your payment at every rate', '/blog/mortgage-payment-at-every-rate'],
+  payCard: ['Mortgage payment cheat sheet', '/infographics/mortgage-payment-cheat-sheet'],
+  extra: ['What extra payments save', '/blog/extra-mortgage-payments'],
+  score: ['What your credit score costs', '/blog/what-your-credit-score-costs-on-a-mortgage'],
+  kinds: ['Regular, FHA, VA or USDA?', '/blog/which-home-loan-do-people-use'],
+  denied: ['FHA or regular: who gets turned down', '/blog/fha-vs-regular-mortgage-who-gets-turned-down'],
+  low: ['Lenders with the lowest rates', '/blog/which-mortgage-lenders-had-the-lowest-rates-2025'],
+  lowCard: ['Lenders compared, in one chart', '/infographics/mortgage-lenders-compared'],
+  refi: ['When refinancing pays', '/blog/refinancing-your-mortgage'],
+  keep: ['Keep a 3% mortgage and still borrow', '/blog/borrow-against-home-with-a-low-rate-mortgage'],
+  newUsed: ['New or used car loan?', '/blog/new-or-used-car-loan'],
+  longer: ['Car loans are bigger and longer', '/blog/car-loans-bigger-and-longer'],
+  car30: ['What a $30,000 car really costs', '/blog/what-a-30000-car-really-costs-by-state'],
+  car30Card: ['A $30,000 car, in one chart', '/infographics/real-cost-of-a-30000-car'],
+  debt: ['What people owe, by state', '/blog/what-people-owe-besides-the-mortgage-by-state'],
+};
+const readChips = (...keys) => keys.map((k) => `<a class="chip" href="${READ[k][1]}">${READ[k][0]}</a>`).join('');
+const readNext = (...keys) => sec('Read next', `<div class="chips wrap">${readChips(...keys)}</div>`);
+
 // ---------- shared page shell ----------
 
 // ---------- shared look ----------
@@ -338,7 +370,7 @@ const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['Ne
           + callout(`Paying too much on your car?`, `See how your rate compares with ${name} borrowers. Free, about a minute.`, cta, 'Check my car loan')
           + faqBlock(faq)
           + sec('Another state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search a state'))
-          + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
+          + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a>${readChips('car30', 'car30Card', 'newUsed', 'longer', 'debt')}<a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
           + sources(tx ? [...SRCS, tx.src] : SRCS, METHOD) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
@@ -373,7 +405,7 @@ const tierTable = (sel) => `<div class="card tw">${table([['Credit score'], ['Ne
         + sec('Credit unions in your state', stateSearch((x) => '/auto-loans/' + stSlug(x), 'Search your state'), 'Many credit unions only take members from one state. Pick yours to see the ones you can join.')
         + callout('Is your rate right for your score?', 'See how it compares with borrowers in your range. Free, about a minute.', cta2, 'Check my car loan')
         + faqBlock(faq)
-        + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a><a class="chip" href="/blog/credit-scores-for-borrowers">Credit scores for borrowers</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
+        + sec('Learn more', `<div class="chips wrap"><a class="chip" href="/blog/auto-loans">Auto loans: the complete guide</a>${readChips('newUsed', 'longer', 'car30')}<a class="chip" href="/blog/credit-scores-for-borrowers">Credit scores for borrowers</a><a class="chip" href="/learn/how-to-get-the-best-auto-loan-rate-dealer-vs-credit-union">Dealer vs. credit union</a><a class="chip" href="/methodology">How we get our numbers</a></div>`)
         + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
     emit(out, head, body, p);
@@ -592,7 +624,7 @@ function buildMortgage(out, head, body) {
         + sec('All states', `<div class="card tw">${table([['State'], ['Typical rate'], ['Home price', { hideS: 1 }], ['Closing costs']], rows.map(([st, s]) => [[`<a href="/mortgage-rates/${stSlug(st)}">${STATES[st]}</a>`], [`<b>${pct(s.rate[2])}</b>`, s.rate[2]], [usdK(s.pv), s.pv], [s.cost != null ? usd(s.cost) : '—', s.cost]]), { collapse: 8, note: `Typical = half of buyers paid less. Tap a column to sort.` })}</div>`)
         + sec('Compare lenders', `<a class="card row" href="/mortgage-lenders" style="padding:20px 22px"><div><div class="n">What each lender’s buyers paid</div><div class="m">${Object.keys(LEND).length} lenders, state by state</div></div><span class="go" style="margin:0">Compare</span></a>`)
         + callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
-        + faqBlock(faq) + sources(SRCS, METHOD) };
+        + faqBlock(faq) + readNext('income', 'cash', 'two', 'prices', 'tax', 'pay', 'payCard', 'extra') + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq), { '@type': 'Dataset', name: `Mortgage rates paid by state, ${Y} (HMDA)`, description: p.desc, url: SITE + p.path, creator: { '@type': 'Organization', name: 'loanrates.fyi' }, isBasedOn: HSRC[1], temporalCoverage: String(Y), spatialCoverage: 'United States' }];
     emit(out, head, body, p);
   }
@@ -624,6 +656,7 @@ function buildMortgage(out, head, body) {
         + (counties.length ? sec(`${name} counties`, `<div class="card"><input class="filter" type="search" placeholder="Search ${counties.length} counties" data-filter="cty-${st}" aria-label="Search counties"><div class="rows" id="cty-${st}" data-collapse="6">${counties.map(([c, x]) => `<a class="row" href="/mortgage-rates/${ss}/${slug(countyName(CN[c]))}"><div><div class="n">${esc(countyName(CN[c]))}</div><div class="m">Typical home ${usdK(x.pv)}</div></div><div class="rr"><div class="r">${pct(x.rate[2])}</div><div class="m">typical rate</div></div></a>`).join('')}</div></div>`, `Largest first.`, 'counties') : '')
         + callout(`Did you get a good rate?`, `See how your mortgage compares with ${name} buyers. Free, about a minute.`, cta, 'Check my mortgage')
         + faqBlock(faq)
+        + readNext('income', 'incomeCard', 'cash', 'cashCard', 'two', 'tax', 'prices', 'close', 'down', 'pay')
         + sec('More', `<div class="chips wrap"><a class="chip" href="/auto-loans/${ss}">${name} car loans</a><a class="chip" href="/mortgage-rates">All states</a><a class="chip" href="/calculators/refinance">Refinance calculator</a><a class="chip" href="/rates">Today’s lender rates</a></div>`)
         + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
@@ -659,6 +692,7 @@ function buildMortgage(out, head, body) {
           + (lenders.length ? sec(`Biggest lenders in ${name}`, lenderTable(lenders.slice(0, 10), st, { collapse: 4 }), `Statewide; most also lend in ${esc(cname)}.`) : '')
           + callout('Did you get a good rate?', `See how your mortgage compares. Free, about a minute.`, cta, 'Check my mortgage')
           + faqBlock(faq)
+          + readNext('income', 'cash', 'two', 'tax', 'payCard', 'score')
           + (near.length ? sec(`Other counties in ${name}`, `<div class="chips" style="flex-wrap:wrap">${near.map(([k]) => `<a class="chip" href="/mortgage-rates/${ss}/${slug(countyName(CN[k]))}">${esc(countyName(CN[k]))}</a>`).join('')}<a class="chip" href="/mortgage-rates/${ss}#counties">All ${counties.length} ${name} counties</a><a class="chip" href="/auto-loans/${ss}">${name} car loans</a></div>`) : '')
           + sources(SRCS, METHOD) };
       cp.ld = [pageLd(cp), crumbsLd(crumbs), faqLd(faq)];
@@ -676,6 +710,7 @@ function buildMortgage(out, head, body) {
       main: hero(`${Y} home loans · Lenders`, 'Mortgage lenders compared', `What each lender’s buyers actually paid on 30-year fixed home loans in ${Y}, compared with other lenders in the same state.`)
         + sec('Find a lender', `<div class="card"><input class="filter" type="search" placeholder="Search ${lenderKeys.length} lenders" data-filter="lenders" aria-label="Search lenders"><div class="rows" id="lenders" data-collapse="12">${lenderKeys.map((l) => `<a class="row" href="/mortgage-lenders/${LSLUG[l]}"><div><div class="n">${esc(lname(l))}</div><div class="m">${LEND[l].length} state${LEND[l].length > 1 ? 's' : ''}${isB(l) ? ' · builder-owned' : ''}</div></div><span class="go" style="margin:0"></span></a>`).join('')}</div></div>`, 'Biggest first. Search by name.')
         + callout('Is your mortgage rate a good one?', 'Add your loan and see how it compares. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
+        + readNext('low', 'lowCard', 'score', 'kinds', 'pay', 'refi')
         + sources(SRCS, METHOD) };
     p.ld = [pageLd(p), crumbsLd(crumbs)];
     emit(out, head, body, p);
@@ -708,7 +743,8 @@ function buildMortgage(out, head, body) {
           + sec('At a glance', `<div class="card">${kv2('30-year fixed home loans', num(tot))}${kv2('States with 100+ loans', String(L.length))}${kv2('Biggest state', `${STATES[L[0][0]]} (${num(L[0][1].n)} loans)`)}${kv2('Lowest typical rate', `${pct(lo)} · ${lo === hi ? 'every state' : vs.filter((v) => Math.abs(v[1].rate[2] - lo) < 0.0005).map((v) => STATES[v[0]]).slice(0, 3).join(', ')}`)}${lo === hi ? '' : kv2('Highest typical rate', `${pct(hi)} · ${vs.filter((v) => Math.abs(v[1].rate[2] - hi) < 0.0005).map((v) => STATES[v[0]]).slice(0, 3).join(', ')}`)}${costMed != null ? kv2('Typical closing costs (middle state)', usd(costMed)) : ''}${kv2('Typical loan (middle state)', usd(amtMed))}<p class="note">From HMDA ${Y}: 30-year fixed conventional loans for homes the buyer lives in.</p></div>`)
           + more.html
           + callout('Got a quote or a loan already?', 'See how it compares with borrowers like you. Free, about a minute.', '/check/mortgage', 'Check my mortgage')
-          + faqBlock(faq) + sources(SRCS, METHOD + LMETHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
+          + faqBlock(faq) + readNext('low', 'lowCard', 'score', 'kinds', 'denied', 'pay', 'refi', 'keep')
+          + sources(SRCS, METHOD + LMETHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
       emit(out, head, body, p);
     }
@@ -737,6 +773,7 @@ function buildMortgage(out, head, body) {
           + sec(`Other lenders in ${name}`, lenderTable(peers.slice(0, 15), st, { collapse: 5 }))
           + callout(`Got a quote from ${esc(ln)}?`, 'See how it compares with other buyers. Free, about a minute.', cta, 'Check my mortgage')
           + faqBlock(faq)
+          + readNext('low', 'score', 'kinds', 'pay', 'extra', 'refi')
           + sec('More', `<div class="chips wrap">${one ? '' : `<a class="chip" href="/mortgage-lenders/${ls}">${esc(ln)} in all states</a>${alsoTxt ? `<a class="chip" href="/mortgage-lenders/${ls}#loan-types">Its ${alsoTxt} rates</a>` : ''}`}<a class="chip" href="/mortgage-rates/${ss}">${name} mortgage rates</a><a class="chip" href="/mortgage-lenders">All lenders</a></div>`)
           + sources(SRCS, METHOD + LMETHOD + ` Lender: ${esc(fullName(lei))} (LEI ${lei}).`) };
       p.ld = [pageLd(p), crumbsLd(crumbs), faqLd(faq)];
