@@ -19,7 +19,7 @@ const CSS = `.sp{padding-top:40px;padding-bottom:72px;max-width:760px}.sp h1{mar
 .sp .muted{font-size:14px;color:#8A847A}
 @media (max-width:560px){.sp{padding-top:28px}.sp h2{font-size:24px}.sp p,.sp li{font-size:16px}.sp .dek{font-size:17px}}`;
 
-function shell({ title, desc, url, ld, robots, main, css }, head, body) {
+export function shell({ title, desc, url, ld, robots, main, css, cls = 'sp', cta = '/check' }, head, body) {
   return `<!doctype html>
 <html lang="en-US">
 <head>
@@ -52,9 +52,9 @@ ${body}
 <header class="hd"><div class="wrap">
  <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
  <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
- <a href="/check" class="btn-gold">Check my rate</a>
+ <a href="${cta}" class="btn-gold">Check my rate</a>
 </div></header>
-<main class="wrap sp">
+<main class="wrap ${cls}">
 ${main}
 </main>
 <footer><div class="wrap">
