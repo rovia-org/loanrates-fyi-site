@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMJW7SQW');</script>
+<!-- End Google Tag Manager -->
+<!-- Channel attribution (tools/attribution.js): carries utm tags across pages, org when untagged -->
+<script>(function (w, d) {
+try {
+var K = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var L = w.location, nav = w.navigator || {};
+var bot = !!nav.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|skype|pinterest|vkshare|quora link|ia_archiver/i.test(nav.userAgent || '');
+var u = new URL(L.href), got = {}, n = 0, S = null, F = null, cur = null;
+K.forEach(function (k) { var v = (u.searchParams.get(k) || '').trim().slice(0, 100); if (v) { got[k] = v; n++; } });
+try { S = w.sessionStorage; F = w.localStorage; cur = JSON.parse(S.getItem('lr_attr') || 'null'); } catch (e) {}
+var ref = '';
+try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.host !== L.host) ref = r.host.replace(/^www\./, ''); } catch (e) {}
+var same = cur && cur.p && n && K.every(function (k) { return (got[k] || '') === (cur.p[k] || ''); });
+var fresh = false, now = new Date().toISOString();
+if (n && !same) { cur = { p: got, ref: ref, land: L.pathname, at: now }; fresh = true; }
+else if (!cur || !cur.p) { cur = { p: { utm_source: 'org', utm_medium: 'org', utm_campaign: 'org' }, ref: ref, land: L.pathname, at: now }; fresh = true; }
+var isOrg = cur.p.utm_source === 'org';
+try { S.setItem('lr_attr', JSON.stringify(cur)); if (!F.getItem('lr_first')) F.setItem('lr_first', JSON.stringify(cur)); } catch (e) {}
+var SKIP = /^\/(api|og|ds|js|css|_vercel)\/|\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|xml|txt|json|js|css|webmanifest|zip|mp4|woff2?)$/i;
+function clean(href) { try { var x = new URL(href, L.href); K.forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return href; } }
+function decorate(href) {
+try {
+if (href == null || href === '' || /^(#|mailto:|tel:|sms:|javascript:)/i.test(String(href))) return href;
+var x = new URL(href, L.href);
+if (x.origin !== L.origin || SKIP.test(x.pathname)) return href;
+K.forEach(function (k) { x.searchParams.delete(k); });
+K.forEach(function (k) { if (cur.p[k]) x.searchParams.set(k, cur.p[k]); });
+return x.href;
+} catch (e) { return href; }
+}
+function first() { try { return JSON.parse(F.getItem('lr_first') || 'null'); } catch (e) { return null; } }
+function label(a) { var p = a && a.p || {}; return p.utm_source === 'org' ? 'org (came on their own)' : [p.utm_source || '(no source)', p.utm_medium || '(no medium)', p.utm_campaign || '(no campaign)'].concat(p.utm_content ? [p.utm_content] : [], p.utm_term ? [p.utm_term] : []).join(' / '); }
+function lines() {
+var f = first(), out = ['', '--- Where this person came from ---',
+'Channel (this visit): ' + label(cur),
+'Came from website: ' + (cur.ref || 'none (typed, app or bookmark)'),
+'First page this visit: ' + cur.land + ' at ' + cur.at];
+if (f && f.at !== cur.at) out.push('First ever visit: ' + label(f) + ', from ' + (f.ref || 'no website') + ' on ' + String(f.at).slice(0, 10));
+return out.join('\n');
+}
+function params() { return { lr_source: cur.p.utm_source || '', lr_medium: cur.p.utm_medium || '', lr_campaign: cur.p.utm_campaign || '', lr_referrer: cur.ref || '' }; }
+w.lrAttr = { get: function () { return cur; }, first: first, decorate: decorate, clean: clean, lines: lines, params: params,
+gaLoc: (fresh && !isOrg) ? L.href : clean(L.href) };
+if (!bot) {
+var want = decorate(L.href);
+if (want !== L.href) try { history.replaceState(history.state, '', want); } catch (e) {}
+['pushState', 'replaceState'].forEach(function (m) {
+var o = history[m];
+if (o) history[m] = function (s, t, url) { return o.call(this, s, t, url == null ? url : decorate(String(url))); };
+});
+var onClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a || a.hasAttribute('download')) return;
+var raw = a.getAttribute('href') || '', nv = decorate(a.href);
+if (raw.charAt(0) !== '#' && nv !== a.href) a.href = nv;
+};
+d.addEventListener('click', onClick, true);
+d.addEventListener('auxclick', onClick, true);
+}
+var of = w.fetch;
+if (of) w.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+if (/api\.emailjs\.com\/api\/v1\.0\/email\/send/.test(url) && init && typeof init.body === 'string') {
+var b = JSON.parse(init.body), tp = b.template_params || {};
+if (typeof tp.message === 'string' && /loanrates\.fyi/.test(tp.message) && tp.message.indexOf('Where this person came from') < 0) {
+tp.message += '\n' + lines();
+init = Object.assign({}, init, { body: JSON.stringify(b) });
+var kind = /follow-up/i.test(tp.from_name || '') ? 'follow_up' : 'rate_check';
+var loan = String(tp.from_name || '').replace(/^.*?:\s*/, '');
+var p = of.call(w, input, init);
+p.then(function (res) { if (res && res.ok && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', Object.assign({ form: kind, loan_type: loan }, params())); }, function () {});
+return p;
+}
+}
+if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === 'string' && init.body.charAt(0) === '{') {
+var j = JSON.parse(init.body); j.channel = label(cur); j.referrer = cur.ref || '';
+init = Object.assign({}, init, { body: JSON.stringify(j) });
+}
+} catch (e) {}
+return of.call(w, input, init);
+};
+} catch (e) {}
+})(window, document);</script>
+<!-- Google Analytics 4: LoanRates property, web stream Loanrates.FYI -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R52Z1JPYY7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R52Z1JPYY7',{page_location:(window.lrAttr&&window.lrAttr.gaLoc)||location.href});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheaper interest on a loan against equity | loanrates.fyi</title>
+<meta name="description" content="Compare interest on a loan against your stocks and ETFs. Published rates run from about 5.00% to 11.45%. See how yours compares.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://loanrates.fyi/loan-against-equity">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loanrates.fyi">
+<meta property="og:title" content="Cheaper interest on a loan against equity | loanrates.fyi">
+<meta property="og:description" content="Compare interest on a loan against your stocks and ETFs. Published rates run from about 5.00% to 11.45%. See how yours compares.">
+<meta property="og:url" content="https://loanrates.fyi/loan-against-equity">
+<meta property="og:image" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta property="og:image:secure_url" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loan rates, in the open. Built on public data and borrower inputs, by and for the community.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loanrates.fyi/og/brand.jpg?v=d964d3a7">
+<meta name="twitter:image:alt" content="Loan rates, in the open. Built on public data and borrower inputs, by and for the community.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/ds/brand/fonts/TWKLausanne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/brand/colors_and_type.css">
+<link rel="stylesheet" href="/css/data-pages.css">
+<style>.sp{padding-top:40px;padding-bottom:72px;max-width:760px}.sp h1{margin:0 0 14px}.sp .dek{font-size:19px;line-height:1.55;color:#5C6879;margin:0 0 28px}
+.sp h2{font-family:'Canela Deck',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;color:#26334B;margin:36px 0 10px}
+.sp p,.sp li{font-size:17px;line-height:1.65;color:#3D4A61}.sp p{margin:0 0 14px}.sp ul{padding-left:20px;margin:0 0 14px}.sp li{margin-bottom:6px}
+.sp .links{display:flex;flex-wrap:wrap;gap:8px}.sp .links a{border:1px solid #DCE4EF;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px}.sp .links a:hover{border-color:#D7C397}
+.sp .crumbs{font-size:13px;color:#8A847A;margin-bottom:18px;display:flex;gap:6px;flex-wrap:wrap}.sp .crumbs a{color:#8A847A}
+.sp .who{display:flex;gap:18px;align-items:center;margin:0 0 24px}.sp .who img{border-radius:50%}
+.sp .muted{font-size:14px;color:#8A847A}
+@media (max-width:560px){.sp{padding-top:28px}.sp h2{font-size:24px}.sp p,.sp li{font-size:16px}.sp .dek{font-size:17px}}.lp{padding-top:44px;padding-bottom:24px;max-width:1080px}.lp h1{font-size:clamp(36px,5.2vw,58px);line-height:1.05;margin:10px 0 16px;padding-bottom:3px}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}.lp .dek{font-size:20px;color:#4A566B}
+.lp-cta{display:inline-block;margin:26px 0 12px;font-size:18px;padding:15px 32px}.lp-sub{font-size:14.5px;line-height:1.5;color:#6B7280;margin:0}
+.lp-calc h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 16px}.lp-calc label{display:block;font-size:14.5px;color:#4A566B;margin-bottom:14px}
+.lp-calc label span{display:flex;align-items:center;gap:6px;border:1px solid #CBD5E3;border-radius:12px;background:#fff;padding:0 14px;margin-top:6px}.lp-calc label span:focus-within{border-color:#9D7A33;outline:2px solid #E5D5AE}
+.lp-calc input{border:0;outline:0;background:none;font:inherit;font-size:19px;font-weight:500;color:#26334B;padding:12px 0;width:100%;min-width:0}
+.lp-calc dl{margin:4px 0 0}.lp-calc dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #F0EDE5;font-size:15.5px;line-height:1.4}.lp-calc dd{margin:0;font-weight:600;white-space:nowrap}
+.lp-calc dl div.sv{background:#F7F1E1;border:0;border-radius:12px;padding:14px;font-size:17px;margin-top:4px}
+.lp-body{max-width:760px;margin:0 auto}.lp-body h2{font-family:'CanelaDeck',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,36px);line-height:1.15;margin:60px 0 16px}
+.lp-body p,.lp-body li{font-size:17px;line-height:1.65;color:#3D4A61}.lp-body p{margin:0 0 14px}
+.lp-t{background:#fff;border:1px solid #E6EAF0;border-radius:20px;padding:22px 24px;margin:0 0 18px}.lp-t caption{text-align:left;font-weight:600;font-size:17px;padding-bottom:16px}
+.lp-t table.t{font-size:16px}.lp-t table.t th{text-transform:none;letter-spacing:0;font-size:13.5px;color:#6B7280}.lp-t table.t tbody th{font-size:16px;color:#26334B;padding:13px 10px 13px 0;border-top:1px solid #F0EDE5}
+.lp-t table.t td{padding:13px 0 13px 10px;font-variant-numeric:tabular-nums}.lp-t tr.lo th,.lp-t tr.lo td{font-weight:600!important}.lp-body .lp-t .note{font-size:13.5px;line-height:1.55;color:#6B7280;margin:14px 0 0}
+.lp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}.lp-two>div{background:#fff;border:1px solid #E6EAF0;border-radius:16px;padding:18px 20px}.lp-two b{font-size:17px}.lp-two p{font-size:16px;margin:6px 0 0}
+.lp-steps{list-style:none;margin:0 0 18px;padding:0;counter-reset:s}.lp-steps li{counter-increment:s;position:relative;padding:0 0 20px 50px}.lp-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#26334B;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.lp-steps b{display:block;color:#26334B}.lp-risk{background:#FBF1EE;border:1px solid #F0D6CE;border-radius:16px;padding:20px 22px;margin-top:44px}.lp-risk b{display:block;color:#A2482F;margin-bottom:6px;font-size:17px}.lp-body .lp-risk p{margin:0;font-size:16px}
+.lp-facts{margin:0}.lp-facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #E2DCCB;font-size:16px;line-height:1.6}.lp-facts dt{font-weight:600}.lp-facts dd{margin:0;color:#3D4A61}
+.lp-faq details{border-top:1px solid #E2DCCB}.lp-faq summary{cursor:pointer;font-weight:600;font-size:17px;line-height:1.4;padding:16px 0}.lp-faq p{font-size:16px}
+.lp .callout{margin-top:60px}.lp .callout .btn-gold{font-size:18px;padding:15px 32px}.lp .src{font-size:14px;line-height:1.6;padding-left:18px}.lp-body .src li{font-size:14px;line-height:1.6;word-break:break-word}.lp-more a{text-decoration:underline;text-decoration-color:#D7C397;text-underline-offset:3px}
+.lp-body>.note{font-size:14px;line-height:1.6;color:#6B7280}
+.lp-bar{display:none}
+@media (max-width:860px){.lp-hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:560px){.lp{padding-top:22px}.lp .dek{font-size:18px}.lp-cta{display:block;text-align:center;margin-top:20px}.lp-t{padding:18px 16px;border-radius:16px}.lp-t table.t,.lp-t table.t tbody th{font-size:14.5px}.lp-t table.t th{font-size:12.5px}.lp-t table.t td{padding-left:6px}
+.lp-two{grid-template-columns:minmax(0,1fr)}.lp-facts div{grid-template-columns:minmax(0,1fr);gap:4px}.lp-body h2{margin-top:46px}.lp .callout .btn-gold{display:block;width:100%;text-align:center}
+.lp-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#FAF9F6;border-top:1px solid #E2DCCB;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.lp-bar.on{transform:none;visibility:visible}.lp-bar .btn-gold{display:block;text-align:center;font-size:17px;padding:14px}
+footer{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){.lp-bar{transition:none}}</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMJW7SQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="hd"><div class="wrap">
+ <a href="/" class="logo" aria-label="loanrates.fyi home"><img src="/ds/brand/assets/loanrates-logo.svg" alt="loanrates.fyi" width="187" height="36" style="display:block;height:36px;width:auto"></a>
+ <nav class="mn" aria-label="Main"><a href="/rates">Rates</a><a href="/calculators">Calculators</a><a href="/learn">Learn</a><a href="/blog">Blog</a><a href="/stories">Stories</a></nav>
+ <a href="/check/margin-loan" class="btn-gold">Check my rate</a>
+</div></header>
+<main class="wrap lp">
+<div class="lp-hero"><div><div class="eyebrow">Loan against equity</div>
+<h1>Cheaper interest on a loan against equity</h1>
+<p class="dek">Borrow against the stocks and ETFs you own, without selling them. On $100,000, a year of interest runs from about $5,000 to $11,450, depending on where you borrow.</p>
+<a class="btn-gold lp-cta" href="/check/margin-loan">Check my rate</a>
+<p class="lp-sub">Free, about a minute. Equity here means shares and funds in a brokerage account, not your home.</p></div>
+<form class="card lp-calc" onsubmit="return false"><h2>What could a lower rate save you?</h2>
+<label for="lp-a">Amount you borrow<span>$<input id="lp-a" type="text" inputmode="numeric" autocomplete="off" value="100,000"></span></label>
+<label for="lp-r">Your interest rate<span><input id="lp-r" type="text" inputmode="decimal" autocomplete="off" value="10.825">%</span></label>
+<dl aria-live="polite"><div><dt>Your interest for one year</dt><dd id="lp-y">$10,825</dd></div>
+<div><dt>At Robinhood’s posted rate, <span id="lp-lr">5.00%</span></dt><dd id="lp-l">$5,000</dd></div>
+<div class="sv"><dt>Difference</dt><dd id="lp-d">$5,825 a year</dd></div></dl></form></div>
+<div class="lp-body">
+<h2>Same shares, very different interest</h2>
+<div class="lp-t"><table class="t"><caption>Three ways to borrow $100,000 for one year</caption><thead><tr><th scope="col">How you borrow</th><th scope="col">Rate</th><th scope="col">Interest</th></tr></thead>
+<tbody><tr class="lo"><th scope="row">Margin loan at a broker</th><td>5.00% to 11.45%</td><td>$5,000 to $11,450</td></tr><tr><th scope="row">Portfolio line of credit</th><td>5.22% to 8.57%</td><td>$5,220 to $8,570</td></tr><tr><th scope="row">Box spread loan</th><td>About 5.01%</td><td>About $5,010</td></tr></tbody></table><p class="note">Lowest and highest among the firms we compare. Margin and line rates can change at any time. The box spread rate is a market estimate for one year, before fees. Read by December 28, 2026; sources are at the foot of the page.</p></div>
+<h2>Why borrow instead of sell?</h2>
+<p>Say you need $100,000 and your shares have doubled since you bought them. Half of what you sell is profit. At a 15% federal tax rate, that is <strong>$7,500 in tax</strong>, and you no longer own the shares if they rise.</p>
+<p>Borrow instead and you keep the shares, with no sale to tax. You pay interest, and you carry the risk if the shares fall. That is why the interest rate matters so much.</p>
+<h2>The loan in plain facts</h2>
+<dl class="lp-facts"><div><dt>Time to repay</dt><dd>Margin loans and most credit lines have no set end date, though the lender can ask for its money back at any time. With a box spread you choose a date, from 3 months to about 5 years away.</dd></div><div><dt>Highest APR</dt><dd>12.95%, the highest posted rate among the firms we compare (E*TRADE, for loans under $10,000).</dd></div><div><dt>Full cost, for example</dt><dd>Borrow $100,000 for one year at 10.825% (Fidelity or Schwab margin). You pay $10,825 in interest and repay $110,825 in total. Rates here can change during the year.</dd></div></dl>
+<div class="lp-risk"><b>The risk to understand first</b><p>If your investments fall far enough, the lender can ask you to repay part of the loan at once. If you can’t, it can sell your investments, sometimes without waiting for you. Borrow a small share of what you hold.</p></div>
+<h2>Common questions</h2>
+<div class="lp-faq"><details><summary>What is a loan against equity?</summary><p>A loan secured by shares and funds you already own. You keep them, pay interest on what you borrow, and get them back free of the loan once you repay.</p></details><details><summary>Do I pay tax when I borrow?</summary><p>Borrowing isn’t a sale, so in the US it doesn’t trigger capital gains tax. You may owe tax later if investments are sold to repay the loan.</p></details><details><summary>I don’t have a loan yet. Can I still check?</summary><p>Yes. Use the amount you want to borrow and the rate your broker has quoted or posted for that size.</p></details><details><summary>Is loanrates.fyi a lender?</summary><p>No. We compare what lenders and brokers publish. No lender pays to be listed here.</p></details></div>
+</div>
+<div class="callout"><div><h2 class="serif">Is your rate a good one?</h2><p>See how it compares with what others publish. Free, about a minute.</p></div><a class="btn-gold" href="/check/margin-loan">Check my rate</a></div>
+<div class="lp-body"><p class="lp-more" style="margin-top:36px">Want the detail first? Read <a href="/blog/loan-against-stocks">How a loan against stocks works</a>.</p>
+<h2 style="font-size:24px;margin-top:36px">Where these rates come from</h2>
+<ul class="src"><li><a href="https://robinhood.com/us/en/support/articles/margin-rates" rel="noopener nofollow">Robinhood, margin rates (as of December 10, 2026)</a></li><li><a href="https://m1.com/borrow/margin-loans/" rel="noopener nofollow">M1, margin loans (as of December 10, 2026)</a></li><li><a href="https://www.fidelity.com/trading/margin-loans/margin-rates" rel="noopener nofollow">Fidelity, margin rates (effective December 11, 2026)</a></li><li><a href="https://www.schwab.com/margin/margin-rates-and-requirements" rel="noopener nofollow">Charles Schwab, margin rates (last changed December 11, 2026)</a></li><li><a href="https://investor.vanguard.com/client-benefits/margin" rel="noopener nofollow">Vanguard, margin rates, standard schedule (base rate changed December 11, 2026)</a></li><li><a href="https://us.etrade.com/what-we-offer/pricing-and-rates" rel="noopener nofollow">E*TRADE, pricing and rates (effective December 14, 2026; read December 24)</a></li><li><a href="https://www.wealthfront.com/portfolio-line-of-credit" rel="noopener nofollow">Wealthfront, Portfolio Line of Credit (no date shown on the page)</a></li><li><a href="https://www.schwab.com/pledged-asset-line/rates" rel="noopener nofollow">Charles Schwab, Pledged Asset Line rates (as of December 21, 2026)</a></li><li><a href="https://haven.finance/learn/box-spreads-vs-treasuries" rel="noopener nofollow">Haven, box spread rates compared with Treasury yields (estimates for December 24, 2026; Haven sells box spread loans)</a></li><li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-29" rel="noopener nofollow">SEC Investor.gov, understanding margin accounts</a></li></ul>
+<p class="note">Rates checked by December 28, 2026. Interest is simple interest for one year on a balance that doesn’t change. Your own rate depends on the lender, the loan size and what you hold. This is general information, not advice or a loan offer.</p></div>
+<div class="lp-bar"><a class="btn-gold" href="/check/margin-loan">Check my rate</a></div>
+<script>(function(){var T=[[50000,5.5],[100000,5.3],[1000000,5],[10000000,4.75],[50000000,4.7],[null,4.45]],$=function(i){return document.getElementById(i)},a=$('lp-a'),r=$('lp-r');
+function n(e){return parseFloat(e.value.replace(/[^0-9.]/g,''))}function u(x){return '$'+Math.round(x).toLocaleString('en-US')}
+function run(){var A=n(a),R=n(r);if(!isFinite(A)||!isFinite(R))return;var l=T.filter(function(t){return t[0]===null||A<t[0]})[0][1],d=A*(R-l)/100;
+$('lp-y').textContent=u(A*R/100);$('lp-lr').textContent=l.toFixed(3).replace(/0$/,'')+'%';$('lp-l').textContent=u(A*l/100);$('lp-d').textContent=Math.round(d)>0?u(d)+' a year':'You’re already at or below it'}
+a.addEventListener('input',run);r.addEventListener('input',run);a.addEventListener('blur',function(){var A=n(a);if(isFinite(A))a.value=A.toLocaleString('en-US')});run();
+var b=document.querySelector('.lp-bar'),c=document.querySelector('.lp-cta');if(window.IntersectionObserver)new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})();</script>
+</main>
+<footer><div class="wrap">
+<div class="foot-links">
+ <div><b>Rates</b><a href="/rates">Today's lender rates</a><a href="/mortgage-rates">Mortgage rates by state</a><a href="/auto-loans">Car loan rates by state</a></div>
+ <div><b>Learn</b><a href="/blog">Guides</a><a href="/blog#portfolio">Borrowing against your portfolio</a><a href="/learn">Borrowing 101</a><a href="/stories">Borrower stories</a></div>
+ <div><b>Tools</b><a href="/calculators">Calculators</a><a href="/report">Borrowing cost report</a><a href="/check">Check my rate</a></div>
+ <div><b>About</b><a href="/about">About us</a><a href="/methodology">How we get our numbers</a><a href="/infographics">Infographics</a><a href="/authors/shivang-badaya">Our author</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</div>
+loanrates.fyi is built on public data and on rates borrowers shared with us in 2026. It is for information only and is not guaranteed to be accurate, so check your own rate with any lender or platform named here before you decide. loanrates.fyi is not a lender and does not make loans, no lender pays to be listed or ranked, and nothing here is financial, tax or legal advice. If you ask us to, we may contact you about ways to lower your rate. Built in the community's interest, for borrowers.</div></footer>
+</body>
+</html>

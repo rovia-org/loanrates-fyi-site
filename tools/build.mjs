@@ -196,6 +196,10 @@ buildProgrammatic(out, gtmHead(), gtmBody());
 import { buildStaticPages } from './static-pages.mjs';
 buildStaticPages(out, gtmHead(), gtmBody(), SUB.filter((p) => p.kind === 'lesson'));
 
+// Search ad landing pages (/loan-against-equity, /margin-loans, /box-spread-loan...), kept out of search results and the sitemap.
+import { buildLandingPages } from './landing-pages.mjs';
+console.log('landing pages', buildLandingPages(out, gtmHead(), gtmBody()));
+
 // Write each app page's rendered HTML into the file, for crawlers that don't run JavaScript.
 import { prerender } from './prerender.mjs';
 console.log('prerendered', await prerender(out, [...PAGES.map((p) => p.file), ...SUB.map((p) => p.file)]), 'app pages');
